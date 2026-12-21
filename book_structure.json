@@ -22738,7 +22738,8 @@
             "ext_lejepa_2025",
             "ext_platonic_representation_hypothesis_2024",
             "ext_platonic_representation_jepa_2026",
-            "ext_nlp_significance_2018"
+            "ext_nlp_significance_2018",
+            "ext_shaw_transformer_mdl_2026"
           ],
           "problem": "The stack repeatedly relies on claims that learning will generalize, capabilities will transfer, losses will scale, or phase changes will appear outside observed training support. Those claims require an owner that connects assumptions about data, hypothesis class, optimization, inductive bias, compute, and evaluation to an exact prediction and failure envelope.",
           "insufficient": "PAC bounds, capacity measures, stability, compression, information theory, scaling-law fits, emergence plots, and benchmark curves each illuminate part of learning. None is a universal theory of deep networks, and none automatically transports from a loss metric, architecture family, data regime, optimizer, or scale range to downstream capability or safety.",
@@ -22806,7 +22807,8 @@
               "ext_lejepa_2025",
               "ext_platonic_representation_hypothesis_2024",
               "ext_platonic_representation_jepa_2026",
-              "ext_nlp_significance_2018"
+              "ext_nlp_significance_2018",
+              "ext_shaw_transformer_mdl_2026"
             ],
             "variants": [],
             "connector_or_recovery": [],
@@ -23094,6 +23096,22 @@
               ],
               "passage_review_state": "reviewed",
               "passage_review_note": "The abstract outlines a test-selection protocol and a survey of ACL and TACL papers."
+            },
+            {
+              "source_id": "ext_shaw_transformer_mdl_2026",
+              "mapped_support": "Training fit alone cannot identify which solution handles longer inputs.",
+              "limits": "The compiled start supplies the parity algorithm. This comparison leaves discovery from scratch and performance on other tasks open.",
+              "passage_refs": [
+                "https://arxiv.org/pdf/2509.22445v3#page=9"
+              ],
+              "passage_review_note": "Hold the loss fixed and vary the start. Test unseen lengths separately from training fit.",
+              "passage_review_state": "reviewed",
+              "external_reading": {
+                "checked_on": "2026-12-21",
+                "basis": "paper",
+                "location": "v3, PDF p. 9, Table 1, parity accuracy by initialization",
+                "finding": "All three rows fit the training set. On longer strings the random maximum-likelihood and variational starts score 56.4% and 60.4%. The hand-initialized variational model scores 100%."
+              }
             }
           ],
           "proof_targets": [
@@ -27000,7 +27018,8 @@
             "forward_transfer_program_synthesis",
             "ext_ten_percent_challenge_2026",
             "ext_emeans_2026",
-            "ext_faiss_library_2024"
+            "ext_faiss_library_2024",
+            "ext_shaw_transformer_mdl_2026"
           ],
           "source_queue": {
             "primary": [
@@ -27012,7 +27031,8 @@
               "bbvca_v9",
               "cgs",
               "bugbrain",
-              "forward_transfer_program_synthesis"
+              "forward_transfer_program_synthesis",
+              "ext_shaw_transformer_mdl_2026"
             ],
             "variants": [],
             "connector_or_recovery": [],
@@ -27341,6 +27361,22 @@
                   "4.4",
                   "4.5"
                 ]
+              }
+            },
+            {
+              "source_id": "ext_shaw_transformer_mdl_2026",
+              "mapped_support": "The receiver needs either the prefix length or a convention that determines it.",
+              "limits": "The bound concerns a constructed encoder family. It gives no file size or decoding time for RankFold or a deployed language model.",
+              "passage_refs": [
+                "https://arxiv.org/pdf/2509.22445v3#page=43"
+              ],
+              "passage_review_note": "Fix the maximum length and try decoding two messages without the length field. Count any substitute framing and measure execution separately.",
+              "passage_review_state": "reviewed",
+              "external_reading": {
+                "checked_on": "2026-12-21",
+                "basis": "paper",
+                "location": "v3, PDF p. 43, Appendix B.11, choosing a prefix length",
+                "finding": "With a uniform choice among the permitted lengths, the sender pays a length field as well as the bits of the chosen program. Sharing weights changes the cost of representing repeated layers."
               }
             }
           ],

@@ -11,19 +11,19 @@ The audit counts recorded assignments and review labels. A label alone cannot es
 | Metric | Value |
 |---|---:|
 | Chapters audited | 89 |
-| Assigned source/chapter pairs | 1572 |
-| Exact claim-source mappings | 1572 |
+| Assigned source/chapter pairs | 1574 |
+| Exact claim-source mappings | 1574 |
 | Unmapped assigned pairs | 0 |
-| Source notes present for assigned pairs | 1572 |
-| Source notes listing assigned chapter | 1572 |
-| Passage-reviewed mappings recorded | 1572 |
+| Source notes present for assigned pairs | 1574 |
+| Source notes listing assigned chapter | 1574 |
+| Passage-reviewed mappings recorded | 1574 |
 | Support-state counts | {"argument": 89} |
 | Validation errors | 0 |
 | Warnings | 0 |
 
 ## What remains to check
 
-Of 1,572 assignments, 0 have no mapping and 0 have a mapping without an accepted passage review. The remaining 1,572 have a recorded review and at least one reference. Among those, **486 cite only local notes** using the exact path format below. The other 1,086 include another form of reference, which can be a URL or a description. Neither count measures independent corroboration.
+Of 1,574 assignments, 0 have no mapping and 0 have a mapping without an accepted passage review. The remaining 1,574 have a recorded review and at least one reference. Among those, **486 cite only local notes** using the exact path format below. The other 1,088 include another form of reference, which can be a URL or a description. Neither count measures independent corroboration.
 
 Across the recorded reviews the audit found 1,036 references matching `sources/source_notes/<id>.md` with an optional line or range. Of these, 451 name a whole note, 585 fit its present line count and 0 need attention. These are references. One assignment may cite several. Review actions in the chapter queue can overlap.
 
@@ -33,7 +33,7 @@ All recognized active line ranges fit the current notes. A range can still point
 
 ## First external readings
 
-These 98 assignments previously lacked a mapping. Follow the work to its observation and the proposed check for each chapter. The links identify the editions consulted. Repeated uses of one source share its evidence.
+These 100 assignments previously lacked a mapping. Follow the work to its observation and the proposed check for each chapter. The links identify the editions consulted. Repeated uses of one source share its evidence.
 
 | Chapter | Work and proposed check | Checked and basis | Passage |
 |---|---|---|---|
@@ -77,6 +77,7 @@ These 98 assignments previously lacked a mapping. Follow the work to its observa
 | [`replaceable-cognitive-substrates-beyond-transformer-monoculture`](../chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd) | [`ext_kimi_k3_2026`](../appendices/H_external_sources.qmd#reading-ext_kimi_k3_2026) | 2026-12-12 · paper | [v2, PDF p. 23, Unified cache layout](https://arxiv.org/pdf/2607.24653v2#page=23) |
 | [`governed-model-training-distributed-optimization-and-scaling`](../chapters/governed-model-training-distributed-optimization-and-scaling.qmd) | [`ext_kimi_k3_2026`](../appendices/H_external_sources.qmd#reading-ext_kimi_k3_2026) | 2026-12-12 · paper | [v2, PDF p. 19, §5.2.1](https://arxiv.org/pdf/2607.24653v2#page=19) |
 | [`learning-theory-generalization-and-scaling-science`](../chapters/learning-theory-generalization-and-scaling-science.qmd) | [`ext_no_free_lunch_inductive_bias_2024`](../appendices/H_external_sources.qmd#reading-ext_no_free_lunch_inductive_bias_2024) | 2026-12-12 · paper | [Section 2, No free lunch theorems, PDF p. 3, left column](https://raw.githubusercontent.com/mlresearch/v235/main/assets/goldblum24a/goldblum24a.pdf#page=3) |
+| [`learning-theory-generalization-and-scaling-science`](../chapters/learning-theory-generalization-and-scaling-science.qmd) | [`ext_shaw_transformer_mdl_2026`](../appendices/H_external_sources.qmd#reading-ext_shaw_transformer_mdl_2026) | 2026-12-21 · paper | [v3, PDF p. 9, Table 1, parity accuracy by initialization](https://arxiv.org/pdf/2509.22445v3#page=9) |
 | [`personal-compute-hives-and-federated-edge-intelligence`](../chapters/personal-compute-hives-and-federated-edge-intelligence.qmd) | [`ext_airllm_2023`](../appendices/H_external_sources.qmd#reading-ext_airllm_2023) | 2026-12-11 · documentation | [AirLLM 3.0.0, Quickstart and Configurations](https://pypi.org/project/airllm/3.0.0/) |
 | [`personal-compute-hives-and-federated-edge-intelligence`](../chapters/personal-compute-hives-and-federated-edge-intelligence.qmd) | [`ext_deepspeed_inference_2022`](../appendices/H_external_sources.qmd#reading-ext_deepspeed_inference_2022) | 2026-12-11 · paper | [v1, PDF p. 11, Figure 9 discussion, model scale and offline throughput](https://arxiv.org/pdf/2207.00032v1#page=11) |
 | [`personal-compute-hives-and-federated-edge-intelligence`](../chapters/personal-compute-hives-and-federated-edge-intelligence.qmd) | [`ext_flexgen_2023`](../appendices/H_external_sources.qmd#reading-ext_flexgen_2023) | 2026-12-11 · paper | [v2, PDF p. 7, Table 1 and hardware discussion](https://arxiv.org/pdf/2303.06865v2#page=7) |
@@ -106,6 +107,7 @@ These 98 assignments previously lacked a mapping. Follow the work to its observa
 | [`fast-generation-architectures`](../chapters/fast-generation-architectures.qmd) | [`ext_mooncake_2025`](../appendices/H_external_sources.qmd#reading-ext_mooncake_2025) | 2026-12-12 · paper | [FAST 2025, PDF p. 12, §5.3.2 and Figure 10](https://www.usenix.org/system/files/fast25-qin.pdf#page=12) |
 | [`fast-generation-architectures`](../chapters/fast-generation-architectures.qmd) | [`ext_cacheblend_2025`](../appendices/H_external_sources.qmd#reading-ext_cacheblend_2025) | 2026-12-11 · paper | [v3, PDF p. 12, Figure 16 and Varying recompute ratios](https://arxiv.org/pdf/2405.16444v3#page=12) |
 | [`fast-generation-architectures`](../chapters/fast-generation-architectures.qmd) | [`ext_azure_llm_semantic_cache_2026`](../appendices/H_external_sources.qmd#reading-ext_azure_llm_semantic_cache_2026) | 2026-12-12 · documentation | [Attributes, score-threshold](https://learn.microsoft.com/en-ie/azure/api-management/llm-semantic-cache-lookup-policy#attributes) |
+| [`rankfold-neuralfold-and-artifact-compression`](../chapters/rankfold-neuralfold-and-artifact-compression.qmd) | [`ext_shaw_transformer_mdl_2026`](../appendices/H_external_sources.qmd#reading-ext_shaw_transformer_mdl_2026) | 2026-12-21 · paper | [v3, PDF p. 43, Appendix B.11, choosing a prefix length](https://arxiv.org/pdf/2509.22445v3#page=43) |
 | [`resource-economics-and-token-budgets`](../chapters/resource-economics-and-token-budgets.qmd) | [`ext_mlperf_training_v6_2026`](../appendices/H_external_sources.qmd#reading-ext_mlperf_training_v6_2026) | 2026-12-12 · documentation | [Scenarios & Metrics, wall time and aggregation, accessed December 12, 2026](https://mlcommons.org/benchmarks/training/) |
 | [`resource-economics-and-token-budgets`](../chapters/resource-economics-and-token-budgets.qmd) | [`ext_airllm_2023`](../appendices/H_external_sources.qmd#reading-ext_airllm_2023) | 2026-12-11 · documentation | [AirLLM 3.0.0, Quickstart and Configurations](https://pypi.org/project/airllm/3.0.0/) |
 | [`resource-economics-and-token-budgets`](../chapters/resource-economics-and-token-budgets.qmd) | [`ext_deepspeed_inference_2022`](../appendices/H_external_sources.qmd#reading-ext_deepspeed_inference_2022) | 2026-12-11 · paper | [v1, PDF p. 9, §VI-B, prefetching](https://arxiv.org/pdf/2207.00032v1#page=9) |
@@ -888,13 +890,13 @@ Pick a consequential conclusion. Check each use of a shared source separately. A
 | `relational-dimension-compilation-and-polyadic-cognition` | 2 | 2 | 2 | 2 | 2 | argument | verify original passages and rivals |
 | `governed-model-training-distributed-optimization-and-scaling` | 44 | 44 | 44 | 44 | 44 | argument | trace 30 from notes |
 | `learning-compute-topology-and-adaptive-process-architecture` | 6 | 6 | 6 | 6 | 6 | argument | trace 4 from notes |
-| `learning-theory-generalization-and-scaling-science` | 18 | 18 | 18 | 18 | 18 | argument | trace 6 from notes |
+| `learning-theory-generalization-and-scaling-science` | 19 | 19 | 19 | 19 | 19 | argument | trace 6 from notes |
 | `readiness-gates-residual-escrow-and-quarantine` | 26 | 26 | 26 | 26 | 26 | argument | trace 9 from notes |
 | `personal-compute-hives-and-federated-edge-intelligence` | 35 | 35 | 35 | 35 | 35 | argument | verify original passages and rivals |
 | `compact-generative-systems-and-residual-honesty` | 26 | 26 | 26 | 26 | 26 | argument | trace 3 from notes |
 | `fast-generation-architectures` | 68 | 68 | 68 | 68 | 68 | argument | verify original passages and rivals |
 | `governed-deliberation-and-test-time-scaling` | 16 | 16 | 16 | 16 | 16 | argument | trace 6 from notes |
-| `rankfold-neuralfold-and-artifact-compression` | 11 | 11 | 11 | 11 | 11 | argument | trace 1 from notes |
+| `rankfold-neuralfold-and-artifact-compression` | 12 | 12 | 12 | 12 | 12 | argument | trace 1 from notes |
 | `resource-economics-and-token-budgets` | 54 | 54 | 54 | 54 | 54 | argument | trace 7 from notes |
 | `physical-compute-infrastructure-energy-and-environmental-constraints` | 14 | 14 | 14 | 14 | 14 | argument | trace 1 from notes |
 | `mathematical-and-search-substrates` | 14 | 14 | 14 | 14 | 14 | argument | trace 1 from notes |
@@ -1148,6 +1150,7 @@ Sources are sorted by chapter assignments, including those that lack mappings. S
 | `ext_megatron_distributed_training_2021` | 2 | yes |
 | `ext_gspmd_2021` | 2 | yes |
 | `ext_curriculum_learning_2009` | 2 | yes |
+| `ext_shaw_transformer_mdl_2026` | 2 | yes |
 | `ext_anytime_off_policy_2022` | 2 | yes |
 | `ext_akash_docs_2026` | 2 | yes |
 | `ext_golem_docs_2025` | 2 | yes |
@@ -2507,6 +2510,7 @@ Sources are sorted by chapter assignments, including those that lack mappings. S
 | `learning-theory-generalization-and-scaling-science.core` | `learning-theory-generalization-and-scaling-science` | `ext_platonic_representation_hypothesis_2024` | mapped | note present | chapter listed | passage-reviewed (local note references only) |
 | `learning-theory-generalization-and-scaling-science.core` | `learning-theory-generalization-and-scaling-science` | `ext_platonic_representation_jepa_2026` | mapped | note present | chapter listed | passage-reviewed (local note references only) |
 | `learning-theory-generalization-and-scaling-science.core` | `learning-theory-generalization-and-scaling-science` | `ext_nlp_significance_2018` | mapped | note present | chapter listed | passage-reviewed |
+| `learning-theory-generalization-and-scaling-science.core` | `learning-theory-generalization-and-scaling-science` | `ext_shaw_transformer_mdl_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `readiness-gates-residual-escrow-and-quarantine.core` | `readiness-gates-residual-escrow-and-quarantine` | `rmi` | mapped | note present | chapter listed | passage-reviewed |
 | `readiness-gates-residual-escrow-and-quarantine.core` | `readiness-gates-residual-escrow-and-quarantine` | `rgs` | mapped | note present | chapter listed | passage-reviewed |
 | `readiness-gates-residual-escrow-and-quarantine.core` | `readiness-gates-residual-escrow-and-quarantine` | `deterministic_capability_compilation` | mapped | note present | chapter listed | passage-reviewed |
@@ -2689,6 +2693,7 @@ Sources are sorted by chapter assignments, including those that lack mappings. S
 | `rankfold-neuralfold-and-artifact-compression.core` | `rankfold-neuralfold-and-artifact-compression` | `ext_ten_percent_challenge_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `rankfold-neuralfold-and-artifact-compression.core` | `rankfold-neuralfold-and-artifact-compression` | `ext_emeans_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `rankfold-neuralfold-and-artifact-compression.core` | `rankfold-neuralfold-and-artifact-compression` | `ext_faiss_library_2024` | mapped | note present | chapter listed | passage-reviewed |
+| `rankfold-neuralfold-and-artifact-compression.core` | `rankfold-neuralfold-and-artifact-compression` | `ext_shaw_transformer_mdl_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `resource-economics-and-token-budgets.core` | `resource-economics-and-token-budgets` | `learning_compute_topology` | mapped | note present | chapter listed | passage-reviewed |
 | `resource-economics-and-token-budgets.core` | `resource-economics-and-token-budgets` | `tokenmana` | mapped | note present | chapter listed | passage-reviewed |
 | `resource-economics-and-token-budgets.core` | `resource-economics-and-token-budgets` | `ext_eggroll_hyperscale_es_2026` | mapped | note present | chapter listed | passage-reviewed (local note references only) |

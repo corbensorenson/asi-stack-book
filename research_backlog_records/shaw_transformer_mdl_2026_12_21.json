@@ -1,0 +1,55 @@
+{
+  "backlog_id": "shaw-transformer-mdl-2026-12-21",
+  "triage_state": "integrated",
+  "source_or_gap": "Separate the best code a Transformer family admits, the solution a training run finds and the bytes a receiver needs.",
+  "access_state": "source_note_available",
+  "source_storage_policy": "repo_public_note_only",
+  "public_safety_state": "public_safe",
+  "assigned_chapters": [
+    "learning-theory-generalization-and-scaling-science",
+    "rankfold-neuralfold-and-artifact-compression"
+  ],
+  "chapter_action_policy": "Use parity in Learning Theory and prefix framing in Artifact Compression.",
+  "chapter_decision_refs": [
+    "new_paper_triage_scenarios/shaw_transformer_mdl_2026_12_21.json",
+    "sources/source_notes/ext_shaw_transformer_mdl_2026.md"
+  ],
+  "deduplication_state": "overlaps_existing_chapter",
+  "merge_or_split_policy": "Keep both existing owners.",
+  "boundary_decision_rationale": "The examples test two existing questions about generalization and decoding. They require no separate chapter.",
+  "source_note_state": "available",
+  "claim_mapping_state": "complete",
+  "passage_review_state": "complete",
+  "external_literature_need": [
+    "Independent comparisons across seeds and other sequence tasks."
+  ],
+  "proof_or_test_backlog": [
+    "Cross initialization and objective with the same training budget. Record per-length accuracy and both coding terms.",
+    "Encode and decode concatenated prefixes with fixed and variable lengths under the same sharing rules."
+  ],
+  "evidence_transition_precondition": [
+    "Recheck assumptions and reproduce any empirical or operational result independently before a claim-specific evidence transition."
+  ],
+  "required_before_drafting": [
+    "Read the versioned paper including the initialization, optimizer comparison and the alternative prefix code.",
+    "Check the existing MDL and artifact discussions and identify separate uses for the two chapters."
+  ],
+  "insertion_decision": "update_existing_chapter",
+  "source_refs": [
+    "ext_shaw_transformer_mdl_2026",
+    "https://arxiv.org/abs/2509.22445",
+    "https://arxiv.org/pdf/2509.22445v3"
+  ],
+  "support_state_effect": "none",
+  "promotion_blockers": [
+    "The compiled start supplies the parity algorithm. This comparison leaves discovery from scratch and performance on other tasks open.",
+    "The bound concerns a constructed encoder family. It gives no file size or decoding time for RankFold or a deployed language model."
+  ],
+  "residuals": [
+    "No independent verification of the proof or replication of the authors’ experiment."
+  ],
+  "next_action": "Revisit the initialization comparison if a matched multi-seed study becomes available.",
+  "non_claims": [
+    "The book has neither replicated parity training nor verified a working compression system from this result."
+  ]
+}

@@ -576,6 +576,13 @@ The [offline navigation check](../tests/check_reference_route.cjs) is a maintain
 browser test. Run `node tests/check_reference_route.cjs /path/to/_site` against
 a rendered technical book including its architecture reference projection.
 
+The [Shaw et al. intake](../new_paper_triage_scenarios/shaw_transformer_mdl_2026_12_21.json)
+and [backlog](../research_backlog_records/shaw_transformer_mdl_2026_12_21.json)
+record why Learning Theory and Artifact Compression use different passages.
+The [source note](../sources/source_notes/ext_shaw_transformer_mdl_2026.md)
+supplies the version and scope for the two chapter reviews. Maintain these
+source records with the corresponding assignments.
+
 ## Inference and optimization
 
 The [inference work order](inference_work_order.md) is the maintained plan

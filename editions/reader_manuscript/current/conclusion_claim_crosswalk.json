@@ -4,14 +4,14 @@
   "state": "canonical_current_editorial_crosswalk",
   "source_graph": "book_structure.json",
   "source_outline": "docs/human_reader_26_unit_outline.md",
-  "book_structure_sha256": "7dcee296926c64557b17a46c63384cf5616d09fcc55d7513bfbf233f803b4bde",
+  "book_structure_sha256": "a119ebedbfd1b61d514e65a8e6bb1fd3250c067f5b263def290d586e7cc628ab",
   "outline_sha256": "5aadf317460d352d4b6fdbc0f05463cabd4b3ac8a51e268cfefeea630680b8ca",
   "assignment_rule": "Every canonical technical owner routes to exactly one Human Reader unit while retaining its own claim, source, proof, test, artifact-reference, publication, support, and URL identity.",
   "unit_count": 26,
   "owner_route_count": 89,
   "edge_counts": {
     "claim": 89,
-    "source": 1572,
+    "source": 1574,
     "proof": 344,
     "test": 666,
     "tracked_artifact_reference": 327,
@@ -8746,7 +8746,7 @@
           "chapter_id": "learning-theory-generalization-and-scaling-science",
           "title": "Learning Theory, Generalization, and Scaling Science",
           "technical_source_file": "chapters/learning-theory-generalization-and-scaling-science.qmd",
-          "technical_source_sha256": "587d03ea8e0e9933bbdbc989b0bc27177686515f0b98e33ac5ed2ad245a8583e",
+          "technical_source_sha256": "758391adbee1ae655e1fe04c6e14a8b2cfe7f9b1b732a34550b682e0af830f26",
           "live_technical_path": "chapters/learning-theory-generalization-and-scaling-science.html",
           "human_reader_unit_id": "unit-21",
           "core_claim_id": "learning-theory-generalization-and-scaling-science.core",
@@ -8771,7 +8771,8 @@
             "ext_lejepa_2025",
             "ext_platonic_representation_hypothesis_2024",
             "ext_platonic_representation_jepa_2026",
-            "ext_nlp_significance_2018"
+            "ext_nlp_significance_2018",
+            "ext_shaw_transformer_mdl_2026"
           ],
           "source_note_refs": [
             "sources/source_notes/simulation_scaling.md",
@@ -8791,7 +8792,8 @@
             "sources/source_notes/ext_lejepa_2025.md",
             "sources/source_notes/ext_platonic_representation_hypothesis_2024.md",
             "sources/source_notes/ext_platonic_representation_jepa_2026.md",
-            "sources/source_notes/ext_nlp_significance_2018.md"
+            "sources/source_notes/ext_nlp_significance_2018.md",
+            "sources/source_notes/ext_shaw_transformer_mdl_2026.md"
           ],
           "proof_edges": [
             {
@@ -8826,7 +8828,7 @@
           "artifact_refs": [
             {
               "path": "chapters/learning-theory-generalization-and-scaling-science.qmd",
-              "sha256": "587d03ea8e0e9933bbdbc989b0bc27177686515f0b98e33ac5ed2ad245a8583e"
+              "sha256": "758391adbee1ae655e1fe04c6e14a8b2cfe7f9b1b732a34550b682e0af830f26"
             },
             {
               "path": "lean/AsiStackProofs/LearningTheoryForecastReview.lean",
@@ -11113,7 +11115,7 @@
           "chapter_id": "rankfold-neuralfold-and-artifact-compression",
           "title": "RankFold, NeuralFold, and Artifact Compression",
           "technical_source_file": "chapters/rankfold-neuralfold-and-artifact-compression.qmd",
-          "technical_source_sha256": "d1fca004558c27dfaad1d4d89af321d9a286d2ea8b9ee666de85e1f81535409f",
+          "technical_source_sha256": "06d55f599f10fd71a27a98eba07848c27a6f0f1a9a45aeba1cd12727d5b214ca",
           "live_technical_path": "chapters/rankfold-neuralfold-and-artifact-compression.html",
           "human_reader_unit_id": "unit-23",
           "core_claim_id": "rankfold-neuralfold-and-artifact-compression.core",
@@ -11131,7 +11133,8 @@
             "forward_transfer_program_synthesis",
             "ext_ten_percent_challenge_2026",
             "ext_emeans_2026",
-            "ext_faiss_library_2024"
+            "ext_faiss_library_2024",
+            "ext_shaw_transformer_mdl_2026"
           ],
           "source_note_refs": [
             "sources/source_notes/rankfold_neuralfold.md",
@@ -11144,7 +11147,8 @@
             "sources/source_notes/forward_transfer_program_synthesis.md",
             "sources/source_notes/ext_ten_percent_challenge_2026.md",
             "sources/source_notes/ext_emeans_2026.md",
-            "sources/source_notes/ext_faiss_library_2024.md"
+            "sources/source_notes/ext_faiss_library_2024.md",
+            "sources/source_notes/ext_shaw_transformer_mdl_2026.md"
           ],
           "proof_edges": [
             {
@@ -11204,7 +11208,7 @@
           "artifact_refs": [
             {
               "path": "chapters/rankfold-neuralfold-and-artifact-compression.qmd",
-              "sha256": "d1fca004558c27dfaad1d4d89af321d9a286d2ea8b9ee666de85e1f81535409f"
+              "sha256": "06d55f599f10fd71a27a98eba07848c27a6f0f1a9a45aeba1cd12727d5b214ca"
             },
             {
               "path": "lean/AsiStackProofs/ArtifactCompression.lean",
