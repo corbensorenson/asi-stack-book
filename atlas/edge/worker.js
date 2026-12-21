@@ -1,0 +1,49 @@
+// Page identity and bytes are fixed at build time. User state never enters the bucket.
+const hex = buf => Array.from(new Uint8Array(buf),n=>n.toString(16).padStart(2,"0")).join("");
+const digest = async buf => hex(await crypto.subtle.digest("SHA-256",buf));
+const key = h => 'book/'+h;
+const failure = (status,error) => Response.json({error,edition:edition.id},{status,headers:{'cache-control':'no-store'}});
+async function stage(request, bucket, hash) {
+  if (!Object.hasOwn(pending, hash)) return failure(404,"Unknown object");
+  const size=pending[hash];
+  if (+request.headers.get("content-length")!==size) return failure(400,"Unexpected length");
+  const body=await request.arrayBuffer();
+  if (body.byteLength!==size || await digest(body)!==hash) return failure(422,"Digest mismatch");
+  const old=await bucket.head(key(hash));
+  if (!old) await bucket.put(key(hash),body,{sha256:hash});
+  const stored=await bucket.get(key(hash));
+  if (!stored || (await digest(await stored.arrayBuffer()))!==hash) return failure(502,"Readback failed");
+  return Response.json({hash,size,existing:!!old});
+}
+async function serve(request,bucket) {
+  const url=new URL(request.url);
+  let path;
+  try { path=decodeURIComponent(url.pathname.slice(1)); } catch { return failure(400,"Invalid path"); }
+  if (request.method==='POST' && path.startsWith('_stage/')) return stage(request,bucket,path.slice(7));
+  if (!['GET','HEAD'].includes(request.method)) return failure(405,'Read only');
+  if (path.startsWith('latest/')) path=path.slice(7);
+  if (/(?:^|\/)\.\.?($|\/)|[\\\x00-\x1f]/.test(path)) return failure(400,'Invalid route');
+  if (!path || path.endsWith('/')) path+='index.html';
+  const has = p=>Object.hasOwn(edition.files,p);
+  if (!has(path) && has(path+'/index.html')) {
+    url.pathname+='/';
+    return Response.redirect(url.href,308);
+  }
+  if (!has(path) && has(path+'.html')) path+='.html';
+  const missing=!has(path);
+  if (missing && /\.[^/]+$/.test(path) && !path.endsWith('.html')) return failure(404,'Missing artifact');
+  const [i,offset,length,type,hash]=edition.files[missing?'404.html':path];
+  const headers={'Content-Type':type+(/^(text\/|application\/(json|javascript|xml))/.test(type)?'; charset=utf-8':''),
+    'X-Content-Type-Options':'nosniff','X-Book-Revision':edition.book,'X-Atlas-Release':edition.id,
+    'Cache-Control':missing?'no-store':'private, no-cache','ETag':'"'+hash+'"','Referrer-Policy':'no-referrer'};
+  if (!missing && request.headers.get('If-None-Match')===headers.ETag) return new Response(null,{status:304,headers});
+  const packed=await bucket.get(key(edition.blocks[i]),{range:{offset,length}});
+  if (!packed) return failure(503,'Edition object unavailable. Retry shortly.');
+  const raw=await new Response(packed.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  if (await digest(raw)!==hash) return failure(503,'Integrity check failed');
+  return new Response(request.method==='HEAD'?null:raw,{status:missing?404:200,headers});
+}
+export default {async fetch(request,env) {
+  try {return await serve(request,env.BUCKET);}
+  catch {return failure(503,'Edition unavailable. Please retry.');}
+}};
