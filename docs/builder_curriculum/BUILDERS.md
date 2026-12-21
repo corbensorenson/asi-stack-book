@@ -179,3 +179,32 @@ eligibility with only 23 slots. The scorer now checks all family and
 condition assignments, unique slots, both phases, ordinary-only follow-up
 materials and packet charges before grading. A fictional allocation cannot
 authenticate real participant identities, independence or elapsed time.
+
+## One notice, two orders · public development protocol
+
+Baseline `228af61f0`. Preserve both earlier desk interpretations. Rebuild the
+editable kit from that revision to reproduce the older interface. Keep the
+historical grade archive sealed. First repair source withdrawal, selected
+state, row charges and fictional missing-answer bounds.
+
+Before comparing policies, fix the five requests, candidate bodies and original
+20-unit exercise. Vary only order within the paid batch, then cross all twelve
+approval triples, retaining losses. Score correct deliveries first, wrong
+releases and missed duties separately, then spend. Compare newest, reverse,
+a supplied cue and estimated acceptance frequencies with newest breaking ties.
+Separate fitting families from service by publisher and lineage. Compare paid
+complete feedback to censored feedback and ablate, invert and permute cues.
+Keep fit, selection and operational bills separate. Test interruptions before
+spending, after approval, after send and across a change of authority.
+
+For editor practice use matched transfer journeys with and without lift delay.
+Charge each proposal, check and diagnostic under the same cap. Compare to hand
+repair, unchanged, fixed transfer, ordinary enumeration, guided search and
+target-only fitting. Keep temporary changes and unrepairable cases. Count fresh
+passes, retention and invalid moves. No model or subject data enter these
+public exercises. A correct rehearsal cannot establish a learning effect.
+
+Freeze the review panel's named destinations before ranking. Allow the four
+notice sections for their corresponding activities and their shared actionable
+kit. Require 20/24 within two, at least three per group. Preserve exact
+addresses and withhold field claims. Record cold and repeat reads separately.
