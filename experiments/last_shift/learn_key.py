@@ -1,4 +1,5 @@
 """Three public fields. A learner may buy labels, never read the instructor's law."""
+from copy import deepcopy
 from itertools import combinations, product
 import json
 from pathlib import Path
@@ -64,6 +65,8 @@ def infer(config, demonstrations):
 
 
 def prediction(state, mask):
+    if "responses" in state:
+        return state["responses"][MASKS.index(mask)]
     if "examples" in state:
         return next((y for m,y in state["examples"] if tuple(m)==mask), None)
     if "bits" in state:
@@ -105,8 +108,13 @@ def fit(config, ask, budget, version, choose_query=choose):
     demos = []
     work = 0
     history = []
+    decisions = []
     for i in range(budget):
-        query, price = choose_query(config, tuple(demos), budget-i)
+        query, price = choose_query(deepcopy(config), tuple(demos), budget-i)
+        if type(price) is not int or price < 0:
+            raise ValueError("Query work must be a nonnegative integer")
+        if choose_query is not choose:
+            decisions.append(dict(mask=None if query is None else list(query), work=price))
         work += price
         if query is None:
             break
@@ -128,9 +136,25 @@ def fit(config, ask, budget, version, choose_query=choose):
         else:
             work += len(demos)
         history.append(dict(mask=list(query), label=answer, remaining=state))
-    return dict(schema="three ordered mismatches v1", version=version, learner=config, budget=budget,
+    model = dict(schema="three ordered mismatches v1", version=version, learner=config, budget=budget,
                 lineage=history, state=infer(config,demos), labels=len(demos), fit_units=work,
                 scope="Public conjunction practice only", invalidate="on changed version or contradictory evidence")
+
+    if choose_query is not choose:
+        model["choices"] = decisions
+    return model
+
+
+def freeze(model, predict):
+    """Export a custom learner as a finite response table without serializing code."""
+    frozen = deepcopy(model)
+    table = [predict(tuple((tuple(row["mask"]),row["label"]) for row in model["lineage"]), mask)
+             for mask in MASKS]
+    if any(value is not None and type(value) is not bool for value in table):
+        raise ValueError("Prediction must be true, false or None")
+    frozen["state"] = {"responses":table}
+    frozen["representation"] = "participant responses v1"
+    return frozen
 
 
 def predict_all(model, truth):
@@ -167,7 +191,19 @@ def load(path):
     if raw.get("sha256") != fingerprint(model):
         raise ValueError("Damaged state")
     labels = {tuple(r["mask"]):r["label"] for r in model["lineage"]}
-    replay = fit(model["learner"], labels.__getitem__, model["budget"], model["version"])
+    # Never import a saved strategy. Replay only its public actions and charges.
+    def recorded(config, demos, left):
+        row = model["choices"][len(demos)]
+        return (None if row["mask"] is None else tuple(row["mask"])), row["work"]
+
+    try:
+        replay = fit(model["learner"], labels.__getitem__, model["budget"], model["version"],
+                     recorded if "choices" in model else choose)
+        if "representation" in model:
+            responses = model["state"]["responses"]
+            replay = freeze(replay, lambda demos, mask: responses[MASKS.index(mask)])
+    except (KeyError, IndexError, TypeError) as error:
+        raise ValueError("State disagrees with recorded choices") from error
     if canonical(replay) != canonical(model):
         raise ValueError("State disagrees with demonstrations")
     return model

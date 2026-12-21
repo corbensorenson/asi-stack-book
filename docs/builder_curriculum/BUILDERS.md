@@ -1,0 +1,47 @@
+# Can another builder improve this system?
+
+Active successor to [the practice work order](PRACTICE.md). Start at `186d5e44b`.
+Keep all 89 chapter owners, the 56-entry route and the 26 Reader units. Improve
+the existing paths. A builder should be able to change one decision, reproduce
+its effect and explain why the cheaper alternative might still win.
+
+## Delivery order and exit checks
+
+Work down the table. Record the first failure, the change, the exact check and
+its limitations below. Separate completed engineering from proposed studies.
+If independent evidence is unavailable, finish all other work and record the
+missing input and restart condition. No time-based holds.
+
+| Step | Work and owner | What would convince us |
+|---|---|---|
+| M1 · Learners | Extend the last-shift kit. Reproduce the custom query replay failure and negative charge. Separate proposal, teaching, state, prediction and scoring. Document a new strategy and alternative representation. | Reload a nondefault run in another process without importing participant code. Check actions, stops, labels, cost and outcomes. Reject malformed, repeated, over-budget and changed histories. Keep legacy states and the locked archive working. Test the extracted kit. |
+| M2 · Discovery | Improve ordinary symptom searches in the standalone reader. Keep exact links, short evidence queries, scope checks and the compact answer. Link questions to actions, baselines and limits. | Compare the 15 known pairs, eight extra phrasings, fresh diagnostic prompts and unsupported claims. Record misses, requests, bytes, time and revision. Preserve uncertainty. Reserve independent testing for questions the implementer has never seen. |
+| M3 · A complete system | Build a document-processing reference service in the existing practice kit. Trace examples through fitting, persistent revisions, retrieval, planning, selection, independent checking, correction and recovery. | Compare a conventional service and component removals with equal input access. Trace a shortcut, conflict, stale answer and withdrawal. Charge work and expose errors and holds. Rerun from saved state. Keep the model-free path usable. |
+| M4 · Acquisition | Connect ten worked decisions to existing chapters and the system. Cover representation, credit, active queries, curriculum, composition, retention, world models, meta-learning, exploration and abstraction. | Each offers a prediction, an intervention, a quantity to calculate, a worked failure or reversal and an explicit limit. Distinguish supplied knowledge from acquired skill. |
+| M5 · Frontier tests | Run three development comparisons. Transfer edits across unfamiliar solver families against ordinary debugging and search. Change who remains observable under review. Vary candidate, memory and verification budgets. | Generate outcomes from executable behavior. Retain failures, costs, old skills, per-case traces and uncertainty. Independently recount scores. Contrast discovery, selection and delivery. Do not infer general effects from public fixtures. |
+| M6 · Teaching | Extend existing reading routes with an accessible in-browser investigation, a paper alternative, broken examples, hints, prerequisites and a path from first prediction to research. | Change a decision and observe the result. Compare with the offline engine. Check reset, keyboard, narrow and wide screens, links, no-script fallback and downloads. |
+| M7 · Educational evaluation | Extend the transfer instrument. Compare ordinary brief, checklist and lesson with equal budgets. Separate people and agents. Assess correctness, shifted inputs, misleading evidence, design, recovery, time, computation and delayed transfer. | Rehearse assignment and blinded assessment with adverse and missing cases. Inspect admission separately. A real pilot needs independent problems, assessors and authorized isolated agents or consenting participants. Report sample, costs, uncertainty and residual blockers by population. Never count scripted activity as learning. |
+
+## Integration
+
+Use the existing validation registry, focused unit suites, deterministic archive
+builder, release checks, course checks and browser tests. Build one local site
+at a time. Keep logs compact, discard disposable output after verification and
+leave prior studies intact. No weight downloads, Docker, recruitment, remote
+publication or support upgrades. A null result is an acceptable research outcome.
+A missing trial remains open. Keep authorization, testing and interpretation separate.
+
+## Delivery records
+
+### M1 · Custom strategies
+
+On the parent, testing 110 first failed cold load with KeyError 001 and a
+charge of −100 produced −93 fit units. The kit now replays inert choices
+including stop costs. `my_strategy.py` exports a participant's responses,
+so the next process needs no participant code. For key 12 the starter
+gets six right, the same paid observations with conjunction inference
+give seven and the ordinary singletons give eight. Custom computation
+remains self-reported. Do not compare CPU efficiency from these counters.
+All 30 last-shift tests passed, including extraction, rejection and cold
+load. Run `python3 -B -m unittest discover -s tests -p 'test_last_shift*.py'`
+and `python3 -ISB experiments/last_shift/desk_kit.py`.

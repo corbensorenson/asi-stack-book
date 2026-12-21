@@ -94,3 +94,36 @@ inference or its file leaves an ordinary fallback. Removing that fallback as
 well stops the work. Taking away only independent observation loses the
 second confirmation. Inspect the per-case moves, charged calls, checks,
 elapsed ticks, unknown pickup and unserved obligation separately.
+
+## Bring your own learner
+
+Predict whether testing fields 1 and 2 together saves a label. Run these
+in the extracted folder with a new filename.
+
+```sh
+python3 -ISB my_strategy.py pair-first.json
+python3 -ISB handoff_lab.py pair-first.json
+```
+
+Edit only `question` or `answer` in a copy of `my_strategy.py`. A question
+receives the public configuration, an immutable history of (mask, answer)
+pairs and the remaining allowance. Return an unused three-bit tuple and a
+nonnegative integer work charge. Return None in place of the tuple to stop.
+The answer function receives that history and a mask. Return True, False
+or None to hold. You can fit your own representation from that history.
+The file stores the eight behaviors in lexicographic order, never your code.
+
+For key 12 a rejection of 110 follows from either of the later rejections.
+Which question did we give up? Testing 001 would tell us whether the third
+field matters. Count correct, wrong and held on the eight masks. The
+starter can propagate the two rejections but holds on 000 and 001. The
+conjunction learner with the same observations knows 000 must pass.
+The ordinary three singletons resolve all eight. Try changing the first
+question to 001. Can you explain any remaining hold?
+
+Replay checks the paid transcript and arithmetic. Counts include the
+reference fit and declared question work. Custom prediction time is
+unpriced. In this public exercise the teacher, strategy and responses
+are local and editable. A file digest cannot certify an honest run.
+The second command reloads the responses in a new process. A fresh
+fit in that comparison uses the service's built-in policy.

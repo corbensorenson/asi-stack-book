@@ -120,3 +120,37 @@ class Identification(unittest.TestCase):
             self.assertIn("wide correct 56 wrong 0", result)
             self.assertIn("changed roles 6 of 8",run("field_split.py"))
             self.assertIn("refresh confirmed 3 labels 3 price 20",run("handoff_lab.py","start.json"))
+
+
+class CustomLearner(unittest.TestCase):
+    def test_query_replay_and_cost(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"choices.json"
+            choose = lambda c,d,n: (None, 3) if d else ((1,1,0), 2)
+            model = key.fit(key.WIDE,key.instructor("12").__getitem__,3,"v1",choose)
+            self.assertEqual((model["labels"],model["fit_units"]),(1,12))
+            key.save(path,model)
+            self.assertEqual(key.load(path),model)
+            for changes in ([], model["choices"]*2, [dict(mask=[1,0,0], work=2)]):
+                bad = Path(folder)/str(len(changes))
+                key.save(bad,model | {"choices":changes})
+                with self.assertRaises(ValueError):
+                    key.load(bad)
+            with self.assertRaises(ValueError):
+                key.freeze(model, lambda *_: 1)
+        for cost in (-1,False,0.0,float("nan"),"1"):
+            with self.assertRaisesRegex(ValueError,"nonnegative"):
+                key.fit(key.WIDE,lambda x:self.fail("unpaid read"),1,"v1",lambda *_:((1,1,0),cost))
+
+    def test_participant_export_without_code(self):
+        from zipfile import ZipFile
+        with tempfile.TemporaryDirectory() as folder, ZipFile(BASE/"desk.zip") as archive:
+            archive.extractall(folder)
+            def run(*args):
+                return subprocess.check_output([sys.executable,"-ISB",*args],cwd=folder,text=True)
+            result = run("my_strategy.py","state.json")
+            self.assertIn("right 6 wrong 0 held 2",result)
+            (Path(folder)/"my_strategy.py").unlink()
+            self.assertIn("warm confirmed",run("handoff_lab.py","state.json"))
+            model = key.load(Path(folder)/"state.json")
+            self.assertEqual(key.predict_all(model,key.instructor("12"))["held"],2)
