@@ -192,10 +192,40 @@ def verify(data, record):
     return expected
 
 
+def card_label(r,key,lines):
+    """Bind the claim to its role and checkpoint, even on a line with several totals."""
+    url = r["evidence"]["labels"][key]
+    link,line = url.rsplit("#L",1)
+    where = r["id"]+" changed "+key+" at "+url
+    index = int(line)-1
+    require(link==r["card"] and 0<=index<len(lines),where)
+    row = lines[index]
+    if r["id"]=="Qwen/Qwen4-35B-A3B":
+        match = re.search(r"Parameters: ([\d.]+)B with ([\d.]+)B activated, plus "
+                          r"([\d.]+)B n-gram embedding and ([\d.]+)B MTP\s*$",row)
+        require(match,where)
+        labels = dict(zip(("headline_b","active_b","extra_lookup_b","extra_mtp_b"),match.groups(),strict=True))
+        require(labels.get(key)==str(r[key]),where)
+        return
+    variant = r["id"].split("gemma-4-")[-1].removesuffix("-it").split("-")[0]
+    cells = [v.strip() for v in row.strip("| ").split("|")]
+    header = next((s for s in reversed(lines[:index]) if s.startswith("| Property |")),"")
+    columns = [v.strip().split()[0] for v in header.strip("| ").split("|") if v.strip()]
+    title = "**Active Parameters**" if key=="active_b" else "**Total Parameters**"
+    require(variant in columns and len(cells)==len(columns) and cells[0]==title,where)
+    cell = cells[columns.index(variant)]
+    if variant in ("E2B","E4B"):
+        require(cell==f'{r["effective_b"]}B effective <br> ({r["headline_b"]}B with embeddings)',where)
+    else:
+        require(cell==str(r[key])+"B",where)
+
+
 def audit_sources(data,folder):
     ledger = json.loads((ROOT/"sources.json").read_bytes())
     count = 0
     for name,r in catalog(data).items():
+        if name=="google/gemma-3-27b-pt":
+            require(r["pattern"]==("LLLLLG"*11)[:r["blocks"]],name+" reference schedule")
         if not r["config"]:
             continue
         for ext,kind in [("json","config"),("md","card")]:
@@ -205,12 +235,19 @@ def audit_sources(data,folder):
             require(item["url"]==r[kind] and sha256(raw).hexdigest()==item["sha256"],name+" changed "+kind)
             count += 1
             if kind=="card":
-                for key,url in r["evidence"].get("labels",{}).items():
-                    link,line = url.rsplit("#L",1)
-                    require(link==r["card"] and str(r[key])+"B" in raw.decode().splitlines()[int(line)-1],
-                            name+" changed "+key+" at "+url)
+                lines = raw.decode().splitlines()
+                for key in r["evidence"].get("labels",{}):
+                    card_label(r,key,lines)
+                if name=="Qwen/Qwen4-35B-A3B":
+                    note = r["evidence"]["interpretation"]
+                    url,idx = note["locator"].rsplit("#L",1)
+                    require(url==r["card"] and note["operation"]=="Qwen Sparse Attention"
+                            and note["operation"] in lines[int(idx)-1] and note["raw"]=="full_attention"
+                            and r["pattern"]=="DDDQ"*10,name+" QSA layout")
                 continue
             obj = json.loads(raw)
+            if "mean_recurrence" in obj:
+                require(r["execution"]=="mean" and r["passes"]==obj["mean_recurrence"],name+" mean")
             for field,path in r["evidence"]["config_fields"].items():
                 val = obj
                 for part in path.split()[0].split("."):

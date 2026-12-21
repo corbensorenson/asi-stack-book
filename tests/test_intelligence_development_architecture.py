@@ -116,6 +116,19 @@ class SourceAgreement(unittest.TestCase):
         self.assertEqual(r["evidence"]["interpretation"]["raw"],"full_attention")
         self.assertEqual(r["evidence"]["interpretation"]["operation"],"Qwen Sparse Attention")
 
+    def test_label_role(self):
+        # Two values in one line must not license each other's claims.
+        r=rows[q+"4-35B-A3B"]
+        lines=[""]*42+["Parameters: 35B with 3B activated, plus 20B n-gram embedding and 2B MTP"]
+        guide.card_label(r,"active_b",lines)
+        with self.assertRaisesRegex(ValueError,"active_b"):
+            guide.card_label(dict(r,active_b=35),"active_b",lines)
+        r=rows[g+"4-12B-it"]
+        lines=[""]*56+["| Property | 12B Unified | 31B Dense |","| **Total Parameters** | 11.95B | 30.7B |"]
+        guide.card_label(r,"headline_b",lines)
+        with self.assertRaisesRegex(ValueError,"headline_b"):
+            guide.card_label(dict(r,headline_b=30.7),"headline_b",lines)
+
     def test_staged_review(self):
         candidate = deepcopy(data)
         r = candidate["models"][0]
