@@ -107,3 +107,17 @@ per-request trace. The check `node tests/check_notice_budget.cjs` compares
 all twelve browser states to the command-line run at 390 and 1360 pixels,
 including keyboard reset and script-free behavior. It passed on the source
 block. Pass the assembled appendix path as an argument for the page test.
+
+### M7 · Rehearsal complete, outcomes open
+
+The [paired rehearsal](../../experiments/builder_transfer/README.md#does-a-failed-first-attempt-count-as-a-later-recovery)
+covers two fictional populations, three arms, eight public families and
+two phases. It strips condition labels, charges both phases and excludes
+missing assessment from recovery credit. Reuse the existing protocol.
+The [admission record](../../experiments/builder_transfer/admission.json)
+has no independent tasks, blinded reviewers, consented participants or
+approved isolated agent allocation. No recruitment, new authority or data
+collection followed. Reopen each population separately with its listed
+owners, two new families per issue and an untouched confirmation reserve.
+Point estimates, confidence intervals and a recommendation for adoption
+would be premature. No scheduled delay resolves these dependencies.

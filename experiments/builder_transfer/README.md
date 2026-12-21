@@ -208,3 +208,30 @@ observations are absent. Both populations remain unmeasured.
   discordances, dependence and missingness. Keep the result descriptive if
   infeasible. Favor the checklist only under the frozen quality and 20%
   cost rule. Any alternative needs a prospective design and untouched pool.
+
+## Does a failed first attempt count as a later recovery?
+
+Run `python3 -ISB experiments/builder_transfer/paired_rehearsal.py`.
+For each fictional population, eight public families each get three
+shuffled slots. The first phase compares ordinary facts, checklist and
+lesson. The second supplies ordinary materials on the paired case.
+The assessor receives the item, answer and two scripted reviews without
+the arm or slot. These assignments and votes are visible in the code.
+They test the procedure and have no independent evidential value.
+
+Report original correctness, full grid behavior, a decision-reversing edit,
+a rival explanation, unsafe actions, missing assessments and resource
+overruns. Preserve phase costs including packet bytes. Only complete
+within-budget pairs can be classified as retained, lost, recovered or
+failed twice. Recovery means a later pass after an assessed failure.
+It cannot establish that an intervention caused improvement.
+Keep the eligible denominator alongside every count. Fictional times
+and token charges test accounting only. No elapsed delay is simulated.
+
+Before opening a pilot, use [the admission checks](admission.json) and
+[the frozen procedure](protocol.md). Require an independent assessment
+of experimental design, including what evidence would distinguish the
+rival, and the unassisted changed case. Separate delayed human performance
+from agent performance within a continuing context. Use a fresh session to
+test persistence. With eight related examples and no participants there
+is no estimated effect or defensible interval for either population.
