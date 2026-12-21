@@ -1,7 +1,7 @@
 """Project an approved, fully tested book onto the private Sites installation."""
 import argparse, hashlib, html, json, mimetypes, os, re, shutil, subprocess, sys
 from pathlib import Path
-import reader, discover, collections_site, research, augment
+import edition, addresses, reader, discover, collections_site, research, augment
 from urllib.parse import urlsplit, unquote, urlencode
 
 HERE = Path(__file__).resolve().parent
@@ -36,7 +36,7 @@ def media(p):
 
 def source_id():
     return sha(encode({p:sha(f.read_bytes()) for p,f in files(HERE)
-                  if p.split('/')[0] in {'web','v1','map.json','aliases.json','edge','approved.sha256'} or p.endswith('.py')}))
+                  if p.split('/')[0] in {'web','v1','map.json','aliases.json','p06.json','change.json','arguments.json','paths.json','edge','approved.sha256'} or p.endswith('.py')}))
 
 def local(url):
     return '/' + url[len(PUBLIC):] if url.startswith(PUBLIC) else url
@@ -81,7 +81,7 @@ def guide(src, out, volumes, models):
     save(out/'guide.json',dict(index=index,units=units,map=mapping,models=models,technical=tech))
     return nodes
 
-def build(src, dest, manifest):
+def build(src, dest, manifest, history=None):
     out=dest/'explore'
     shutil.copytree(HERE/'web',out,ignore=shutil.ignore_patterns('.DS_Store'))
     volumes=read(src/'agent/sections.json')['volumes']
@@ -113,11 +113,12 @@ def build(src, dest, manifest):
             target.parent.mkdir(parents=True,exist_ok=True)
             target.write_bytes(data)
     augment.tabsets(src,dest)
-    for old,new in read(HERE/'aliases.json').items():
+    for old,new in edition.styles(originals).items():
         for prefix in ['','latest/']:
             shutil.copyfile(dest/(prefix+new),dest/(prefix+old))
     save(out/'routes.json' ,dict(source_commit=BOOK,anchors=routes,volumes=volumes,crosswalk=read(src/'reader/route-map.json')['routes']))
     pages(src,out,nodes,ui,models,volumes)
+    addresses.install(out,save,BOOK)
     for file in out.rglob('*.html'):
         content=file.read_text()
         if '<link rel="canonical"' not in content:
@@ -197,7 +198,7 @@ def pages(src,out,nodes,ui,models,volumes):
     page('search/index.html','Search','''<div class="wrap page story"><h1>Find a question or record</h1>
 <form id="ask"><label for="question">Question, title or exact identifier</label><input type="search" maxlength="300" id="question" name="question" class="field" required placeholder="Why do two Gemma 12B models need different caches?"><div class="row"><select name="collection" aria-label="Collection"><option value="">All collections</option>'''+''.join(f'<option>{c}</option>' for c in ['Model','Reader','Chapter','Passage','Paper','Proof','Case','Term','Claim','Study','Run','Source'])+'''</select><button class="btn primary">Search</button></div></form>
 <p role="status" id="search-status"></p><ol id="hits"></ol>
-<p><a href="/explore/gemma/">Compare two 12B models</a> · <a href="/products/architecture-reference/">Chapter directory</a> · <a href="/products/evidence-registry/">Evidence</a> · <a href="/explore/agents/">Research tools</a><a href="/agent-index.json">Agent index</a></p></div><script defer src="/explore/search.js"></script>''')
+<p><a href="/explore/gemma/">Compare two 12B models</a> · <a href="/products/architecture-reference/">Chapter directory</a> · <a href="/products/evidence-registry/">Evidence</a> · <a href="/explore/agents/">Research tools</a><a href="/agent-index.json">Agent index</a></p></div><script defer src="/explore/resolve.js"></script><script defer src="/explore/search.js"></script>''')
     page('../404.html','Missing record','<div class="wrap page"><h1>Record unavailable</h1><p>Check the edition or the spelling of the identifier.</p><a href="/explore/search/">Search by exact ID</a> · <a href="/versions/index.json">Edition history</a> · <a href="/explore/">Explore the book</a></div>')
 
 if __name__=='__main__':

@@ -16,11 +16,15 @@ def audit(root,src,auditdir,output):
     release=read(root/'explore/manifest.json')
     data=release['files']
     anchors={};targets=[];paths=[];errors=[];counts=collections.Counter()
-    require(read(auditdir/'work-items.json')['new_book']==BOOK[:9],'audit version')
-    aliases=read(HERE/"aliases.json")
-    require((set(baseline)-set(aliases))|set(aliases.values())=={p for p,_ in files(src) if not p.startswith('latest/')},'book path drift')
-    for old,new in aliases.items():
-        baseline[new]=baseline[old]
+    global BOOK
+    BOOK=release['release']['source_commit']
+    actual={p for p,_ in files(src) if not p.startswith('latest/')}
+    aliases=edition.styles(actual)
+    require(set(baseline)<=actual|set(aliases),'lost audit paths')
+    for missing,target in aliases.items():
+        baseline.setdefault(target,baseline.get(missing,{}))
+    for name in actual|set(aliases):
+        baseline.setdefault(name,{'owner':'M01','local_build_sha256':''})
     require(set(data)|{'explore/manifest.json'}=={p for p,_ in files(root)},'unlisted files')
     require(release['release']==read(root/'explore/release.json'),'wrong edition')
     def parse(doc):

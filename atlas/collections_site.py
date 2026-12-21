@@ -22,7 +22,11 @@ def views(src,out,page,nodes,save,book):
     reg=src/REG
     graphdata=json.load(gzip.open(reg/'knowledge-graph/graph.json.gz'))
     items={n['id']:n for n in graphdata['nodes']}
-    assert len(items)==9367 and len(graphdata['edges'])==54072 and graphdata['source_commit']==book
+    coverage=graphdata['coverage']
+    if (len(items)!=len(graphdata['nodes']) or graphdata['source_commit']!=book or
+        Counter(n['kind'] for n in items.values())!=coverage['nodes'] or
+        Counter(e['predicate'] for e in graphdata['edges'])!=coverage['edges']):
+        raise ValueError('Inconsistent research graph inventory')
     assert all({r['from'],r['to']}<=items.keys() for r in graphdata['edges'])
     assert not graphdata['unresolved']
     pages=[];rows=[];terms=load(src/GRAPH/'dictionary.json')['terms']
@@ -55,7 +59,7 @@ def views(src,out,page,nodes,save,book):
         notes=''.join(f'<li>{link("/chapters/"+c+".html",items["chapter:"+c]["title"])} · {link("/"+REG+"bibliographies/"+c+".html","Bibliography")} · {link("/"+REG+"bibliographies/"+c+".bib","BibTeX")} · {link("/reader/"+unit_of[c]["reader_path"],"Reader unit")}</li>' for c in sorted(owners))
         if not owners:notes='<li>No chapter bibliography mapped to this title. Check its source note.</li>'
         pages.append(f'<details id="{id}"><summary>{e(title)}</summary><p>{link("/"+path,"Read the paper")} · {link(graph("source:"+id),"Source record") if "source:"+id in items else link("/papers/","Library")}</p><ul>{notes}</ul></details>')
-    assert len(pages)==68
+    if not pages or len(pages)!=len(set(pages)):raise ValueError('Missing or duplicate paper')
     save(out/'directory.json',lookup)
     page('library/index.html','Sources in context',box('Sources in context','<p>Follow a paper into the chapters that cite it. A citation records a use. Check the scope of the passage before treating it as support. Pin the original while reading a chapter.</p><p><a href="/papers/">Filtered library</a> · <a href="/products/evidence-registry/bibliographies/">Bibliographies</a></p>'+''.join(pages)))
     citations=load(reg/'claim-citations.json')

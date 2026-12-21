@@ -1,0 +1,57 @@
+"""Small versioned buckets. A query string is never sent to a search server."""
+import unicodedata,collections,json,gzip
+from pathlib import Path
+from urllib.parse import unquote,parse_qs,urlsplit
+
+def fold(s):
+    return ' '.join(unicodedata.normalize('NFKC',s).lower().split())
+
+def shard(s):
+    n=0
+    for ch in fold(s):
+        n=(n*31+ord(ch))%256
+    return f'{n:02x}'
+
+def install(out,save,book):
+    read=lambda p:json.loads((out/p).read_bytes())
+    data=read('directory.json')['rows']
+    quick=read('seek.json')['quick']
+    front=read('frontier.json')['records']
+    full={r[2]:r[0] for r in data if '#' in r[0]}
+    additions=[[r['id'],r['claim'],'/explore/frontier/#'+r['id'],'Forecast' if r['id'].startswith('forecast-') else 'Study',r['limit'][:160]] for r in front]
+    buckets=collections.defaultdict(lambda:collections.defaultdict(list))
+    def put(key,item):
+        if not key or len(key)>320:return
+        group=buckets[shard(key)][fold(key)]
+        if item not in group:group.append(item)
+    byTerm={url:i for i,_,url,k,_ in data if k=='Term' and i.startswith('concept:')}
+    for ident,title,url,kind,hint in data+quick+additions:
+        stable=byTerm.get(url,full.get(url,ident))
+        if kind=='Passage' and stable.startswith('evidence_passage:'):kind='Evidence passage'
+        action='inspect_claim' if kind in ('Study','Claim','Forecast') else 'passage'
+        row=[stable,title,url,kind,hint,action]
+        put(ident,row);put(title,row)
+        if ':' in ident:put(ident.split(':',1)[1],row)
+        if kind in ('Reader','Chapter','Model','Paper','Forecast','Passage'):
+            prefix={'Model':'checkpoint'}.get(kind,kind.lower())
+            put(prefix+':'+ident,row)
+    if (out/'sources.json').is_file():
+        for s in read('sources.json')['records']:
+            row=['source:'+s['id'],s['title'],'/explore/library/#source-'+s['id'],'Source',s['status'],'passage']
+            for k in s['aliases']:put(k,row)
+    for i in range(256):
+        key=f'{i:02x}'
+        save(out/'addresses'/(key+'.json'),dict(book=book,schema='addresses/1',entries=buckets[key]))
+    save(out/'address-index.json',dict(book=book,schema='addresses/1',buckets=256,rows=len(data),quick=len(quick)))
+    graph=json.load(gzip.open(out.parent/'products/evidence-registry/knowledge-graph/graph.json.gz'))
+    relations=collections.defaultdict(list)
+    for edge in graph['edges']:
+        for key,other in [('from','to'),('to','from')]:
+            if edge['predicate']!='declares_dependency':
+                relations[edge[key]].append([key,edge['predicate'],edge[other]])
+    docs=collections.defaultdict(dict)
+    for node in graph['nodes']:
+        identifier=node['id']
+        docs[shard(identifier)][identifier]=dict(node=node,links=relations[identifier][:12],total=len(relations[identifier]))
+    for key,entries in docs.items():
+        save(out/'records'/(key+'.json'),dict(book=book,entries=entries))

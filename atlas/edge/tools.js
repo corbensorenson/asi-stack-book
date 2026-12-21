@@ -21,34 +21,58 @@ async function research(name,args,book,read){
     if(t==='integer'?!Number.isInteger(v):typeof v!==t||!v||t==='string'&&v.length>320)throw Error('Invalid arguments');
   }
   if((name!=='search'||args.revision!==undefined)&&args.revision!==book)throw Error('Revision mismatch');
+  if(!/^[0-9a-f]{40}$/.test(book))throw Error('Revision mismatch');
   let bytes=0,requests=0;
   const get=async path=>{
-    const data=await read(path);bytes+=data.byteLength;requests++;
+    let data;
+    try{data=await read(path)}catch{throw Error('Transport failure')}
+    bytes+=data.byteLength;requests++;
     const d=JSON.parse(new TextDecoder().decode(data));
-    if((d.source_commit||d.book||book)!==book)throw Error('Changed input');
+    if((d.source_commit||d.book)!==book)throw Error('Changed input');
     return d;
   };
+  const local=path=>get('explore/'+path);
   const answer=(source,record,limit,next)=>({revision:book,source,record,limit,next,bytes,requests});
+  const metadata=([id,title,url,kind,hint,op])=>({id,title,url,kind,edition:book,provenance:'Reviewed book directory',
+    scope:hint||'Bibliographic or reading lead only.',operation:op||'passage',
+    follow:{name:op||'passage',arguments:{revision:book,id}}});
   if(name==='search'){
-    const d=await get('explore/seek.json'),q=args.query.trim(),{gap,targets=[]}=investigate(q,d);
-    const exact=r=>[r[0],r[1]].some(s=>s.toLowerCase()===q.toLowerCase());
-    let rows=d.quick.filter(exact);
-    if(!rows.length)rows=targets.map(k=>d.quick.find(x=>x[0]===k)).filter(Boolean);
-    if(!gap&&!rows.length)rows=(await get('explore/directory.json')).rows.filter(exact);
-    const matches=rows.slice(0,3).map(([id,title,url,kind])=>({id,title,url,kind,lesson:d.lessons[id]}));
-    return answer(matches[0]?.url||'/agent-index.json',matches,gap||(matches.length?'Leads only. Read the source before citing.':'No matching record.'),'Use the scoped ID or exact URL.');
+    const d=await local('seek.json'),q=args.query.trim();
+    const {gap,rows,why}=await resolveQuery(q,d,local);
+    const matches=rows.slice(0,20).map(r=>({...metadata(r),signal:why,lesson:d.lessons[r[0]]}));
+    return answer(matches[0]?.url||'/agent-index.json',matches,gap||(matches.length?'Leads only. Read the source before citing.':'No matching record.'),'Follow a result with the indicated revision.');
   }
-  if(name==='passage'){
-    if(!/^[a-z0-9_-]+#[a-z0-9_.-]+$/i.test(args.id))throw Error('Use volume#heading');
-    const d=await get('agent/sections/'+args.id.replace('#','/')+'.json');
-    return answer(d.url,{heading:d.heading,excerpt:d.text.slice(0,2000)},'Excerpt. Check the full passage for tables and conditions.','Inspect the connected claim.');
+  if(name==='passage'||name==='inspect_claim'){
+    const rows=await addresses(args.id,local);
+    if(!rows.length)throw Error('Missing record');
+    if(rows.length>1)throw Error('Ambiguous record');
+    const info=metadata(rows[0]),{id,url,kind}=info;
+    if(name==='inspect_claim'&&!['Study','Claim','Forecast'].includes(kind))throw Error('Unsupported operation');
+    if(kind==='Passage'){
+      if(!/^[a-z0-9_-]+#[a-z0-9_.-]+$/i.test(id))throw Error('Missing record');
+      const file='agent/sections/'+id.replace('#','/')+'.json';
+      const d=await get(file);
+      if(!d.url.endsWith(url))throw Error('Changed input');
+      return answer(url,{...info,heading:d.heading,excerpt:d.text.slice(0,2000),truncated:d.text.length>2000,
+        continuation:'/'+file,tables:d.tables?.length||0},'Excerpt. Check the complete packet for tables and conditions.','Read the linked heading before citing.');
+    }
+    if(['Study','Forecast','Claim'].includes(kind)){
+      const key=id.replace(/^(study|claim):/,'');
+      const doc=await local(kind==='Claim'?'claims.json':'frontier.json');
+      const record=doc.records.find(d=>d.id===key);
+      if(record)return answer(record.source,{...info,...record,id},record.limit,record.next);
+    }
+    if(id.includes(':')){
+      const graph=await local('records/'+bucket(id)+'.json'),entry=graph.entries[id];
+      if(!entry)throw Error('Missing record');
+      const excerpt=entry.node.summary||entry.node.title;
+      return answer(url,{...info,...entry,excerpt,continuation:entry.node.url?'/'+entry.node.url:url},entry.node.limit||entry.node.state||'Graph relationships locate evidence. They do not establish the claim.','Follow the typed relationships in the linked graph.');
+    }
+    return answer(url,info,info.scope,'Open the indicated section for full detail.');
   }
-  if(name==='inspect_claim'||name==='trace_correction'){
-    const f=await get('explore/frontier.json');
-    if(name==='trace_correction')return answer(f.records[1].source,{history:f.records.slice(0,2),change:f.changes[0]},f.records[1].limit,f.records[1].next);
-    const d=f.records.find(x=>x.id===args.id)||(await get('explore/claims.json')).records.find(x=>x.id===args.id);
-    if(!d)throw Error('No such claim or study');
-    return answer(d.source,d,d.limit,d.next);
+  if(name==='trace_correction'){
+    const f=await local('frontier.json');
+    return answer(f.records[1].source,{history:f.records.slice(0,2),change:f.changes[0]},f.records[1].limit,f.records[1].next);
   }
   if(name==='prepare_replay'){
     const d=(await get('explore/downloads.json')).records.filter(x=>x.path===args.id||x.title===args.id);
@@ -71,5 +95,9 @@ async function rpc(body,book,read){
     const text=JSON.stringify(await research(params.name,params.arguments,book,read));
     if(text.length>62000)throw Error();
     return result({content:[{type:'text',text}]});
-  }catch{return result({isError:true,content:[{type:'text',text:'Request rejected. Check the revision, exact ID, assumptions and saved calculation.'}]})}
+  }catch(e){
+    const reason=['Revision mismatch','Missing record','Transport failure','Changed input','Unsupported operation','Ambiguous record','Invalid arguments'].includes(e.message)?e.message:
+      (params?.name==='validate_result'||params?.name==='compare_checkpoints'?'Invalid scenario':'Unsupported operation');
+    return result({isError:true,content:[{type:'text',text:reason}]});
+  }
 }

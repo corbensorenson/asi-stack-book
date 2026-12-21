@@ -1,28 +1,21 @@
 """Compile browser routing data from the reviewed, public P06 client."""
-import ast,runpy
+import hashlib
+from pathlib import Path
 from html import escape as esc
 from urllib.parse import quote
 
 def records(src,out,volumes,models,read,save,book):
     path=src/'products/evidence-registry/read_book.py'
-    client=runpy.run_path(str(path))
-    defs={n.name:n for n in ast.parse(path.read_bytes()).body if isinstance(n,ast.FunctionDef)}
-    groups=next(ast.literal_eval(n.iter) for n in ast.walk(defs['terms_for']) if isinstance(n,ast.For))
-    rules=next(ast.literal_eval(n.value) for n in ast.walk(defs['investigate']) if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name) and n.targets[0].id=='rules')
+    contract=read(Path(__file__).with_name('p06.json'))
+    if contract['schema']!='p06-routing/1' or hashlib.sha256(path.read_bytes()).hexdigest()!=contract['client']:
+        raise ValueError('Unreviewed P06 client. Reconcile the versioned routing export.')
     lib=read(src/'agent-index.json')['investigations']
-    special=rules+(('notice-budget','approval approvals signoff authority','fixed strategy policy fitted freeze'),
-                   ('notice-skill','paid purchase label priced observations','worlds distinguish distinguishable strategies information'),
-                   ('editor-test','walking transfer minimum','rule patch threshold solver'),
-                   ('parameter-history','blocks layers retention evict eviction','conversation second keep fit cache'),
-                   ('parameter-history','gemma','12b 12 comparison same'))
-    # Additional intervention pairs after the first independent wording check.
-    special+=(
-        ('five-paths','exercise practice beginner','offline laptop local network'),
-        ('notice-skill','approvals label reviewer','afford uncertain money priority'),
-        ('notice-budget','refusals decline declining','customer answers accuracy error'),
-        ('notice-budget','notices approval approver','strategy policy fit fitted'),
-    )
-    anchors={k for k,*_ in (*special,*client['ACTIVITIES'],*client['SYMPTOMS'])}
+    special,groups=contract['rules'],contract['groups']
+    if not groups or not all(isinstance(x,str) for x in groups):
+        raise ValueError('Missing synonym groups')
+    if not all(len(row)==3 and all(isinstance(x,str) and x for x in row) for k in ('rules','activities','symptoms') for row in contract[k]):
+        raise ValueError('Malformed P06 routing export')
+    anchors={k for k,*_ in (*special,*contract['activities'],*contract['symptoms'])}
     quick=[];allrows=[]
     for v in volumes:
         target='/'+v['path']
@@ -35,5 +28,5 @@ def records(src,out,volumes,models,read,save,book):
             if k in anchors:quick.append([k,*r[1:]])
     for m in models['models']:
         quick.append([m['id'],m['id'].split('/')[-1],'/architecture/?v=2&a='+quote(m['id'],safe='')+'&b='+quote('google/gemma-3-12b-pt' if m['id']=='google/gemma-4-12B-it' else 'google/gemma-4-12B-it',safe='')+'&tokens=8192&retention=bounded#compare','Model',m['family']])
-    save(out/'seek.json',dict(book=book,lessons=lib['lessons'],groups=groups,rules=special,symptoms=client['SYMPTOMS'],activities=client['ACTIVITIES'],quick=quick))
+    save(out/'seek.json',dict(book=book,lessons=lib['lessons'],groups=groups,rules=special,symptoms=contract['symptoms'],activities=contract['activities'],quick=quick))
     return allrows

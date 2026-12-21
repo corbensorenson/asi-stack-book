@@ -4,11 +4,18 @@ from collections_site import *
 def install(src,out,page,save,book):
     arch=(src/'architecture/index.html').read_text()
     code=(Path(__file__).parent.parent/'assets/architecture/explorer.js').read_text()
-    assert code.strip() in arch
-    # Only these functions are portable. The two DOM inputs are bound to the accepted dataset.
-    parts=code[code.index('function legacy('):code.index('function selected(')]+code[code.index('function sorted('):code.index("$('import').onchange")]
-    data=json.loads(re.search('<script id="records" type="application/json">(.*?)</script>',arch,re.S)[1])
-    save(out/'calculator.json',data)
+    import subprocess,runpy
+    if hashlib.sha256(code.encode()).hexdigest()!='45b5b89ac8c05d481dfa02094c6e7b1656e0c85623f2931006c5b021d65344f2' or code.strip() not in arch:
+        raise ValueError('Review the architecture/2 named export contract')
+    # JavaScript hoists named functions. Return their definitions before any DOM code runs.
+    export="function named(){return [legacy,comparison,sorted];\n"+code+"\n} console.log(named().map(f=>f.toString()).join('\\n'))"
+    parts=subprocess.check_output(['node'],input=export,text=True)
+    data=load(src/'architecture/layers.json')
+    api=runpy.run_path(str(src/'architecture/compare.py'))
+    data.update(projections={r['id']:api['profile'](r) for r in data['models']},rank=api['RANK'])
+    if json.dumps(data,ensure_ascii=False).replace('<','\\u003c') not in arch:
+        raise ValueError('Profile export and rendered architecture disagree')
+    save(out/'calculator.json',dict(data,book=book))
     calc="""function calculator(data){
       const {models:rows,projections,rank}=data, by=id=>rows.find(r=>r.id===id);
       const $=id=>id==='records'?{textContent:JSON.stringify({as_of:data.as_of})}:{max:({loops4:64,loops48:4})[id]};
@@ -24,8 +31,7 @@ def install(src,out,page,save,book):
     """
     (out/'calculator.js').write_text(calc)
     here=Path(__file__).parent
-    browser=(here/'web/search.js').read_text()
-    logic=browser[browser.index(' const key='):browser.index(' async function get')]+browser[browser.index(' const tokens='):browser.index(' const link=')]
+    logic=(here/'web/resolve.js').read_text()
     api=calc+logic+(here/'edge/tools.js').read_text()
     (out/'tools.js').write_text(api)
     (out/'research.cjs').write_text(api+(here/'edge/cli.cjs').read_text())
@@ -48,9 +54,12 @@ def install(src,out,page,save,book):
             reviewed='2026-12-21'))
     for s in load(src/REG/'research-studies.json')['studies']:
         rows.append(dict(id=s['id'],claim=s['question'],source='/'+REG+'study-'+s['id']+'.html',state=s['disposition'],finding=s['result_summary'],limit=s['limit'],rival='A simpler rule with the same inputs and budget may explain the result.',assumption=s['limit'],test=s['change'],next=s['change'],reverse=s['change'],reviewed=s['date'],conditions=s['method']))
-    section=arch.split('id="7-three-forecasts-that-could-be-wrong"')[1].split('</table>')[0]
-    for i,row in enumerate(re.findall('<tr>(.*?)</tr>',section,re.S)[1:]):
-        a,b,c=[re.sub('<.*?>','',x) for x in re.findall('<td[^>]*>(.*?)</td>',row,re.S)]
+    section=(here.parent/'assets/architecture/chapter.md').read_text().split('## 7. Three forecasts that could be wrong')[1].split('\n## ',1)[0]
+    statements=[line.strip('|').split('|') for line in section.splitlines() if line.startswith('| **')]
+    if len(statements)!=3 or any(len(row)!=3 for row in statements):
+        raise ValueError('Architecture forecast schema changed')
+    for i,row in enumerate(statements):
+        a,b,c=[x.strip().replace('**','').replace(chr(96),'') for x in row]
         rows.append(dict(id='forecast-'+str(i+1),claim=a,state='Editorial forecast · outcome unresolved',source='/architecture/#7-three-forecasts-that-could-be-wrong',finding=b,limit='Score through 31 December 2028. Require a new qualifying release and inspectable architecture. Count each publisher once per proposition.',rival=c,assumption='Enough qualifying releases will disclose their architecture.',test='Inspect a new config and check the report against executable code.',next='Record a publisher, release date, configuration and any qualification dispute.',reverse=c,reviewed='2026-12-21'))
     rows.append(dict(id="gemma-budget",claim="Which 12B checkpoint fits the remaining cache budget?",state="Worked example",source="/architecture/#branches",finding="With independent BF16 K and V arrays at 8,192 tokens and immediate local eviction the two payloads are 832 and 448 MiB.",limit="Payload only. No runtime speed or quality measurement.",rival="Keeping expired entries can eliminate both candidates.",assumption="The runtime actually evicts at the configured local window.",test="Trace retained positions for one 8,192-token sequence.",next="Measure resident cache payload separately from allocator overhead.",reverse="With full retention neither fits 600 MiB.",reviewed="2026-12-21"))
     save(out/'frontier.json' ,dict(book=book,records=rows,changes=[dict(previous=old['id'],current=atlas['id'],type='decision and comparison set',method=method['summary'])]))
