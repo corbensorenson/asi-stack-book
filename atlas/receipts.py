@@ -21,11 +21,13 @@ def execute(out,key,cmd,ids,observed,artifacts=(),scope='local',timeout=1500):
     """Run an actual probe then parse its assertions. A parser cannot mask a command failure."""
     scripts={x:digest(Path(x)) for x in cmd if x.startswith(('atlas/','tests/','scripts/')) and Path(x).is_file()}
     require(scripts,'No probe script')
+    binding=identity(out)
     start=stamp()
     path=out/(key+'.log')
     with path.open('wb') as stdout:
         result=subprocess.run(cmd,cwd=ROOT,stdout=stdout,stderr=subprocess.STDOUT,timeout=timeout)
     values=observed(path.read_text()) if not result.returncode else {}
+    require(binding==identity(out),'release changed during trial')
     raw=dict(key=key,started=start,ended=stamp(),scope=scope,environment=dict(system=platform.platform(),
           python=sys.version.split()[0],node=subprocess.check_output(['node','-v'],text=True).strip()),
           identity=identity(out),expected=ids,denominator=len(ids),observed=values,excluded=[],exit=result.returncode,

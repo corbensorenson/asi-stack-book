@@ -22,5 +22,8 @@ if [[ -n "${3:-}" ]]; then
     python atlas/check.py "$out/site" "$out/input/site" "$3" "$out/audit"
 fi
 python atlas/tests/preflight.py "$out/site"
-python atlas/edge.py "$out/objects" "$out/stage" --assemble "$out/site"
-node atlas/tests/worker.mjs "$out/stage/dist/server/index.js" "$out/objects"
+# The current Worker and its checks evolve independently of this immutable v4 contract.
+mkdir "$out/serving"
+git archive 7d5de135b atlas | tar -xf - -C "$out/serving"
+python "$out/serving/atlas/edge.py" "$out/objects" "$out/stage" --assemble "$out/site"
+node "$out/serving/atlas/tests/worker.mjs" "$out/stage/dist/server/index.js" "$out/objects"
