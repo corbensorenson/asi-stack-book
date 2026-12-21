@@ -34,10 +34,10 @@ PANELS = {
 <label for="tokens">Tokens &nbsp;<output id="nTokens"></output></label><input type="range" id="tokens" min="512" max="8192" step="512" value="8192">
 <label><input type="checkbox" id="evict" checked> Discard expired local entries</label><div class="grid" id="kvResult" aria-live="polite"></div></section>""",
 'LOOP':"""<section id="loop"><div class="cap">04 &nbsp; / &nbsp; Shared weights</div><h2>Choose how many passes to buy</h2><p>Use the sliders for arithmetic scenarios. These counts assume complete passes through each loop. Five times as many blocks need not mean five times the latency.</p><div class="grid" id="loopResult"></div></section>""",
-'CATALOG':"""<section id="catalog"><div class="cap">Index &nbsp; / &nbsp; All checkpoints</div><h2>Find a checkpoint</h2>
-<p>Choose A or B to load a row into the comparison above. A dash means no figure is assigned here. The two numbers for DeepSeek-V4.1 refer to prefill and decode. Sizes are in billions.</p>
+'CATALOG':"""<section id="catalog"><div class="cap">Index &nbsp; / &nbsp; All checkpoints</div><h2>Follow the timeline</h2>
+<p>Filter by year. Entries without a known day appear last within that year. Choose A or B to load a row into the comparison above. A dash means no figure is assigned here. The two numbers for DeepSeek-V4.1 refer to prefill and decode. Sizes are in billions.</p>
 <div class="flex" id="years" aria-label="Generation year"></div><div class="flex"><input type="search" id="search" aria-label="Find checkpoints" placeholder="Search names or families"><select id="route" aria-label="Filter architecture"><option value="">All architectures</option><option value="moe">MoE</option><option value="dense">Dense FFN</option><option value="loops">Looped depth</option><option value="mixed">Multiple mixers</option></select><span id="nrows" role="status"></span></div>
-<div class="scroll" role="region" aria-label="Checkpoint table" tabindex="0"><table><thead><tr><th>Checkpoint</th><th>Year</th><th>Size</th><th>Basis</th><th>Active</th><th>Blocks</th><th>Width</th><th>Top k / pool</th><th>Compare</th></tr></thead><tbody id="allrows"></tbody></table></div>
+<div class="scroll" role="region" aria-label="Checkpoint table" tabindex="0"><table><thead><tr><th>Checkpoint</th><th>Release</th><th>Size</th><th>Basis</th><th>Active</th><th>Blocks</th><th>Width</th><th>Top k / pool</th><th>Compare</th></tr></thead><tbody id="allrows"></tbody></table></div>
 </section>"""}
 
 
@@ -56,7 +56,9 @@ def project(site, files):
         writer.writerow({k:json.dumps(v,ensure_ascii=False) if isinstance(v,(dict,list)) else v for k,v in row.items()})
         ref = row["config"] or row["references"][0]
         index.append(f'<p><a href="{escape(ref)}">{escape(row["id"])}</a> · {row["release_date"] or row["year"]} · '
-                     f'{row["headline_b"] or "—"}B · {row["blocks"]} blocks<br><code>{row["pattern"]}</code></p>')
+                     f'{str(row["headline_b"])+"B" if row["headline_b"] else "size unassigned"} · {row["blocks"]} blocks · '
+                     f'{escape(row["basis"])} · {escape(row["method"])}<br><code>{row["pattern"]}</code><br>'
+                     f'{escape(row["note"])}</p>')
     files.write(dest/"layers.csv",csv_data.getvalue())
     text = (SOURCE/"chapter.md").read_text(encoding="utf8")
     text = re.sub(r'\]\[ref-([^\]]+)\]',lambda m:']('+ledger[m[1]]["url"]+')',text)

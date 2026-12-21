@@ -79,7 +79,12 @@ class Notice(unittest.TestCase):
         for loss in ("source","inference","file","fallback","both"):
             row = fit.recover(["propose","check","send"],model,loss)[-1]
             self.assertEqual(bool(row["sent"]),loss=="fallback")
-        self.assertEqual(fit.recover(["propose"]+["check"]*4,model)[-1]["duty"],"obtain current approval")
+        denied = fit.recover(["propose"]+["check"]*4,model)[-1]
+        self.assertEqual((denied["left"],denied["reason"],denied["duty"]),(4,"denied","send approved text"))
+        for world in ("112","122"):
+            run = game.result(game.settings(world,"custom"),fit.chooser(fit.fit("passive")))
+            self.assertEqual(run["run"]["actions"][0][1],2)
+            self.assertEqual(bool(run["run"]["rows"][0]["sent"]),world=="122")
 
     def test_restart(self):
         with tempfile.TemporaryDirectory(prefix="desk kit ") as folder:
@@ -96,6 +101,20 @@ class Notice(unittest.TestCase):
                 history.write_text(json.dumps(whole[:n]))
                 resumed = subprocess.check_output(cmd+["--resume",path,"--history",history,"--next",*steps[n:]])
                 self.assertEqual(json.loads(resumed),whole)
+            with patch.object(fit,"TRAIN",None), patch.object(fit,"fit",side_effect=AssertionError):
+                self.assertEqual(fit.load(path)["mode"],"full")
+            history.write_text(json.dumps(whole[:1]))
+            missing = json.loads(subprocess.check_output(cmd+["--resume",path,"--history",history,
+                "--loss","source","--next","check","send"]))
+            self.assertFalse(missing[-1]["sent"])
+            history.write_text(json.dumps(missing))
+            resumed = json.loads(subprocess.check_output(cmd+["--resume",path,"--history",history,
+                "--next","check","send","lookup","send"]))
+            self.assertEqual(resumed[-1]["receipt"],[1,2])
+            self.assertEqual(resumed[-1]["reason"],"denied")
+            lost = json.loads(subprocess.check_output(cmd+["--resume",path.with_suffix(".absent"),
+                "--loss","file","--next","propose"]))
+            self.assertEqual(lost[-1]["chosen"],3)
             for corrupt in (dict(task="other"),dict(role="v2"),dict(counts={})):
                 path.write_text(json.dumps(fit.fit()|corrupt))
                 with self.assertRaises(ValueError):

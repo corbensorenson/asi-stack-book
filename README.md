@@ -11,6 +11,7 @@ After the timetable changes, can another person still find the error and keep th
 - [Make the two-file repair decision](https://corbensorenson.github.io/asi-stack-book/reader/first-lesson.html#first-sitting)
 - [Learn how models train](https://corbensorenson.github.io/asi-stack-book/training/guide.html) and [how they serve requests](https://corbensorenson.github.io/asi-stack-book/inference/guide.html)
 - [Read the living book](https://corbensorenson.github.io/asi-stack-book/)
+- [Choose which return notice to check first](experiments/last_shift/learning.md#did-the-first-purchase-change-tomorrow) or [compare two models at the same cache budget](assets/architecture/chapter.md#3-gemma-spends-depth-differently)
 - [Mine this for your project](https://corbensorenson.github.io/asi-stack-book/agent/project-mining.json)
 - [Browse the public repository](https://github.com/corbensorenson/asi-stack-book)
 

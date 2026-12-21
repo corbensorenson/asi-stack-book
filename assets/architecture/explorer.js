@@ -4,7 +4,7 @@ const groups=[['Same depth',"Qwen/Qwen2-7B","Qwen/Qwen2-57B-A14B",'Identical att
 function show(r){
  const entries=[],pair=(a,b)=>entries.push('<dt>'+a+'</dt><dd>'+b+'</dd>'),n=r.blocks,exec=r.applications,head=!r.q_heads?'No attention heads':r.q_heads+' Q'+(r.kv_heads?' / '+r.kv_heads+' KV':'')+(r.head_dim?' · '+r.head_dim+' per head':'');
  const start=r.loop_core===4?2:0;
- let s='<div class="big">'+n+' blocks</div><div class="minor">'+r.year+' · '+num(r.width)+' wide · '+r.method+'</div>';
+ let s='<div class="big">'+n+' blocks</div><div class="minor">'+(r.release_date||r.year)+' · '+num(r.width)+' wide · '+r.method+'</div>';
  s+='<div aria-hidden="true" class="strip">'+[...r.pattern].map((a,i)=>'<span class="'+(i>=start&&i<start+r.loop_core?'tied':'')+'" title="Block '+(i+1)+' · '+legend[a]+'" style="--c:'+colors[a]+'">'+a+'</span>').join('')+'</div>';
  s+='<div class="key">'+Object.entries(r.counts).map(([a,k])=>'<div><i style="--c:'+colors[a]+'">'+a+'</i><b>'+k+'</b> '+legend[a]+'</div>').join('')+'</div>';
  pair('Size',r.headline_b?num(r.headline_b)+'B · '+r.basis:'Unassigned');
@@ -12,10 +12,13 @@ function show(r){
  if(r.effective_b)pair('Effective',r.effective_b+'B · memory convention');
  if(r.prefill_b)pair('Active',r.prefill_b+'B prefill / '+r.decode_b+'B decode');
  if(r.extra_lookup_b || r.extra_mtp_b)pair('Additional',[r.extra_lookup_b?r.extra_lookup_b+'B '+(r.family==='Qwen'?'n-grams':'Engram'):'',r.extra_mtp_b?r.extra_mtp_b+'B MTP':''].filter(Boolean).join(' · '));
+ if(r.attention)pair('Attention',r.attention+(r.kv_shared_layers?' · '+r.kv_shared_layers+' layers reuse KV':''));
+ if(r.per_layer_embedding)pair('Layer input',r.per_layer_embedding+' wide per layer');
+ if(r.indexer_budget||r.index_topk)pair('Index budget',num(r.indexer_budget||r.index_topk));
  pair('Order', '<code>'+r.pattern+'</code>');
  if(r.moe_blocks)pair('Routing','From block '+r.moe_start+' · '+r.routing+'<meter min="0" max="'+r.pool+'" value="'+r.top_k+'"></meter> '+(100*r.top_k/r.pool).toFixed(2)+'% of pool per token');
- if(r.dense_width)pair('FFN width',num(r.dense_width));
- if(r.context_limit)pair('Config positions',num(r.context_limit));
+
+ if(r.context_limit)pair('Position limit',num(r.context_limit));
  if(r.streams)pair('Residual streams',r.streams);
  pair('Heads',head+(r.global_dim_override?'<small>Global · '+(r.global_kv_override??r.kv_heads)+' KV × '+r.global_dim_override+'</small>':'')+(r.linear_key_heads?'<small>DeltaNet · '+r.linear_key_heads+' key / '+r.linear_value_heads+' value</small>':'')+(r.latent_rank?'<small>Latent KV rank '+r.latent_rank+'</small>':''));
  if(r.window)pair('Local window',num(r.window)+' tokens');
@@ -25,7 +28,7 @@ function show(r){
  pair('Applications',exec+' · '+(r.execution==='decode'?'main decode path':r.execution==='mean'?'expected':'all passes'));
  if(r.aux_depth)pair('Auxiliary',r.aux_depth+' prediction '+(r.aux_depth===1?'block':'blocks')+' excluded');
  s+='<dl>'+entries.join('')+'</dl><p class="notes">'+r.note+'</p><div class="sources">';
- let links=[[r.config,'Config'],[r.card,'Model card'],...r.references.map((u,i)=>[u,'Source '+(i+1)])];
+ let links=[[r.config,'Config'],[r.card,'Model card'],[r.evidence.release?.url,'Release'],...r.references.map((u,i)=>[u,'Source '+(i+1)])];
  return s+links.filter(([u])=>u).map(([u,k])=>'<a href="'+u+'">'+k+'</a>').join('')+'</div>';
 }
 function draw(){
@@ -78,14 +81,16 @@ for(const i of ["ByteDance/Ouro-2.6B","tomg-group-umd/huginn-0125"]){
  const refresh=()=>{$('calc'+r.loop_core).textContent=(base?'2 + ':'')+r.loop_core+' × '+$(id).value+(base?' + 2':'')+' = '+(base+r.loop_core*$(id).value)+' applications'};
  $(id).oninput=refresh;refresh();
 }
+const timeline=[...rows].sort((a,b)=>a.year-b.year||
+ (a.release_date||'9999').localeCompare(b.release_date||'9999'));
 let year="";
 function index(){
  const term=$('search').value.toLowerCase().trim(),f=$('route').value;
  let n=0;
- $('allrows').innerHTML=rows.map((r,i)=>{
+ $('allrows').innerHTML=timeline.map((r,i)=>{
  if((year&&r.year!==year)||!(r.id+' '+r.family).toLowerCase().includes(term)||(f==='moe'&&!r.pool)||(f==='dense'&&r.pool)||(f==='loops'&&!r.loop_core)||(f==='mixed'&&Object.keys(r.counts).length<2))return '';
  n++;
- return '<tr>'+[name(r),r.year,r.headline_b??'—',r.basis,r.prefill_b?r.prefill_b+' / '+r.decode_b:r.active_b??'—',r.blocks,num(r.width),r.pool?r.top_k+' / '+r.pool:'—','<div class="flex">'+['a','b'].map(k=>'<button data-id="'+r.id+'" data-side="'+k+'" aria-label="Load '+name(r)+' as '+k.toUpperCase()+'">'+k.toUpperCase()+'</button>').join('')+'</div>'].map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+ return '<tr>'+[name(r),r.release_date||r.year,r.headline_b??'—',r.basis,r.prefill_b?r.prefill_b+' / '+r.decode_b:r.active_b??'—',r.blocks,num(r.width),r.pool?r.top_k+' / '+r.pool:'—','<div class="flex">'+['a','b'].map(k=>'<button data-id="'+r.id+'" data-side="'+k+'" aria-label="Load '+name(r)+' as '+k.toUpperCase()+'">'+k.toUpperCase()+'</button>').join('')+'</div>'].map(v=>'<td>'+v+'</td>').join('')+'</tr>';
  }).join('');
  $('nrows').textContent=n+' of '+rows.length;
 }
@@ -123,7 +128,7 @@ function comparison(pair,tokens,retention){
    unsupported:'Throughput and quality need matched workload, hardware, runtime and independent grades.'};
 }
 function selected(){
- return comparison([$ ('a').value,$('b').value],Number($('tokens').value),$('evict').checked?'bounded':'full');
+ return comparison([$('a').value,$('b').value],Number($('tokens').value),$('evict').checked?'bounded':'full');
 }
 function refreshExchange(){
  const c=selected();

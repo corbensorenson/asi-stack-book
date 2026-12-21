@@ -30,7 +30,7 @@ The two Qwen2 models give us an unusually clean comparison. The dense network ha
 | Mixture of experts, stored | 64 × 2,560 + 20,480 | 55.491B |
 | Mixture of experts, selected for one token, including shared | 8 × 2,560 + 20,480 | 12.331B |
 
-Multiply the middle column by `28 × 3 × 3,584`. The stored difference is **49.787B** before rounding. Almost the entire jump in the model names fits in the feed-forward matrices. For a given token the change in those matrices is about **2.16×**. This calculation excludes attention, embeddings, output projection, router, biases and normalization. It explains the gap without claiming an exact model total or a speedup.
+Multiply the middle column by `28 × 3 × 3,584`. The stored difference is 49,787,437,056 weights, or **49.787B** rounded. Almost the entire jump in the model names fits in the feed-forward matrices. For a given token the change in those matrices is about **2.16×**. This calculation excludes attention, embeddings, output projection, router, biases and normalization. It explains the gap without claiming an exact model total or a speedup.
 
 Here is how the other dimensions enter the bill.
 
@@ -247,5 +247,9 @@ python3 -ISB compare.py --performance
 ```
 
 Select **Gemma 27B**, export the comparison, verify it and open the return file above. Only the retention rule has changed. Record the same inputs before comparing a different pair. Exact IDs and revisions identify the training artifacts, not an endorsement of their downstream use. The licensing of original book materials follows the [book rights record](https://github.com/corbensorenson/asi-stack-book/blob/main/LICENSE.md). Publisher files retain their own terms.
+
+Dates describe a release or its announcement, with the event type and link recorded per profile. For example, the [Qwen release log][ref-Qwen1.5-7B:release] dates Qwen1.5 to February 5 and Qwen2 to June 6. Their [first](https://qwenlm.github.io/blog/qwen1.5/) and [second][ref-qwen2] announcements differ by a day. We use the release log. DeepSeek’s [service changes][ref-DeepSeek-V2.5:release] date the service introduction. None of these dates establishes when the particular weight revision was uploaded. Where the day remains uncertain, use only the generation year.
+
+**Where to take your prediction.** Trace the [routing decision](../chapters/routing-heads-and-specialist-cores.html), redraw the [compute graph](../chapters/learning-compute-topology-and-adaptive-process-architecture.html) or design a [scaling control](../chapters/learning-theory-generalization-and-scaling-science.html). To budget the next token, distinguish [generation](../chapters/fast-generation-architectures.html), [additional deliberation](../chapters/governed-deliberation-and-test-time-scaling.html) and [recurrence](../chapters/coil-attention-cyclic-memory-and-recurrence-contracts.html).
 
 <!--CATALOG-->

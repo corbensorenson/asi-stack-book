@@ -465,6 +465,7 @@ SECTION_LOOKUP = "agent/routes/{shard}.json"
 
 # Search descriptions give a reader a destination, never support for an outcome.
 SUBJECTS = {
+    "parameter-history": "qwen deepseek gemma model architecture layer attention memory cache parameter weight",
     "booking-key": "booking join key learn learned model train number shortcut",
     "booking-practice": "rename renaming renumber train shortcuts booking counterexample",
     "withdrawal-drill": "restore service assistant withdrawal recovery drill practice",
@@ -519,6 +520,11 @@ def route_shards(volumes, lookup, source_commit, snapshot_id):
             return
         shard = sha256(key.encode("utf-8")).hexdigest()[:2]
         rows = shards[shard].setdefault(key, {})
+        if route["id"] == "technical:replaceable-cognitive-substrates-beyond-transformer-monoculture#parameter-history":
+            route = dict(route, companion=dict(version="architecture/1", url=BOOK+"architecture/index.html",
+                         profiles="architecture/layers.json", sources="architecture/sources.json",
+                         offline="architecture/compare.py", requires_explicit_execution=True,
+                         limit="Estimates only. No throughput or capability measurement."))
         if route["id"] in LAB_ROUTES:
             route = dict(route, decision_path="agent/decisions/" + LAB_ROUTES[route["id"]] + ".json")
         if route["id"] in PRACTICE:

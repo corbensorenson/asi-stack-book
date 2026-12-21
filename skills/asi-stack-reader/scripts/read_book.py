@@ -457,7 +457,7 @@ def find_passages(base, queries, *, scope=None, limit=2, trace=False, verify=Non
                 exact = snapshot.query(row["id"], row["scope"], 1)["matches"]
                 if not exact or exact[0]["id"] != row["id"]:
                     raise ValueError("Inconsistent lesson lookup")
-                for field in ("title", "kind", "practice_path", "decision_path"):
+                for field in ("title", "kind", "practice_path", "decision_path", "companion"):
                     if field in exact[0]:
                         row[field] = exact[0][field]
             row["confidence"] = {"lesson":"possible lesson", "topic":"topic only"}.get(

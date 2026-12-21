@@ -428,7 +428,10 @@ requests share one decision about truth.
 
 [Edit the order]{#edit-notice} in the [desk download](../experiments/last_shift/desk.zip).
 Extract it and run these commands in the extracted folder. Use a fresh
-filename each time. If the download fails, use the paper ledger above.
+filename each time. First export the reversed run for 122 with two proposals
+and two checks as `notice-122.json`. Offline, create the same run with
+`python3 -ISB notice_game.py --world 122 --order reverse --save notice-122.json`.
+If the download fails, use the paper ledger above.
 
 ```sh
 python3 -ISB notice_game.py --verify notice-122.json
@@ -436,7 +439,7 @@ python3 -ISB notice_game.py --world 132 --save reply.json
 python3 -ISB notice_game.py --panel
 ```
 
-Save the reversed browser result first. Open the reply with **Verify a
+Open the reply with **Verify a
 result**. The link shares settings only. A saved file also carries the
 prediction, decisions and baseline. The checker rebuilds the bill and
 answer sheet. Change a charge and see where it refuses the file.

@@ -275,3 +275,17 @@ denied. In this toy receiving system status lookup is free. Losing the
 publisher blocks checking and release. Try `--loss source`, `file`,
 `inference`, `fallback` or `both` from the start. Only the last removes
 both routes. The scorer and the status register remain available.
+Try a second process with `--loss source --next send` on the saved
+approval. Save its output, then resume that longer history with no loss.
+The rejected send remains in the ledger. A previous proposal survives
+loss of the learner as a recorded choice. It cannot authorize release.
+The file checksum catches accidental damage. The receiving service must
+check even a deliberately edited policy against current authority.
+
+| Action | Publisher evidence | Units left | Operator duty |
+|---|---|---:|---|
+| Propose, check | 2 approved | 4 | Deliver 2 |
+| Change, send | Approval expires, send denied | 4 | Recheck |
+| Check twice | 2 fails, 3 passes | 0 | Send 3 |
+| Send, repeat | One intent, retry denied | 0 | Resolve missing receipt |
+| Lookup | Receipt for 3 | 0 | Close this request |

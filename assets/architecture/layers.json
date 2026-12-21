@@ -82,7 +82,7 @@
       "routing": null,
       "moe_start": null,
       "attention": "MHA",
-      "release_date": null,
+      "release_date": "2023-08-03",
       "evidence": {
         "config_fields": {
           "blocks": "num_hidden_layers",
@@ -95,13 +95,27 @@
           "tied_embeddings": "tie_word_embeddings"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
-          "active_b",
-          "release_date"
-        ]
-      }
+          "active_b"
+        ],
+        "release": {
+          "date_basis": "release",
+          "url": "https://github.com/QwenLM/Qwen"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "Qwen/Qwen-14B",
@@ -167,7 +181,7 @@
       "routing": null,
       "moe_start": null,
       "attention": "MHA",
-      "release_date": null,
+      "release_date": "2023-09-25",
       "evidence": {
         "config_fields": {
           "blocks": "num_hidden_layers",
@@ -180,13 +194,27 @@
           "tied_embeddings": "tie_word_embeddings"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
-          "active_b",
-          "release_date"
-        ]
-      }
+          "active_b"
+        ],
+        "release": {
+          "date_basis": "release",
+          "url": "https://github.com/QwenLM/Qwen"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "Qwen/Qwen-72B",
@@ -252,7 +280,7 @@
       "routing": null,
       "moe_start": null,
       "attention": "MHA",
-      "release_date": null,
+      "release_date": "2023-11-30",
       "evidence": {
         "config_fields": {
           "blocks": "num_hidden_layers",
@@ -265,13 +293,27 @@
           "tied_embeddings": "tie_word_embeddings"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
-          "active_b",
-          "release_date"
-        ]
-      }
+          "active_b"
+        ],
+        "release": {
+          "date_basis": "release",
+          "url": "https://github.com/QwenLM/Qwen"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "Qwen/Qwen1.5-7B",
@@ -334,7 +376,7 @@
       "routing": null,
       "moe_start": null,
       "attention": "MHA",
-      "release_date": null,
+      "release_date": "2024-02-05",
       "evidence": {
         "config_fields": {
           "blocks": "num_hidden_layers",
@@ -347,13 +389,27 @@
           "tied_embeddings": "tie_word_embeddings"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
-          "active_b",
-          "release_date"
-        ]
-      }
+          "active_b"
+        ],
+        "release": {
+          "date_basis": "release",
+          "url": "https://github.com/QwenLM/Qwen3"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "Qwen/Qwen1.5-MoE-A2.7B",
@@ -416,7 +472,7 @@
       "routing": "top k",
       "moe_start": 1,
       "attention": "MHA",
-      "release_date": null,
+      "release_date": "2024-03-28",
       "evidence": {
         "config_fields": {
           "blocks": "num_hidden_layers",
@@ -432,12 +488,25 @@
           "tied_embeddings": "tie_word_embeddings"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
-        "unresolved": [
-          "release_date"
-        ]
-      }
+        "unresolved": [],
+        "release": {
+          "date_basis": "release",
+          "url": "https://github.com/QwenLM/Qwen3"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "Qwen/Qwen2-7B",
@@ -503,7 +572,7 @@
       "routing": null,
       "moe_start": null,
       "attention": "GQA",
-      "release_date": "2024-06-07",
+      "release_date": "2024-06-06",
       "evidence": {
         "config_fields": {
           "blocks": "num_hidden_layers",
@@ -516,12 +585,27 @@
           "tied_embeddings": "tie_word_embeddings"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
           "active_b"
-        ]
-      }
+        ],
+        "release": {
+          "date_basis": "release",
+          "url": "https://github.com/QwenLM/Qwen3"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "Qwen/Qwen2-57B-A14B",
@@ -587,7 +671,7 @@
       "routing": "top k",
       "moe_start": 1,
       "attention": "GQA",
-      "release_date": "2024-06-07",
+      "release_date": "2024-06-06",
       "evidence": {
         "config_fields": {
           "blocks": "num_hidden_layers",
@@ -603,10 +687,25 @@
           "tied_embeddings": "tie_word_embeddings"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
-        "unresolved": []
-      }
+        "unresolved": [],
+        "release": {
+          "date_basis": "release",
+          "url": "https://github.com/QwenLM/Qwen3"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "Qwen/Qwen2.5-7B",
@@ -684,12 +783,27 @@
           "tied_embeddings": "tie_word_embeddings"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
           "active_b"
-        ]
-      }
+        ],
+        "release": {
+          "date_basis": "announcement",
+          "url": "https://qwenlm.github.io/blog/qwen2.5/"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "Qwen/Qwen2.5-32B",
@@ -767,12 +881,27 @@
           "tied_embeddings": "tie_word_embeddings"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
           "active_b"
-        ]
-      }
+        ],
+        "release": {
+          "date_basis": "announcement",
+          "url": "https://qwenlm.github.io/blog/qwen2.5/"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "Qwen/Qwen3-8B",
@@ -852,12 +981,27 @@
           "tied_embeddings": "tie_word_embeddings"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
           "active_b"
-        ]
-      }
+        ],
+        "release": {
+          "date_basis": "announcement",
+          "url": "https://qwenlm.github.io/blog/qwen3/"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "Qwen/Qwen3-30B-A3B",
@@ -939,10 +1083,25 @@
           "tied_embeddings": "tie_word_embeddings"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
-        "unresolved": []
-      }
+        "unresolved": [],
+        "release": {
+          "date_basis": "announcement",
+          "url": "https://qwenlm.github.io/blog/qwen3/"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "Qwen/Qwen3-32B",
@@ -1022,12 +1181,27 @@
           "tied_embeddings": "tie_word_embeddings"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
           "active_b"
-        ]
-      }
+        ],
+        "release": {
+          "date_basis": "announcement",
+          "url": "https://qwenlm.github.io/blog/qwen3/"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "Qwen/Qwen3-235B-A22B",
@@ -1109,10 +1283,25 @@
           "tied_embeddings": "tie_word_embeddings"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
-        "unresolved": []
-      }
+        "unresolved": [],
+        "release": {
+          "date_basis": "announcement",
+          "url": "https://qwenlm.github.io/blog/qwen3/"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "Qwen/Qwen3-Next-80B-A3B-Instruct",
@@ -1176,7 +1365,7 @@
       "routing": "top k",
       "moe_start": 1,
       "attention": "GQA",
-      "release_date": null,
+      "release_date": "2025-09-11",
       "evidence": {
         "config_fields": {
           "blocks": "num_hidden_layers",
@@ -1196,12 +1385,25 @@
           "raw_schedule": "full_attention_interval"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
-        "unresolved": [
-          "release_date"
-        ]
-      }
+        "unresolved": [],
+        "release": {
+          "date_basis": "release",
+          "url": "https://github.com/QwenLM/Qwen3.5"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "Qwen/Qwen3.5-9B",
@@ -1298,7 +1500,7 @@
       "routing": null,
       "moe_start": null,
       "attention": "GQA",
-      "release_date": null,
+      "release_date": "2026-03-02",
       "evidence": {
         "config_fields": {
           "blocks": "text_config.num_hidden_layers",
@@ -1315,13 +1517,27 @@
           "raw_schedule": "text_config.layer_types"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
-          "active_b",
-          "release_date"
-        ]
-      }
+          "active_b"
+        ],
+        "release": {
+          "date_basis": "release",
+          "url": "https://github.com/QwenLM/Qwen3.5"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "Qwen/Qwen3.5-35B-A3B",
@@ -1426,7 +1642,7 @@
       "routing": "top k",
       "moe_start": 1,
       "attention": "GQA",
-      "release_date": null,
+      "release_date": "2026-02-24",
       "evidence": {
         "config_fields": {
           "blocks": "text_config.num_hidden_layers",
@@ -1446,12 +1662,25 @@
           "raw_schedule": "text_config.layer_types"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
-        "unresolved": [
-          "release_date"
-        ]
-      }
+        "unresolved": [],
+        "release": {
+          "date_basis": "release",
+          "url": "https://github.com/QwenLM/Qwen3.5"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "Qwen/Qwen3.5-397B-A17B",
@@ -1576,7 +1805,7 @@
       "routing": "top k",
       "moe_start": 1,
       "attention": "GQA",
-      "release_date": null,
+      "release_date": "2026-02-16",
       "evidence": {
         "config_fields": {
           "blocks": "text_config.num_hidden_layers",
@@ -1596,12 +1825,25 @@
           "raw_schedule": "text_config.layer_types"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
-        "unresolved": [
-          "release_date"
-        ]
-      }
+        "unresolved": [],
+        "release": {
+          "date_basis": "release",
+          "url": "https://github.com/QwenLM/Qwen3.5"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "Qwen/Qwen3.6-35B-A3B",
@@ -1706,7 +1948,7 @@
       "routing": "top k",
       "moe_start": 1,
       "attention": "GQA",
-      "release_date": null,
+      "release_date": "2026-04-16",
       "evidence": {
         "config_fields": {
           "blocks": "text_config.num_hidden_layers",
@@ -1727,12 +1969,25 @@
           "raw_schedule": "text_config.layer_types"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
-        "unresolved": [
-          "release_date"
-        ]
-      }
+        "unresolved": [],
+        "release": {
+          "date_basis": "release",
+          "url": "https://github.com/QwenLM/Qwen3.5"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "Qwen/Qwen3.8-27B",
@@ -1861,7 +2116,7 @@
       "routing": null,
       "moe_start": null,
       "attention": "GQA",
-      "release_date": null,
+      "release_date": "2026-08-14",
       "evidence": {
         "config_fields": {
           "blocks": "text_config.num_hidden_layers",
@@ -1879,13 +2134,27 @@
           "raw_schedule": "text_config.layer_types"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
-          "active_b",
-          "release_date"
-        ]
-      }
+          "active_b"
+        ],
+        "release": {
+          "date_basis": "release",
+          "url": "https://github.com/QwenLM/Qwen3.5"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "Qwen/Qwen3.8-2.4T-A95B",
@@ -2042,7 +2311,7 @@
       "routing": "top k",
       "moe_start": 1,
       "attention": "GQA",
-      "release_date": null,
+      "release_date": "2026-08-12",
       "evidence": {
         "config_fields": {
           "blocks": "num_hidden_layers",
@@ -2063,12 +2332,25 @@
           "raw_schedule": "layer_types"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
-        "unresolved": [
-          "release_date"
-        ]
-      }
+        "unresolved": [],
+        "release": {
+          "date_basis": "release",
+          "url": "https://github.com/QwenLM/Qwen3.5"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "Qwen/Qwen3.8-Flash-Next",
@@ -2200,15 +2482,32 @@
           "vocabulary": "text_config.vocab_size",
           "tied_embeddings": "text_config.tie_word_embeddings",
           "streams": "text_config.hc_count",
-          "raw_schedule": "text_config.layer_types"
+          "raw_schedule": "text_config.layer_types",
+          "indexer_budget": "text_config.indexer_budget",
+          "indexer_compress_ratio": "text_config.indexer_compress_ratio",
+          "ngram_vocab_size_base": "text_config.ngram_vocab_size_base",
+          "ple_layer_ids": "text_config.ple_layer_ids"
         },
-        "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "structure": "Model card, Hidden Layout. Interpret full_attention as QSA with an indexer.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
           "release_date"
         ]
-      }
+      },
+      "indexer_budget": 2048,
+      "indexer_compress_ratio": 4,
+      "ngram_vocab_size_base": 20000000,
+      "ple_layer_ids": [
+        2
+      ],
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "Qwen/Qwen4-35B-A3B",
@@ -2315,7 +2614,7 @@
       "routing": "top k",
       "moe_start": 1,
       "attention": "GQA",
-      "release_date": null,
+      "release_date": "2026-12-04",
       "evidence": {
         "config_fields": {
           "blocks": "text_config.num_hidden_layers",
@@ -2334,15 +2633,34 @@
           "vocabulary": "text_config.vocab_size",
           "tied_embeddings": "text_config.tie_word_embeddings",
           "streams": "text_config.hc_count",
-          "raw_schedule": "text_config.layer_types"
+          "raw_schedule": "text_config.layer_types",
+          "indexer_budget": "text_config.indexer_budget",
+          "indexer_compress_ratio": "text_config.indexer_compress_ratio",
+          "ngram_vocab_size_base": "text_config.ngram_vocab_size_base",
+          "ple_layer_ids": "text_config.ple_layer_ids"
         },
-        "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "structure": "Model card, Hidden Layout. Interpret full_attention as QSA with an indexer.",
+        "counts": "Model card, model overview or model details. Nominal uses the name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
-        "unresolved": [
-          "release_date"
-        ]
-      }
+        "unresolved": [],
+        "release": {
+          "date_basis": "engineering announcement",
+          "url": "https://huggingface.co/blog/qwen4"
+        }
+      },
+      "indexer_budget": 2048,
+      "indexer_compress_ratio": 4,
+      "ngram_vocab_size_base": 10000000,
+      "ple_layer_ids": [
+        2
+      ],
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "google/gemma-2b",
@@ -2392,7 +2710,7 @@
       "references": [
         "https://arxiv.org/pdf/2403.08295"
       ],
-      "context_limit": null,
+      "context_limit": 8192,
       "vocabulary": null,
       "per_layer_embedding": null,
       "tied_embeddings": null,
@@ -2407,17 +2725,31 @@
       "routing": null,
       "moe_start": null,
       "attention": "MQA",
-      "release_date": null,
+      "release_date": "2024-02-21",
       "evidence": {
         "config_fields": {},
-        "structure": "Gemma architecture table or reference class gemma-2b",
+        "structure": "Gemma report, Table 1, 2B or 7B column",
         "counts": "Publisher model details or parameter table. Nominal means name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
-          "active_b",
-          "release_date"
-        ]
-      }
+          "active_b"
+        ],
+        "release": {
+          "date_basis": "announcement",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-open-models/"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "google/gemma-7b",
@@ -2467,7 +2799,7 @@
       "references": [
         "https://arxiv.org/pdf/2403.08295"
       ],
-      "context_limit": null,
+      "context_limit": 8192,
       "vocabulary": null,
       "per_layer_embedding": null,
       "tied_embeddings": null,
@@ -2482,17 +2814,31 @@
       "routing": null,
       "moe_start": null,
       "attention": "MHA",
-      "release_date": null,
+      "release_date": "2024-02-21",
       "evidence": {
         "config_fields": {},
-        "structure": "Gemma architecture table or reference class gemma-7b",
+        "structure": "Gemma report, Table 1, 2B or 7B column",
         "counts": "Publisher model details or parameter table. Nominal means name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
-          "active_b",
-          "release_date"
-        ]
-      }
+          "active_b"
+        ],
+        "release": {
+          "date_basis": "announcement",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-open-models/"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "google/gemma-2-9b",
@@ -2544,7 +2890,7 @@
         "https://arxiv.org/pdf/2408.00118",
         "https://github.com/google-deepmind/gemma/blob/76f7f6850f7a22d423b2eefd4463da4846ad6c4b/gemma/gm/nn/_gemma.py"
       ],
-      "context_limit": null,
+      "context_limit": 8192,
       "vocabulary": null,
       "per_layer_embedding": null,
       "tied_embeddings": null,
@@ -2559,17 +2905,31 @@
       "routing": null,
       "moe_start": null,
       "attention": "GQA",
-      "release_date": null,
+      "release_date": "2024-06-27",
       "evidence": {
         "config_fields": {},
-        "structure": "Gemma architecture table or reference class gemma-2-9b",
+        "structure": "Gemma2_9B in _gemma.py, attention pattern repeated to depth",
         "counts": "Publisher model details or parameter table. Nominal means name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
-          "active_b",
-          "release_date"
-        ]
-      }
+          "active_b"
+        ],
+        "release": {
+          "date_basis": "announcement",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-gemma-2/"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "google/gemma-2-27b",
@@ -2621,7 +2981,7 @@
         "https://arxiv.org/pdf/2408.00118",
         "https://github.com/google-deepmind/gemma/blob/76f7f6850f7a22d423b2eefd4463da4846ad6c4b/gemma/gm/nn/_gemma.py"
       ],
-      "context_limit": null,
+      "context_limit": 8192,
       "vocabulary": null,
       "per_layer_embedding": null,
       "tied_embeddings": null,
@@ -2636,17 +2996,31 @@
       "routing": null,
       "moe_start": null,
       "attention": "GQA",
-      "release_date": null,
+      "release_date": "2024-06-27",
       "evidence": {
         "config_fields": {},
-        "structure": "Gemma architecture table or reference class gemma-2-27b",
+        "structure": "Gemma2_27B in _gemma.py, attention pattern repeated to depth",
         "counts": "Publisher model details or parameter table. Nominal means name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
-          "active_b",
-          "release_date"
-        ]
-      }
+          "active_b"
+        ],
+        "release": {
+          "date_basis": "announcement",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-gemma-2/"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "google/gemma-3-1b-pt",
@@ -2699,7 +3073,7 @@
         "https://github.com/google-deepmind/gemma/blob/76f7f6850f7a22d423b2eefd4463da4846ad6c4b/gemma/gm/nn/_gemma.py",
         "https://github.com/google-deepmind/gemma/blob/76f7f6850f7a22d423b2eefd4463da4846ad6c4b/gemma/gm/nn/_config.py"
       ],
-      "context_limit": null,
+      "context_limit": 32768,
       "vocabulary": null,
       "per_layer_embedding": null,
       "tied_embeddings": null,
@@ -2714,17 +3088,31 @@
       "routing": null,
       "moe_start": null,
       "attention": "MQA",
-      "release_date": null,
+      "release_date": "2025-03-12",
       "evidence": {
         "config_fields": {},
-        "structure": "Gemma architecture table or reference class gemma-3-1b-pt",
+        "structure": "Gemma3_1B in _gemma.py, attention pattern repeated to depth",
         "counts": "Publisher model details or parameter table. Nominal means name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
-          "active_b",
-          "release_date"
-        ]
-      }
+          "active_b"
+        ],
+        "release": {
+          "date_basis": "announcement",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "google/gemma-3-12b-pt",
@@ -2777,7 +3165,7 @@
         "https://github.com/google-deepmind/gemma/blob/76f7f6850f7a22d423b2eefd4463da4846ad6c4b/gemma/gm/nn/_gemma.py",
         "https://github.com/google-deepmind/gemma/blob/76f7f6850f7a22d423b2eefd4463da4846ad6c4b/gemma/gm/nn/_config.py"
       ],
-      "context_limit": null,
+      "context_limit": 131072,
       "vocabulary": null,
       "per_layer_embedding": null,
       "tied_embeddings": null,
@@ -2792,17 +3180,31 @@
       "routing": null,
       "moe_start": null,
       "attention": "GQA",
-      "release_date": null,
+      "release_date": "2025-03-12",
       "evidence": {
         "config_fields": {},
-        "structure": "Gemma architecture table or reference class gemma-3-12b-pt",
+        "structure": "Gemma3_12B in _gemma.py, attention pattern repeated to depth",
         "counts": "Publisher model details or parameter table. Nominal means name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
-          "active_b",
-          "release_date"
-        ]
-      }
+          "active_b"
+        ],
+        "release": {
+          "date_basis": "announcement",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "google/gemma-3-27b-pt",
@@ -2855,7 +3257,7 @@
         "https://github.com/google-deepmind/gemma/blob/76f7f6850f7a22d423b2eefd4463da4846ad6c4b/gemma/gm/nn/_gemma.py",
         "https://github.com/google-deepmind/gemma/blob/76f7f6850f7a22d423b2eefd4463da4846ad6c4b/gemma/gm/nn/_config.py"
       ],
-      "context_limit": null,
+      "context_limit": 131072,
       "vocabulary": null,
       "per_layer_embedding": null,
       "tied_embeddings": null,
@@ -2870,17 +3272,31 @@
       "routing": null,
       "moe_start": null,
       "attention": "GQA",
-      "release_date": null,
+      "release_date": "2025-03-12",
       "evidence": {
         "config_fields": {},
-        "structure": "Gemma architecture table or reference class gemma-3-27b-pt",
+        "structure": "Gemma3_27B in _gemma.py, attention pattern repeated to depth",
         "counts": "Publisher model details or parameter table. Nominal means name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
-          "active_b",
-          "release_date"
-        ]
-      }
+          "active_b"
+        ],
+        "release": {
+          "date_basis": "announcement",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "google/gemma-3n-E4B",
@@ -2948,17 +3364,31 @@
       "routing": null,
       "moe_start": null,
       "attention": "GQA",
-      "release_date": null,
+      "release_date": "2025-06-26",
       "evidence": {
         "config_fields": {},
-        "structure": "Gemma architecture table or reference class gemma-3n-E4B",
+        "structure": "Gemma3n_E4B and _get_gemma3n_config in _gemma3n.py",
         "counts": "Publisher model details or parameter table. Nominal means name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
-          "active_b",
-          "release_date"
-        ]
-      }
+          "active_b"
+        ],
+        "release": {
+          "date_basis": "full release",
+          "url": "https://developers.googleblog.com/en/introducing-gemma-3n-developer-guide/"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "google/gemma-4-E4B",
@@ -3085,15 +3515,31 @@
           "per_layer_embedding": "text_config.hidden_size_per_layer_input",
           "tied_embeddings": "text_config.tie_word_embeddings",
           "attention_k_eq_v": "text_config.attention_k_eq_v",
-          "raw_schedule": "text_config.layer_types"
+          "raw_schedule": "text_config.layer_types",
+          "vocab_size_per_layer_input": "text_config.vocab_size_per_layer_input"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, Dense Models parameter table",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
           "active_b"
-        ]
-      }
+        ],
+        "release": {
+          "date_basis": "announcement",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/"
+        }
+      },
+      "vocab_size_per_layer_input": 262144,
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "google/gemma-4-26B-A4B-it",
@@ -3212,13 +3658,29 @@
           "per_layer_embedding": "text_config.hidden_size_per_layer_input",
           "tied_embeddings": "text_config.tie_word_embeddings",
           "attention_k_eq_v": "text_config.attention_k_eq_v",
-          "raw_schedule": "text_config.layer_types"
+          "raw_schedule": "text_config.layer_types",
+          "vocab_size_per_layer_input": "text_config.vocab_size_per_layer_input"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, Mixture of Experts parameter table",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
-        "unresolved": []
-      }
+        "unresolved": [],
+        "release": {
+          "date_basis": "announcement",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/"
+        }
+      },
+      "vocab_size_per_layer_input": 262144,
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "google/gemma-4-31B-it",
@@ -3364,15 +3826,31 @@
           "per_layer_embedding": "text_config.hidden_size_per_layer_input",
           "tied_embeddings": "text_config.tie_word_embeddings",
           "attention_k_eq_v": "text_config.attention_k_eq_v",
-          "raw_schedule": "text_config.layer_types"
+          "raw_schedule": "text_config.layer_types",
+          "vocab_size_per_layer_input": "text_config.vocab_size_per_layer_input"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, Dense Models parameter table",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
           "active_b"
-        ]
-      }
+        ],
+        "release": {
+          "date_basis": "announcement",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/"
+        }
+      },
+      "vocab_size_per_layer_input": 262144,
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "google/gemma-4-12B-it",
@@ -3506,15 +3984,31 @@
           "per_layer_embedding": "text_config.hidden_size_per_layer_input",
           "tied_embeddings": "text_config.tie_word_embeddings",
           "attention_k_eq_v": "text_config.attention_k_eq_v",
-          "raw_schedule": "text_config.layer_types"
+          "raw_schedule": "text_config.layer_types",
+          "vocab_size_per_layer_input": "text_config.vocab_size_per_layer_input"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, Dense Models parameter table",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
           "active_b"
-        ]
-      }
+        ],
+        "release": {
+          "date_basis": "announcement",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemma-4-12B/"
+        }
+      },
+      "vocab_size_per_layer_input": 262144,
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "deepseek-ai/deepseek-llm-7b-base",
@@ -3598,7 +4092,18 @@
           "active_b",
           "release_date"
         ]
-      }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "deepseek-ai/deepseek-llm-67b-base",
@@ -3682,7 +4187,18 @@
           "active_b",
           "release_date"
         ]
-      }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "deepseek-ai/deepseek-moe-16b-base",
@@ -3761,7 +4277,8 @@
           "context_limit": "max_position_embeddings",
           "vocabulary": "vocab_size",
           "tied_embeddings": "tie_word_embeddings",
-          "prefix_dense": "first_k_dense_replace"
+          "prefix_dense": "first_k_dense_replace",
+          "scoring_func": "scoring_func"
         },
         "structure": "Config and checkpoint architecture description",
         "counts": "Publisher model details or parameter table. Nominal means name only.",
@@ -3769,7 +4286,18 @@
         "unresolved": [
           "release_date"
         ]
-      }
+      },
+      "scoring_func": "softmax",
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "deepseek-ai/DeepSeek-V2",
@@ -3848,7 +4376,9 @@
           "context_limit": "max_position_embeddings",
           "vocabulary": "vocab_size",
           "tied_embeddings": "tie_word_embeddings",
-          "prefix_dense": "first_k_dense_replace"
+          "prefix_dense": "first_k_dense_replace",
+          "scoring_func": "scoring_func",
+          "topk_method": "topk_method"
         },
         "structure": "Config and checkpoint architecture description",
         "counts": "Publisher model details or parameter table. Nominal means name only.",
@@ -3856,7 +4386,18 @@
         "unresolved": [
           "release_date"
         ]
-      }
+      },
+      "scoring_func": "softmax",
+      "topk_method": "group_limited_greedy",
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "deepseek-ai/DeepSeek-V2-Lite",
@@ -3935,7 +4476,9 @@
           "context_limit": "max_position_embeddings",
           "vocabulary": "vocab_size",
           "tied_embeddings": "tie_word_embeddings",
-          "prefix_dense": "first_k_dense_replace"
+          "prefix_dense": "first_k_dense_replace",
+          "scoring_func": "scoring_func",
+          "topk_method": "topk_method"
         },
         "structure": "Config and checkpoint architecture description",
         "counts": "Publisher model details or parameter table. Nominal means name only.",
@@ -3943,7 +4486,18 @@
         "unresolved": [
           "release_date"
         ]
-      }
+      },
+      "scoring_func": "softmax",
+      "topk_method": "greedy",
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "deepseek-ai/DeepSeek-V2.5",
@@ -4006,7 +4560,7 @@
       "routing": "top k",
       "moe_start": 2,
       "attention": "MLA",
-      "release_date": null,
+      "release_date": "2024-09-05",
       "evidence": {
         "config_fields": {
           "blocks": "num_hidden_layers",
@@ -4020,17 +4574,33 @@
           "context_limit": "max_position_embeddings",
           "vocabulary": "vocab_size",
           "tied_embeddings": "tie_word_embeddings",
-          "prefix_dense": "first_k_dense_replace"
+          "prefix_dense": "first_k_dense_replace",
+          "scoring_func": "scoring_func",
+          "topk_method": "topk_method"
         },
         "structure": "Config and checkpoint architecture description",
         "counts": "Publisher model details or parameter table. Nominal means name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
           "headline_b",
-          "active_b",
-          "release_date"
-        ]
-      }
+          "active_b"
+        ],
+        "release": {
+          "date_basis": "publisher service announcement, not timestamp of weights",
+          "url": "https://api-docs.deepseek.com/updates/"
+        }
+      },
+      "scoring_func": "softmax",
+      "topk_method": "group_limited_greedy",
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "deepseek-ai/DeepSeek-V3",
@@ -4095,7 +4665,7 @@
       "routing": "top k",
       "moe_start": 4,
       "attention": "MLA",
-      "release_date": null,
+      "release_date": "2024-12-26",
       "evidence": {
         "config_fields": {
           "blocks": "num_hidden_layers",
@@ -4110,15 +4680,30 @@
           "context_limit": "max_position_embeddings",
           "vocabulary": "vocab_size",
           "tied_embeddings": "tie_word_embeddings",
-          "prefix_dense": "first_k_dense_replace"
+          "prefix_dense": "first_k_dense_replace",
+          "scoring_func": "scoring_func",
+          "topk_method": "topk_method"
         },
         "structure": "Config and checkpoint architecture description",
         "counts": "Publisher model details or parameter table. Nominal means name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
-        "unresolved": [
-          "release_date"
-        ]
-      }
+        "unresolved": [],
+        "release": {
+          "date_basis": "publisher service announcement, not timestamp of weights",
+          "url": "https://api-docs.deepseek.com/updates/"
+        }
+      },
+      "scoring_func": "sigmoid",
+      "topk_method": "noaux_tc",
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "deepseek-ai/DeepSeek-R1",
@@ -4183,7 +4768,7 @@
       "routing": "top k",
       "moe_start": 4,
       "attention": "MLA",
-      "release_date": null,
+      "release_date": "2025-01-20",
       "evidence": {
         "config_fields": {
           "blocks": "num_hidden_layers",
@@ -4198,15 +4783,30 @@
           "context_limit": "max_position_embeddings",
           "vocabulary": "vocab_size",
           "tied_embeddings": "tie_word_embeddings",
-          "prefix_dense": "first_k_dense_replace"
+          "prefix_dense": "first_k_dense_replace",
+          "scoring_func": "scoring_func",
+          "topk_method": "topk_method"
         },
         "structure": "Config and checkpoint architecture description",
         "counts": "Publisher model details or parameter table. Nominal means name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
-        "unresolved": [
-          "release_date"
-        ]
-      }
+        "unresolved": [],
+        "release": {
+          "date_basis": "publisher service announcement, not timestamp of weights",
+          "url": "https://api-docs.deepseek.com/updates/"
+        }
+      },
+      "scoring_func": "sigmoid",
+      "topk_method": "noaux_tc",
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "deepseek-ai/DeepSeek-V3.2",
@@ -4271,7 +4871,7 @@
       "routing": "top k",
       "moe_start": 4,
       "attention": "MLA",
-      "release_date": null,
+      "release_date": "2025-12-01",
       "evidence": {
         "config_fields": {
           "blocks": "num_hidden_layers",
@@ -4286,17 +4886,34 @@
           "context_limit": "max_position_embeddings",
           "vocabulary": "vocab_size",
           "tied_embeddings": "tie_word_embeddings",
-          "prefix_dense": "first_k_dense_replace"
+          "prefix_dense": "first_k_dense_replace",
+          "index_topk": "index_topk",
+          "scoring_func": "scoring_func",
+          "topk_method": "topk_method"
         },
         "structure": "Config and checkpoint architecture description",
         "counts": "Publisher model details or parameter table. Nominal means name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
           "headline_b",
-          "active_b",
-          "release_date"
-        ]
-      }
+          "active_b"
+        ],
+        "release": {
+          "date_basis": "publisher service announcement, not timestamp of weights",
+          "url": "https://api-docs.deepseek.com/updates/"
+        }
+      },
+      "index_topk": 2048,
+      "scoring_func": "sigmoid",
+      "topk_method": "noaux_tc",
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "deepseek-ai/DeepSeek-V4-Flash",
@@ -4408,7 +5025,7 @@
       "routing": "hash prefix then top k",
       "moe_start": 1,
       "attention": "compressed + local",
-      "release_date": null,
+      "release_date": "2026-04-24",
       "evidence": {
         "config_fields": {
           "blocks": "num_hidden_layers",
@@ -4427,15 +5044,31 @@
           "tied_embeddings": "tie_word_embeddings",
           "streams": "hc_mult",
           "hash_layers": "num_hash_layers",
-          "raw_schedule": "compress_ratios"
+          "raw_schedule": "compress_ratios",
+          "index_topk": "index_topk",
+          "scoring_func": "scoring_func",
+          "topk_method": "topk_method"
         },
         "structure": "Config and checkpoint architecture description",
         "counts": "Publisher model details or parameter table. Nominal means name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
-        "unresolved": [
-          "release_date"
-        ]
-      }
+        "unresolved": [],
+        "release": {
+          "date_basis": "publisher service announcement, not timestamp of weights",
+          "url": "https://api-docs.deepseek.com/updates/"
+        }
+      },
+      "index_topk": 512,
+      "scoring_func": "sqrtsoftplus",
+      "topk_method": "noaux_tc",
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "deepseek-ai/DeepSeek-V4-Pro",
@@ -4564,7 +5197,7 @@
       "routing": "hash prefix then top k",
       "moe_start": 1,
       "attention": "compressed + local",
-      "release_date": null,
+      "release_date": "2026-04-24",
       "evidence": {
         "config_fields": {
           "blocks": "num_hidden_layers",
@@ -4583,15 +5216,31 @@
           "tied_embeddings": "tie_word_embeddings",
           "streams": "hc_mult",
           "hash_layers": "num_hash_layers",
-          "raw_schedule": "compress_ratios"
+          "raw_schedule": "compress_ratios",
+          "index_topk": "index_topk",
+          "scoring_func": "scoring_func",
+          "topk_method": "topk_method"
         },
         "structure": "Config and checkpoint architecture description",
         "counts": "Publisher model details or parameter table. Nominal means name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
-        "unresolved": [
-          "release_date"
-        ]
-      }
+        "unresolved": [],
+        "release": {
+          "date_basis": "publisher service announcement, not timestamp of weights",
+          "url": "https://api-docs.deepseek.com/updates/"
+        }
+      },
+      "index_topk": 1024,
+      "scoring_func": "sqrtsoftplus",
+      "topk_method": "noaux_tc",
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "deepseek-ai/DeepSeek-V4.1-Flash",
@@ -4716,7 +5365,7 @@
       "routing": "top k",
       "moe_start": 1,
       "attention": "compressed + local",
-      "release_date": null,
+      "release_date": "2026-09-10",
       "evidence": {
         "config_fields": {
           "blocks": "text_config.num_hidden_layers",
@@ -4736,16 +5385,33 @@
           "streams": "text_config.hc_mult",
           "kv_sources": "text_config.kv_source_layer_ids",
           "index_sources": "text_config.index_source_layer_ids",
-          "raw_schedule": "text_config.compress_ratios"
+          "raw_schedule": "text_config.compress_ratios",
+          "index_topk": "text_config.index_topk",
+          "scoring_func": "text_config.scoring_func",
+          "topk_method": "text_config.topk_method"
         },
-        "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "structure": "Model card, Architecture. Report §2, source layer IDs are zero-based. Full, Index and Reuse count 4, 4, 30.",
+        "counts": "Model card, opening paragraph and Architecture. Prompt and decode activation differ.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
-          "active_b",
-          "release_date"
-        ]
-      }
+          "active_b"
+        ],
+        "release": {
+          "date_basis": "publisher service announcement, not timestamp of weights",
+          "url": "https://api-docs.deepseek.com/updates/"
+        }
+      },
+      "index_topk": 512,
+      "scoring_func": "sqrtsoftplus",
+      "topk_method": "noaux_tc",
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
@@ -4871,7 +5537,7 @@
       "routing": "top k",
       "moe_start": 1,
       "attention": "compressed + local",
-      "release_date": null,
+      "release_date": "2026-12-14",
       "evidence": {
         "config_fields": {
           "blocks": "text_config.num_hidden_layers",
@@ -4891,16 +5557,33 @@
           "streams": "text_config.hc_mult",
           "kv_sources": "text_config.kv_source_layer_ids",
           "index_sources": "text_config.index_source_layer_ids",
-          "raw_schedule": "text_config.compress_ratios"
+          "raw_schedule": "text_config.compress_ratios",
+          "index_topk": "text_config.index_topk",
+          "scoring_func": "text_config.scoring_func",
+          "topk_method": "text_config.topk_method"
         },
-        "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "structure": "Model card, Architecture. Report §2, source layer IDs are zero-based. Full, Index and Reuse count 4, 4, 30.",
+        "counts": "Model card, opening paragraph and Architecture. Prompt and decode activation differ.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
-          "active_b",
-          "release_date"
-        ]
-      }
+          "active_b"
+        ],
+        "release": {
+          "date_basis": "publisher service announcement, not timestamp of weights",
+          "url": "https://api-docs.deepseek.com/updates/"
+        }
+      },
+      "index_topk": 512,
+      "scoring_func": "sqrtsoftplus",
+      "topk_method": "noaux_tc",
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "ByteDance/Ouro-2.6B",
@@ -5029,14 +5712,25 @@
           "tied_embeddings": "tie_word_embeddings",
           "raw_schedule": "layer_types"
         },
-        "structure": "Config and checkpoint architecture description",
+        "structure": "Config total_ut_steps and model card, Model Architecture. See conflicting descriptions in the guide.",
         "counts": "Publisher model details or parameter table. Nominal means name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
           "active_b",
           "release_date"
         ]
-      }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "tomg-group-umd/huginn-0125",
@@ -5112,7 +5806,10 @@
           "passes": "mean_recurrence",
           "dense_width": "intermediate_size",
           "context_limit": "block_size",
-          "vocabulary": "vocab_size"
+          "vocabulary": "vocab_size",
+          "n_layers_in_prelude": "n_layers_in_prelude",
+          "n_layers_in_coda": "n_layers_in_coda",
+          "n_layers_in_recurrent_block": "n_layers_in_recurrent_block"
         },
         "structure": "Config and checkpoint architecture description",
         "counts": "Publisher model details or parameter table. Nominal means name only.",
@@ -5121,7 +5818,18 @@
           "active_b",
           "release_date"
         ]
-      }
+      },
+      "n_layers_in_prelude": 2,
+      "n_layers_in_coda": 2,
+      "n_layers_in_recurrent_block": 4,
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null
     },
     {
       "id": "mistralai/Mixtral-8x7B-v0.1",
@@ -5186,7 +5894,7 @@
       "routing": "top k",
       "moe_start": 1,
       "attention": "GQA",
-      "release_date": null,
+      "release_date": "2023-12-11",
       "evidence": {
         "config_fields": {
           "blocks": "num_hidden_layers",
@@ -5203,10 +5911,23 @@
         "structure": "Config and checkpoint architecture description",
         "counts": "Publisher model details or parameter table. Nominal means name only.",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
-        "unresolved": [
-          "release_date"
-        ]
-      }
+        "unresolved": [],
+        "release": {
+          "date_basis": "announcement",
+          "url": "https://mistral.ai/news/mixtral-of-experts"
+        }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "nvidia/NVIDIA-Nemotron-Nano-9B-v2",
@@ -5295,7 +6016,18 @@
           "active_b",
           "release_date"
         ]
-      }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "google/gemma-4-E2B",
@@ -5415,15 +6147,31 @@
           "per_layer_embedding": "text_config.hidden_size_per_layer_input",
           "tied_embeddings": "text_config.tie_word_embeddings",
           "attention_k_eq_v": "text_config.attention_k_eq_v",
-          "raw_schedule": "text_config.layer_types"
+          "raw_schedule": "text_config.layer_types",
+          "vocab_size_per_layer_input": "text_config.vocab_size_per_layer_input"
         },
         "structure": "Config and checkpoint architecture description",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Model card, Dense Models parameter table",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
           "active_b"
-        ]
-      }
+        ],
+        "release": {
+          "date_basis": "announcement",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/"
+        }
+      },
+      "vocab_size_per_layer_input": 262144,
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     },
     {
       "id": "state-spaces/mamba-2.8b-hf",
@@ -5503,7 +6251,18 @@
           "active_b",
           "release_date"
         ]
-      }
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
     }
   ],
   "schema": "architecture/1",

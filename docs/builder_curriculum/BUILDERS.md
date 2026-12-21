@@ -208,3 +208,23 @@ Freeze the review panel's named destinations before ranking. Allow the four
 notice sections for their corresponding activities and their shared actionable
 kit. Require 20/24 within two, at least three per group. Preserve exact
 addresses and withhold field claims. Record cold and repeat reads separately.
+
+### Reproduce the public decisions
+
+Use Python 3.12 from the root. Run `python3 -B scripts/validate_development_lab.py exercises`
+for the maintained regression cases. These are development checks. They
+leave participant benefit, model superiority and deployment performance open.
+
+| Delivery and first implementation | Try it and try to break it | Comparison and boundary |
+|---|---|---|
+| Withdrawal and assessment · `3b393509f` | Use the Chapter 89 editable desk on LS-10. Remove the register, then let the ordinary fallback try to ask. Compare the phase-zero missing-answer bounds in the paired rehearsal. | Neither route may buy the removed observation. Missing answers already over budget add zero possible credits. A two-label wide learner can hold on 010. The third label has a price. |
+| Decision and learning · `6cebfe482` | Extract `experiments/last_shift/desk.zip`. Run `python3 -ISB notice_game.py --panel` and the restart exercise in `learning.md`. | Reversing two paid candidates improves 3 for 20 to 4 for 18 in 122. World 132 reverses the verdict. Eight labels cost 16, with no delivery advantage over the same cue supplied free. |
+| Exchange and discovery · `8c04c64dd` | Start at Appendix N, choose two proposals and two checks, then export. Verify the same file offline, edit a charge and retry. Test the rendered page with `tests/check_notice_budget.cjs`. | Newest is the ordinary rival. Preserve both the first changed request and the missed customer. Repeated requests share evidence. Practice does not measure real service. |
+| Solver change · `8c04c64dd` | Run `python3 -ISB experiments/builder_transfer/edit_lab.py --lift`. Remove the paid distinguishing observation and compare target-only fitting. | A transferable correction can cost more than fitting on the target. Retain blocked and temporary cases. No finding of compounding improvement follows. |
+| Architecture · `e0fe99ff3` | Read Chapter 55 or Reader 19, export the Gemma 27B example and change retention. Run `node tests/check_architecture.cjs _site` after assembly with the project browser environment. | At 8,192 tokens, bounded retention admits only Gemma 3 under 1,280 MiB. Full retention admits neither and reverses the ordering. A stale source revision must fail. These are payload estimates. |
+
+For a new profile use a publisher ID and immutable revision. Record raw
+labels and their interpretation separately, name the closest comparison,
+locate the evidence, preserve earlier versions in Git and add an independent
+counterexample before extending a formula to a new mixer. Recheck both
+exchange directions. Evaluate the dated forecasts only under their stated rules.

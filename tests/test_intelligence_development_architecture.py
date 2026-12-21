@@ -1,0 +1,97 @@
+"""Frozen checks from the papers and manual arithmetic, independent of the HTML."""
+from copy import deepcopy
+from importlib.util import module_from_spec, spec_from_file_location
+import json
+from pathlib import Path
+import unittest
+
+BASE = Path(__file__).resolve().parents[1]/"assets/architecture"
+spec = spec_from_file_location("architecture_check", BASE/"compare.py")
+guide = module_from_spec(spec)
+spec.loader.exec_module(guide)
+data = json.loads((BASE/"layers.json").read_bytes())
+rows = guide.catalog(data)
+q = "Qwen/Qwen"
+d = "deepseek-ai/DeepSeek-"
+g = "google/gemma-"
+pair = [g+"2-27b", g+"3-27b-pt"]
+
+
+class Architectures(unittest.TestCase):
+    def test_evidence(self):
+        ledger = json.loads((BASE/"sources.json").read_bytes())
+        self.assertEqual(guide.catalog(dict(data,models=data["models"][::-1])),rows)
+        self.assertEqual(sum(not r["config"] for r in rows.values()),8)
+        for name,r in rows.items():
+            if r["config"]:
+                for field in ("config","card"):
+                    source = ledger[name.split("/")[1]+":"+field]
+                    self.assertEqual(source["url"],r[field])
+                    self.assertRegex(source["sha256"],"^[a-f0-9]{64}$")
+            self.assertEqual(r["id"],name)
+        self.assertEqual({k for k,r in rows.items() if r["headline_b"] is None},
+                         {d+"V3.2",d+"V2.5"})
+
+    def test_qwen(self):
+        a,b = [rows[q+"2-"+k] for k in ("7B","57B-A14B")]
+        for r in (a,b):
+            self.assertEqual((r["blocks"],r["width"],r["q_heads"],r["kv_heads"]),(28,3584,28,4))
+        self.assertEqual([guide.matrices(a),guide.matrices(b),guide.matrices(b,True)],
+                         [5703204864,55490641920,12331253760])
+        self.assertNotEqual(guide.matrices(dict(b,top_k=64),True),12331253760)
+        self.assertNotEqual(guide.matrices(dict(b,shared_width=40960)),55490641920)
+        self.assertEqual([guide.cache(rows[q+k],4096,"bounded")//2**20
+                          for k in ("-7B","2-7B","3-8B")],[2048,224,576])
+        self.assertNotEqual(guide.cache(dict(a,kv_heads=28),4096,"bounded"),224*2**20)
+        old,new = [rows[q+k+"-35B-A3B"] for k in ("3.5","4")]
+        self.assertEqual(old["raw_schedule"],new["raw_schedule"])
+        self.assertEqual((old["pattern"],new["pattern"],new["applications"]),("DDDA"*10,"DDDQ"*10,40))
+
+    def test_partial_cycle(self):
+        a,b = [rows[n] for n in pair]
+        self.assertEqual((a["pattern"],b["pattern"]),("LG"*23,"LLLLLG"*10+"LL"))
+        for policy,target in [("bounded",[2208,1056]),("full",[2944,3968])]:
+            self.assertEqual([guide.cache(r,8192,policy)//2**20 for r in (a,b)],target)
+        for k in ("E2B","E4B","12B-it","26B-A4B-it","31B-it"):
+            r = rows[g+"4-"+k]
+            self.assertEqual((r["head_dim"],r["global_dim_override"]),(256,512))
+            self.assertIsNone(guide.cache(r,4096,"full"))
+        self.assertIsNone(rows[g+"4-E4B"]["active_b"])
+
+    def test_compression(self):
+        for name,mixer in [("V3","M"),("R1","M"),("V3.2","S")]:
+            r = rows[d+name]
+            self.assertEqual((r["pattern"],r["moe_blocks"]),(mixer*61,58))
+            self.assertIsNone(guide.cache(r,8192,"full"))
+        self.assertEqual(rows[d+"V4-Flash"]["counts"],dict(W=2,C=21,H=20))
+        self.assertEqual(rows[d+"V4-Pro"]["counts"],dict(C=30,H=31))
+        a,b = [rows[d+"V4.1-Flash"+k] for k in ("","-1214")]
+        self.assertEqual(a["pattern"],b["pattern"])
+        self.assertEqual((a["blocks"],a["prefill_b"],a["decode_b"],a["aux_depth"]),(40,8,16,3))
+        self.assertEqual(a["pattern"],"WW"+"E"*18+"U"*20)
+        self.assertEqual(a["kv_sources"],[2,8,14,20])
+        self.assertEqual(a["index_sources"],[2,8,14,20,24,28,32,36])
+        self.assertEqual(38-len(a["index_sources"]),30)
+
+    def test_loops(self):
+        a,b = rows["ByteDance/Ouro-2.6B"],rows["tomg-group-umd/huginn-0125"]
+        self.assertEqual((a["blocks"],guide.depth(a,4)),(48,192))
+        self.assertEqual((guide.depth(b,32),guide.depth(b,8),b["execution"]),(132,36,"mean"))
+
+    def test_corruption(self):
+        for name,change in [(q+"-7B",dict(config=None)),(g+"4-E4B",dict(active_b=4.5)),
+                           (q+"4-35B-A3B",dict(applications=160)),
+                           (d+"V4-Pro",dict(blocks=62)),(pair[1],dict(pattern="LLLLLG"*10+"LG")),
+                           (d+"V4.1-Flash",dict(aux_depth=0))]:
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                guide.catalog(dict(data,models=[dict(rows[name],**change)]))
+        record = guide.compare(data,pair)
+        self.assertIn("hardware",guide.verify(data,record)["unsupported"])
+        for key,v in [("pair",["new","old"]),("retention","default"),("tokens",True),("bytes_per_element",4)]:
+            with self.assertRaises(ValueError):
+                guide.verify(data,dict(record,**{key:v}))
+        for key,v in [("revision","old"),("kv_bytes",0)]:
+            edited = deepcopy(record)
+            edited["rows"][0][key]=v
+            with self.assertRaises(ValueError):
+                guide.verify(data,edited)
