@@ -49,7 +49,7 @@ def recount(run,s,order,version,strategy=None):
         while available and s["source"] and len(events)<s["checks"] and cost<=18:
             obs = f"{rid}/{len(events)}/{20-cost}"
             if version==VERSION:
-                obs = json.dumps([VERSION,REVISION,rid,NAMES[i],pool,[x[1:] for x in events],
+                obs = rid+"/"+json.dumps([VERSION,REVISION,NAMES[i],pool,[x[1:] for x in events],
                                   available,True,20-cost],separators=(",",":"))
             move = next(actions,None)
             if type(move)!=list or len(move)!=2 or type(move[1])!=int or move[1] not in [0,*available]:

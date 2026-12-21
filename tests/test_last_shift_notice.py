@@ -142,7 +142,7 @@ class Assignment(unittest.TestCase):
     def test_history_not_hidden_truth(self):
         def run(first,world="112"):
             s=game.settings(world,"custom",3)
-            item=game.result(s,lambda v:[v["observation"],first if len(v["choices"])==3 else 1])
+            item=game.result(s,lambda v:[v["observation"],first if len(v["choices"])==3 else v["choices"][-1]])
             checker.verify(item,s)
             return item
         x,y=run(2),run(3)

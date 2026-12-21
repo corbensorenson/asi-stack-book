@@ -51,7 +51,7 @@ def choose(view, reverse):
 
 def observation(rid,request,pool,checks,choices,source,left):
     # Encode only public inputs, including earlier rejected choices, never the answer key.
-    return json.dumps([VERSION,REVISION,rid,request,list(pool),[x[1:] for x in checks],
+    return rid+"/"+json.dumps([VERSION,REVISION,request,list(pool),[x[1:] for x in checks],
                        choices,source,left],separators=(",",":"))
 
 
