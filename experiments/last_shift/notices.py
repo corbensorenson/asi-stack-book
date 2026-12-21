@@ -31,7 +31,7 @@ def corpus():
 
 def prepare(dest):
     # The historical desk provides three labeled comparisons of opaque fields.
-    model = lab.fit(lab.WIDE, lab.instructor("13").__getitem__, 3, "v1")
+    model = lab.fit(lab.WIDE, lab.instructor("13").__getitem__, 3, "v1", task="notice")
     dest.mkdir()
     lab.save(dest/"rule.json",model)
     (dest/"cache.json").write_text(json.dumps([r for r in corpus() if r[1]==1]))
@@ -53,9 +53,9 @@ def plan(request, memory, state, mode):
 
 
 def serve(request, memory, state, mode, register):
-    candidates = plan(request,memory,state,mode)
     if state is None and mode=="no fallback":
         return dict(action="hold",attempts=[],reads=0,checks=0,answer=None)
+    candidates = plan(request,memory,state,mode)
     attempts = []
     checks = 0
     for fields, rev, text in candidates:
@@ -74,7 +74,7 @@ def serve(request, memory, state, mode, register):
 
 
 def evaluate(folder, mode):
-    model = None if mode in ("ordinary","shortcut") else lab.load(folder/"rule.json")
+    model = None if mode in ("ordinary","shortcut") else lab.load(folder/"rule.json", task="notice", version="v1")
     cache = json.loads((folder/"cache.json").read_text())
     updates = [] if mode=="stale" else [r for r in corpus() if r[1]>1]
     ledger = []
@@ -87,8 +87,10 @@ def evaluate(folder, mode):
             "necessary hold" if EXPECTED[i] is None else "miss")
         ledger.append(dict(request=request,withdrawn=lost,outcome=outcome,**row))
     setup = model["labels"] if model else 0
-    return dict(mode=mode,rows=ledger,labels=setup,fit=model["fit_units"] if model else 0,
-                units=setup+len(updates)+sum(r["reads"]+r["checks"] for r in ledger),
+    charges = dict(setup=setup, storage=len(updates), inspections=sum(r["reads"] for r in ledger),
+                   proposals=0, checks=sum(r["checks"] for r in ledger))
+    return dict(mode=mode,rows=ledger, service_units=charges,labels=setup,fit=model["fit_units"] if model else 0,
+                units=sum(charges.values()),
                 **{k:sum(r["outcome"]==k for r in ledger) for k in ("right","wrong","necessary hold","miss")})
 
 

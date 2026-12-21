@@ -101,7 +101,14 @@ def choose(config, demonstrations, remaining):
     return min(options, key=imbalance), len(keys)*len(options)
 
 
-def fit(config, ask, budget, version, choose_query=choose):
+ROLES = {"rail": ["train", "day", "platform"], "notice": ["project", "channel", "locale"]}
+
+
+def contract(task, version):
+    return dict(format=2, problem=task, positions=ROLES[task], role=version)
+
+
+def fit(config, ask, budget, version, choose_query=choose, *, task="rail"):
     validate(config)
     if type(budget) != int or budget not in range(4) or version not in ("v1", "v2"):
         raise ValueError("Unknown version or label budget")
@@ -137,7 +144,7 @@ def fit(config, ask, budget, version, choose_query=choose):
         else:
             work += len(demos)
         history.append(dict(mask=list(query), label=answer, remaining=state))
-    model = dict(schema="three ordered mismatches v1", version=version, learner=config, budget=budget,
+    model = dict(application=contract(task, version), schema="three ordered mismatches v1", version=version, learner=config, budget=budget,
                 lineage=history, state=infer(config,demos), labels=len(demos), fit_units=work,
                 scope="Public conjunction practice only", invalidate="on changed version or contradictory evidence")
 
@@ -186,13 +193,17 @@ def save(path, model):
         json.dump(dict(model=model, sha256=fingerprint(model)), out, indent=2)
 
 
-def load(path):
+def load(path, *, task="rail", version=None, legacy=False):
     raw = json.loads(Path(path).read_bytes())
     if type(raw) is not dict or set(raw)!={"model","sha256"} or type(raw["model"]) is not dict:
         raise ValueError("Malformed state envelope")
     model = raw["model"]
     if raw.get("sha256") != fingerprint(model):
         raise ValueError("Damaged state")
+    if (model.get("application") != contract(task, model.get("version"))
+            and not (legacy and "application" not in model)) or (
+            version is not None and version != model.get("version")):
+        raise ValueError("Wrong application or role. Refit for this task.")
     # Never import a saved strategy. Replay only its public actions and charges.
     def recorded(config, demos, left):
         row = model["choices"][len(demos)]
@@ -201,7 +212,9 @@ def load(path):
     try:
         labels = {tuple(r["mask"]):r["label"] for r in model["lineage"]}
         replay = fit(model["learner"], labels.__getitem__, model["budget"], model["version"],
-                     recorded if "choices" in model else choose)
+                     recorded if "choices" in model else choose, task=task)
+        if legacy and "application" not in model:
+            del replay["application"]
         if "representation" in model:
             responses = model["state"]["responses"]
             replay = freeze(replay, lambda demos, mask: responses[MASKS.index(mask)])
@@ -240,25 +253,52 @@ def report(config):
         print(law, "labels to 8/8", first, "first miss", loss)
 
 
+def selected(config, law, budget, version, task="rail"):
+    truth = instructor(law)
+    model = fit(config, truth.__getitem__, budget, version, task=task)
+    grade = predict_all(model, truth)
+    first = next((dict(mask="".join(map(str,r["mask"])),
+                       kind="hold" if r["prediction"] is None else "wrong")
+                  for r in grade["rows"] if r["prediction"] != r["target"]), None)
+    return dict(model=model, evaluator=dict(law=law, first_miss=first,
+                in_prior=law in KEYS and len(law) in config["widths"], **grade))
+
+
 def main():
     import argparse
     p = argparse.ArgumentParser(description="Editable conjunction exercise. No external measurements.")
     p.add_argument("config", type=Path)
-    p.add_argument("--law", default="123", choices=(*KEYS, "exception"))
-    p.add_argument("--budget", type=int, choices=range(4), default=3)
-    p.add_argument("--version", choices=("v1", "v2"), default="v1")
+    p.add_argument("--law", choices=(*KEYS, "exception"))
+    p.add_argument("--budget", type=int, choices=range(4))
+    p.add_argument("--version", choices=("v1", "v2"), default=None)
     p.add_argument("--save", type=Path)
     p.add_argument("--json", action="store_true")
+    p.add_argument("--mode", choices=("single", "panel"))
+    p.add_argument("--task", choices=ROLES)
     args = p.parse_args()
     config = json.loads(args.config.read_bytes())
-    if args.json:
-        print(canonical(list(panel(config))))
+    chosen = any(x is not None for x in (args.law,args.budget,args.version,args.save,args.task))
+    if args.mode=="panel" and chosen:
+        p.error("Use --mode single with a law, task, budget, version or save path")
+    if args.mode=="panel" or (args.mode is None and args.json and not chosen):
+        if args.json:
+            print(canonical(list(panel(config))))
+        else:
+            print("Comparison panel v1. Summaries use budget 3, acquisition uses budgets 0–3.")
+            report(config)
         return
-    model = fit(config, instructor(args.law).__getitem__, args.budget, args.version)
+    result = selected(config, args.law or "123", 3 if args.budget is None else args.budget,
+                      args.version or "v1", args.task or "rail")
     if args.save:
-        save(args.save, model)
-    print(canonical(model))
-    report(config)
+        save(args.save, result["model"])
+    if not args.json:
+        g = result["evaluator"]
+        print("Selected run", g["correct"], "correct", g["wrong"], "wrong",
+              g["held"], "held. First miss", g["first_miss"])
+    print(canonical(result))
+    if args.mode is None and not args.json:
+        print("Separate v1 comparison. First misses below use budget 3.")
+        report(config)
 
 
 if __name__ == "__main__":

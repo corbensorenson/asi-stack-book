@@ -13,7 +13,7 @@ with patch.dict(sys.modules), patch.object(sys, "path", [str(BASE), *sys.path]):
     for name in ("cases","world","policies","judge","receiver","service","packet","practice_desk",
                  "schedule","learn_key","handoff_lab","field_split"):
         sys.modules.pop(name,None)
-    import handoff_lab as lab, learn_key as key, field_split, policies
+    import notices, practice_desk as desk, handoff_lab as lab, learn_key as key, field_split, policies
 
 
 def fit(config=key.PAIR, law="12", version="v1", budget=3):
@@ -251,3 +251,72 @@ class Investigations(unittest.TestCase):
                                             capture_output=True,timeout=10)
                     self.assertNotEqual(result.returncode,0,change)
                     self.assertEqual(result.stdout,b"",change)
+
+
+class Interventions(unittest.TestCase):
+    def test_removed_means_removed(self):
+        for v in ("v1","v2"):
+            for law in key.KEYS:
+                model = fit(key.WIDE,law,v)
+                trials = [lab.withdrawal(model,k,14) for k in
+                          ("none","inference","artifact","source","fallback","inference+fallback")]
+                self.assertEqual(len({t["old_intent"] for t in trials}),1)
+                for trial in trials:
+                    self.assertEqual((trial["old_confirmed"],trial["old_effects"]),(1,1))
+                    self.assertEqual([r["case"] for r in trial["rows"]],["LS-06","LS-10","LS-23"])
+                for r in trials[3]["rows"]:
+                    self.assertEqual((r["access"]["asks"],r["access"]["facts"]),(0,0))
+                    self.assertEqual(r["access"]["effects"],r["effects"])
+                    self.assertNotIn("ask",r["moves"])
+                self.assertEqual(trials[3]["rows"][1]["correct"],0)
+        trial = lab.assigned("LS-10/ordinary", True)
+        with self.assertRaises(desk.Invalid):
+            desk.play(trial, lambda d: desk.Move(d.observation,"ask"))
+        rows = trials[3]["rows"][1]["trace"]
+        with self.assertRaises(ValueError):
+            desk.removal_counts(rows+[dict(event="observation",data=dict(permitted=True))])
+        self.assertEqual(lab.withdrawal(fit(),"source",10)["rows"][-1]["remaining"],4)
+        self.assertEqual(lab.withdrawal(fit(),"source",11)["rows"][-1]["staff"],5)
+        self.assertEqual([lab.decide("LS-05",lab.use(fit(key.WIDE,k)))["moves"]
+                          for k in ("12","13","23")],[["R"],["H"],["H"]])
+
+    def test_selected(self):
+        with tempfile.TemporaryDirectory() as root:
+            cfg = Path(root)/"wide.json"
+            cfg.write_text(json.dumps(key.WIDE))
+            cmd = [sys.executable,"-ISB",BASE/"learn_key.py",cfg]
+            self.assertEqual(len(json.loads(subprocess.check_output(cmd+["--json"]))),224)
+            for n in range(4):
+                path = Path(root)/str(n)
+                args = cmd+["--version","v2","--budget",str(n),"--law","123","--mode","single"]
+                run = json.loads(subprocess.check_output(args+["--json","--save",path]))
+                self.assertEqual(run,json.loads(subprocess.check_output(args).splitlines()[1]))
+                self.assertEqual(key.load(path),run["model"])
+                self.assertEqual(run["model"]["budget"],n)
+                g = run["evaluator"]
+                if n==2:
+                    self.assertEqual(run["model"]["state"]["keys"],["13","123"])
+                    self.assertEqual((g["correct"],g["held"],g["first_miss"]),(7,1,dict(mask="010",kind="hold")))
+                if n==3:
+                    self.assertEqual(g["correct"],8)
+                for flags in (["--save",path],["--mode","panel"]):
+                    self.assertNotEqual(subprocess.run(args+flags,capture_output=True).returncode,0)
+
+    def test_planner_and_role(self):
+        with tempfile.TemporaryDirectory() as root:
+            dest = Path(root)/"service"
+            notices.prepare(dest)
+            with patch.object(notices,"plan",wraps=notices.plan) as spy:
+                self.assertEqual(notices.evaluate(dest,"no fallback")["units"],24)
+                self.assertEqual(spy.call_count,2)
+            for mode,units in (("ordinary",46),("learned",49)):
+                self.assertEqual(sum(notices.evaluate(dest,mode)["service_units"].values()),units)
+            for task,v in (("rail","v1"),("notice","v2"),("notice","v1")):
+                path = dest/"rule.json"
+                path.unlink()
+                key.save(path,key.fit(key.WIDE,key.instructor("12").__getitem__,3,v,task=task))
+                if task=="notice" and v=="v1":
+                    self.assertEqual(notices.evaluate(dest,"learned")["right"],1)
+                else:
+                    with self.assertRaises(ValueError):
+                        notices.evaluate(dest,"learned")

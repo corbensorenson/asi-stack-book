@@ -8,7 +8,8 @@ if __name__ == "__main__":
 from cases import canonical, fingerprint
 from learn_key import fit, instructor, load, prediction
 from practice_desk import Move, audit, candidate, play
-from schedule import schedule
+from schedule import assigned, schedule
+from practice_desk import removal_counts
 
 RULE = {"v1":["train","day"], "v2":["day","platform"]}
 ORDINARY = candidate(dict(fields=RULE, read="conflict", fallback="H"))
@@ -42,11 +43,13 @@ def use(model, *, ignore_version=False, source=True):
     return choose
 
 
-def decide(case, policy):
+def decide(case, policy, *, source_lost=False):
     name = case+"/ordinary"
-    rows = play(schedule()[name], policy)
-    outcome = audit(name, rows)
-    return dict(case=case, moves=outcome["moves"], first=next(
+    trial = assigned(name, source_lost)
+    rows = play(trial, policy)
+    outcome = audit(name, rows, source_lost=source_lost)
+    return dict(case=case, access=removal_counts(rows) if source_lost else None,
+                trace=rows if source_lost else None, moves=outcome["moves"], first=next(
                 (e["data"] for e in rows if e["event"]=="propose"), None),
                 cost=outcome["cost"], staff=outcome["staff"], calls=outcome["calls"],
                 checks=outcome["checks"], elapsed=outcome["elapsed"],
@@ -77,7 +80,7 @@ def workload(initial, strategy, sequence=("LS-01", "LS-02", "LS-06", "LS-33")):
             work += model["fit_units"]
         policy = ORDINARY if strategy=="ordinary" else use(model, ignore_version=strategy=="stale")
         result = decide(case, policy)
-        records.append(dict(**result, new_labels=setup, out_of_scope=version is None,
+        records.append(dict(**result, policy="built-in refit" if setup else strategy, new_labels=setup, out_of_scope=version is None,
                             avoidable_hold=int(bool(version) and result["moves"][-1]=="H"),
                             knowledge="published law" if strategy=="ordinary" else "demonstrations"))
     return dict(strategy=strategy, rows=records, labels=labels, fit_units=work,
@@ -110,12 +113,15 @@ def withdrawal(model, loss="none", staff=8):
             policy = use(model)
         else:
             # The practiced current-law fallback can handle a changed version.
-            learned = use(model, source=loss!="source")
+            learned = use(model)
             def policy(d):
                 if d.version != model["version"]:
                     return ORDINARY(d)
                 return learned(d)
-        result = decide(case,policy)
+        result = decide(case, policy, source_lost=loss=="source")
+        uses_rule = loss in ("inference","artifact") or (
+            loss in ("none","source") and model["version"] != ("v2" if case=="LS-06" else "v1"))
+        result["policy"] = "ordinary" if uses_rule else "hold" if loss=="inference+fallback" else "fitted"
         remaining -= result["staff"]
         if remaining < 0:
             raise ValueError("Unfunded service")
@@ -135,9 +141,11 @@ def main():
     model = load(args.model)
     runs = [workload(model,k) for k in ("ordinary","cold","warm","refresh","stale")]
     shifts = [withdrawal(model,k) for k in ("none","inference","artifact","source","fallback","inference+fallback")]
+    separation = decide("LS-05", use(model)) | {"policy":"fitted", "state":model["state"]}
     if args.json:
-        print(canonical(dict(runs=runs, shifts=shifts)))
+        print(canonical(dict(runs=runs, shifts=shifts, separation=separation)))
         return
+    print("LS-05 fitted", separation["moves"])
     for r in runs:
         print(r["strategy"], "confirmed",r["correct"],"labels",r["labels"],"price",r["priced"],
               [(x["case"],x["moves"],x["blocked"]) for x in r["rows"]])

@@ -168,3 +168,28 @@ attempts. Restore the original CSV to reset. The verifier compares the
 actual notice as well as its identity. The separate answer sheet can
 catch a bad return. Both were written for this invented exercise.
 No live publication, language understanding or field savings follow.
+
+### Which result did I save?
+
+Use `--mode single --json --save mine.state` with the chosen law, role and
+budget. Only the evaluator knows the law. With the wide prior and law 123,
+two purchases leave 13 and 123. They disagree on 010, so seven pass and one
+is held. Three purchases settle all eight. A correct prediction on one mask
+cannot validate a prior that excludes the exception. Use `--mode panel` for
+v1 comparison summaries at three labels, or add `--json` for all budgets.
+Rail and notice states carry different ordered field contracts. Use
+`--task notice` for a deliberate notice fit. Only the explicit legacy loader
+(`load(path, legacy=True)`) permits an unbound old file for historical study.
+
+On LS-05 the platform changed. Train and day still agree. Key 12 proposes R
+while 13 and 23 hold. Compare that separation with the unchanged four-case
+warm run. Source loss removes the ask action even for ordinary fallback.
+Trying it invalidates the submission. Holding keeps the duty open. Resolving
+the old LS-07 intent uses a separate receipt lookup. Five staff units reserve
+the worst case for LS-23. Only actual work is charged. With v1 key 12 under
+source loss, four left means referral and five buys the late attempt.
+
+The full scan bills one per setup label, stored update, inspected row and
+publisher check. Proposal ordering adds zero here. Fit work stays separate.
+With both routes gone, only the first two requests scan seven rows each.
+The 20-unit batch puzzle below uses different prices.

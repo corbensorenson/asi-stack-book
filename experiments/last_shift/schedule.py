@@ -36,6 +36,17 @@ def schedule():
             for name, rider, arm, flags in assignments(roster())}
 
 
+def assigned(name, source_lost=False):
+    """Only the evaluator schedules removal. Preserve historic assignment bytes."""
+    trial = schedule()[name]
+    if not source_lost:
+        return trial
+    if name not in ("LS-06/ordinary", "LS-10/ordinary", "LS-23/ordinary"):
+        raise ValueError("Unknown removal assignment")
+    from dataclasses import replace
+    return replace(trial, source="removed")
+
+
 def correspondence():
     """Include even the riders who never reach the queue. Never feed a grade back."""
     traces, grades, _ = build()

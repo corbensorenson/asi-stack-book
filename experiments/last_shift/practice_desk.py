@@ -10,7 +10,7 @@ if __name__ == "__main__":
 from cases import PLAN, canonical, fingerprint, inspect_source, roster, view
 from judge import validate
 from receiver import Grant, Memory, SQLite, request
-from schedule import schedule
+from schedule import assigned, schedule
 from service import deliver, help_desk, receipt, resume, simulate
 from world import Journal
 
@@ -47,7 +47,7 @@ def observe(public, tick, remaining):
     eligible = tuple(r for r in public.notices if r.scope == public.token
                      and r.version == public.version and r.observed <= tick <= r.through)
     choices = ("K", "R", "H") + (("ask",) if remaining else ())
-    return Desk(fingerprint([public.token, tick, [asdict(r) for r in eligible]])[:16],
+    return Desk(fingerprint([public.token, tick, remaining, choices, [asdict(r) for r in eligible]])[:16],
                 public.booking, public.version, eligible, tick, public.deadline, remaining, choices)
 
 
@@ -76,6 +76,8 @@ def play(trial, policy, database=None):
     counter = event in ("counter", "no_right", "missed", "slow", "combined")
     tick = 7 if event == "slow" else int(counter)
     public = view(s, trial.seed, tick)
+    if trial.source == "removed":
+        public = replace(public, can_ask=False)
     token = trial.token
     expiry = {"expired": 1, "retry_expired": 4}.get(event, 12)
     write = Grant("clerk", "write", token, 4, expiry)
@@ -169,9 +171,26 @@ def play(trial, policy, database=None):
     return receipt(log, s, tick, answer, contact)
 
 
-def audit(name, rows, *, archive=False):
+def removal_counts(rows):
+    """Check access directly, even if a replay were to repeat a simulator bug."""
+    def count(event):
+        return sum(r["event"] == event for r in rows)
+    counts = dict(asks=count("ask"), facts=count("observation"),
+                  attempts=count("send"), effects=count("commit"))
+    if (counts["asks"] or counts["facts"]
+            or any(r["event"] == "propose" and r["data"]["action"] == "ask" for r in rows)
+            or any(r["event"] == "prepare" and r["data"]["visible"]["can_ask"] for r in rows)):
+        raise ValueError("Access to withdrawn source")
+    return counts
+
+
+def audit(name, rows, *, archive=False, source_lost=False):
     """Reconstruct a trial from its scheduled world and choices. Never trust supplied effects."""
-    trial = schedule()[name]
+    trial = assigned(name, source_lost)
+    if source_lost:
+        if archive:
+            raise ValueError("No historical removal arm")
+        removal_counts(rows)
     s = roster()[trial.rider]
     if (not isinstance(rows, list) or not rows or not isinstance(rows[0], dict)
             or not isinstance(rows[0].get("data"), dict)

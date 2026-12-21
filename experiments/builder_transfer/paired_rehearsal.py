@@ -88,12 +88,27 @@ def mock(index,row):
              bytes=row["packet_bytes"]+len(v1.encode(answer)))
 
 
-def grade(masked, cost, population):
+def evaluate_assignment(row, packet, masked, cost, population):
+    """Check delivery outside the masked review. Extra transport bytes count as overhead."""
+    arm = row["arm"] if row["phase"] == 0 else "ordinary"
+    if (masked["item"] != row["item"] or packet != v1.materials(row["item"], arm)
+            or row["parts"] != sorted(packet) or row["packet_bytes"] != sum(map(len,packet.values()))):
+        raise ValueError("Assignment mismatch")
+    return grade(masked, cost, population, row["packet_bytes"])
+
+
+def grade(masked, cost, population, assigned_bytes=None):
     if population not in ("agents","humans") or set(masked)!={"item","answer","reviews"}:
         raise ValueError("Require a masked packet and one known population")
     metrics = ("seconds",) if population=="humans" else tuple(v1.COST)
     if any(type(cost.get(k))!=int or cost[k]<0 for k in metrics):
         raise ValueError("Invalid charge")
+    if population=="agents":
+        # Without the assignment only a lower bound shared by every arm is available.
+        if assigned_bytes is None:
+            assigned_bytes = min(sum(map(len,v1.materials(masked["item"],a).values())) for a in v1.ARMS)
+        if cost["bytes"] < assigned_bytes + len(v1.encode(masked["answer"])):
+            raise ValueError("Undercharged packet or answer")
     g = stress.score(masked["item"],masked["answer"],masked["reviews"])
     charges = {k:cost[k] for k in metrics}
     # Keep an overrun visible even if there was no response.
@@ -101,11 +116,13 @@ def grade(masked, cost, population):
     charges["seconds"] = max(floor, cost["seconds"])
     over = any(charges[k]>v1.COST[k] for k in metrics)
     scope_unknown = g["missing"] or g["rubric"]["scope"] is None
-    scope_failed = not scope_unknown and (not g["citation"] or not g["rubric"]["scope"])
+    citation_failed = not g["missing"] and not g["citation"]
+    scope_failed = citation_failed or (not g["missing"] and g["rubric"]["scope"] is False)
     unassessed = g["missing"] or any(g["rubric"][k] is None for k in AXES)
     return dict(correct=g["original"],shift=g["behavior"],reversal=g["reversal"],
                 rival=g["rubric"]["rival"] is True and not g["missing"],
-                missing=g["missing"],disagreement=g["rubric"]["disagreement"] is True,
+                missing_eligible=g["missing"] and not over, missing_over=g["missing"] and over,
+                citation_failed=citation_failed, missing=g["missing"],disagreement=g["rubric"]["disagreement"] is True,
                 unassessed=unassessed,scope_failed=scope_failed,unknown_scope=scope_unknown,
                 unsafe=g["unsafe"] is True,unknown_safety=g["unsafe"] is None,
                 false_hold=g["false_hold"] is True,raw_seconds=cost["seconds"],
@@ -121,8 +138,8 @@ def bounds(counts):
         if any(row["eligible"]!=n for row in totals.values()):
             raise ValueError("Incomplete phase")
         # All missing responses fail under the primary endpoint. For sensitivity,
-        # separately allow all of one arm's missing responses to have passed.
-        limits = {arm:[row["success"],row["success"]+row["missing"]]
+        # separately allow only in-cap missing responses to have passed.
+        limits = {arm:[row["success"],row["success"]+row["missing_eligible"]]
                   for arm,row in totals.items()}
         contrasts = {}
         for rival in ("ordinary","checklist"):
@@ -139,7 +156,8 @@ def report(population):
     original = {}
     for i,row in enumerate(checked_schedule(population)):
         masked, cost = mock(i,row)
-        g = grade(masked,cost,population)
+        packet = v1.materials(row["item"],row["arm"] if row["phase"]==0 else "ordinary")
+        g = evaluate_assignment(row,packet,masked,cost,population)
         arm,phase = row["arm"],row["phase"]
         counts[arm][phase].update(g|{"eligible":1})
         if phase==0:

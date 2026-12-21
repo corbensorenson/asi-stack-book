@@ -265,3 +265,10 @@ or sampling uncertainty. No confidence interval is available from the
 scripted assignments. Both populations have zero independently evaluated
 families. Neither the sign of a scripted difference nor a passing test
 justifies choosing an intervention.
+
+The paired rehearsal prices the assigned component bytes plus the serialized
+answer (including null) as the minimum agent charge. Any excess counts as
+transport overhead. Staff time is the human limit. A missing response can
+widen the sensitivity interval only within the cap. Changing missing agent
+times to 901 seconds collapses ordinary [4,6] to [4,4] and book [5,6] to
+[5,5] in phase one. These are fictional checks of the counting procedure.

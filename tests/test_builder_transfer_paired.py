@@ -108,3 +108,46 @@ class Rehearsal(unittest.TestCase):
                         testbed,"mock",side_effect=AssertionError("Scored an invalid panel")):
                     with self.assertRaises(ValueError):
                         testbed.report("agents")
+
+    def test_sensitivity_intersection(self):
+        from itertools import product
+        original = testbed.mock
+        def late(i,row):
+            masked,cost = original(i,row)
+            if masked["answer"] is None:
+                cost["seconds"] = 901
+            return masked,cost
+        for pop in ("agents","humans"):
+            with patch.object(testbed,"mock",late):
+                first = testbed.report(pop)["missing_bounds"][0]["success_counts"]
+                self.assertTrue(all(a==b for a,b in first.values()))
+                if pop=="agents":
+                    self.assertEqual((first["ordinary"],first["book"]),([4,4],[5,5]))
+        for mixed in product(range(3),repeat=3):
+            # 0 present, 1 missing, 2 missing and late. Other slots fail.
+            counts = {a:[dict(eligible=8,success=j,missing=int(x>0),missing_eligible=int(x==1))
+                         for j in range(2)] for a,x in zip(testbed.v1.ARMS,mixed)}
+            for phase,b in enumerate(testbed.bounds(counts)):
+                options = {a:range(phase,phase+1+(x==1)) for a,x in zip(testbed.v1.ARMS,mixed)}
+                for rival in ("ordinary","checklist"):
+                    net = [u-v for u,v in product(options["book"],options[rival])]
+                    self.assertEqual(b["net_counts"]["book_minus_"+rival],[min(net),max(net)])
+
+    def test_packet_floor(self):
+        row = testbed.checked_schedule("agents")[0]
+        masked,cost = testbed.mock(0,row)
+        packet = testbed.v1.materials(row["item"],row["arm"])
+        cap = testbed.v1.COST["bytes"]
+        def check(n,parts=packet):
+            return testbed.evaluate_assignment(row,parts,masked,cost|dict(bytes=n),"agents")
+        for n in (0,cost["bytes"]-1):
+            with self.assertRaises(ValueError):
+                check(n)
+        self.assertTrue(check(cost["bytes"])["success"] and check(cap)["success"])
+        self.assertTrue(check(cap+1)["over"])
+        with self.assertRaises(ValueError):
+            check(cap,packet|{"prompt":b"wrong"})
+        masked["answer"]["revision"]="retired"
+        masked["reviews"][0]["scope"]=None
+        g = check(cap)
+        self.assertTrue(g["citation_failed"] and g["unknown_scope"] and g["scope_failed"])
