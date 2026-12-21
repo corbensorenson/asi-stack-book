@@ -14,7 +14,7 @@ BASE = ROOT/"experiments/last_shift"
 with patch.dict(sys.modules), patch.object(sys,"path",[str(BASE),*sys.path]):
     for name in ("cases","learn_key","notices","notice_game","notice_check","notice_fit","investigate"):
         sys.modules.pop(name,None)
-    import notice_game as game, notice_fit as fit, notice_check as checker, investigate
+    import paid_question as paid, notice_game as game, notice_fit as fit, notice_check as checker, investigate
 
 
 class Notice(unittest.TestCase):
@@ -197,3 +197,56 @@ class Acquisitions(unittest.TestCase):
                     self.assertTrue(all(x["left"]==y["left"] for x,y in zip(replay[i:],replay[i+1:]) if y["action"]=="check"))
                     if i<=2:
                         self.assertIsNone(replay[-1]["sent"])
+
+
+class PaidLabels(unittest.TestCase):
+    def test_evidence(self):
+        from fractions import Fraction
+        designs=list(paid.enumerate_designs())
+        self.assertEqual(len({tuple(row[:2]) for row in designs}),384)
+        for order,plan,first,left,right in designs:
+            trial=paid.experiment(order,plan)
+            distinct=next((i for i,(x,y) in enumerate(zip(order,plan),1) if x!="A" and y=="S"),None)
+            self.assertEqual(first,distinct)
+            if first is None:
+                self.assertEqual((left,trial["evidence"]),(right,"insufficient evidence"))
+                self.assertEqual(*[r["history"] for r in trial["runs"]])
+            for j,run in enumerate(trial["runs"]):
+                wins=[1,1]
+                counts=[2,2]
+                def values():
+                    return [float(Fraction(w,n)) for w,n in zip(wins,counts)]
+                for k,(x,y,h) in enumerate(zip(order,plan,run["history"],strict=True),1):
+                    self.assertEqual(h["before"],values())
+                    a=int(y=="S")
+                    self.assertEqual((h["cost"],h["spent"],h["rank"]),(2,k*2,y))
+                    self.assertIsNone(h["observed"][1-a])
+                    success=int(x=="A" if not a else j==0 and x!="A")
+                    self.assertEqual(h["observed"][a],success)
+                    wins[a]+=success
+                    counts[a]+=1
+                    self.assertEqual(h["after"],values())
+                    self.assertEqual(h["choice"],"S" if values()[1]>values()[0] else "N")
+                self.assertEqual(h["choice"],(left,right)[j])
+                for r in run["trials"]:
+                    target={"Elm/poster/5":"S","Larch/sign/7":"N","Ash/screen/9":"-"}[r["case"]]
+                    self.assertNotIn(r["case"],{e["lineage"] for e in run["history"]})
+                    if r["method"]=="smoothed":
+                        self.assertEqual(r["first"],h["choice"])
+                    cost=4 if r["first"]==target or r["limit"]==1 else 6
+                    self.assertEqual((r["spent"],r["cap"]),(cost,2*r["limit"]+2))
+                    self.assertEqual(r["decision"],"required hold" if target=="-" else
+                                     "deliver" if r["limit"]==2 or target==r["first"] else "miss")
+                    self.assertEqual(r["acquisition"],8 if r["method"] in ("frequency","smoothed") else 0)
+        self.assertEqual({tuple(r[3:]) for r in designs if r[1]=="NSNS"},{("S","N")})
+        self.assertEqual(paid.experiment(plan="NNNN")["evidence"],"insufficient evidence")
+        self.assertEqual(paid.experiment()["first_distinction"],2)
+        with self.assertRaises(ValueError):
+            paid.purchase("outside","AABC")
+
+    def test_original_service(self):
+        old=paid.original()
+        self.assertEqual(old["matched"],576)
+        self.assertEqual(old["outside"],["111","112","211","212"])
+        for key,total,cost,setup in (("NNNN",37,232,0),("NNNR",38,236,0),("full",37,232,16)):
+            self.assertEqual(old["totals"][key],dict(deliveries=total,service=cost,checks_once=setup))

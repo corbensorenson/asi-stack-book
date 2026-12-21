@@ -329,3 +329,74 @@ stays closed in both cases. A proposal recorded before a file loss
 can be reused because the paid pair and request survive. It supplies
 no current label. Without the learner file the action can be replayed,
 but its attribution to that learner cannot be checked from that action alone.
+
+## Which observation is worth two units?
+
+Before looking at the ledger, choose your objective. Here an unapproved send
+disqualifies a rule. Then maximize deliveries under the cap, then minimize
+total cost. Would you pay four more for one more delivery instead if you
+valued a delivery at three?
+
+```sh
+python3 -ISB paid_question.py --original
+python3 -ISB paid_question.py --plan NNNN
+python3 -ISB paid_question.py --plan NSNS
+python3 -ISB paid_question.py --order BACD --plan NSNS
+python3 -ISB paid_question.py --all
+```
+
+The original panel gives each of twelve worlds one twenty-unit shift.
+Read the four letters as first checks for Pine English, Pine French, Cedar
+English and the kiosk. Cedar French has no candidate. N starts newest,
+R reverses the pair. Inspect the remaining balances. Both NNNN and RRRR
+deliver 37 for 232. Changing only the kiosk (NNNR) gains 122 and 221
+but loses 131, reaching 38 for 236. At three per delivery you would decline
+that trade. In 111, 112, 211 and 212 Pine English needs revision 1, outside
+the paid pair [3,2]. No ranking repairs that. Full fitting buys eight labels
+for 16 once, passive, alternating and least-observed each buy four for 8.
+All four reproduce the free locale cue action for action in 576 settings
+(12 worlds × 3 widths × 2 check limits × 2 orders of arrival × 2 archive
+states × 2 source states). Finding NNNR by scanning this public panel
+cost experimenter effort outside the tariff. Freeze it before the next test.
+
+For the second panel fix the following assignments. Each row is a new
+publisher and document family. The clerk sees one common cue. N means
+newest and S means second. Only the purchased rank returns a label.
+
+| Training row | Recoverable N | Recoverable S | Outside N | Outside S |
+|---|---:|---:|---:|---:|
+| A | 1 | 0 | 1 | 0 |
+| B | 0 | 1 | 0 | 0 |
+| C | 0 | 1 | 0 | 0 |
+| D | 0 | 1 | 0 | 0 |
+
+Predict Elm before opening the service ledger. With one unit of prior
+weight on success and one on failure, each score is (1 + successes) /
+(2 + observations). Missing stays null. Ties go to N. NNNN sees 1,0,0,0
+in both environments, scores 1/3 and 1/2 and chooses S twice. No
+deterministic rule can extract the environment from that history. NSNS
+first separates them on B. At that point S ties N at 2/3 in one world
+and falls behind in the other. The first different choice comes after C.
+Final scores are (1/2,3/4) and (1/2,1/4). Moving A into the second
+slot delays the first different observation to D. All 24 lineage orders
+give S versus N under alternation. The full listing crosses each order
+with all 16 plans and prints the first distinguishing purchase, then the
+two choices. A difference in evidence need not change a choice.
+
+Cross each history with **the same** fresh service cases. Only the grader
+and the privileged ceiling know their approvals. Elm accepts S, Larch N,
+Ash neither. Each is an English web request. Freeze newest, reverse,
+kiosk-only reversal (here newest), the supplied cue (here S), a tied
+prior (N), raw counts of paid successes by rank and the smoothed rule.
+At one check Elm rewards S and Larch rewards N. On Ash insist on a hold.
+At two checks both rankings can deliver on both answerable cases. A
+first rejection raises their bill from four to six. Charge two proposals
+plus two per check including rejections, cap four or six per request.
+Pay eight once per fitted policy for four observations and record four
+updates. Updates have no separate tariff. No tuning or selection calls
+are allowed. For repeats add every service bill to that single setup.
+On balanced Elm and Larch a free fixed order already ties deliveries.
+Even perfect training information cannot tell which service mix will
+arrive. These invented counts establish distinguishability under one
+construction. They give no estimate of calibration, field prevalence,
+service improvement or human learning.

@@ -527,6 +527,32 @@ Before proposing a trial, [name the strongest ordinary rival](#scale-test).
 
 ### Ten experiments with one small skill {#notice-skill}
 
+**Would you buy the same answer four times?** In the desk kit run
+`python3 -ISB paid_question.py --original`. Predict which request could
+change the last delivery. Checking newest first delivers 37 for 232 units
+across twelve shifts. Reversing just the kiosk pair delivers 38 for 236.
+The extra delivery hides two gains and one loss. A learned rule costing
+16 up front exactly matches a free cue across 576 settings. Before paying
+for more evidence, ask which decision could change.
+
+Try `--plan NNNN`. Buy the newest label on four different documents for
+eight units. You see one approval and three rejections. Maybe the second
+revision always works after a rejection. Maybe neither works. What
+could tell those stories apart for the same money?
+
+<details><summary>Spend the same eight differently</summary>
+
+Try `--plan NSNS`, buying the second label on documents B and D.
+Start each rank with one imagined success and one imagined failure.
+Newest finishes at 2/4 in both worlds. Second scores 3/4 in one and 1/4
+in the other. You would check different revisions first. With one check
+left that switch saves a delivery on Larch and costs one on Elm. With
+two checks the difference moves to the bill. On Ash neither revision
+works. Hold. Use the kit’s `learning.md` to reverse the order, replay all
+384 plans and compare against a clerk who never pays to learn.
+
+</details>
+
 Try these on paper first. Each uses invented cases. The first six need
 only equality tests and counting. For the last four, draw two possible
 outcomes for each action. Keep the first input on which your prediction
