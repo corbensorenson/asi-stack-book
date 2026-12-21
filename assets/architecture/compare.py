@@ -27,6 +27,9 @@ def catalog(data):
             require(r["config"]==prefix+"config.json" and r["card"]==prefix+"README.md",name)
         else:
             require(r["family"]=="Gemma" and r["references"] and not r["card"],"Unbound source")
+        if name.startswith("google/gemma-4-"):
+            for k,path in r["evidence"]["config_fields"].items():
+                require(path.startswith("text_config."),name+" "+k+" requires text_config")
         seq = r["pattern"]
         require(len(seq)==r["blocks"] and dict(Counter(seq))==r["counts"]
                 and set(seq)<=set(data["legend"]),name+" schedule")
@@ -109,7 +112,11 @@ def audit_sources(data,folder):
             item = ledger[key+":"+kind]
             require(item["url"]==r[kind] and sha256(raw).hexdigest()==item["sha256"],name+" changed "+kind)
             count += 1
-            if kind!="config":
+            if kind=="card":
+                for key,url in r["evidence"].get("labels",{}).items():
+                    link,line = url.rsplit("#L",1)
+                    require(link==r["card"] and str(r[key])+"B" in raw.decode().splitlines()[int(line)-1],
+                            name+" changed "+key+" at "+url)
                 continue
             obj = json.loads(raw)
             for field,path in r["evidence"]["config_fields"].items():
@@ -122,12 +129,67 @@ def audit_sources(data,folder):
     return count
 
 
+
+def field(r, key):
+    """Trace one reviewed assertion. Never infer a card label from tensor geometry."""
+    ev = r["evidence"]
+    path = ev["config_fields"].get(key)
+    refs = [r["config"]] if path else r["references"]
+    if key == "global_kv_heads":
+        override = r["global_kv_override"] is not None
+        base = field(r,"global_kv_override" if override else "kv_heads")
+        if not override:
+            require("inheritance" in ev, "No licensed global default")
+            base.update(basis="inherited", inheritance=ev["inheritance"])
+        return dict(base,field=key)
+    if key in ev.get("labels",{}):
+        refs, basis = [ev["labels"][key]], "publisher table"
+    elif key.endswith("_b") and r[key] is not None:
+        basis = "checkpoint name" if r["basis"]=="nominal" else ev["counts"]
+        refs = [r["card"]] if r["card"] else r["references"]
+    elif path:
+        basis = "config expression"
+    elif r[key] is None:
+        basis = "unassigned"
+    elif key in ("pattern","counts","applications","moe_blocks"):
+        basis = "derived"
+        refs = [x for x in [r["config"],r["card"],*refs] if x]
+    else:
+        basis = r["method"]
+    return dict(field=key,value=r[key],config_path=path,basis=basis,evidence=refs,
+                note=r["note"],scope=r["basis"],interpretation=ev.get("interpretation"),
+                alternative=ev.get("alternative"),locator=ev.get("inheritance"))
+
+
+def stage_delta(old, new):
+    """Read-only review. A proposal cannot install itself."""
+    a,b = catalog(old),{r["id"]:r for r in new["models"]}
+    report = {}
+    for name in sorted(a.keys()|b.keys()):
+        x,y = a.get(name,{}),b.get(name,{})
+        fields = {}
+        for k in sorted(x.keys()|y.keys()):
+            if k not in y or y[k] is None:
+                status = "unknown"
+            elif (k=="pattern" and any(c not in old["legend"] or old["legend"][c]!=new["legend"].get(c) for c in y[k])
+                  or k=="raw_schedule" and isinstance(y[k],list) and set(y[k])-set(x.get(k) or [])):
+                status = "incompatible"
+            elif k not in x:
+                status = "introduced"
+            else:
+                status = "unchanged" if x[k]==y[k] else "changed"
+            fields[k] = status
+        report[name] = dict(previous=x.get("revision"),candidate=y.get("revision"),fields=fields)
+    return report
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("ids",nargs="*")
     p.add_argument("--tokens",type=int,default=8192)
     p.add_argument("--retention",choices=["bounded","full"],default="bounded")
     p.add_argument("--verify",type=Path)
+    p.add_argument("--candidate",type=Path)
     p.add_argument("--stage",type=Path)
     p.add_argument("--save",type=Path)
     p.add_argument("--field")
@@ -136,7 +198,9 @@ def main():
     data = json.loads((ROOT/"layers.json").read_bytes())
     rows = catalog(data)
     try:
-        if args.stage:
+        if args.candidate:
+            output = stage_delta(data,json.loads(args.candidate.read_bytes()))
+        elif args.stage:
             output = dict(checked=audit_sources(data,args.stage))
         elif args.verify:
             output = verify(data,json.loads(args.verify.read_bytes()))
@@ -146,12 +210,7 @@ def main():
             output = rows[args.ids[0]]
             if args.field:
                 r,k = output,args.field
-                path = r["evidence"]["config_fields"].get(k)
-                output = dict(field=k,value=r[k],config_path=path,
-                              basis="unassigned" if r[k] is None else "config expression" if path else
-                              "derived" if k in ("counts","applications","moe_blocks","pattern") else r["method"],
-                              evidence=[r["config"]] if path else [u for u in [r["config"],r["card"],*r["references"]] if u],
-                              note=r["note"])
+                output = field(r,k)
         elif not args.ids:
             output = sorted(rows)
         else:

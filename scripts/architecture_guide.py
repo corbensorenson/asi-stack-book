@@ -41,6 +41,50 @@ PANELS = {
 </section>"""}
 
 
+
+def project_facts(text, data):
+    """Inline reviewed numbers stay readable in Markdown. Reject drift before rendering."""
+    import runpy
+    api = runpy.run_path(str(SOURCE/"compare.py"))
+    rows = api["catalog"](data)
+    by_name = {name.split("/")[-1]:r for name,r in rows.items()}
+    values = {}
+    for name,r in by_name.items():
+        for k,x in r.items():
+            if type(x) in (float,int):
+                values[name+"."+k] = f"{x:,}"
+        for k in ("stored","selected"):
+            n = api["matrices"](r,k=="selected")
+            if n:
+                values[name+"."+k] = f"{n/1e9:.3f}"
+    def check(m):
+        key,printed = m.groups()
+        if values.get(key)!=printed:
+            raise ValueError(f"{key} expected {values.get(key)}, read {printed}")
+        return printed
+    text = re.sub(r"<!--fact:([\w.-]+)-->(\d[\d,]*(?:\.\d+)?)",check,text)
+    if "<!--fact:" in text or "Both declare eight local KV heads" in text:
+        raise ValueError("Invalid architecture fact or obsolete dense KV comparison")
+    table = ["| Text checkpoint | Blocks (local / global) | Local KV | Global KV | Shared KV layers | Other path | Publisher size |",
+             "|---|---|---|---|---|---|---|"]
+    for suffix in ("E2B","E4B","12B-it","26B-A4B-it","31B-it"):
+        r = by_name["gemma-4-"+suffix]
+        n = r["kv_heads"]
+        g = api["field"](r,"global_kv_heads")
+        branch = (f'{r["per_layer_embedding"]} per-layer input' if r["per_layer_embedding"] else
+                  f'{r["shared_width"]:,} shared FFN' if r["pool"] else "Dense FFN")
+        label = f'{r["headline_b"]}B'
+        if r["effective_b"]:
+            label += f' with embeddings, {r["effective_b"]}B effective'
+        if r["active_b"]:
+            label += f', {r["active_b"]}B active'
+        table.append(f'| [{r["id"]}]({r["config"]}) | {r["blocks"]} ({r["counts"]["L"]} / {r["counts"]["G"]}) '
+                     f'| {n} × {r["head_dim"]} | {g["value"]} × {r["global_dim_override"]}'
+                     f'{" inherited count" if g["basis"]=="inherited" else ""} | {r["kv_shared_layers"]} '
+                     f'| {branch} | [{label}]({r["card"]}) |')
+    return text.replace("<!--GEMMA4-->","\n".join(table))
+
+
 def project(site, files):
     dest = site/"architecture"
     for name in ("layers.json","sources.json","compare.py"):
@@ -61,6 +105,7 @@ def project(site, files):
                      f'{escape(row["note"])}</p>')
     files.write(dest/"layers.csv",csv_data.getvalue())
     text = (SOURCE/"chapter.md").read_text(encoding="utf8")
+    text = project_facts(text,data)
     text = re.sub(r'\]\[ref-([^\]]+)\]',lambda m:']('+ledger[m[1]]["url"]+')',text)
     command = ["quarto","pandoc"] if shutil.which("quarto") else ["pandoc"]
     body = subprocess.run(command+["-f","gfm","-t","html5","--wrap=none"],input=text,

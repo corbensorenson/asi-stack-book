@@ -95,3 +95,42 @@ class Architectures(unittest.TestCase):
             edited["rows"][0][key]=v
             with self.assertRaises(ValueError):
                 guide.verify(data,edited)
+
+class SourceAgreement(unittest.TestCase):
+    def test_release_labels_and_geometry(self):
+        for suffix,heads,global_heads,effective,total,active in [
+                ("E2B",1,1,2.3,5.1,None),("E4B",2,2,4.5,8,None),
+                ("12B-it",8,1,None,11.95,None),("26B-A4B-it",8,2,None,25.2,3.8),
+                ("31B-it",16,4,None,30.7,None)]:
+            r = rows[g+"4-"+suffix]
+            self.assertEqual((r["kv_heads"],guide.field(r,"global_kv_heads")["value"],
+                              r["effective_b"],r["headline_b"],r["active_b"]),
+                             (heads,global_heads,effective,total,active))
+            self.assertEqual(guide.field(r,"kv_heads")["config_path"],"text_config.num_key_value_heads")
+            self.assertEqual(guide.field(r,"global_kv_override")["config_path"],"text_config.num_global_key_value_heads")
+            self.assertEqual(r["global_kv_override"],None if effective else global_heads)
+        r = rows[q+"4-35B-A3B"]
+        self.assertEqual([r[k] for k in ("headline_b","active_b","extra_lookup_b","extra_mtp_b")],[35,3,20,2])
+        self.assertEqual(guide.field(r,"active_b")["evidence"],[r["card"]+"#L43"])
+        self.assertEqual(r["evidence"]["alternative"]["active_b"],3.8)
+        self.assertEqual(r["evidence"]["interpretation"]["raw"],"full_attention")
+        self.assertEqual(r["evidence"]["interpretation"]["operation"],"Qwen Sparse Attention")
+
+    def test_staged_review(self):
+        candidate = deepcopy(data)
+        r = candidate["models"][0]
+        self.assertEqual(guide.stage_delta(data,candidate)[r["id"]]["fields"]["pattern"],"unchanged")
+        r["pattern"] = "?"+r["pattern"][1:]
+        self.assertEqual(guide.stage_delta(data,candidate)[r["id"]]["fields"]["pattern"],"incompatible")
+        row=deepcopy(rows[g+"4-31B-it"])
+        row["evidence"]["config_fields"]["kv_heads"]="vision_config.num_key_value_heads"
+        with self.assertRaisesRegex(ValueError,"text_config"):
+            guide.catalog(dict(data,models=[row]))
+
+    def test_authored_numbers(self):
+        import runpy
+        render = runpy.run_path(str(BASE.parents[1]/"scripts/architecture_guide.py"))["project_facts"]
+        text = (BASE/"chapter.md").read_text()
+        self.assertIn("31B uses 16",render(text,data))
+        with self.assertRaisesRegex(ValueError,"31B-it.kv_heads"):
+            render(text.replace("31B-it.kv_heads-->16","31B-it.kv_heads-->8"),data)

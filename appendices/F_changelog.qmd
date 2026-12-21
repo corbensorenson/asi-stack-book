@@ -2,6 +2,10 @@
 
 ## Current maintenance {.unnumbered}
 
+- 2026-12-21. Corrected the [Gemma comparison](../chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd#parameter-history).
+  The 31B text stack has sixteen local KV heads. The 12B has eight.
+  The guide now distinguishes global projection sharing from cache storage.
+
 - 2026-12-21. [Compare open-weight architectures](../chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd#parameter-history)
   and [trade a checked notice result](research-experiment-templates.qmd#notice-budget).
   The desk now enforces source loss, reports the selected fit and prices

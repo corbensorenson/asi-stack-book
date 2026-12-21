@@ -542,5 +542,13 @@
   "Mixtral-8x7B-v0.1:release": {
     "url": "https://mistral.ai/news/mixtral-of-experts",
     "sha256": null
+  },
+  "gemma4-configuration": {
+    "url": "https://github.com/huggingface/transformers/blob/3b5b7625599237a61aff9a1c1ab39aa9f415b913/src/transformers/models/gemma4/configuration_gemma4.py#L205-L218",
+    "sha256": "24d9279592571e22b9d3377dede8d08dcfa78505d7ef18e26bbf344618f48c2a"
+  },
+  "gemma4-modeling": {
+    "url": "https://github.com/huggingface/transformers/blob/3b5b7625599237a61aff9a1c1ab39aa9f415b913/src/transformers/models/gemma4/modeling_gemma4.py#L1199-L1217",
+    "sha256": "5a6c2c0c16b041f23d8e618c05b7a3388722b8177711752f99fb9bd8f2fa7b07"
   }
 }

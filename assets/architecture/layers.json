@@ -2646,6 +2646,25 @@
         "release": {
           "date_basis": "engineering announcement",
           "url": "https://huggingface.co/blog/qwen4"
+        },
+        "interpretation": {
+          "raw": "full_attention",
+          "operation": "Qwen Sparse Attention",
+          "locator": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md#L48",
+          "limit": "Raw name alone does not specify selection or runtime cost."
+        },
+        "alternative": {
+          "active_b": 3.8,
+          "extra_lookup_b": 20.5,
+          "overall_b": 56,
+          "scope": "approximate engineering estimates, accounting unresolved",
+          "locator": "https://huggingface.co/blog/qwen4"
+        },
+        "labels": {
+          "headline_b": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md#L43",
+          "active_b": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md#L43",
+          "extra_lookup_b": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md#L43",
+          "extra_mtp_b": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md#L43"
         }
       },
       "indexer_budget": 2048,
@@ -3192,6 +3211,10 @@
         "release": {
           "date_basis": "announcement",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/"
+        },
+        "inheritance": {
+          "locator": "https://github.com/google-deepmind/gemma/blob/76f7f6850f7a22d423b2eefd4463da4846ad6c4b/gemma/gm/nn/_gemma.py#L254-L275",
+          "rule": "Gemma3_12B uses one num_kv_heads and head_dim for both attention types."
         }
       },
       "indexer_budget": null,
@@ -3368,7 +3391,7 @@
       "evidence": {
         "config_fields": {},
         "structure": "Gemma3n_E4B and _get_gemma3n_config in _gemma3n.py",
-        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "counts": "Google Gemma 3n developer guide, effective footprint with selective loading, approximate",
         "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
         "unresolved": [
           "active_b"
@@ -3516,7 +3539,8 @@
           "tied_embeddings": "text_config.tie_word_embeddings",
           "attention_k_eq_v": "text_config.attention_k_eq_v",
           "raw_schedule": "text_config.layer_types",
-          "vocab_size_per_layer_input": "text_config.vocab_size_per_layer_input"
+          "vocab_size_per_layer_input": "text_config.vocab_size_per_layer_input",
+          "global_kv_override": "text_config.num_global_key_value_heads"
         },
         "structure": "Config and checkpoint architecture description",
         "counts": "Model card, Dense Models parameter table",
@@ -3527,6 +3551,14 @@
         "release": {
           "date_basis": "announcement",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/"
+        },
+        "inheritance": {
+          "locator": "https://github.com/huggingface/transformers/blob/3b5b7625599237a61aff9a1c1ab39aa9f415b913/src/transformers/models/gemma4/configuration_gemma4.py#L205-L218",
+          "rule": "No KV count override. Use text_config.num_key_value_heads on both branches."
+        },
+        "labels": {
+          "headline_b": "https://huggingface.co/google/gemma-4-E4B/blob/11b8250ef59eb3ebc5dae7b21144d7b84f2c06dd/README.md#L53",
+          "effective_b": "https://huggingface.co/google/gemma-4-E4B/blob/11b8250ef59eb3ebc5dae7b21144d7b84f2c06dd/README.md#L53"
         }
       },
       "vocab_size_per_layer_input": 262144,
@@ -3668,6 +3700,10 @@
         "release": {
           "date_basis": "announcement",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/"
+        },
+        "labels": {
+          "headline_b": "https://huggingface.co/google/gemma-4-26B-A4B-it/blob/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/README.md#L72",
+          "active_b": "https://huggingface.co/google/gemma-4-26B-A4B-it/blob/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/README.md#L73"
         }
       },
       "vocab_size_per_layer_input": 262144,
@@ -3838,6 +3874,9 @@
         "release": {
           "date_basis": "announcement",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/"
+        },
+        "labels": {
+          "headline_b": "https://huggingface.co/google/gemma-4-31B-it/blob/842da3794eaa0b77d5f08bae87a17459d91ff475/README.md#L55"
         }
       },
       "vocab_size_per_layer_input": 262144,
@@ -3996,6 +4035,9 @@
         "release": {
           "date_basis": "announcement",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemma-4-12B/"
+        },
+        "labels": {
+          "headline_b": "https://huggingface.co/google/gemma-4-12B-it/blob/43c9d014b231474fa7212dbb48a762566c2b255d/README.md#L58"
         }
       },
       "vocab_size_per_layer_input": 262144,
@@ -6148,7 +6190,8 @@
           "tied_embeddings": "text_config.tie_word_embeddings",
           "attention_k_eq_v": "text_config.attention_k_eq_v",
           "raw_schedule": "text_config.layer_types",
-          "vocab_size_per_layer_input": "text_config.vocab_size_per_layer_input"
+          "vocab_size_per_layer_input": "text_config.vocab_size_per_layer_input",
+          "global_kv_override": "text_config.num_global_key_value_heads"
         },
         "structure": "Config and checkpoint architecture description",
         "counts": "Model card, Dense Models parameter table",
@@ -6159,6 +6202,14 @@
         "release": {
           "date_basis": "announcement",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/"
+        },
+        "inheritance": {
+          "locator": "https://github.com/huggingface/transformers/blob/3b5b7625599237a61aff9a1c1ab39aa9f415b913/src/transformers/models/gemma4/configuration_gemma4.py#L205-L218",
+          "rule": "No KV count override. Use text_config.num_key_value_heads on both branches."
+        },
+        "labels": {
+          "headline_b": "https://huggingface.co/google/gemma-4-E2B/blob/433813a669639fd7eaa83155828e9000ed357d53/README.md#L53",
+          "effective_b": "https://huggingface.co/google/gemma-4-E2B/blob/433813a669639fd7eaa83155828e9000ed357d53/README.md#L53"
         }
       },
       "vocab_size_per_layer_input": 262144,
