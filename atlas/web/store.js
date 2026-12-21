@@ -56,6 +56,10 @@ function researchStore() {
         check((await hash(d))===row.checksum&&d.fields.length===8&&d.fields.every(x=>typeof x==='string'&&x.length<=5000)&&
           /^[a-f0-9]{40}$/.test(d.revision)&&typeof d.original.id==='string'&&typeof d.original.finding==='string'&&
           /^\/(?!\/)[a-zA-Z0-9_./#-]+$/.test(d.original.source)&&!d.original.source.includes('..'),'Invalid note');
+        if(d.citation){
+          const c=d.citation;
+          check(/^(reader\/)?chapters\/[a-zA-Z0-9_-]+\.html$/.test(c.page)&&typeof c.heading==='string'&&typeof c.title==='string'&&/^[a-f0-9]{40}$/.test(c.edition),'Invalid citation');
+        }
         if(obj.schema==='atlas-notes/1'){
           d.uid='legacy-'+row.checksum+'-'+i;d.version=1;
         }

@@ -22,10 +22,11 @@ def augment(src,p,doc,revision):
 <a data-hop href="/explore/evidence/#{owner['core_claim_id']}">Check this claim</a></p>'''
     action='Show the technical basis' if here else 'Reader and evidence'
     lead='' if here else f'<p><a data-hop href="/{u["public_path"]}">Owning Reader unit · {e(u["title"])}</a></p>'
-    panel=f'''<div class="atlas-reader" data-unit="{u['unit_id']}" data-source="{u['human_reader_source_sha256']}" data-page="{p}">
+    source=u['human_reader_source_sha256'] if here else next(o['technical_source_sha256'] for o in u['owners'] if o['live_technical_path']==p)
+    panel=f'''<div class="atlas-reader" data-unit="{u['unit_id']}" data-source="{source}" data-reader="{u['human_reader_source_sha256']}" data-page="{p}">
 <details><summary>{action}</summary><p>{e(u['central_question'])}</p>{lead}{entries}
 <a href="/reader/conclusion-claim-crosswalk.json">Full source, proof and test crosswalk</a></details>
-<div id="reading-tools"></div></div><script defer src="/explore/reader.js"></script>'''
+<div id="reading-tools"></div></div><script defer src="/explore/citations.js"></script><script defer src="/explore/reader.js"></script>'''
     doc=doc.replace('</header>\n\n', '</header>\n\n',1)
     marker=re.search(r'<header id="title-block-header".*?</header>',doc,re.S)
     if not marker: raise ValueError(p)

@@ -28,7 +28,7 @@
    const validate=async obj=>{validator??=calculator(await get('calculator')).verify;return validator(obj)};
    for(const [id,r] of records)msg($('subject'),'option',r.claim).value=id;
    const subject=()=>active?.data.original||records.get($('subject').value);
-   let verified=false;
+   let verified=false,passage=null;
    function summary(){
      const r=subject(),current=records.get(front.changes.find(x=>x.previous===r.id)?.current||r.id);
      $('original').textContent='Original · '+r.finding+' ';
@@ -47,6 +47,13 @@
    }
    async function open(row){
      active=row||null;
+     passage=active?.data.citation||null;
+     const place=$('citation');place.replaceChildren();
+     if(passage){
+       msg(place,'p',passage.title+' · '+passage.edition.slice(0,9));
+       if(passage.edition!==revision)citations.show(place,passage).catch(()=>place.append(passage.excerpt));
+       else citations.link(place,'/'+passage.page+'#'+encodeURIComponent(passage.heading),'Return to passage');
+     }
      const d=active?.data;
      $('subject').disabled=!!d;$('subject').value=d?.original.id||'atlas-corrected-decision';
      fields.forEach((el,n)=>{el.value=d?.fields[n]||''});
@@ -77,7 +84,7 @@
      const prior=active?.data;
      return store.seal({uid:copy||!prior?uid():prior.uid,version:copy||!prior?1:prior.version+1,
        fields:fields.map(f=>f.value),revision:prior?.revision||revision,original:subject(),scenario:selected,
-       citation:prior?.citation||null});
+       citation:passage});
    };
    async function save(copy,scenario){
      dirty=true;
@@ -152,6 +159,18 @@
    const id=new URLSearchParams(location.search).get('id');
    if(id&&records.has(id)){await open();$('subject').value=id;fields[0].value=records.get(id).claim;summary()}
    else if(id)status('Unknown record. Select a source.');
+   if(new URLSearchParams(location.search).get('from')==='passage'){
+     try{
+       const citation=JSON.parse(localStorage.getItem('atlas.passage'));
+       const routes=await get('routes');
+       if(citation.edition!==revision||!routes.anchors[citation.page]?.includes(citation.heading))throw Error();
+       await open();passage=citation;
+       fields[0].value='What would change the conclusion in '+citation.title+'?';
+       fields[2].value=citation.canonical;
+       citations.link($('citation'),'/'+citation.page+'#'+encodeURIComponent(citation.heading),'Return to passage');
+       dirty=true;
+     }catch{status('Passage unavailable. Existing notes retained.')}
+   }
    const sync=async()=>{
      try{
        const next=await store.load()||[];

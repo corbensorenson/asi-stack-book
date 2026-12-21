@@ -127,6 +127,9 @@ def build(src, dest, manifest, history=None):
 
     (out/'collections.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+esc(PUBLIC+x[1:])+'</loc></url>' for x in urls)+'</urlset>')
     save(out/'release.json',dict(schema='asi-stack/site-1',source_commit=BOOK,frontend=ui,book_tree=manifest['site']['tree_sha256'],access='owner-only',canonical=PUBLIC))
+    if history:
+        from history import install
+        install(src,out,history,save,BOOK)
     rows={}
     for p,f in files(dest):
         key=p.removeprefix('latest/')
