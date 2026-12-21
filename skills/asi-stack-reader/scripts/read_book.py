@@ -285,7 +285,13 @@ def investigate(key, library, method="hybrid"):
         a,b=terms.intersection(left.split()),terms.intersection(right.split())
         if a and b and len(a|b)>=2 and target not in hits:
             hits.append(target)
-    # Preserve precise symptom pairs, with the more specific loss or transaction first.
+    # Existing symptom pairs are more specific than a general venue or subject.
+    # A concrete intervention can override the subject, e.g. changing check order.
+    if original and hits:
+        intervention = ("notice-budget" in hits and "first" in terms and "check" in terms or
+                        "notice-skill" in hits and bool(terms & {"loses","loss","rival"}))
+        if not intervention:
+            return original
     if hits:
         return list(dict.fromkeys(hits+original))
     return original or [k for k in sorted(scores,key=lambda k:-scores[k]) if scores[k]>=3]

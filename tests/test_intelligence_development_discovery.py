@@ -11,6 +11,21 @@ import research_dictionary as dictionary
 
 
 class Catalog(unittest.TestCase):
+    def test_first_choice_for_overlapping_subjects(self):
+        import runpy
+        client=runpy.run_path(str(ROOT/"skills/asi-stack-reader/scripts/read_book.py"))
+        library=agent.investigations(json.loads((ROOT/"assets/architecture/layers.json").read_text()))
+        panel=json.loads((ROOT/"tests/investigation_questions.json").read_text())
+        for question,target in panel[:24]:
+            routes=client["investigate"](client["search_key"](question),library)
+            self.assertIn(target,routes[:2],question)
+        old=json.loads((ROOT/"tests/builder_questions.json").read_text())
+        for _,question,_ in old["activities"][:24]:
+            key=client["search_key"](question)
+            previous=client["investigate"](key,library,"phrase")
+            if previous:
+                self.assertEqual(client["investigate"](key,library)[0],previous[0],question)
+
     def test_course_owners(self):
         entries = dictionary.practical_volumes(json.loads((ROOT/"book_structure.json").read_text()), ROOT)
         self.assertEqual(len(entries), 26)
