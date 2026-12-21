@@ -191,7 +191,7 @@ def activity_routes(key):
 
 
 def scope_limit(terms):
-    benefit = terms & {"benefit","benefited","improved","improve","helped","learned","learn","outperform","autonomous"}
+    benefit = terms & {"benefit","benefited","improved","improve","help","helped","learned","learn","outperform","autonomous"}
     return bool((terms & {"real","live"} and terms & {"proof","traffic","observed","offices","outcomes"}) or
                 terms & {"replicate","replicated","demonstrated","companies","production"} or
                 (terms & {"people","anyone","students","agents","participants","humans"} and benefit) or

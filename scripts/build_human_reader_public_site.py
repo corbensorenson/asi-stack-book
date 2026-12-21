@@ -206,8 +206,10 @@ def finalized_rows(site: Path, rendered: Path, expected: dict) -> list[dict]:
     units = json.loads((EDITION / "manifest.json").read_bytes())["units"]
     pages = [("reader-first-lesson", "first-lesson.html")]
     pages.extend((unit["unit_id"], unit["source_file"].replace(".qmd", ".html")) for unit in units)
+    landing = (rendered / "index.html").read_text(encoding="utf-8")
+    files.write(destination / "index.html", routes.reader_practice_links(landing, "index.html"))
     for identity, path in pages:
-        original = (rendered / path).read_text(encoding="utf-8")
+        original = routes.reader_practice_links((rendered / path).read_text(encoding="utf-8"), path)
         files.write(destination / path, terminology_links(original, identity, "reader/" + path))
     commit = routes.load(site / "status/canonical-public-status.json")["source_commit"]
     entries = routes.evidence_entries(site, commit) + routes.search_identifiers(site, commit)

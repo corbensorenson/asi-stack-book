@@ -573,6 +573,14 @@ def project_training_course(site: Path, files: ProjectionFiles, course: dict) ->
     project_course(site, files, course, "training")
 
 
+def reader_practice_links(html, path):
+    """Bind the Reader's public deep links to this same edition, including file previews."""
+    for target in ("appendices/research-experiment-templates.html", "architecture/index.html"):
+        relative = posixpath.relpath(target, posixpath.dirname("reader/"+path))
+        html = html.replace('href="'+agent_reading.BOOK+target, 'href="'+relative)
+    return html
+
+
 def project_routes(site: Path, *, write: bool) -> set[str]:
     """Return exactly the routes produced by this pass, including unchanged exports."""
     status = load(site / "status/canonical-public-status.json")
@@ -637,6 +645,9 @@ def project_routes(site: Path, *, write: bool) -> set[str]:
     volumes += [("reader-first-lesson", "Make your first decision", "reader/first-lesson.html")]
     volumes += [(u["unit_id"],u["title"],"reader/"+u["source_file"].replace(".qmd",".html")) for u in reader["units"]]
     volumes += research_dictionary.practical_volumes(structure, ROOT)
+    for path in ["index.html", *(v[2][7:] for v in volumes if v[2].startswith("reader/"))]:
+        page = site / "reader" / path
+        files.write(page, reader_practice_links(files.text(page), path))
     research_dictionary.subject_index(site, volumes, files, commit)
     agent_reading.publish(site, files, commit, lambda path: (ROOT / path).read_bytes())
     for index in SEARCH_INDEXES:
