@@ -142,6 +142,9 @@ def enhance(p,doc,ui,src,nodes):
         head+='<script defer src="/explore/experiment.js"></script>'
         doc=doc.replace('<section class="compare" id="compare">','<section class="compare" id="compare"><div class="atlas-lab"><a href="/explore/gemma/">Predict the 12B result</a> · <a href="#branches">Inspect global keys</a> · <a href="/reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#parameter-history-reader">Return to Unit 19</a><div id="geometry"></div><details><summary>Restore a historical Atlas v1 file</summary><input type="file" id="historical" accept=".json" aria-label="Historical scenario"><p id="conversion" role="status"></p></details></div>')
     nav='<aside id="atlas-bar" aria-label="Research edition"><a href="/explore/">Explore the stack</a><a href="/explore/search/">Search</a><a href="/reader/">Reader</a><a href="/products/architecture-reference/">Reference</a><a href="/products/evidence-registry/">Evidence</a></aside>'
+    base='../'*p.count('/')
+    head=head.replace('href="/explore/', 'href="'+base+'explore/').replace('src="/explore/','src="'+base+'explore/')
+    doc=doc.replace('src="/explore/reader.js"','src="'+base+'explore/reader.js"')
     if '</head>' in doc:
         doc=doc.replace('</head>',head+'</head>',1)
     else:

@@ -21,6 +21,12 @@ async function serve(request,bucket) {
   try { path=decodeURIComponent(url.pathname.slice(1)); } catch { return failure(400,"Invalid path"); }
   if (request.method==='POST' && path.startsWith('_stage/')) return stage(request,bucket,path.slice(7));
   if (!['GET','HEAD'].includes(request.method)) return failure(405,'Read only');
+  const rawCopy=path.startsWith('_edition/');
+  if(rawCopy){
+    const prefix='_edition/'+edition.id+'/';
+    if(!path.startsWith(prefix))return failure(409,'Edition mismatch');
+    path=path.slice(prefix.length);
+  }
   if (path.startsWith('latest/')) path=path.slice(7);
   if (/(?:^|\/)\.\.?($|\/)|[\\\x00-\x1f]/.test(path)) return failure(400,'Invalid route');
   if (!path || path.endsWith('/')) path+='index.html';
@@ -36,6 +42,10 @@ async function serve(request,bucket) {
   const headers={'Content-Type':type+(/^(text\/|application\/(json|javascript|xml))/.test(type)?'; charset=utf-8':''),
     'X-Content-Type-Options':'nosniff','X-Book-Revision':edition.book,'X-Atlas-Release':edition.id,
     'Cache-Control':missing?'no-store':'private, no-cache','ETag':'"'+hash+'"','Referrer-Policy':'same-origin'};
+  if (rawCopy && !missing){
+    headers['Content-Type']='application/octet-stream';
+    headers['Content-Disposition']='attachment';
+  }
   if (!missing && request.headers.get('If-None-Match')===headers.ETag) return new Response(null,{status:304,headers});
   const packed=await bucket.get(key(edition.blocks[i]),{range:{offset,length}});
   if (!packed) return failure(503,'Edition object unavailable. Retry shortly.');
