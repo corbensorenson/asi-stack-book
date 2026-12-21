@@ -17,10 +17,14 @@ PANELS = {
 <div id="presets" class="flex"></div>
 <div class="grid"><div class="panel"><label for="a" class="cap">A · Checkpoint</label><select id="a"></select><div id="pa"></div></div>
 <div class="panel"><label for="b" class="cap">B · Checkpoint</label><select id="b"></select><div id="pb"></div></div></div>
+<div class="flex"><label>Exact tokens <input type="number" id="exact" min="1" max="1048576" value="8192" step="1"></label>
+<label><input id="bounded" type="checkbox" checked> Evict expired entries</label>
+<a href="#loop">Set recurrent passes</a></div>
 <p id="insight" aria-live="polite"></p>
 <div class="flex"><a id="share" href="#compare">Link to pair</a><button id="export">Export comparison</button>
 <label>Verify comparison <input type="file" accept=".json" id="import"></label></div>
 <p id="message" role="status"></p><p id="result" aria-live="polite"></p>
+<details><summary>Inspect all differences</summary><dl id="deltas"></dl></details>
 <noscript>Enable JavaScript for the explorer. All chapter tables and calculations are available below.</noscript>
 </section>""",
 'CHART':"""<section id="depth"><div class="cap">02 &nbsp; / &nbsp; Size and depth</div><h2>How far does a billion weights go?</h2>
@@ -30,7 +34,7 @@ PANELS = {
 <div class="scroll" tabindex="0" role="region" aria-label="Activation plot"><svg id="active" viewBox="0 0 920 300" role="img" aria-label="Stored versus activated billions. Use the checkpoint index for exact values."></svg></div>
 <p id="chartNote" aria-live="polite"></p><small>Identical points can overlap. Two entries without assigned sizes are omitted. Size conventions vary. The sample cannot establish a scaling law. See the <a href="#catalog">data table</a>.</small></section>""",
 'MEMORY':"""<section id="memory"><div class="cap">03 &nbsp; / &nbsp; Cache lab</div><h2>When does the ranking flip?</h2>
-<p>One text sequence, 16 KV heads, 128 elements per head and two bytes per element. The slider stops at the shorter of the two nominal context limits. The payload allowance is 1,280 MiB.</p>
+<p>This separate illustration always uses Gemma 2 and 3 at 27B. Its slider can set the pair above. Exact pair inputs outside the slider stay in the comparison. One text sequence, 16 KV heads, 128 elements per head and two bytes per element. The slider stops at the shorter of the two nominal context limits. The payload allowance is 1,280 MiB.</p>
 <label for="tokens">Tokens &nbsp;<output id="nTokens"></output></label><input type="range" id="tokens" min="512" max="8192" step="512" value="8192">
 <label><input type="checkbox" id="evict" checked> Discard expired local entries</label><div class="grid" id="kvResult" aria-live="polite"></div></section>""",
 'LOOP':"""<section id="loop"><div class="cap">04 &nbsp; / &nbsp; Shared weights</div><h2>Choose how many passes to buy</h2><p>Use the sliders for arithmetic scenarios. These counts assume complete passes through each loop. Five times as many blocks need not mean five times the latency.</p><div class="grid" id="loopResult"></div></section>""",
@@ -119,6 +123,10 @@ def project(site, files):
         body = body.replace(marker,html)
     body += '<h2>Reading order and sources</h2><p>'+" · ".join(k+" = "+v for k,v in data["legend"].items())+'</p>'
     body += '<div id="listing">'+"".join(index)+'</div>'
+    import runpy
+    api = runpy.run_path(str(SOURCE/"compare.py"))
+    data["projections"] = {r["id"]:api["profile"](r) for r in rows}
+    data["rank"] = api["RANK"]
     page = (SOURCE/"layout.in").read_text(encoding="utf8").replace("@@COUNT@@",str(len(rows)))
     page = page.replace("@@BODY@@",body).replace("@@JS@@",(SOURCE/"explorer.js").read_text(encoding="utf8"))
     files.write(dest/"index.html",page.replace("@@DATA@@",json.dumps(data,ensure_ascii=False).replace("<","\\u003c")))

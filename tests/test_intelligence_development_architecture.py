@@ -134,3 +134,48 @@ class SourceAgreement(unittest.TestCase):
         self.assertIn("31B uses 16",render(text,data))
         with self.assertRaisesRegex(ValueError,"31B-it.kv_heads"):
             render(text.replace("31B-it.kv_heads-->16","31B-it.kv_heads-->8"),data)
+
+class Comparison(unittest.TestCase):
+    def test_pair_matrix(self):
+        from itertools import combinations
+        checked=0
+        for x,y in combinations(rows,2):
+            for mode in ("bounded","full"):
+                trial=guide.compare(data,[x,y],8192,mode)
+                self.assertEqual(trial,guide.verify(data,trial))
+                for r in trial["rows"]:
+                    self.assertEqual(r["kv_bytes"] is None,bool(r["kv_reasons"]),r["id"])
+                checked+=1
+        self.assertEqual(checked,2756)
+
+    def test_scope(self):
+        ids=[g+"3-12b-pt",g+"4-12B-it"]
+        saved=guide.compare(data,ids,4097)
+        self.assertEqual(saved["difference"]["global_kv_heads"],[8,1])
+        self.assertEqual(saved["fields"]["global_dim"]["inherited"],[True,False])
+        self.assertIn("tied-projection",saved["rows"][1]["kv_reasons"])
+        changed=deepcopy(data)
+        r=next(r for r in changed["models"] if r["id"]==ids[1])
+        r["note"]+=" "
+        guide.verify(changed,saved)
+        r["global_kv_override"]=8
+        with self.assertRaisesRegex(ValueError,"rows"):
+            guide.verify(changed,saved)
+        self.assertEqual(guide.compare(data,[d+"V4.1-Flash",d+"V4.1-Flash-1214"])["difference"],{})
+        a=guide.compare(data,[q+"3.5-35B-A3B",q+"4-35B-A3B"])["difference"]
+        self.assertEqual(a["extra_lookup_b"],[None,20])
+        self.assertEqual(a["extra_mtp_b"],[None,2])
+
+    def test_legacy_and_overrides(self):
+        o,h="ByteDance/Ouro-2.6B","tomg-group-umd/huginn-0125"
+        guide.verify(data,guide.legacy(data,[o,h]))
+        for n,target in [(1,8),(8,36)]:
+            saved=guide.compare(data,[o,h],overrides={o:4,h:n})
+            a,b=[r["depth"] for r in saved["rows"]]
+            self.assertEqual((a["selected_applications"],b["selected_applications"],b["expected_applications"]),(192,target,132))
+            for bad in (dict(overrides={o:4,h:5}),dict(tokens=4097),dict(formula="unknown")):
+                with self.assertRaises(ValueError):
+                    guide.verify(data,saved|bad)
+            saved["rows"][1]["depth"]["selected_applications"]=132
+            with self.assertRaises(ValueError):
+                guide.verify(data,saved)

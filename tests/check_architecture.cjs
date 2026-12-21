@@ -33,6 +33,29 @@ async function run(browser,width,js){
     await p.locator("#loops4").press("Home");
     for(let i=0;i<7;i++)await p.locator("#loops4").press("ArrowRight");
     assert.match(await text("calc4"),/= 36/);
+    const exported=async()=>{
+      const [download]=await Promise.all([p.waitForEvent("download"),p.click("#export")]);
+      return cli("--verify",await download.path());
+    };
+    const loops=await exported();
+    assert.equal(loops.rows[1].depth.expected_applications,132);
+    assert.equal(loops.rows[1].depth.selected_applications,36);
+    const link=new URL(await p.locator("#share").getAttribute("href"),url).href;
+    await p.goto(link);
+    assert.deepEqual(await exported(),loops);
+    const offline=(value)=>p.setInputFiles("#import",{name:"answer.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(value))});
+    for(const tokens of [1,511,512,4097,8192,131073]){
+      const response=cli("google/gemma-3-12b-pt","google/gemma-4-12B-it","--tokens",String(tokens));
+      await offline(response);
+      await p.waitForSelector("#message:text('Verified')");
+      assert.deepEqual(await exported(),response);
+      assert.equal(await p.inputValue("#exact"),String(tokens));
+      if(tokens===131073)assert(response.rows[0].kv_reasons.includes("position-limit"));
+    }
+    await offline({...loops,tokens:12});
+    await p.waitForSelector("#message:text('Rejected')");
+    assert.equal(await p.inputValue("#exact"),"131073");
+    await p.fill("#exact","8192");
     for(const r of rows){
       await p.selectOption("#a",r.id);
       assert.equal(await p.locator("#pa .strip").textContent(),r.pattern);

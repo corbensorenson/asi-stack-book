@@ -1,9 +1,10 @@
 const $=id=>document.getElementById(id),{models:rows,legend}=JSON.parse($('records').textContent),name=r=>r.id.split('/')[1],num=x=>x.toLocaleString('en-US'),by=id=>rows.find(r=>r.id===id),opt=(s,i)=>'<option value="'+i+'">'+s+'</option>';
+const {projections,rank}=JSON.parse($('records').textContent),passes=new Map();
 const colors={G:'#126960',L:'#586c90',D:'#377067',A:'#9b4927',Q:'#803f75',M:'#295c84',S:'#834671',C:'#2c7358',H:'#765324',W:'#536785',E:'#346b63',U:'#84567f',T:'#695789',B:'#924729',F:'#4a6770'};
 const groups=[['Same depth',"Qwen/Qwen2-7B","Qwen/Qwen2-57B-A14B",'Identical attention geometry. A bank of feed-forward experts accounts for almost the entire difference in stored weights.'],['Same size class',"Qwen/Qwen3-32B","Qwen/Qwen3-30B-A3B",'Similar reported totals. One uses 64 dense blocks, the other selects eight experts in each of 48 narrower blocks.'],['Qwen → Qwen4',"Qwen/Qwen-7B","Qwen/Qwen4-35B-A3B",'The original 32 blocks all use global attention. Qwen4 interleaves 30 state updates with ten sparse reads.'],['Qwen 35B',"Qwen/Qwen3.5-35B-A3B","Qwen/Qwen4-35B-A3B",'Look at every fourth block. Same dimensions and routing, different access to the past.'],['Gemma 27B',"google/gemma-2-27b","google/gemma-3-27b-pt",'The deeper stack has 13 fewer global layers. Try the cache experiment below.'],['DeepSeek 61',"deepseek-ai/DeepSeek-V3","deepseek-ai/DeepSeek-V4-Pro",'Both have 61 blocks at width 7,168. The size of each expert, the routing pool and the way history is compressed have changed.'],['Reading vs writing',"deepseek-ai/DeepSeek-V4-Flash","deepseek-ai/DeepSeek-V4.1-Flash",'The newer model distinguishes the cost of processing incoming tokens from that of generating outgoing tokens.'],['Looped depth',"ByteDance/Ouro-2.6B","tomg-group-umd/huginn-0125",'Underlined blocks are the reused core. One model repeats its full stack. The other surrounds a small recurrent core with fixed outer blocks.']];
 function show(r){
  const entries=[],pair=(a,b)=>entries.push('<dt>'+a+'</dt><dd>'+b+'</dd>'),n=r.blocks,exec=r.applications,head=!r.q_heads?'No attention heads':r.q_heads+' Q'+(r.kv_heads?' / '+r.kv_heads+' KV':'')+(r.head_dim?' · '+r.head_dim+' per head':'');
- const start=r.loop_core===4?2:0;
+ const start=r.n_layers_in_prelude||0;
  let s='<div class="big">'+n+' blocks</div><div class="minor">'+(r.release_date||r.year)+' · '+num(r.width)+' wide · '+r.method+'</div>';
  s+='<div aria-hidden="true" class="strip">'+[...r.pattern].map((a,i)=>'<span class="'+(i>=start&&i<start+r.loop_core?'tied':'')+'" title="Block '+(i+1)+' · '+legend[a]+'" style="--c:'+colors[a]+'">'+a+'</span>').join('')+'</div>';
  s+='<div class="key">'+Object.entries(r.counts).map(([a,k])=>'<div><i style="--c:'+colors[a]+'">'+a+'</i><b>'+k+'</b> '+legend[a]+'</div>').join('')+'</div>';
@@ -78,8 +79,16 @@ $('tokens').oninput=cache;$('evict').onchange=cache;cache();
 for(const i of ["ByteDance/Ouro-2.6B","tomg-group-umd/huginn-0125"]){
  const r=by(i),id='loops'+r.loop_core,base=r.blocks-r.loop_core;
  $('loopResult').insertAdjacentHTML('beforeend','<div class="panel"><label for="'+id+'">'+name(r)+' · '+r.blocks+' unique blocks</label><div class="values" id="calc'+r.loop_core+'" aria-live="polite"></div><input type="range" aria-label="'+name(r)+' core passes" id="'+id+'" min="1" max="'+(i==="ByteDance/Ouro-2.6B"?4:64)+'" value="'+r.passes+'"><div class="minor">'+(i==="ByteDance/Ouro-2.6B"?'Four configured passes':'32 passes at the configured mean')+'</div></div>');
- const refresh=()=>{$('calc'+r.loop_core).textContent=(base?'2 + ':'')+r.loop_core+' × '+$(id).value+(base?' + 2':'')+' = '+(base+r.loop_core*$(id).value)+' applications'};
- $(id).oninput=refresh;refresh();
+ const refresh=()=>{
+   const pre=r.n_layers_in_prelude||0,post=r.n_layers_in_coda||0;
+   $('calc'+r.loop_core).textContent=(pre?pre+' + ':'')+r.loop_core+' × '+$(id).value+(post?' + '+post:'')+' = '+(pre+post+r.loop_core*$(id).value)+' applications';
+ };
+ $(id).oninput=()=>{
+   refresh();passes.set(i,Number($(id).value));
+   if(![$('a').value,$('b').value].includes(i))$('pair7').click();
+   refreshExchange();
+ };
+ $(id).refresh=refresh;refresh();
 }
 const timeline=[...rows].sort((a,b)=>a.year-b.year||
  (a.release_date||'9999').localeCompare(b.release_date||'9999'));
@@ -98,7 +107,7 @@ $('search').oninput=index;$('route').onchange=index;
 $('allrows').onclick=e=>{const {id,side}=e.target.dataset;if(side){$(side).value=id;draw();$('compare').scrollIntoView();$(side).focus({preventScroll:true})}};index();
 
 // The exported object uses exact IDs and a small, recomputable set of assumptions.
-function comparison(pair,tokens,retention){
+function legacy(pair,tokens,retention){
  if(!Array.isArray(pair)||pair.length!==2||!pair.every(by)||
      !Number.isInteger(tokens)||tokens<1||tokens>1048576||!['bounded','full'].includes(retention))throw Error('inputs');
  function one(id){
@@ -127,17 +136,65 @@ function comparison(pair,tokens,retention){
    bytes_per_element:2,sequences:1,rows:pair.map(one),difference,
    unsupported:'Throughput and quality need matched workload, hardware, runtime and independent grades.'};
 }
+function comparison(pair,tokens,retention,overrides={}){
+ const result=legacy(pair,tokens,retention);
+ if(!overrides||Array.isArray(overrides)||typeof overrides!=="object"||Object.keys(overrides).some(k=>!pair.includes(k)))throw Error("unknown override");
+ const profiles=pair.map(k=>projections[k]);
+ result.rows.forEach((row,i)=>{
+   const r=by(row.id), p=profiles[i], n=overrides[row.id]??null;
+   if(Object.hasOwn(overrides,row.id)&&(!r.loop_core||!Number.isInteger(n)||n<1||n>Number($('loops'+r.loop_core).max)))throw Error("pass count");
+   const prelude=r.n_layers_in_prelude||0,core=r.loop_core||0,coda=r.n_layers_in_coda||0;
+   const depth={nominal:r.blocks,prelude,core,coda,
+     configured_passes:r.execution==='configured'?r.passes:null,mean_passes:r.execution==='mean'?r.passes:null,
+     expected_applications:r.execution==='mean'?r.applications:null,
+     selected_passes:n,selected_applications:n?prelude+core*n+coda:null,early_exit:n?false:null};
+   const kv_reasons=[
+     ['position-limit',r.context_limit&&tokens>r.context_limit],['shared-kv',r.kv_shared_layers],
+     ['tied-projection',r.attention_k_eq_v],['latent-state',r.latent_rank],
+     ['global-geometry',r.global_dim_override||r.global_kv_override],['recurrent-depth',core],
+     ['other-mixer',/[^GL]/.test(r.pattern)],['unknown-geometry',!r.head_dim||!r.kv_heads]
+   ].filter(x=>x[1]).map(x=>x[0]);
+   Object.assign(row,{profile:p.identity,scope:p.scope,released:p.released,depth,cache_input:{tokens,retention},kv_reasons});
+ });
+ const [a,b]=profiles.map(p=>p.facts), difference={},fields={};
+ for(const k of new Set([...rank,...[...Object.keys(a),...Object.keys(b)].sort()])){
+   if(!(k in a||k in b))continue;
+   const values=[a[k]??null,b[k]??null], equal=JSON.stringify(sorted(values[0]))===JSON.stringify(sorted(values[1]));
+   const irrelevant=equal&&(k.startsWith('n_layers_')||['passes','loop_core','moe_start','shared_count','expert_width','top_k'].includes(k))&&!(a.pool||b.pool||a.loop_core||b.loop_core);
+   const status=values.includes(null)?(irrelevant?'inapplicable':'unknown'):equal?'equal':k==='basis'?'scope change':'changed';
+   fields[k]={values,status,inherited:profiles.map(p=>p.inherited.includes(k))};
+   if(!equal)difference[k]=values;
+ }
+ return {...result,formula:'architecture/2',overrides,difference,fields};
+}
 function selected(){
- return comparison([$('a').value,$('b').value],Number($('tokens').value),$('evict').checked?'bounded':'full');
+ const pair=[$('a').value,$('b').value],overrides={};
+ for(const k of pair)if(passes.has(k))overrides[k]=passes.get(k);
+ return comparison(pair,Number($('exact').value),$('bounded').checked?'bounded':'full',overrides);
 }
 function refreshExchange(){
- const c=selected();
- const p=new URLSearchParams({v:'1',a:c.pair[0],b:c.pair[1],tokens:c.tokens,retention:c.retention});
- $('share').href='?'+p+'#compare';
  $('message').textContent='';
+ if(!$('exact').checkValidity()||!$('exact').value){
+   $('share').removeAttribute('href');$('export').disabled=true;$('deltas').replaceChildren();
+   $('result').textContent='Enter a whole token count from 1 to 1,048,576.';return;
+ }
+ $('export').disabled=false;
+ const c=selected();
+ const p=new URLSearchParams({v:'2',a:c.pair[0],b:c.pair[1],tokens:c.tokens,retention:c.retention});
+ for(const [id,n] of Object.entries(c.overrides))p.set('passes'+by(id).loop_core,n);
+ $('share').href='?'+p+'#compare';
+ const summary=c.rows.map(r=>r.depth.selected_passes?name(by(r.id))+' · '+r.depth.selected_applications+' applications at '+r.depth.selected_passes+' complete passes':'').filter(Boolean);
  $('result').textContent='One BF16 sequence · '+num(c.tokens)+' tokens · '+c.retention+' retention. A / B — '+
-   c.rows.map(r=>r.kv_bytes===null?'plain KV estimate unavailable':num(r.kv_bytes/1048576)+' MiB').join(' / ')+
-   '. Fields changed — '+(Object.keys(c.difference).join(', ')||'none in this comparison')+'. '+c.unsupported;
+   c.rows.map(r=>r.kv_bytes===null?'unavailable ('+r.kv_reasons.join(', ')+')':num(r.kv_bytes/1048576)+' MiB').join(' / ')+
+   '. '+(summary.length?summary.join('. ')+'. ':'')+
+   (Object.keys(c.difference).length?'First changes · '+Object.keys(c.difference).slice(0,5).join(', ').replaceAll('_',' ')+'. ':'No change in reviewed text fields. Release dates, training and behavior can differ. ')+c.unsupported;
+ $('deltas').replaceChildren();
+ for(const [k,v] of Object.entries(c.fields))if(k in c.difference){
+   const title=document.createElement('dt'),desc=document.createElement('dd');
+   title.textContent=k.replaceAll('_',' ')+' · '+v.status;
+   desc.textContent=v.values.map((x,i)=>(x===null?'not assigned':typeof x==='object'?JSON.stringify(x):String(x))+(v.inherited[i]?' (inherited)':'')).join(' → ');
+   $('deltas').append(title,desc);
+ }
 }
 function activity(family){
  const x=p=>70+Math.log10(p)*231,y=p=>253-Math.log10(p)*106;
@@ -150,13 +207,23 @@ function activity(family){
  $('active').innerHTML=s+'<text x="400" y="296">Stored label · billions</text></g>';
 }
 function restore(c){
- if(c.tokens<512||c.tokens>8192||c.tokens%512)throw Error('outside slider range');
+ passes.clear();
+ for(const r of rows.filter(r=>r.loop_core)){
+   const el=$('loops'+r.loop_core);
+   if(c.overrides?.[r.id])passes.set(r.id,c.overrides[r.id]);
+   el.value=passes.get(r.id)??r.passes;el.refresh();
+ }
  $('a').value=c.pair[0];$('b').value=c.pair[1];
- $('tokens').value=c.tokens;$('evict').checked=c.retention==='bounded';
+ $('exact').value=c.tokens;$('bounded').checked=c.retention==='bounded';
+ if(c.tokens>=512&&c.tokens<=8192&&c.tokens%512===0){
+   $('tokens').value=c.tokens;$('evict').checked=c.retention==='bounded';
+ }
  draw();cache();
 }
-$('tokens').addEventListener('input',refreshExchange);
-$('evict').addEventListener('change',refreshExchange);
+$('tokens').addEventListener('input',()=>{$('exact').value=$('tokens').value;refreshExchange()});
+$('evict').addEventListener('change',()=>{$('bounded').checked=$('evict').checked;refreshExchange()});
+$('exact').oninput=refreshExchange;
+$('bounded').onchange=refreshExchange;
 $('export').onclick=()=>{
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([JSON.stringify(selected(),null,2)],{type:'application/json'}));
@@ -172,10 +239,10 @@ $('import').onchange=async e=>{
  try{
    if(file.size>64000)throw Error('size');
    const obj=JSON.parse(await file.text());
-   const c=comparison(obj.pair,obj.tokens,obj.retention);
-   if(JSON.stringify(sorted(obj))!==JSON.stringify(sorted(c)))throw Error('changed');
+   const c=obj.formula==='architecture/1'?legacy(obj.pair,obj.tokens,obj.retention):comparison(obj.pair,obj.tokens,obj.retention,obj.overrides);
+   if(JSON.stringify(sorted(obj))!==JSON.stringify(sorted(c)))throw Error('changed '+[...new Set([...Object.keys(obj),...Object.keys(c)])].find(k=>JSON.stringify(sorted(obj[k]))!==JSON.stringify(sorted(c[k]))));
    restore(c);$('message').textContent='Verified both profiles and the calculation.';
- }catch{$('message').textContent='Rejected. Check IDs, revisions, values and the 512–8,192 token slider steps.'}
+ }catch(err){$('message').textContent='Rejected. Check IDs, revisions and settings. '+err.message.slice(0,110)}
  e.target.value='';
 };
 for(const y of ['',...new Set(rows.map(r=>r.year).sort())]){
@@ -191,7 +258,16 @@ for(const y of ['',...new Set(rows.map(r=>r.year).sort())]){
 const params=new URLSearchParams(location.search);
 if(params.size){
  try{
-   if(params.size!==5||params.get('v')!=='1')throw Error();
-   restore(comparison([params.get('a'),params.get('b')],Number(params.get('tokens')),params.get('retention')));
+   const overrides={};
+   for(const [key,value] of params){
+     if(params.getAll(key).length!==1)throw Error();
+     if(!['v','a','b','tokens','retention'].includes(key)){
+       const loop=rows.find(r=>r.loop_core&&key==='passes'+r.loop_core);
+       if(!loop||params.get('v')!=='2')throw Error();
+       overrides[loop.id]=Number(value);
+     }
+   }
+   if(!['1','2'].includes(params.get('v')))throw Error();
+   restore(comparison([params.get('a'),params.get('b')],Number(params.get('tokens')),params.get('retention'),overrides));
  }catch{$('message').textContent='Unsupported comparison link. Showing the starting pair.'}
 }

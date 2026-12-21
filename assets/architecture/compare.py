@@ -67,14 +67,14 @@ def matrices(r, active=False):
 def cache(r,tokens,retention):
     require(type(tokens)==int and 1<=tokens<=1048576 and retention in ("bounded","full"),"Bad cache input")
     if (set(r["pattern"])-set("GL") or r["kv_shared_layers"] or r["loop_core"] or
-            r["global_dim_override"] or r["attention_k_eq_v"] or
+            r["global_dim_override"] or r["global_kv_override"] or r["attention_k_eq_v"] or
             r["context_limit"] and tokens>r["context_limit"]):
         return None
     slots = sum(min(tokens,r["window"]) if x=="L" and retention=="bounded" else tokens for x in r["pattern"])
     return 4*slots*r["head_dim"]*r["kv_heads"]
 
 
-def compare(data, pair, tokens=8192, retention="bounded"):
+def legacy(data, pair, tokens=8192, retention="bounded"):
     require(type(pair)==list and len(pair)==2,"Two exact IDs required")
     lookup = catalog(data)
     require(all(name in lookup for name in pair),"Unknown checkpoint")
@@ -93,10 +93,102 @@ def compare(data, pair, tokens=8192, retention="bounded"):
                 unsupported=LIMIT)
 
 
+# These properties identify a release or its documentation, not the mathematical operator.
+METADATA = {"id","revision","config","card","references","family","note","year","release_date","method","evidence"}
+RANK = ("global_kv_heads","global_dim","attention_k_eq_v","pattern","extra_lookup_b","extra_mtp_b",
+        "context_limit","kv_heads","head_dim","window","kv_shared_layers","pool","top_k","streams")
+LOOPS = {"ByteDance/Ouro-2.6B":4, "tomg-group-umd/huginn-0125":64}
+
+
+def profile(r):
+    """Static, shared browser/CLI input. The digest is a change detector, never provenance."""
+    facts = {k:v for k,v in r.items() if k not in METADATA}
+    inherited = []
+    if "G" in r["pattern"] and r["kv_heads"]:
+        for key,override,ordinary in (("global_kv_heads","global_kv_override","kv_heads"),
+                                      ("global_dim","global_dim_override","head_dim")):
+            facts[key] = r[override] or r[ordinary]
+            if not r[override]:
+                inherited.append(key)
+    facts["unit"] = "operation slots" if "B" in r["pattern"] else "state blocks" if "T" in r["pattern"] else "blocks"
+    # Bind interpreted fields, raw paths and source locators, excluding free editorial copy.
+    evidence = {k:v for k,v in r["evidence"].items() if k in
+                ("config_fields","interpretation","inheritance","labels","alternative")}
+    payload = json.dumps([facts,r["revision"],evidence],sort_keys=True,separators=(",",":")).encode()
+    return dict(identity=sha256(payload).hexdigest(),facts=facts,inherited=inherited,
+                scope=r["basis"],released=r["release_date"] or r["year"])
+
+
+def comparison_fields(left,right):
+    result = {}
+    a,b = left["facts"],right["facts"]
+    for k in dict.fromkeys([*RANK,*sorted(a.keys()|b.keys())]):
+        x,y = a.get(k),b.get(k)
+        if k not in a and k not in b:
+            continue
+        if x is None or y is None:
+            status = ("inapplicable" if (x is y and (k.startswith("n_layers_") or k in
+                      ("passes","loop_core","moe_start","shared_count","expert_width","top_k")) and
+                      not (a["pool"] or b["pool"] or a["loop_core"] or b["loop_core"])) else "unknown")
+        elif k=="basis" and x!=y:
+            status = "scope change"
+        else:
+            status = "equal" if x==y else "changed"
+        result[k] = dict(values=[x,y],status=status,inherited=[k in p["inherited"] for p in (left,right)])
+    return result
+
+
+def reasons(r,tokens):
+    return [code for code,applies in (
+        ("position-limit",r["context_limit"] and tokens>r["context_limit"]),
+        ("shared-kv",r["kv_shared_layers"]),("tied-projection",r["attention_k_eq_v"]),
+        ("latent-state",r["latent_rank"]),("global-geometry",r["global_dim_override"] or r["global_kv_override"]),
+        ("recurrent-depth",r["loop_core"]),("other-mixer",set(r["pattern"])-set("GL")),
+        ("unknown-geometry",not r["head_dim"] or not r["kv_heads"])) if applies]
+
+
+def scenario(r,passes):
+    require(passes is None or r["id"] in LOOPS and type(passes)==int and 1<=passes<=LOOPS[r["id"]],
+            "Unsupported complete-pass override for "+r["id"])
+    pre,core,post = r["n_layers_in_prelude"] or 0,r["loop_core"] or 0,r["n_layers_in_coda"] or 0
+    if core:
+        require(pre+core+post==r["blocks"],"Inconsistent depth decomposition")
+    return dict(nominal=r["blocks"],prelude=pre,core=core,coda=post,
+                configured_passes=r["passes"] if r["execution"]=="configured" else None,
+                mean_passes=r["passes"] if r["execution"]=="mean" else None,
+                expected_applications=r["applications"] if r["execution"]=="mean" else None,
+                selected_passes=passes,selected_applications=depth(r,passes) if passes else None,
+                early_exit=False if passes else None)
+
+
+def compare(data,pair,tokens=8192,retention="bounded",overrides=None):
+    result = legacy(data,pair,tokens,retention)
+    table = {r["id"]:r for r in data["models"]}
+    overrides = {} if overrides is None else overrides
+    require(type(overrides)==dict and set(overrides)<=set(pair) and None not in overrides.values(),
+            "Overrides must identify a selected recurrent model")
+    profiles = []
+    for row in result["rows"]:
+        r = table[row["id"]]
+        p = profile(r)
+        profiles.append(p)
+        row.update(profile=p["identity"],released=p["released"],scope=p["scope"],
+                   cache_input=dict(tokens=tokens,retention=retention),
+                   depth=scenario(r,overrides.get(r["id"])),kv_reasons=reasons(r,tokens))
+    fields = comparison_fields(*profiles)
+    return result | dict(formula="architecture/2",overrides=overrides,fields=fields,
+                         difference={k:f["values"] for k,f in fields.items() if f["values"][0]!=f["values"][1]})
+
+
 def verify(data, record):
-    expected = compare(data,record["pair"],record["tokens"],record["retention"])
-    require(json.dumps(expected,sort_keys=True)==json.dumps(record,sort_keys=True),
-            "Changed comparison, input contract or source revision")
+    require(type(record)==dict and record.get("formula") in ("architecture/1","architecture/2"),"Unknown comparison version")
+    v1 = record["formula"]=="architecture/1"
+    expected = (legacy if v1 else compare)(data,record["pair"],record["tokens"],record["retention"],
+                                         **({} if v1 else dict(overrides=record["overrides"])))
+    for k,v in expected.items():
+        require(json.dumps(record.get(k),sort_keys=True)==json.dumps(v,sort_keys=True),
+                "Changed comparison field "+k+" (check revision, inputs and result)")
+    require(set(expected)==set(record),"Unexpected comparison field")
     return expected
 
 
@@ -186,8 +278,10 @@ def stage_delta(old, new):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("ids",nargs="*")
-    p.add_argument("--tokens",type=int,default=8192)
-    p.add_argument("--retention",choices=["bounded","full"],default="bounded")
+    p.add_argument("--tokens",type=int,default=None)
+    p.add_argument("--retention",choices=["bounded","full"],default=None)
+    p.add_argument("--passes",type=int,help="Complete passes for Huginn or the only recurrent model")
+    p.add_argument("--ouro",type=int,help="Complete Ouro passes")
     p.add_argument("--verify",type=Path)
     p.add_argument("--candidate",type=Path)
     p.add_argument("--stage",type=Path)
@@ -198,6 +292,9 @@ def main():
     data = json.loads((ROOT/"layers.json").read_bytes())
     rows = catalog(data)
     try:
+        require(sum(map(bool,(args.verify,args.stage,args.candidate,args.performance,args.ids)))<=1,"Conflicting operations")
+        require(len(args.ids)==2 or all(x is None for x in (args.tokens,args.retention,args.passes,args.ouro)),"Specify a pair for scenario inputs")
+        require(not args.field or len(args.ids)==1,"Specify one checkpoint with --field")
         if args.candidate:
             output = stage_delta(data,json.loads(args.candidate.read_bytes()))
         elif args.stage:
@@ -214,7 +311,15 @@ def main():
         elif not args.ids:
             output = sorted(rows)
         else:
-            output = compare(data,args.ids,args.tokens,args.retention)
+            overrides = {}
+            if args.passes is not None:
+                ids=[k for k in LOOPS if k in args.ids]
+                require(ids,"No recurrent checkpoint in pair")
+                overrides[ids[-1]]=args.passes
+            if args.ouro is not None:
+                require("ByteDance/Ouro-2.6B" not in overrides,"Duplicate pass override")
+                overrides["ByteDance/Ouro-2.6B"]=args.ouro
+            output = compare(data,args.ids,8192 if args.tokens is None else args.tokens,args.retention or "bounded",overrides)
         text = json.dumps(output,ensure_ascii=False,indent=2)
         if args.save:
             with args.save.open("x",encoding="utf8") as f:
