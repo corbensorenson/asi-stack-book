@@ -9,7 +9,7 @@ Raw source exports are local-only and ignored by git. This report tracks readine
 - `cached_existing`: 40
 - `connector_readable`: 7
 - `source_note_available_public_project`: 42
-- `source_note_available_uncached`: 611
+- `source_note_available_uncached`: 612
 
 ## Records
 
@@ -715,3 +715,4 @@ Raw source exports are local-only and ignored by git. This report tracks readine
 | `ext_deepseek_v41_2026` | DeepSeek-V4.1-Flash technical report | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
 | `ext_ouro_2025` | Scaling Latent Reasoning via Looped Language Models | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
 | `ext_nemotron_nano_2025` | NVIDIA Nemotron Nano 9B v2 model card | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_shaw_transformer_mdl_2026` | Bridging Kolmogorov Complexity and Deep Learning: Asymptotically Optimal Description Length Objectives for Transformers | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |

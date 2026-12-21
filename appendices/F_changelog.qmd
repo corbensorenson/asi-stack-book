@@ -2,6 +2,12 @@
 
 ## Current maintenance {.unnumbered}
 
+- 2026-12-21. [Which parity model learned the rule?](../chapters/learning-theory-generalization-and-scaling-science.qmd#parity-start)
+  compares random and compiled starts in Shaw et al. (ICLR 2026).
+  [Where does the program end?](../chapters/rankfold-neuralfold-and-artifact-compression.qmd#prefix-length-cost)
+  works out the cost of sending a prefix length. Both chapter claims retain
+  their previous support.
+
 - 2026-12-21. Corrected the [Gemma comparison](../chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd#parameter-history).
   The 31B text stack has sixteen local KV heads. The 12B has eight.
   The guide now distinguishes global projection sharing from cache storage.

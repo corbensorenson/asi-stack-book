@@ -6004,8 +6004,8 @@ Source loading queue:
 |---|---|---|
 | Primary | `ext_scaling_laws_neural_language_models_2020`, `ext_mdl_tutorial_2004`, `ext_weakness_generalization_2023`, `ext_weak_to_strong_generalization_2023`, `ext_information_bottleneck_2000` | Use the assigned source notes for bounded mechanism, comparator, failure, and limitation context. Source-reported results remain distinct from local evidence. |
 
-
 | November 2026 representation/sequence comparators | `ext_lejepa_2025`, `ext_platonic_representation_hypothesis_2024`, `ext_platonic_representation_jepa_2026` | Read the selected passage-bounded notes for JEPA objectives, conditional alignment or learned H-Net granularity as applicable; distinguish external reports from local results and preserve each existing owner boundary. |
+| Transformer description length | `ext_shaw_transformer_mdl_2026` | Compare a compiled solution and random starts on longer parity strings. |
 | Manifest assignment reconciliation | `simulation_scaling`, `ext_valiant_theory_learnable_1984`, `ext_deep_double_descent_2020`, `ext_emergent_abilities_llms_2022`, `ext_emergent_abilities_mirage_2023`, `ext_no_free_lunch_inductive_bias_2024`, `ext_eggroll_hyperscale_es_2026`, `ext_forward_forward_2022`, `forward_transfer_program_synthesis`, `ext_nlp_significance_2018` | Generated from `book_structure.json`: read these assigned source notes after the authored queue rows; they add drafting context only and do not promote claim support. |
 Draft arc:
 
@@ -6592,7 +6592,7 @@ Source loading queue:
 | Supporting | `bbvca_v9`, `cgs`, `bugbrain` | Mine after primary sources for cross-layer connections, variants, and failure modes. |
 | Hierarchical-retrieval comparator | `ext_raptor_2024` | Compare multi-level recursive summaries with artifact compression. Keep benchmark improvement separate from fidelity, source preservation, reversibility, and local RankFold/NeuralFold evidence. |
 | Vector codebooks | `ext_emeans_2026`, `ext_faiss_library_2024` | Account for fitting, routing, stored codes, reconstruction and downstream retrieval utility. |
-
+| Transformer description length | `ext_shaw_transformer_mdl_2026` | Work out the cost of sending the selected prefix length and separate representation from execution. |
 
 | Manifest assignment reconciliation | `forward_transfer_program_synthesis`, `ext_ten_percent_challenge_2026` | Generated from `book_structure.json`: read these assigned source notes after the authored queue rows; they add drafting context only and do not promote claim support. |
 Draft arc:

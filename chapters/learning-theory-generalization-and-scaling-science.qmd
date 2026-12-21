@@ -4,7 +4,7 @@ chapter_id: "learning-theory-generalization-and-scaling-science"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-12-19"
+last_updated: "2026-12-21"
 primary_sources:
   - "simulation_scaling"
   - "ext_scaling_laws_neural_language_models_2020"
@@ -371,6 +371,52 @@ hypothesis look weak.
 better neural networks or that description length is useless on structured,
 nonuniform real tasks.
 
+### Did training discover the rule? {#parity-start}
+
+A string has odd parity when it contains an odd number of ones. Start at
+zero and flip a bit each time you see a one. The same rule handles a string
+of length 12 or 32. If a model gets every training example right through
+length 20, would you trust it at 32?
+
+Shaw and colleagues [trained on 100,000 examples of lengths 1–20 and
+tested at 21–40](https://arxiv.org/pdf/2509.22445v3#page=44).
+Their [Table 1](https://arxiv.org/pdf/2509.22445v3#page=9) gives three
+answers. The last row starts with weights compiled from the rule above.
+
+| Starting weights | Training objective | Training accuracy | Accuracy at lengths 21–40 |
+|---|---|---:|---:|
+| Random | Maximum likelihood | 100% | 56.4% |
+| Random | Variational description length | 100% | 60.4% |
+| Compiled parity rule | Variational description length | 100% | 100% |
+
+**Which rows answer which question?** The first two keep a random start
+and change the objective. The last two keep the objective and change
+what the model knows at the start. The model cost (KL divergence) in
+the two variational rows falls from about 2.8 million bits to 870 bits
+with the compiled start. The authors supplied a compact solution.
+The search from scratch missed it.
+
+Now try ranking by model cost alone. In [Table 3](https://arxiv.org/pdf/2509.22445v3#page=46),
+switching optimizers from Adam to SGD lowers that cost. The cost of coding
+the training labels rises, and accuracy on longer inputs falls from 60.4%
+to 49.6%. Which quantity would you use to choose a predictor for tomorrow?
+
+[Theorem 2](https://arxiv.org/pdf/2509.22445v3#page=8) concerns the
+**best attainable** description of labels given inputs. The authors
+construct a family of Transformer encoders with shared layers and a
+Gaussian mixture prior over weights. As time and space limits grow, the
+minimum competes with a universal two-part code up to an additive constant.
+How quickly training finds useful weights and how far a solution works
+beyond the training lengths remain separate questions.
+
+**Try the missing comparison.** Start maximum-likelihood training from
+the compiled rule too. Score all four conditions before and after
+training, repeat across seeds and hold the compute budget fixed. If both
+compiled starts already solve the longer strings and retain that ability,
+what evidence remains that the loss taught the rule? Report the model
+cost and the label cost separately. [Check what a receiver would need
+to decode the result](rankfold-neuralfold-and-artifact-compression.qmd#prefix-length-cost).
+
 ### Transfer claims are distribution, search, verifier, and budget relative
 
 A reusable abstraction does not have one context-free transfer value. Its
@@ -727,6 +773,7 @@ Check local implementation, reproduction, performance, safety and deployment sep
 | `ext_no_free_lunch_inductive_bias_2024` | **External comparator** · The No Free Lunch Theorem, Kolmogorov Complexity, and the Role of Inductive Biases in Machine Learning. The task distribution and the choice of test examples determine what an average accuracy means. | The uniform average does not predict which learner wins on a particular population. The four tasks in the chapter are a teaching example. |
 | `forward_transfer_program_synthesis` | **Author manuscript** · [From Compression to Forward Transfer: Evaluating Reusable Knowledge in Program Synthesis](../papers/forward_transfer_program_synthesis.html). Makes reusable-knowledge transfer explicitly relative to a task lineage, task distribution, search procedure, verifier, and resource budget, and separates within-family positive transfer from cross-family transfer. | No universal generalization, scaling law, distribution-independent benefit, or empirical transfer result is established. |
 | `ext_nlp_significance_2018` | **External comparator** · The Hitchhiker’s Guide to Testing Statistical Significance in Natural Language Processing. Test choice depends on the evaluation measure and experimental design. | A selection protocol cannot establish independence between projects. |
+| `ext_shaw_transformer_mdl_2026` | **External comparator** · Bridging Kolmogorov Complexity and Deep Learning: Asymptotically Optimal Description Length Objectives for Transformers. Training fit alone cannot identify which solution handles longer inputs. | The compiled start supplies the parity algorithm. This comparison leaves discovery from scratch and performance on other tasks open. |
 
 <!-- manifest-source-reconciliation:end -->
 ## No-free-lunch, identifiability, and the assumption ledger

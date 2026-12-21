@@ -4,7 +4,7 @@ chapter_id: "rankfold-neuralfold-and-artifact-compression"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 claim-proof program"
-last_updated: "2026-12-19"
+last_updated: "2026-12-21"
 primary_sources:
   - "rankfold_neuralfold"
   - "rankfold_compressor"
@@ -342,6 +342,31 @@ baseline receipt, or reproducible run accompanies those values. The book uses
 the equations and test obligations, not the numbers. Later narrowing from
 arbitrary lossless compression to a lossy tensor-specific rate–distortion
 candidate controls all earlier versions.
+
+### Where does the program end? {#prefix-length-cost}
+
+A sender offers to transmit a 12-bit program. Another message follows
+immediately. How will the receiver know where to stop?
+
+In [one construction by Shaw and colleagues](https://arxiv.org/pdf/2509.22445v3#page=43),
+the receiver knows a maximum prefix length $R_s$. The sender chooses
+a length from 1 through $R_s$ and sends it under a uniform code before
+the program. This adds $\log_2 R_s$ bits to the program term.
+
+Try two limits. With 32 choices, the length field takes 5 bits, so the
+field and program together take 17. With 1,024 choices, the same program
+takes 22 bits including its field. If both sides agree in advance that
+every program takes exactly 12 bits, the field can disappear. That
+agreement removes the option to vary the length from message to message.
+
+This example counts only two fields. [Table 2](https://arxiv.org/pdf/2509.22445v3#page=9)
+bounds the model description for a particular encoder construction.
+Layer sharing lets the receiver reuse a block's weights. The receiver
+still executes each pass. For a real artifact, give a second decoder
+only the declared shared inputs and the byte stream. Check the boundary
+between messages, charge for any additional codebook and time the decode.
+[Whether training finds a compact rule](learning-theory-generalization-and-scaling-science.qmd#parity-start)
+is a separate experiment.
 
 ### The RankFold candidate codec
 
@@ -937,6 +962,7 @@ Check local implementation, reproduction, performance, safety and deployment sep
 | `ext_ten_percent_challenge_2026` | **External comparator** · Ten Percent Challenge: Task-Scoped Checkpoint Compression and External Feedback. Task-scoped checkpoint quantization, exact symbol coding and reduced stored structures illustrate separate disk-size, runtime-state, accuracy and complete-cost contracts. | No RankFold/NeuralFold result, general capability retention, resident-memory reduction, speedup or complete challenge win; source-reported task-specific experiment only. |
 | `ext_emeans_2026` | **External comparator** · e-means: outperforming k-means (in one-tenth the epochs). Faster fitting at fixed k illustrates the separate budgets for learning a vector codebook and storing or decoding its codes. | The warm fitting protocol excludes loading, initial-center selection, warm-up and scoring. Default scaling fits are weaker for very small or low-dimensional datasets. Training labels may predate the final centers. Retrieval recall in a vector benchmark leaves downstream evidence delivery and semantic adequacy open. |
 | `ext_faiss_library_2024` | **External comparator** · The Faiss Library. IVF and product quantization separate coarse routing, stored codes, and reconstruction costs. | A routing centroid can coexist with full stored vectors. A quantized reconstruction and search over a subset of postings have separate error and cost budgets. |
+| `ext_shaw_transformer_mdl_2026` | **External comparator** · Bridging Kolmogorov Complexity and Deep Learning: Asymptotically Optimal Description Length Objectives for Transformers. The receiver needs either the prefix length or a convention that determines it. | The bound concerns a constructed encoder family. It gives no file size or decoding time for RankFold or a deployed language model. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary

@@ -1098,6 +1098,16 @@ the decision at stake.
 
 - [Learning Theory, Generalization, and Scaling Science](../chapters/learning-theory-generalization-and-scaling-science.qmd) — Give equal weight to all four binary labelings, then put three times as much weight on each matching pair. Score the unseen input alone both times. [Claim and limits](C_claim_evidence_matrix.qmd#learning-theory-generalization-and-scaling-science.core)
 
+### Shaw et al. (ICLR 2026), Transformer description length {#reading-ext_shaw_transformer_mdl_2026}
+
+**[v3, PDF p. 9, Table 1, parity accuracy by initialization](https://arxiv.org/pdf/2509.22445v3#page=9)** · All three rows fit the training set. On longer strings the random maximum-likelihood and variational starts score 56.4% and 60.4%. The hand-initialized variational model scores 100%.
+
+- [Learning Theory, Generalization, and Scaling Science](../chapters/learning-theory-generalization-and-scaling-science.qmd) — Hold the loss fixed and vary the start. Test unseen lengths separately from training fit. [Claim and limits](C_claim_evidence_matrix.qmd#learning-theory-generalization-and-scaling-science.core)
+
+**[v3, PDF p. 43, Appendix B.11, choosing a prefix length](https://arxiv.org/pdf/2509.22445v3#page=43)** · With a uniform choice among the permitted lengths, the sender pays a length field as well as the bits of the chosen program. Sharing weights changes the cost of representing repeated layers.
+
+- [RankFold, NeuralFold, and Artifact Compression](../chapters/rankfold-neuralfold-and-artifact-compression.qmd) — Fix the maximum length and try decoding two messages without the length field. Count any substitute framing and measure execution separately. [Claim and limits](C_claim_evidence_matrix.qmd#rankfold-neuralfold-and-artifact-compression.core)
+
 ### Sheng et al. (2023), FlexGen {#reading-ext_flexgen_2023}
 
 **[v2, PDF p. 7, Table 1 and hardware discussion](https://arxiv.org/pdf/2303.06865v2#page=7)** · The reported hardware includes a 16 GB T4, 208 GB of host memory and a 1.5 TB drive.
@@ -1860,6 +1870,7 @@ the decision at stake.
 | `ext_deepseek_v41_2026` | [DeepSeek-V4.1-Flash technical report]{#ext_deepseek_v41_2026} | DeepSeek-V4.1-Flash technical report; [source](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf) | `cognitive_substrates` | [Replaceable Cognitive Substrates: Beyond Transformer Monoculture](../chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd) | [Source note](https://github.com/corbensorenson/asi-stack-book/blob/main/sources/source_notes/ext_deepseek_v41_2026.md) | Prompt reading and generation have different activation budgets. |
 | `ext_ouro_2025` | [Scaling Latent Reasoning via Looped Language Models]{#ext_ouro_2025} | Scaling Latent Reasoning via Looped Language Models; [source](https://arxiv.org/pdf/2510.25741) | `cognitive_substrates` | [Replaceable Cognitive Substrates: Beyond Transformer Monoculture](../chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd) | [Source note](https://github.com/corbensorenson/asi-stack-book/blob/main/sources/source_notes/ext_ouro_2025.md) | The 2.6B design has 48 blocks in its repeated stack. |
 | `ext_nemotron_nano_2025` | [NVIDIA Nemotron Nano 9B v2 model card]{#ext_nemotron_nano_2025} | NVIDIA Nemotron Nano 9B v2 model card; [source](https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2/blob/6533e8de2c68e4536bf7c411d7a3ce5734111476/README.md) | `cognitive_substrates` | [Replaceable Cognitive Substrates: Beyond Transformer Monoculture](../chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd) | [Source note](https://github.com/corbensorenson/asi-stack-book/blob/main/sources/source_notes/ext_nemotron_nano_2025.md) | The stack combines Mamba-2 and MLP slots with four attention operations. |
+| `ext_shaw_transformer_mdl_2026` | [Bridging Kolmogorov Complexity and Deep Learning: Asymptotically Optimal Description Length Objectives for Transformers]{#ext_shaw_transformer_mdl_2026} | Shaw et al. (ICLR 2026), Transformer description length; [arXiv:2509.22445](https://arxiv.org/abs/2509.22445); DOI `10.48550/arXiv.2509.22445` · [Check the passage](#reading-ext_shaw_transformer_mdl_2026) | `description_length_residuals` | [Learning Theory, Generalization, and Scaling Science](../chapters/learning-theory-generalization-and-scaling-science.qmd); [RankFold, NeuralFold, and Artifact Compression](../chapters/rankfold-neuralfold-and-artifact-compression.qmd) | [Source note](https://github.com/corbensorenson/asi-stack-book/blob/main/sources/source_notes/ext_shaw_transformer_mdl_2026.md) | Separate the best code a Transformer family admits, the solution a training run finds and the bytes a receiver needs. |
 
 ## External Literature Queue
 

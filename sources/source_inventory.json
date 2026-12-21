@@ -12163,5 +12163,25 @@
     "citation_label": "NVIDIA Nemotron Nano 9B v2 model card",
     "source_crosswalk_review_state": "reviewed",
     "passage_review_limits": "These slots are unlike complete attention plus feed-forward blocks."
+  },
+  {
+    "id": "ext_shaw_transformer_mdl_2026",
+    "title": "Bridging Kolmogorov Complexity and Deep Learning: Asymptotically Optimal Description Length Objectives for Transformers",
+    "priority": "external_literature",
+    "layer": "description_length_residuals",
+    "chapter_targets": [
+      "learning-theory-generalization-and-scaling-science",
+      "rankfold-neuralfold-and-artifact-compression"
+    ],
+    "url": "https://arxiv.org/abs/2509.22445",
+    "notes": "Separate the best code a Transformer family admits, the solution a training run finds and the bytes a receiver needs.",
+    "source_type": "arxiv_and_conference",
+    "arxiv_id": "2509.22445",
+    "published": "2025-09-26",
+    "updated": "2026-03-02",
+    "citation_label": "Shaw et al. (ICLR 2026), Transformer description length",
+    "doi": "10.48550/arXiv.2509.22445",
+    "source_crosswalk_review_state": "reviewed",
+    "passage_review_limits": "The existence theorem, a parity experiment and a code bound leave general training success and actual file size open."
   }
 ]

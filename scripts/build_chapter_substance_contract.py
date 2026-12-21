@@ -1058,6 +1058,13 @@ def section_review(chapter_id: str) -> dict | None:
                           "Compared with 20229f991. Only the mechanism section changed among the eight concepts. Replayed the document split and checked the two disagreements at fixed first field against the old and new relations.",
                           "The interaction at (0,1,1) refutes the singleton fit. Neither a relabeled example nor a fresh combination establishes transfer to a changed rule. All counts describe the authored exercise.",
                         ])
+    if decision and decision["reviewed_sha256"] == "587d03ea8e0e9933bbdbc989b0bc27177686515f0b98e33ac5ed2ad245a8583e":
+        decision = dict(decision, reviewed_sha256="758391adbee1ae655e1fe04c6e14a8b2cfe7f9b1b732a34550b682e0af830f26",
+                        reviewed_date="2026-12-21",
+                        review_basis=[*decision["review_basis"],
+                            "Compared with 9dc787ac7. Shaw et al. Table 1 supplies a parity rule through "
+                            "initialization. Table 3 separates model cost and prediction. The proposed "
+                            "fourth condition adds no observation or new generalization claim."])
     return decision
 
 

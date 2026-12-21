@@ -1,0 +1,64 @@
+{
+  "scenario_id": "shaw-transformer-mdl-2026-12-21",
+  "scenario_scope": "Separate the best code a Transformer family admits, the solution a training run finds and the bytes a receiver needs.",
+  "case_validity_state": "reviewed",
+  "cases": [
+    {
+      "case_id": "shaw-mdl-9",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "learning-theory-generalization-and-scaling-science",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Training fit alone cannot identify which solution handles longer inputs.",
+      "required_before_drafting": [
+        "Read the versioned paper including the initialization, optimizer comparison and the alternative prefix code.",
+        "Check the existing MDL and artifact discussions and identify separate uses for the two chapters."
+      ],
+      "evidence_transition_preconditions": [
+        "Recheck assumptions and reproduce any empirical or operational result independently before a claim-specific evidence transition."
+      ],
+      "promotion_blockers": [
+        "The compiled start supplies the parity algorithm. This comparison leaves discovery from scratch and performance on other tasks open."
+      ],
+      "non_claims": [
+        "The book has neither replicated parity training nor verified a working compression system from this result."
+      ]
+    },
+    {
+      "case_id": "shaw-mdl-43",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "rankfold-neuralfold-and-artifact-compression",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "The receiver needs either the prefix length or a convention that determines it.",
+      "required_before_drafting": [
+        "Read the versioned paper including the initialization, optimizer comparison and the alternative prefix code.",
+        "Check the existing MDL and artifact discussions and identify separate uses for the two chapters."
+      ],
+      "evidence_transition_preconditions": [
+        "Recheck assumptions and reproduce any empirical or operational result independently before a claim-specific evidence transition."
+      ],
+      "promotion_blockers": [
+        "The bound concerns a constructed encoder family. It gives no file size or decoding time for RankFold or a deployed language model."
+      ],
+      "non_claims": [
+        "The book has neither replicated parity training nor verified a working compression system from this result."
+      ]
+    }
+  ],
+  "validation_boundary": "First readings of external evidence for two existing chapter claims.",
+  "support_state_effect": "record_shape_only",
+  "non_claims": [
+    "The book has neither replicated parity training nor verified a working compression system from this result."
+  ]
+}
