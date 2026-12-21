@@ -8,6 +8,7 @@ def tabsets(src,dest):
         if route.parts[0]=='latest':continue
         code=script.read_text()
         if './tabsets/tabsets.js' not in code:continue
+        code=code.replace('throttle(() => {\n        layoutMarginEls();','throttle(() => {\n        requestAnimationFrame(layoutMarginEls);')
         tabs=(script.parent/'tabsets/tabsets.js').read_text()
         prelude="""// Denied storage disables only persistence of the selected tab.
 const localStorage={

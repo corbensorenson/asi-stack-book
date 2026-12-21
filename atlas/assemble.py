@@ -144,6 +144,8 @@ def enhance(p,doc,ui,src,nodes):
         doc=doc.replace('</head>','<meta name="atlas-paper" content="'+p+'"></head>')
     doc=doc.replace('return filterRegex.test(href) || localhostRegex.test(href)','return new URL(href, location.href).origin === location.origin || filterRegex.test(href) || localhostRegex.test(href)')
     doc=doc.replace('site_libs/quarto-html/quarto.js"', 'site_libs/quarto-html/atlas-quarto.js"')
+    # Diagram controls can change frame height. Write layout outside WebKit's observer delivery.
+    doc=doc.replace('new ResizeObserver(update).observe(frame)', 'new ResizeObserver(()=>requestAnimationFrame(update)).observe(frame)')
     doc=reader.augment(src,p,doc,BOOK)
     head=f'<meta name="book-revision" content="{BOOK}"><meta name="atlas-build" content="{ui}"><link rel="stylesheet" href="/explore/book.css"><link rel="stylesheet" href="/explore/menu.css"><script defer src="/explore/book.js"></script>'
     if 'rel="canonical"' not in doc: head+=f'<link rel="canonical" href="{PUBLIC+p}">'
