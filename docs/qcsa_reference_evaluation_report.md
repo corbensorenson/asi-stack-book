@@ -17,6 +17,27 @@ Changing just that confidence to 0.80 after seeing the data moves its
 Brier score from 0.298500 to 0.049875, below QCSA’s 0.082026. This
 sensitivity check cannot select a new winner.
 
+### Could a field lookup find the object?
+
+Yes, on this exposed set. An ordinary lookup and full QCSA each got
+60/60 object IDs at seed 11 in every candidate order. Removing identity
+indirection scored 53 to 58. Six permutations reuse the same 60 cases.
+There are no additional independent trials.
+
+[Run the comparison](../tests/test_current_support.py) with
+`python3 -B -m unittest discover -s tests -p test_current_support.py`.
+The rival uses the public task family, expression equality, route
+membership, signed evidence or overlap with the flat set of supplied
+words. For migration it reads the new ID, falling back to the old one.
+A tie between different winning IDs returns no answer. No answer key or
+clarification enters the lookup. The QCSA run keeps its scripted
+clarification access. The rule was designed after inspecting the corpus.
+
+This challenges the need for an additional layer to identify the object
+here. It does not reproduce structured outputs, permissions, confidence,
+task decisions or cost. To test transfer, freeze the rule before seeing
+new families and match access to clarification.
+
 Date: 2026-07-13
 
 Status: frozen bounded synthetic result; matched-advantage claim rejected

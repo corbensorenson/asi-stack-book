@@ -127,6 +127,58 @@ class InstrumentTests(unittest.TestCase):
                     self.assertEqual(label["expected_terminal"] != row["governed"]["decision"], key == "release")
         self.assertEqual((len(rows), eligible), (32, [("gt2-10", 231410), ("gt2-10", 231411)]))
 
+    def test_object_only_field_lookup(self):
+        """Post hoc rival. No gold, interaction fixture, ordinal or confidence in selection."""
+        from collections import Counter
+        from itertools import permutations
+
+        def select(group, public):
+            rows = public["candidates"]
+            if group == "migration":
+                link = public["migration"]
+                wanted = link["new_soid"] or link["old_soid"]
+                return wanted if any(r["object_id"] == wanted for r in rows) else None
+            if group == "evidence":
+                totals = Counter()
+                for fact in public["evidence"]:
+                    if fact["valid"]:
+                        sign = 1 if fact["supports"] else -1
+                        totals[fact["proposition_id"]] += sign * fact["reliability"]
+
+            def weight(row):
+                if group == "evidence":
+                    return totals[row["object_id"]]
+                if group == "route":
+                    return public["intent"]["route"] in row["facets"]["functional"]
+                if group == "compositional":
+                    return row["structure"] == public["expression"]
+                words = row["descriptors"] + sum(row["facets"].values(), [])
+                return len(set(public["query_tokens"]).intersection(words))
+
+            best = max(map(weight, rows))
+            ids = {r["object_id"] for r in rows if weight(r) == best}
+            return ids.pop() if len(ids) == 1 else None
+
+        cases = [c for c in data("experiments/qcsa_reference/corpus/inputs.json")["cases"]
+                 if c["split"] == "held_out"]
+        self.assertEqual(len({c["case_id"] for c in cases}), 60)
+        estimates = []
+        for order in permutations(range(3)):
+            picked = []
+            for case in cases:
+                c = deepcopy(case)
+                pool = c["public_input"]["candidates"]
+                c["public_input"]["candidates"] = [pool[i] for i in order]
+                picked.append((select(c["family"].split("_")[0], c["public_input"]),
+                               predict(QCSA, c, 11)["prediction_object_id"],
+                               predict(ABLATIONS[2], c, 11)["prediction_object_id"]))
+            estimates.append(picked)
+        gold = {r["case_id"]: r["object_id"] for r in data("experiments/qcsa_reference/corpus/labels.json")["cases"]}
+        scores = [[sum(answer == gold[c["case_id"]] for c, answer in zip(cases, method, strict=True))
+                   for method in zip(*picked)] for picked in estimates]
+        self.assertEqual([s[:2] for s in scores], [[60, 60]] * 6)
+        self.assertEqual((min(s[2] for s in scores), max(s[2] for s in scores)), (53, 58))
+
     def test_public_lookup_and_assigned_failures(self):
         cases = data("experiments/qcsa_reference/corpus/inputs.json")["cases"]
         gold = {r["case_id"]: r for r in data("experiments/qcsa_reference/corpus/labels.json")["cases"]}
