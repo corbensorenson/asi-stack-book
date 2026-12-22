@@ -260,6 +260,19 @@ def question_subject(query,intent,full):
     return core[0] if len(core)==1 else full
 
 
+def decision_sense(text,intent):
+    """An action can qualify an overloaded object. Leave competing pairs unresolved."""
+    words=set(text.split())
+    if len(words)>16 or re.search(r'\d',text):return None
+    cues=intent['ambiguity']
+    specific=words-set((intent['broad']+' '+cues['light']).split())
+    choices=set()
+    for sense,objects,actions in cues.get('actions',()):
+        a,b=words.intersection(objects.split()),words.intersection(actions.split())
+        if a and b and len(specific-a-b)<=1:choices.add(sense)
+    return next(iter(choices)) if len(choices)==1 else None
+
+
 def competing_reading(text, intent, fallback):
     """Offer a distinction without replacing the ranked answer or its evidence limit."""
     raw=text.split()
@@ -1072,6 +1085,7 @@ class Reader:
             if outside[1] and set((outside[0]+' '+outside[2]).split())<=broad:
                 return clarify(phrase)
         sense_text=question_subject(q,i,t)
+        decision=decision_sense(sense_text,i)
         terms=[w[:-1] if w not in i['clarify'] and w.endswith('s') and w[:-1] in i['clarify'] else w for w in sense_text.split()]
         terms=[i['senseForms'].get(w,w) for w in terms]
         topics=[w for w in terms if w in i['clarify']]
@@ -1082,7 +1096,7 @@ class Reader:
         for a,b in zip(terms,terms[1:]):
             if a in ('a','an','the','my','our') and b in topics and not set(terms)-{b}-broad:
                 target=b
-        if sense_text==t and target and not set(terms)-{target}-broad:return clarify(target)
+        if sense_text==t and target and not set(terms)-{target}-broad:return clarify(decision or target)
         # A lightly qualified noun may have two live readings. Keep the
         # ranked passages in that case and offer a choice alongside them.
         # Explicit evidence boundaries, addresses and models take priority.
@@ -1216,7 +1230,7 @@ class Reader:
         if methods:
             combined=methods+results
             return [r for j,r in enumerate(combined) if r[2] not in [p[2] for p in combined[:j]]],'Inspect the method and its limits. A procedure alone supplies no independent outcome.'
-        offer=competing_reading(sense_text,i,offer)
+        offer=decision or competing_reading(sense_text,i,offer)
         if offer:
             choices,reason=clarify(offer)
             combined=results+choices
