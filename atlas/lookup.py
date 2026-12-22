@@ -89,10 +89,14 @@ def measurement_request(text,last,roles):
         if has('operationalChoice') and has('resourceGrant'):return 'method'
     if not has('procedure',last) and not has('designRequirement',last):
         if has('reviewQueue') and has('reviewDelay') and has('past'):return 'participant'
+        if has('magnitude') and has('observedSetting') and has('errorRate') and has('observedChange'):return 'runtime'
+        if has('magnitude') and has('effectSize') and has('attribution') and not has('restricted'):return 'runtime'
+        if has('fault') and has('diagnosis') and not has('counterfactual'):return 'runtime'
+        if has('morality') and has('proofClaim'):return 'extrapolation'
         if has('observedShare') and has('latentOutcome') and has('detection'):return 'runtime'
         if has('economicOutcome') and has('fieldOrganization') and has('past'):return 'runtime'
         if (has('absoluteOutcome') and has('extrapolate') and has('systemProperty')
-                and not has('explanation') and not has('localCondition')):return 'dominance'
+                and not has('explanation') and not has('localCondition')):return 'extrapolation'
         if has('past') and has('billingPeriod') and has('serviceCharge'):return 'runtime'
         if has('past') and has('beneficiary') and has('settled'):return 'participant'
         if has('unbounded') and has('dependable') and not has('restricted'):return 'dominance'
@@ -1494,6 +1498,10 @@ class Reader:
         roles=i.get('roles')
         if roles:
             purpose=measurement_request(scope,last,roles)
+            # Preserve a more specific bound already identified, including
+            # when an incidental word also suggests replication.
+            if purpose=='extrapolation':
+                purpose='general' if any(k=='universal' for k,_ in limits) else 'dominance'
             if purpose=='method':
                 limits=[]
             elif purpose=='dominance' and not any(k=='replication' for k,_ in limits):

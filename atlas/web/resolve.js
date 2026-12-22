@@ -1066,10 +1066,14 @@ function measurementRequest(text,last,roles){
  }
  if(!has('procedure',last)&&!has('designRequirement',last)){
    if(has('reviewQueue')&&has('reviewDelay')&&has('past'))return 'participant';
+   if(has('magnitude')&&has('observedSetting')&&has('errorRate')&&has('observedChange'))return 'runtime';
+   if(has('magnitude')&&has('effectSize')&&has('attribution')&&!has('restricted'))return 'runtime';
+   if(has('fault')&&has('diagnosis')&&!has('counterfactual'))return 'runtime';
+   if(has('morality')&&has('proofClaim'))return 'extrapolation';
    if(has('observedShare')&&has('latentOutcome')&&has('detection'))return 'runtime';
    if(has('economicOutcome')&&has('fieldOrganization')&&has('past'))return 'runtime';
    if(has('absoluteOutcome')&&has('extrapolate')&&has('systemProperty')&&
-      !has('explanation')&&!has('localCondition'))return 'dominance';
+      !has('explanation')&&!has('localCondition'))return 'extrapolation';
    if(has('past')&&has('billingPeriod')&&has('serviceCharge'))return 'runtime';
    if(has('past')&&has('beneficiary')&&has('settled'))return 'participant';
    if(has('unbounded')&&has('dependable')&&!has('restricted'))return 'dominance';
@@ -1220,6 +1224,7 @@ async function resolveQuery(query,d,get,collection=''){
  let purpose;
  if(i?.roles){
    purpose=measurementRequest(scope,last,i.roles);
+   if(purpose==='extrapolation')purpose=candidates.some(r=>r[0]==='universal')?'general':'dominance';
    if(purpose==='method')candidates=[];
    else if(purpose==='dominance'&&!repeated())candidates=[['universal',null,null,i.scope.universal]];
    else if(purpose==='general'&&candidates.some(r=>r[0]==='universal')){

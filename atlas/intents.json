@@ -60,7 +60,7 @@
       "participant",
       "people|reader|learner|engineer|operator|staff|reviewer|user|worker|teacher|student|rider|employee|human|visitor|novice|participant|volunteer|researcher|crew|audience|trainee|commuter|passenger|dispatcher|developer|professionals|class|classroom",
       "how many actual|how many human|observed rate|what (fraction|proportion|percentage|share)|what was the (mean|median|average)|how many.*(finished|took part|hired|recruited|enrolled)|questionnaire|interview|survey|tiring|felt|fatigue|reported feeling|dropout|did real|learned more|participant results|how many real",
-      "No participant measurement for that population and outcome is supplied. The cases are exercises. They do not count enrolled people, their actions or completion times."
+      "No participant measurement for that population and outcome is supplied. Measure the outcome for the specified people and report the full eligible population. An illustrative count cannot supply that rate."
     ],
     [
       "replication",
@@ -742,7 +742,7 @@
       ],
       [
         "minutes|hours|how long|took|time to",
-        "The exercise clock cannot establish how long a real participant took to finish or recover."
+        "Use participant start and finish times for completion or recovery. An assigned time budget cannot establish elapsed time."
       ],
       [
         "fairness|think|said|opinion|satisfaction|interview|survey|stress|feel",
@@ -750,7 +750,7 @@
       ],
       [
         "interview|rating|stress|tiring|fatigue|prefer|satisfaction|easier|feedback|report|felt|survey",
-        "There are no interview responses, satisfaction ratings or measurements of perceived effort or stress in the exercise record."
+        "Interview responses, satisfaction ratings and measurements of perceived effort or stress require records from the people concerned."
       ],
       [
         "later|retention|transfer|month|week|long term|another task|improve|learn",
@@ -835,8 +835,8 @@
         "A simulated delivery or retry gives no field rate for the service in question."
       ],
       [
-        "dollar|price|cloud|unit|budget|joule|power|watt|energy|actual cost|billed",
-        "The exercise assigns units to actions. Without metering and a price schedule those units cannot be converted to a real cloud bill, joules or elapsed time."
+        "dollar|price|cloud (?:bill|cost|price|charge|spend)|unit cost|budget|joule|power|watt|energy|actual cost|billed",
+        "A real cloud bill requires metering and a price schedule. Abstract action counts alone cannot establish cost, joules or elapsed time."
       ],
       [
         "clock|cpu|gpu|diagnostic|seconds|minutes|duration|probe",
@@ -856,7 +856,7 @@
       ],
       [
         "cost|price|seconds|duration|took|time|unit|minutes|cpu|controller|probe|consumption|saved",
-        "Assigned costs, probe prices and time budgets in the exercises are assumptions. They give no measured wall time, CPU usage, human time saved or production bill."
+        "Assigned prices and time budgets alone cannot establish measured wall time, CPU usage, human time saved or a production bill."
       ],
       [
         "memory|bytes|cache|ram|hardware|speed|latency|tokens|throughput",

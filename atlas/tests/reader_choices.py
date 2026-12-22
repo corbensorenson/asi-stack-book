@@ -32,6 +32,10 @@ def check(site, output):
         ('Who sets our priorities?', 'user', 'standing objective'),
         ('What if my contract was breached?', 'block', 'incident'),
         ('Should we deploy this locally?', 'workload', 'sensitive'),
+        ('Why did the grade improve?', 'answer', 'grader'),
+        ('Should we reuse the benchmark?', 'exposure', 'environment'),
+        ('Can I undo that action?', 'restore', 'external'),
+        ('How should we count attempts?', 'retry', 'entire job'),
         ('Can I trust an old evaluation?', 'belief', 'release'),
     ]:
         rows, note = lookup(q)
@@ -43,11 +47,18 @@ def check(site, output):
         ('Can a verified contract guarantee user intent?', ('intent', 'specification')),
         ('How many reviewers make a mistake impossible?', ('reviewer', 'common error')),
         ('What share of hidden manipulation did the monitor catch?', ('detection', 'false alarms')),
+        ('How much of the improvement came from the encoder alone?', ('isolates', 'matched cost')),
+        ('Does a formal proof make the objective morally right?', ('morally', 'encoded')),
+        ('Which physical fault caused this interruption?', ('diagnosis', 'inspection')),
+        ('How much did the failure rate decrease in production?', ('error rate', 'eligible')),
+        ('What did employees say in the survey about changes?', ('participant',)),
         ('Did the firm see a payroll change?', ('payroll', 'deployment')),
     ]:
         _, note = lookup(q)
         assert note.startswith('No ') and all(t in note for t in terms), (q, note)
     for q in ['How should we test simulated controls before deployment?',
+              'How can we test for a hardware failure?',
+              'What are the tradeoffs of better reviewers in the simulation?',
               'How could I measure detection errors for deceptive behavior?',
               'How should we measure errors made by reviewers?']:
         rows, note = lookup(q)
