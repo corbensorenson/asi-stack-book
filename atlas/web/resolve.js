@@ -1039,6 +1039,9 @@ function designNotice(text,design,reason,direct){
  const match=slot=>design[slot]?.find(([tests])=>fits(tests))?.[1];
  const paired=match('paired');
  if(paired)return design.intro+' '+paired;
+ const measure=match('measures');
+ const qualifier=measure&&match('qualifiers');
+ if(qualifier)return [design.intro,measure,qualifier].join(' ');
  const contrast=match('contrasts');
  if(reason&&!(direct&&contrast))return reason;
  const outcome=contrast||match('outcomes');

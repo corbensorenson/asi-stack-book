@@ -1,5 +1,25 @@
 {
+  "replication": {
+    "measures": [
+      [["train[a-z]*|corpus|dataset|data", "overlap[a-z]*|unseen|contaminat[a-z]*|leak[a-z]*|held out|disjoint"], "Audit overlap between the reconstructed training corpus and each evaluation item, including near duplicates. Matching a score cannot establish novelty."],
+      [["prompts?|repairs?|rewrit[a-z]*|regressions?", "loss[a-z]*|lost|broke|broken|regressions?|recover[a-z]*|fixed"], "Compare original and revised answers on the same inputs and tests. Check which passes were lost or recovered, even if total scores agree."],
+      [["late|lateness|on time|deadlines?|timeouts?"], "Recompute the number of missed deadlines from the repeat run’s timings under the same cutoff and timeout rule."],
+      [["accuracy|success rate|win rate|pass rate"], "Recompute the requested rate from the independent run’s per-case grades, including the full attempted count."]
+    ],
+    "qualifiers": [
+      [["rebuild|reconstructed|recreated|reassembled|rebuilt"], "Require a separate team’s reconstruction records, input versions and selection procedure."],
+      [["(?:own|separate[a-z]*|different|other|new|fresh) (?:[a-z]+ ){0,2}(?:equipment|hardware|machines?|devices?|servers?|installation|setup|clusters?|infrastructure)"], "Verify the other team ran the work on its own documented setup. Replaying saved outputs cannot test a change of environment."],
+      [["(?:fresh|new|different|unseen) (?:[a-z]+ ){0,2}(?:data|cases|samples?|tasks|inputs|families)"], "Verify the other group’s new sample and its selection rule. Rescoring the original items cannot test transfer."]
+    ],
+    "intro": "No independent replication of that outcome under those conditions is established here."
+  },
   "universal": {
+    "paired": [
+      [["probes?|predict[a-z]*|correlat[a-z]*", "caus[a-z]*|responsible|drives?"], "A predictive feature can track a common cause without driving the decision. Intervene on it while controlling alternatives and test whether the answer changes. Even a successful intervention concerns the tested system."],
+      [["helpers?|lemmas?|library|heuristic[a-z]*", "bounded|finite budget|limited|time limit", "search[a-z]*|solv[a-z]*|proof[a-z]*"], "Even a correct addition can reorder a bounded search and displace the successful path. Compare successes gained and lost under the same budget. A guarantee would have to preserve every earlier success."],
+      [["placement|co locat[a-z]*|same (?:card|device|host)|one (?:card|device|host)|mov(?:e|ing) [a-z]+ experts", "experts?|shards?|layers?", "faster|speed[a-z]*|latency|throughput"], "Changing placement may cut communication while increasing contention. Compare placements with routing, hardware and workload fixed. The balance can reverse on another system."],
+      [["receipts?|audit trail|independent record", "version control|git|commits?|repository"], "A version history can suffice for a code change yet omit external effects or independent authorization. Test which facts a separate receipt adds under the same failure and recovery requirements before dismissing its value."]
+    ],
     "intro": "No universal conclusion follows from the selected observations alone.",
     "contrasts": [
       [["permission[a-z]*|authority|power|mandate|jurisdiction|contract[a-z]*|agreement[a-z]*", "allow[a-z]*|authori[a-z]*|suspend[a-z]*|suspension|right[a-z]*|power|enforce[a-z]*|entitle[a-z]*"], "An action permitted in one arrangement does not grant the same authority elsewhere. Check the mandate, scope and applicable rules for each party and jurisdiction."],
@@ -34,6 +54,19 @@
     ]
   },
   "participant": {
+    "measures": [
+      [["look(?:ed)? at|consult[a-z]*|refer(?:red)? to|open(?:ed)?|check(?:ed)? the|read the"], "Log who actually consulted the resource and divide by everyone given the opportunity. Access and success are different outcomes."],
+      [["spot(?:ted)?|notic[a-z]*|detect[a-z]*|recogniz[a-z]*|recognis[a-z]*|caught|catch|found the|identified"], "Count participants who correctly flagged the issue among all exposed to it. A planted fault alone tells us nothing about how many readers spotted it."],
+      [["budget[a-z]*|spen[dt]|purchas[a-z]*|adopt[a-z]*|chose to|put into practice"], "Check participants’ subsequent decisions in actual work against a comparable unexposed group. Stated preferences cannot establish a change in behavior."],
+      [["accuracy|scores?|success rate"], "Compare independently scored accuracy on equivalent tasks, including unsuccessful attempts in the denominator."]
+    ],
+    "qualifiers": [
+      [["later|subsequent|different|new|unfamiliar", "unaided|without hints|on their own"], "Follow the original cohort onto the later task without hints and report nonresponses. Earlier assisted scores cannot establish transfer."],
+      [["in pairs|in teams|with a partner|alone versus|collaborati[a-z]+|working alone"], "Assign comparable learners to group and solo conditions. Keep joint submissions separate from individual assessments."],
+      [["without (?:being |ever |first )?(?:shown|seeing|help|hints?|assistance|prompting|feedback|guidance)|unaided|unprompted|on their own"], "Score the unaided attempt before revealing any hints or reference material. Keep later responses separate."],
+      [["before (?:the|a|an|any|we|they|seeing|being)|prior to"], "Use only observations logged before the specified event. Keep later attempts separate."],
+      [["(?:next|subsequent|later|first real) (?:real |work |actual )?(?:project|job|decision|assignment|purchase|deployment)|on the job|in their own work"], "Link each follow-up to the original cohort and report how many had a real opportunity to act."]
+    ],
     "paired": [[["without (?:also )?(?:reject[a-z]*|los[a-z]*|discard[a-z]*|harm[a-z]*|block[a-z]*|break[a-z]*|miss[a-z]*)|while (?:keep[a-z]*|retain[a-z]*|preserv[a-z]*)", "correct|good|valid|legitimate|safe|useful|sound|appropriate|accurate", "spot[a-z]*|catch|caught|notice[a-z]*|detect[a-z]*|reject[a-z]*|block[a-z]*|flag[a-z]*"], "Count joint successes on the same trial. The person must detect the fault and preserve the valid response. Separate rates do not give that count."]],
     "intro": "No participant estimate for that outcome follows from a demonstration alone.",
     "contrasts": [
@@ -63,6 +96,18 @@
     ]
   },
   "runtime": {
+    "measures": [
+      [["duplicat[a-z]*|twice|double (?:bill[a-z]*|charg[a-z]*|payment[a-z]*)", "settle[a-z]*|charg[a-z]*|payments?|transactions?|posted|posting", "prevent[a-z]*|avoid[a-z]*|block[a-z]*|stop[a-z]*"], "Estimate duplicate postings prevented against a matched comparison without the guard. A rejected retry need not have produced a second settlement."],
+      [["stale|obsolete|outdated|expired|superseded", "prevent[a-z]*|avoid[a-z]*|block[a-z]*|stop[a-z]*|intercept[a-z]*"], "Count releases of stale content blocked by the guard among all stale attempts. Verify each revision against the authority at decision time."],
+      [["installed|installs?|installations?|shipped|reached users"], "Trace distinct released builds to confirmed installations at the destination. Build and packaging logs cannot establish delivery."],
+      [["accessible|readable|retrievable|can still read|could still read"], "Inventory distinct surviving copies with authorized read checks. A deletion request cannot establish what another location still serves."],
+      [["arriv[a-z]*|made it to|reached (?:their|the) destination", "journey[a-z]*|passengers?|trips?|trains?|buses"], "Match departures to observed arrivals. Count successful arrivals over all actual journeys, including interrupted trips."]
+    ],
+    "qualifiers": [
+      [["net of|after (?:accounting for|subtracting|deducting)|adjusted for", "refund[a-z]*|reversal[a-z]*|chargeback[a-z]*"], "Link reversals and refunds to the original transactions and report gross and net effects separately."],
+      [["(?:last|past|per|each|a|one) (?:hour|day|week|month|quarter|year)|during|rush hour|peak hours?"], "Restrict counts to the requested period and traffic conditions."],
+      [["production|remote|users?|client[a-z]*|currently|right now"], "Check the named environment at the requested time and report unreachable destinations separately."]
+    ],
     "intro": "No runtime value for that operating condition follows from illustrative inputs alone.",
     "contrasts": [
       [["abort[a-z]*|committ[a-z]*|cancel[a-z]*|rollback|ledger|settlement|executed", "receiv[a-z]*|payments?|database|orders?|transaction[a-z]*|writ[a-z]*|bookings?|refund[a-z]*|charges?"], "Read the destination’s transaction history to identify which operation committed, was aborted or was reversed. Match its durable identifier and order of events to the request. An acknowledgment by itself cannot settle the final state."],

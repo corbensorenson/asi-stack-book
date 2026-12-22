@@ -61,6 +61,11 @@ def design_notice(text, design, reason, direct):
                 return action
     paired=match('paired')
     if paired:return design['intro']+' '+paired
+    # Keep the observation and its sampling condition together. Neither
+    # half by itself should override a source-specific explanation.
+    measure=match('measures')
+    qualifier=match('qualifiers') if measure else None
+    if qualifier:return ' '.join((design['intro'],measure,qualifier))
     outcome=match('contrasts')
     if reason and not (direct and outcome):return reason
     outcome=outcome or match('outcomes')
