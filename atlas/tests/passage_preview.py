@@ -48,6 +48,7 @@ def build(source,output,retag=False):
         assert not postings
     index['passageCount']=len(keys)
     index['passageRank']=json.loads((ATLAS/'passage-rank.json').read_bytes())
+    index['intents']['roles']=json.loads((ATLAS/'measurement.json').read_bytes())
     save(out/'seek.json',index)
     addresses.bind(out,save,index['book'])
     print(len(keys),'passages. Local development fixture only.')

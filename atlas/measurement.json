@@ -16,5 +16,11 @@
   "concept": "independent|different|same|shared",
   "retrieve": "(?:see|view|read|access|locate|obtain|download|get|find) (?:the |an? |my |our )?(?:original |published |actual |independent |observed |measured |real )?(?:evidence|report|results?|answers?|data|latency|replication|measurements?|logs?|timings?|counts?)",
   "conditional": "(?:can|could|does|do|is|will|would) .+ if (?:[a-z0-9]+ ){0,8}(?:every|each|all)",
-  "assertion": "replicat[a-z]*|reproduc[a-z]*|guarantee[a-z]*|always|never|universal[a-z]*|outages?|downtime|interruption|experiment|study|survey|evaluation"
+  "assertion": "replicat[a-z]*|reproduc[a-z]*|guarantee[a-z]*|always|never|universal[a-z]*|outages?|downtime|interruption|experiment|study|survey|evaluation",
+  "requirement": "(?:if|when|where|without|given) (?:[a-z]+ ){0,3}(?:each|every|all) (?:[a-z]+ ){1,3}(?:requires?|needs?|must|has to|have to)|without (?:forcing|requiring) (?:each|every|all)",
+  "design": "^which|^what (?:should|must|would)|^how (?:can|should|would)",
+  "counterfactual": "^would .+ if",
+  "partial": "^if .+ (?:what|which) (?:range|bounds?) .+ (?:compatible|possible|consistent)",
+  "mechanism": "(?:memori[sz]|compos|generali[sz])[a-z]*",
+  "learner": "learner|classifier|predictor|solver|model"
 }

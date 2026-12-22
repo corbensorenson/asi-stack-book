@@ -9,7 +9,7 @@ const env={TextDecoder,TextEncoder,URL,crypto:require('node:crypto').webcrypto};
 vm.runInNewContext(read('explore/tools.js').toString(),env);
 (async()=>{
  const cases=JSON.parse(fs.readFileSync(expectations));
- assert.equal(cases.length,Number(process.argv[5]||81));
+ assert.equal(cases.length,Number(process.argv[5]||91));
  const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE});
  try{
   const page=await browser.newPage(),errors=[];

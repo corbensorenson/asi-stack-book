@@ -64,6 +64,13 @@ def measurement_request(text,last,roles):
         if has('claim') and not has('invariant',last) and re.match(r'(did|has|have|was|were) ',last):
             return None
         return 'general'
+    # A universal input constraint need not be a universal claim about the output.
+    if not has('invariant') and not has('retrieve') and not has('population'):
+        if not has('outside'):
+            if has('design') and has('requirement') and not has('claim'):return 'condition'
+            if has('counterfactual') and not has('claim'):return 'example'
+            if has('learner') and has('mechanism') and not has('claim'):return 'example'
+        if has('partial') and not has('service'):return 'example'
     if has('conditional') and has('scenario') and not has('outside'):return 'condition'
     if (has('scenario') or has('experiment')) and not has('outside'):return 'example'
     if has('claim'):

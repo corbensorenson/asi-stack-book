@@ -58,9 +58,9 @@ def context(site,records):
 
 if __name__=='__main__':
     records=list(cases(Path(sys.argv[1])))
-    assert len({r['q'] for r in records})==len(records)==63
+    assert len({r['q'] for r in records})==len(records)==73
     records+=list(context(Path(sys.argv[1]),records))
-    assert len(records)==81
+    assert len(records)==91
     if len(sys.argv)>2:
         Path(sys.argv[2]).write_text(json.dumps(records,ensure_ascii=False))
-    print('24 measurement and design pairs and 15 scope contrasts passed along with 18 lead-ins and seven context guards.')
+    print('29 measurement and design pairs and 15 scope contrasts passed along with 18 lead-ins and seven context guards.')

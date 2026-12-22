@@ -849,6 +849,14 @@ function measurementRequest(text,last,roles){
    if(has('claim')&&!has('invariant',last)&&/^(did|has|have|was|were) /.test(last))return;
    return 'general';
  }
+ if(!has('invariant')&&!has('retrieve')&&!has('population')){
+   if(!has('outside')){
+     if(has('design')&&has('requirement')&&!has('claim'))return 'condition';
+     if(has('counterfactual')&&!has('claim'))return 'example';
+     if(has('learner')&&has('mechanism')&&!has('claim'))return 'example';
+   }
+   if(has('partial')&&!has('service'))return 'example';
+ }
  if(has('conditional')&&has('scenario')&&!has('outside'))return 'condition';
  if((has('scenario')||has('experiment'))&&!has('outside'))return 'example';
  if(has('claim')){
