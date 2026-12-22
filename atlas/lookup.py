@@ -49,6 +49,7 @@ class Reader:
         def cues(group):
             scores=[]
             for a,b,r in d.get(group,[]):
+                if group=='subjects':a,b=a.split(),b.split()
                 x,y=terms.intersection(a),terms.intersection(b)
                 n=len(x|y)
                 if not x or (n<2 and group=='subjects'):continue
@@ -87,12 +88,26 @@ class Reader:
             candidates.append((essay[0][0]+weight,essay[0][1]))
             candidates.sort(key=lambda x:-x[0])
         guide=[r for s,r in guides if s>=2.35][:2]
+        # The model comparison charts and the explanatory essay can share
+        # keywords. Keep controls reachable when the reader wants to compare.
+        if use_essay and any(r[0].startswith('activity:') and '/architecture/' in r[2] for _,r in candidates):
+            charts=[r for _,r in candidates if '/architecture/' in r[2] and r[3]=='Activity']
+            if charts and re.search(r'\b(table|slider|plot|chart|graph|catalog|timeline|mib|gib|fit|rank|ranking|comparison|compare|side by side|swap)\b',q):
+                candidates.insert(0,(6,charts[0]))
+
         hits=[r for _,r in candidates]
         preferred=lead[:1] if lead and (lead[0][3] not in ('Reader','Chapter') or lead[0][0] in ('unit-01','open-research-agenda-and-bibliography-plan')) else []
         if model and preferred and preferred[0][0]!='parameter-history':preferred=[]
         if preferred and len(candidates)>1 and candidates[1][0]>=4.2 and preferred[0][0] not in ('editor-test','parameter-history','notice-skill','notice-budget','last-shift-kit','withdrawal-drill','five-paths'):
             preferred=[]
         if preferred and hits and hits[0][2]==preferred[0][2]:hits=hits[1:]
+        if preferred and guide and hits and hits[0][0]!=preferred[0][0]:
+            # For broad exercise matches, pair the primary route with a
+            # comparison that covers the relevant decisions.
+            bundle={'last-shift-kit':'effects','withdrawal-drill':'takeover','five-paths':'start','notice-skill':'measurement'}
+            related=bundle.get(preferred[0][0])
+            if related and guide[0][0]=='guide:'+related and guides[0][0]>=3.5 and candidates[0][0]<4.5:
+                return preferred+guide[:1]+hits+guide[1:]+lead
         if guide and guides[0][0]>(candidates[0][0] if candidates else 0)+1.5:
             return preferred+guide[:1]+hits+guide[1:]+lead
         if len(hits)>=2 and candidates[1][0]>=2.3:
@@ -104,7 +119,7 @@ class Reader:
         def simple(x):
             return ' '.join(re.findall(r'[^\W_]+',''.join(c for c in unicodedata.normalize('NFKD',x.lower()) if not unicodedata.combining(c))))
         def address(name):
-            items=self.get('explore/addresses/'+shard(name,1024)+'.json')['entries'].get(fold(name),[])
+            items=self.get('explore/addresses/'+shard(name,2048)+'.json')['entries'].get(fold(name),[])
             return [r for r in items if r[0]==name] or items
         m=re.fullmatch(r'(?:arxiv:\s*|https?://(?:www\.)?arxiv\.org/(?:abs|pdf)/)?(\d{4}\.\d{4,5})(v\d+)?(?:\.pdf)?(?:[#?].*)?',q,re.I)
         work,version=m.groups() if m else (re.sub(r'^(https?://(dx\.)?doi\.org/|doi:\s*)','',q,flags=re.I),None)
@@ -138,13 +153,15 @@ class Reader:
         quick={r[0]:r for r in d['quick']}
         def exception(label):
             pattern=i.get('exceptions',{}).get(label)
-            return pattern and re.search('(?:^| )'+pattern,t)
+            return pattern and re.search('(?:^| )(?:'+pattern+')',t)
         nonmodel=exception('model') and not exception('model-name')
         limits=[(label,why) for label,a,b,why in i['limits'] if matches(a,b) and not exception(label)]
         if limits:
             def priority(label):
                 return i['ordering'].index(label) if label=='replication' or matches(i['prefer'][label],'.') else 10
-            _,why=min(limits,key=lambda pair:priority(pair[0]))
+            label,why=min(limits,key=lambda pair:priority(pair[0]))
+            details=[s for pattern,s in i['details'][label] if matches(pattern,'.')]
+            why=' '.join([why]+details[:2])
             return ([quick['notice-budget']] if re.search('where do i try|can i practice|can i try',t) else []),why
         found=[(quick[k],why) for label,a,b,k,why in i['families'] if matches(a,b) and k in quick and not (nonmodel and label in ('architecture','model reference'))]
         found.extend((quick[k],why) for a,b,k,why in i['topics'] if matches(a,b))

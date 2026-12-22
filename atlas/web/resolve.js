@@ -30,7 +30,7 @@ function bucket(s,mod=256){
  return n.toString(16).padStart(2,'0');
 }
 async function addresses(query,get){
- const chunk=await get('addresses/'+bucket(query,1024)+'.json');
+ const chunk=await get('addresses/'+bucket(query,2048)+'.json');
  if(chunk.schema!=='addresses/1')throw Error('Wrong index format');
  const k=foldId(query),items=Object.hasOwn(chunk.entries,k)?chunk.entries[k]:[];
  const exact=items.filter(r=>r[0]===query);
@@ -58,7 +58,8 @@ async function rank(q,d,get,ok,lead){
  const words=q.split(' '),terms=new Set(words.map(stem));
  function cues(group){
    const scores=[];
-   for(const [a,b,row] of d[group]||[]){
+   for(let [a,b,row] of d[group]||[]){
+     if(group==='subjects'){a=a.split(' ');b=b.split(' ')}
      const x=a.filter(w=>terms.has(w)),y=b.filter(w=>terms.has(w));
      const n=new Set([...x,...y]).size;
      if(group!=='subjects'&&!ok(row)||!x.length||group==='subjects'&&(!y.length||n<2))continue;
@@ -96,11 +97,18 @@ async function rank(q,d,get,ok,lead){
    candidates.push([essay[0][0]+(model?3.4:compare&&!contextual?1.8:0),essay[0][1]]);
  }
  candidates.sort((a,b)=>b[0]-a[0]);
+ if(useEssay&&/\b(table|slider|plot|chart|graph|catalog|timeline|mib|gib|fit|rank|ranking|comparison|compare|side by side|swap)\b/.test(q)){
+   const chart=candidates.find(([,r])=>r[3]==='Activity'&&r[2].includes('/architecture/'));
+   if(chart)candidates.unshift([6,chart[1]]);
+ }
  const guide=guides.filter(x=>x[0]>=2.35).slice(0,2).map(x=>x[1]),hits=candidates.map(x=>x[1]);
  const preferred=lead.filter((r,i)=>i===0&&(!['Reader','Chapter'].includes(r[3])||['unit-01','open-research-agenda-and-bibliography-plan'].includes(r[0])));
  if(model&&preferred.length&&preferred[0][0]!=='parameter-history')preferred.pop();
  if(preferred.length&&candidates[1]?.[0]>=4.2&&!['editor-test','parameter-history','notice-skill','notice-budget','last-shift-kit','withdrawal-drill','five-paths'].includes(preferred[0][0]))preferred.pop();
  if(preferred.length&&hits[0]?.[2]===preferred[0][2])hits.shift();
+ const related={'last-shift-kit':'effects','withdrawal-drill':'takeover','five-paths':'start','notice-skill':'measurement'}[preferred[0]?.[0]];
+ if(related&&guide[0]?.[0]==='guide:'+related&&hits.length&&hits[0][0]!==preferred[0][0]&&guides[0][0]>=3.5&&candidates[0][0]<4.5)
+   return [...preferred,guide[0],...hits,...guide.slice(1),...lead];
  if(guide.length&&guides[0][0]>(candidates[0]?.[0]||0)+1.5)
    return [...preferred,guide[0],...hits,...guide.slice(1),...lead];
  if(hits.length>=2&&candidates[1][0]>=2.3)
@@ -138,12 +146,16 @@ async function resolveQuery(query,d,get,collection=''){
  if(i&&Object.hasOwn(i.clarify,question))return {rows:[],gap:i.clarify[question],why:'Clarify'};
  const clarifyText=i&&clarify(norm,i);
  if(clarifyText)return {rows:[],gap:clarifyText,why:'Clarify'};
- const except=label=>i?.exceptions?.[label]&&new RegExp('(?:^| )'+i.exceptions[label]).test(norm);
+ const except=label=>i?.exceptions?.[label]&&new RegExp('(?:^| )(?:'+i.exceptions[label]+')').test(norm);
  const priority=label=>label==='replication'||matches(i.prefer[label],'.')?i.ordering.indexOf(label):10;
  const limits=i?.limits.filter(([label,a,b])=>matches(a,b)&&!except(label)).sort(([a],[b])=>priority(a)-priority(b))[0];
  const choices=[...(i?.families||[]),...(i?.topics||[]).map(([a,b,k,why])=>['topic',a,b,k,why])].filter(([label,a,b])=>matches(a,b)&&(!['architecture','model reference'].includes(label)||!except('model')||except('model-name')))||[];
  const lead=(target)=>d.quick.find(r=>r[0]===target&&ok(r));
- if(limits)return {gap:limits[3],rows:/where do i try|can i practice|can i try/.test(norm)?[lead('notice-budget')].filter(Boolean):[],why:limits[0]};
+ if(limits){
+   const details=i.details[limits[0]].filter(([pattern])=>matches(pattern,'.')).slice(0,2).map(r=>r[1]);
+   const gap=[limits[3],...details].join(' ');
+   return {gap,rows:/where do i try|can i practice|can i try/.test(norm)?[lead('notice-budget')].filter(Boolean):[],why:limits[0]};
+ }
  const v=key(query),compact=v.replaceAll(' ','');
  const models=d.quick.filter(r=>r[3]==='Model'&&ok(r)&&(['gemma','qwen','deepseek','huginn','ouro'].includes(compact)&&key(r[1]).startsWith(compact)||[r[1],r[0],r[1].replace(/-(pt|it|instruct|base)$/i,'')].some(t=>key(t).replaceAll(' ','')===compact)||
   /^(qwen|gemma|deepseekv)\d+(\.\d+)?$/.test(compact)&&key(r[1]).startsWith(v+' ')));

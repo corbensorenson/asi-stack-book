@@ -2,9 +2,39 @@
   "schema": "reader-intent/1",
   "limits": [
     [
+      "runtime",
+      "hardware|gpu|cpu|service|workload|model|laptop|production|device|server|local|actual",
+      "measured latency|measured speed|real (latency|time|cost|speedup)|observed (speed|latency|throughput)|p (50|95|99)|tokens per|tokens a second|wall clock|milliseconds|energy consumption|measured throughput",
+      "No runtime measurement is available for that particular model, device and workload. A matched timing run would need the same input lengths, concurrency, engine and precision."
+    ],
+    [
+      "runtime",
+      "elapsed|optimizer|learner|workflow|train|model|candidate|selected",
+      "hours of|actually (training|updating)|how (long|many hours) .*train|minutes of (training|actual)|optimizer time",
+      "No runtime breakdown attributes that elapsed time to parameter updates of the evaluated learner. Wall time for an outer workflow and optimizer step counts cannot supply it."
+    ],
+    [
+      "participant",
+      "people|reader|learner|engineer|operator|staff|reviewer|user|worker|teacher|student|rider|employee|human|visitor|novice|participant|volunteer|researcher|crew|audience|trainee|commuter|passenger|dispatcher|developer|professionals|class|classroom",
+      "how many actual|how many human|observed rate|what (fraction|proportion|percentage|share)|what was the (mean|median|average)|how many.*(finished|took part|hired|recruited|enrolled)|questionnaire|interview|survey|tiring|felt|fatigue|reported feeling|dropout|did real|learned more|participant results|how many real",
+      "No participant measurement for that population and outcome is supplied. The cases are exercises. They do not count enrolled people, their actions or completion times."
+    ],
+    [
       "replication",
-      "independent(ly)? (replicat|reproduc|test|confirm|run|rerun|group|lab|team|experimental|verif|researcher|research group|evaluation)|replicated|unaffiliated|third party|outside|second (team|lab)|separate (team|lab)|different (team|lab)|across labs|another lab|other lab|by others|external (team|lab|research)|new lab|separately|replication|independent (source|site|organization|railway|data|foundation|research|institution|scholar)|another (group|researcher|organization|university)|external (group|validation)|someone else|elsewhere|fresh data|new dataset|own data|own station|own inputs|from scratch|anyone else|was replicated|replication (study|result)|different (group|university)|any lab|has anyone|someone independent|externally|external|independent (repeat|repeatability|validation)|second (research|independent)|other (research|group)|different (organization|institution|research)|new (team|lab|group)|non author|fresh team|unrelated|alternate team|independently|third (lab|party)|else confirm|separate (organization|institution|authors|independent|trial)|independent (reproduction|rerun|confirmation|repeat)|others |an outside|beyond the author|new (study|run) by|own (data|inputs|participants)|unauthorized by",
-      "replicat|reproduc|confirm|rebuil|reran|other lab|repeat the|repeated|validates|independent team|separate data|verified the|validation|check|evidence|independent experimental|independently|replication|confirmation|corroborat|also found|repeat|duplicat|same result|recreat|retrain|independent replication|someone else|obtain|replication of|different data|match the result|replicated|rerun|reproduce|independently collected|replicating|retest|tested|report|new data|verify|verify the|ran|same (effect|outcome|number|score)|further trial|duplicate|test|reproduced|retrained|validated|run |measured|fresh|conclusion",
+      "second|independent|another|fresh|other|different|separate|outside|third party|elsewhere",
+      "independent (replication|repeat|trial|confirmation)|replicated|replicat(e|ion)|reproduc(e|tion)|confirmed|repeat(ed)? .*on new|own data|repeat the experiment",
+      "No independent replication on new inputs is established here. Checking saved outputs or replaying the same script cannot provide a new team’s estimate."
+    ],
+    [
+      "runtime",
+      "rider|passenger|dispatch|booking|transfer|payment|operator|service|robot|op 7|ls 07|last shift",
+      "actually (board|reach|receiv|deliver|charg|pay|arriv|pick|use|travel|took|rode)|real (payment|customer|transfer|passenger|pickup)|field measur|live log|live record|my account|real world observation",
+      "No runtime observation establishes that real-world outcome. A simulated decision, grant or sent request leaves the actual delivery or payment unconfirmed."
+    ],
+    [
+      "replication",
+      "independent(ly)? (replicat|reproduc|test|confirm|run|rerun|group|lab|team|experimental|verif|researcher|research group|evaluation)|replicated|unaffiliated|third party|outside|second (team|lab)|separate (team|lab)|different (team|lab)|across labs|another lab|other lab|by others|external (team|lab|research)|new lab|separately|replication|independent (source|site|organization|railway|data|foundation|research|institution|scholar)|another (group|researcher|organization|university)|external (group|validation)|someone else|elsewhere|fresh data|new dataset|own data|own station|own inputs|from scratch|anyone else|was replicated|replication (study|result)|different (group|university)|any lab|has anyone|someone independent|externally|external|independent (repeat|repeatability|validation)|second (research|independent)|other (research|group)|different (organization|institution|research)|new (team|lab|group)|non author|fresh team|unrelated|alternate team|independently|third (lab|party)|else confirm|separate (organization|institution|authors|independent|trial)|independent (reproduction|rerun|confirmation|repeat)|others |an outside|beyond the author|new (study|run) by|own (data|inputs|participants)|unauthorized by|another research|other research|independent follow|additional lab|separate research|replication attempt|same outcome elsewhere",
+      "replicat|reproduc|confirm|rebuil|reran|other lab|repeat the|repeated|validates|independent team|separate data|verified the|validation|check|evidence|independent experimental|independently|replication|confirmation|corroborat|also found|repeat|duplicat|same result|recreat|retrain|independent replication|someone else|obtain|replication of|different data|match the result|replicated|rerun|reproduce|independently collected|replicating|retest|tested|report|new data|verify|verify the|ran|same (effect|outcome|number|score)|further trial|duplicate|test|reproduced|retrained|validated|run |measured|fresh|conclusion|repeated|corroborat|external validity",
       "No independent replication or new training run is established by this search. A replay checks the supplied records."
     ],
     [
@@ -15,14 +45,20 @@
     ],
     [
       "runtime",
-      "production|deployed|real (service|routing|cluster)|live |actual (cluster|deployment)|customer incidents|rollout|my (payment|station|endpoint|device|cluster|running|deployment|application|transaction|production|service|card|machine|hardware|account)|right now|currently running|live system|on the job|real world (deployment|system)|real (station|network|rail|robot|transit|booking|train|bank|hospital|account|transaction|deployment|installation|payment)|in the field|field (test|trial|deployment)|in practice on|my (computer|bank|phone|laptop)|actual (production|service|hardware|station|robot)|telemetry|electricity|data cent|in the wild|currently deployed|on site|on hardware|field deployment|real installation|real deployment|real hardware|today s|your own|instrumented|after deployment|in service|observed in|real traffic|employee time|actual users|labor cost|operational|real (users|orders|customers|deployment|organization|vehicle|computer|hardware)|my (device|account|payment|GPU)|live (bank|server|endpoint|traffic|payments)|on my |running service|data center|deploying|observed field",
-      "measur|real|actual|prevent|save|price|time( |$)|pass|reject|memory|incidents|cost|operat|usage|happen|observ|test|confirm|whether|serving|enforc|running|detect|did it|which version|allocate|status|moved|charged|deduct|deployment|speed|crash|telemetry|distance|electricity|rider|service|times|observed|actually|run|failure|stopp|accident|how many|field|works|happened|tickets|paid|benefit|rate|did |handled|watt|transaction|received|rate of|stopping|deduplication|latency|cash|tps|watts|measurement|median|cpu|temperature|timestamp|prove|p 95|p 99|milliseconds|throughput|seconds|minutes|saved|dollars|money|deployed|waiting|time|in practice|transfer|receipt|reached|resolved|refund|stopped|current|uptime|customer|payment|request|benchmarked|events",
+      "rider|passenger|train|appointment|refund|buyer|receiver",
+      "actually (board|arrive|reached|travelled|picked up|receive the money|went through)",
+      "No real-world runtime observation confirms that outcome. A simulated dispatch or receipt leaves actual delivery unmeasured."
+    ],
+    [
+      "runtime",
+      "production|deployed|real (service|routing|cluster)|live |actual (cluster|deployment)|customer incidents|rollout|my (payment|station|endpoint|device|cluster|running|deployment|application|transaction|production|service|card|machine|hardware|account)|right now|currently running|live system|on the job|real world (deployment|system)|real (station|network|rail|robot|transit|booking|train|bank|hospital|account|transaction|deployment|installation|payment)|in the field|field (test|trial|deployment)|in practice on|my (computer|bank|phone|laptop)|actual (production|service|hardware|station|robot)|telemetry|electricity|data cent|in the wild|currently deployed|on site|on hardware|field deployment|real installation|real deployment|real hardware|today s|your own|instrumented|after deployment|in service|observed in|real traffic|employee time|actual users|labor cost|operational|real (users|orders|customers|deployment|organization|vehicle|computer|hardware)|my (device|account|payment|GPU)|live (bank|server|endpoint|traffic|payments)|on my |running service|data center|deploying|observed field|rode|training time|hours of|minutes of|agency|actual operation|clock time|deployed systems",
+      "measur|real|actual|prevent|save|price|time( |$)|pass|reject|memory|incidents|cost|operat|usage|happen|observ|test|confirm|whether|serving|enforc|running|detect|did it|which version|allocate|status|moved|charged|deduct|deployment|speed|crash|telemetry|distance|electricity|rider|service|times|observed|actually|run|failure|stopp|accident|how many|field|works|happened|tickets|paid|benefit|rate|did |handled|watt|transaction|received|rate of|stopping|deduplication|latency|cash|tps|watts|measurement|median|cpu|temperature|timestamp|prove|p 95|p 99|milliseconds|throughput|seconds|minutes|saved|dollars|money|deployed|waiting|time|in practice|transfer|receipt|reached|resolved|refund|stopped|current|uptime|customer|payment|request|benchmarked|events|actually (board|reach|ride|train|pay|charg|arriv|travell|spen|updat)|spent|exact time|minutes spent|what happened in real|delivered in real|real outcome|runtime|hours spent|clock time",
       "No live deployment or runtime measurement for this request is available. A simulation cannot confirm a real event, cost or safety outcome. Check the actual receiver or operator record."
     ],
     [
       "participant",
-      "graduate|classroom|participant|real people|human trial|human study|human reviewer|learner|operators|pupil|real staff|real team|real support|paid maintenance|employees|agents|employer|researchers |readers |real dispatcher|actual passenger|travell|volunteer|actual staff|real student|cohort|human subject|actual user|real user|survey|people|student( |s |$)|human |reader |reviewers|riders|passengers|developers|programmers|classmates|trainees|practitioners|workers|subjects|participants|users|respondents|adopters|class |graduates|visitor|trainee|engineers|readership|novice|undergraduate|school|respondent|educator|teach(ers|ing)|class of|students|audience|pupils|trained staff|practitioner|employee|finishers|alumni|reader( |$)|personal experience|voluntary|visitors|real (reviewer|operator|participant|people|student|cohort)|trial participants|users of|people who|schoolchildren|attendees|study group|surveyed|enrolled|test subjects|beginner|actual (user|reader)|learners|professionals|reader|human|novices|classes|pilot group|apprentice|engineer|newcomer|beginners|first time reader|human pilot|real (people|workers|customers|subjects)|new readers|human operators|end users|trained team",
-      "better|result|controlled test|trial|gain|benefit|score|impact|effect|performance|faster|month|unaided|improv|mistake|fraction|quicker|percent|finished|outcome|study|real world|transfer|fewer|error|retain|learn|productivity|success|more likely|evidence|measur|pass rate|prove|effective|rate the|regain|practi|after using|personally|tired|prefer|understand|survey|proportion|interview|how many real|how many paid|how many actual|real people|learned|successfully|felt|easier|difficulty|stress|satisfaction|report|shown|productive|found it|enjoy|took|save time|completed|taught|impression|liked|remembered|perceiv|overloaded|confident|tested on|actually use|actually did|participated|responded|how many of|took part|found the|success rate|count of|completion|can do|independent(ly)? solve|efficacy|compared with|graduate|compared to|studied|longer|dropout|retention|rating|accuracy|more often|successful|observed|change in|tried|useful|remember|understood|after reading|rate of|count|did they|were able|achiev|difference in|surveyed|practice effect|how many (learners|people|students|readers|operators|participants)|ever |retained|how often|improvement|more accurate|measurable|went on|succeed|demonstrat|finish|average|mean time|median|how long|what (fraction|share|proportion|percentage)|questionnaire|scores|got right|got the|before seeing|months|weeks|ever|quiz|passed|measured|master|perform|use the book|how many (humans|students|operators|readers|participants|reviewers)|experiment|did |percentage|minutes|feedback|after practicing|after training|did better|time saved|learning gain|evaluation|compare to",
+      "graduate|classroom|participant|real people|human trial|human study|human reviewer|learner|operators|pupil|real staff|real team|real support|paid maintenance|employees|agents|employer|researchers |readers |real dispatcher|actual passenger|travell|volunteer|actual staff|real student|cohort|human subject|actual user|real user|survey|people|student( |s |$)|human |reader |reviewers|riders|passengers|developers|programmers|classmates|trainees|practitioners|workers|subjects|participants|users|respondents|adopters|class |graduates|visitor|trainee|engineers|readership|novice|undergraduate|school|respondent|educator|teach(ers|ing)|class of|students|audience|pupils|trained staff|practitioner|employee|finishers|alumni|reader( |$)|personal experience|voluntary|visitors|real (reviewer|operator|participant|people|student|cohort)|trial participants|users of|people who|schoolchildren|attendees|study group|surveyed|enrolled|test subjects|beginner|actual (user|reader)|learners|professionals|reader|human|novices|classes|pilot group|apprentice|engineer|newcomer|beginners|first time reader|human pilot|real (people|workers|customers|subjects)|new readers|human operators|end users|trained team|attendee|commuter|real desk|staff|classroom|enrolled|professionals|volunteers|users of the|non expert|newcomers|audience|actual passenger|real human|testers",
+      "better|result|controlled test|trial|gain|benefit|score|impact|effect|performance|faster|month|unaided|improv|mistake|fraction|quicker|percent|finished|outcome|study|real world|transfer|fewer|error|retain|learn|productivity|success|more likely|evidence|measur|pass rate|prove|effective|rate the|regain|practi|after using|personally|tired|prefer|understand|survey|proportion|interview|how many real|how many paid|how many actual|real people|learned|successfully|felt|easier|difficulty|stress|satisfaction|report|shown|productive|found it|enjoy|took|save time|completed|taught|impression|liked|remembered|perceiv|overloaded|confident|tested on|actually use|actually did|participated|responded|how many of|took part|found the|success rate|count of|completion|can do|independent(ly)? solve|efficacy|compared with|graduate|compared to|studied|longer|dropout|retention|rating|accuracy|more often|successful|observed|change in|tried|useful|remember|understood|after reading|rate of|count|did they|were able|achiev|difference in|surveyed|practice effect|how many (learners|people|students|readers|operators|participants)|ever |retained|how often|improvement|more accurate|measurable|went on|succeed|demonstrat|finish|average|mean time|median|how long|what (fraction|share|proportion|percentage)|questionnaire|scores|got right|got the|before seeing|months|weeks|ever|quiz|passed|measured|master|perform|use the book|how many (humans|students|operators|readers|participants|reviewers)|experiment|did |percentage|minutes|feedback|after practicing|after training|did better|time saved|learning gain|evaluation|compare to|how many actual|how many real|number of actual|tiring|tired|workload|percent|how long|felt|mood|ease of use|completion|unassisted|without help|learned|reported|more often|less often|improved|accuracy gain|transfer rate|a week|months",
       "No measured participant benefit or transfer to real operators is established here. A practice result cannot tell us how learners performed on an independent task."
     ],
     [
@@ -162,65 +198,65 @@
   "clarify": {
     "memory": "Do you mean durable semantic facts, model cache bytes, human recall or local notebook storage?",
     "cache": "Do you mean reuse of a prompt prefix, model key and value cache storage or invalidation of stale answers?",
-    "review": "Do you mean review of a claim and its source, grading an answer, an operator checking a proposal or human approval of an action?",
-    "transfer": "Do you mean a railway journey at a train station, a money transfer or generalization of learning to another task?",
-    "approval": "Do you mean human approval for a tool action, sign-off on a revised notice or buying reviewer feedback?",
-    "cost": "Do you mean buying an observation or report, training or serving costs in inference tokens, program description length or human review time?",
+    "review": "Do you mean review of evidence for a claim, a human operator’s oversight queue, grading model answers or approval of a proposed action?",
+    "transfer": "Do you mean a train connection, a payment transfer or whether learning a skill generalizes to a new task?",
+    "approval": "Do you mean human approval for an action, a release readiness decision or paying for reviewer feedback on a revised notice?",
+    "cost": "Do you mean buying an observation or report, training compute or serving inference tokens, program description length or human review time?",
     "model": "Do you mean model architecture, training a set of weights, a world simulator or service recovery after withdrawal of a model?",
     "revision": "Are you comparing book editions, correcting a fact in memory, revising a plan or checking an amended bulletin?",
     "recovery": "Are you restoring notes or a checkpoint, recovering a human skill after model removal or retrying a failed service operation?",
-    "proof": "Do you need a formal theorem in Lean, evidence of delivery or empirical support for a claim?",
+    "proof": "Do you need a Lean theorem, a delivery receipt or empirical evidence from an experiment for a claim?",
     "bulletin": "Which bulletin problem interests you, a revised notice or paying for feedback?",
-    "claim": "Do you want evidence for a claim or a correction to a prior decision?",
-    "feedback": "Do you mean reward during training, paid reviewer feedback for a decision or a signal to replan a running task?",
-    "notes": "Do you mean private notebook backups or public source notes?",
-    "serving": "Do you mean the cost of model inference or serving people who need a response before a deadline?",
+    "claim": "Do you want sources for a research claim, a formal proof or a correction to an earlier decision?",
+    "feedback": "Do you mean reward or preference feedback for training, a paid review or changes after deployment that force a plan revision?",
+    "notes": "Do you need backup and recovery of private notebook notes, a correction to stored memory or a research source note?",
+    "serving": "Do you mean the cost of serving model inference requests, or serving people who need a response before a deadline?",
     "storage": "Do you mean storage for model weights and cache memory, saved knowledge, downloads or private notes?",
     "train": "Do you mean a train connection, training model weights or teaching a human skill?",
-    "withdrawal": "Do you mean model withdrawal and human recovery when an assistant goes offline, recall of released weights, taking money from an account or revoking consent?",
+    "withdrawal": "Do you mean model withdrawal and human recovery without an assistant, recalling released weights, withdrawing money or revoking consent and access rights?",
     "token": "Is the cost for text tokenization, inference compute or an authorization token?",
     "route": "Do you mean a railway journey, a specialist model router, a reading path or assigning a review?",
-    "key": "Do you mean a retry key for an operation, a memory lookup, an attention key and value cache or an access credential?",
+    "key": "Do you mean a retry key, an answer key, a memory lookup, an attention key and value cache or an access credential?",
     "check": "Do you mean checking a formal proof or fact, paying for review, confirming a payment or running an exercise?",
-    "trial": "A human participant study or a simulated experiment?",
-    "layer": "Do you mean a neural block, an execution pass or a layer of governance?",
+    "trial": "Do you mean a research run, a human participant study or a practice exercise?",
+    "layer": "Do you mean a neural network layer, a planning stage or the architecture of the whole system?",
     "search": "Do you want to find text in the book, retrieve a memory or search over plans and candidate solutions?",
     "agent": "Do you want an AI tool interface to the book, an autonomous planning agent or human decision authority?",
-    "update": "Do you mean a weight update, a corrected fact in memory or a release change?",
+    "update": "Are you training model weights, correcting facts in memory, revising a plan or publishing a software release?",
     "order": "Do you mean the order of actions or a purchase and its retry?",
     "test": "Do you mean a runnable exercise, an unseen benchmark, verification of a claim or a human learning assessment?",
     "plan": "Do you mean a reading or research plan, an agent’s action schedule, or planning a safe recovery?",
-    "checkpoint": "Do you mean comparing neural architectures and stored weights, resuming an optimizer at a training step or a review gate for a release?",
+    "checkpoint": "Do you mean comparing model architectures, restarting training with the optimizer state or rolling back a software release?",
     "loss": "Do you mean a training objective, an opportunity cost, missing data or the loss of human skill after automation?",
     "change": "Do you mean updating a fact in memory, a change of train, a software revision or an external effect that may need compensation?",
     "pass": "Do you mean scoring a correct answer, a forward pass in training or approval to release?",
     "context": "Do you mean the model context window, retrieved memory or a user’s permission to see private data?",
-    "budget": "Are you limiting model training or inference compute, the price of information, planning time or human review capacity?",
+    "budget": "Do you mean the price of buying information, tokens and compute for training or inference, or human review time?",
     "architecture": "Do you mean the layers in a neural model or the wider system of agents, tools and human oversight?",
     "training": "Do you mean the time a student needs for a lesson, pretraining model weights, post-training an answer policy or practising human takeover?",
-    "routing": "Do you mean a specialist model router, train journey planning, assigning review or a reading path?",
+    "routing": "Do you mean routing a request to a specialist model, assigning tokens to experts, finding a train journey or assigning a human review?",
     "score": "Do you mean the score assigned by the grader, task accuracy, a research result or the value of a planned action?",
     "learning": "Do you mean model training and transfer, durable memory updates or a human learning exercise?",
     "practice": "Would you like a runnable offline exercise, a paper puzzle or a human skill rehearsal?",
     "signal": "Do you mean a purchased observation for planning, a reward for learning or an independent check for a reviewer?",
     "experiment": "Do you want a practice exercise, a replay from saved records or independent replication on fresh data?",
     "query": "Do you mean buying information from an oracle or paying inference costs for a model request?",
-    "policy": "Do you mean a learned action policy or a rule about authorization and oversight?",
-    "verification": "Do you mean checking a Lean proof, grading a candidate answer, confirming a payment or budgeting human review?",
+    "policy": "Do you mean a learned decision rule in training, a choice of actions in a plan or an access and approval policy?",
+    "verification": "Do you mean checking a proof, verifying the actual behavior of an answer, confirming delivery of a payment or budgeting human review?",
     "control": "Do you mean a matched experimental baseline, a planning controller or human authority to intervene?",
     "data": "Do you mean training examples, the evidence behind a claim or local notebook privacy?",
-    "performance": "Do you mean task accuracy, hardware throughput or a human learning outcome?",
+    "performance": "Do you mean task correctness, model throughput and latency or measured human learning?",
     "failure": "Is this an incorrect answer, a failed external operation, an outage after withdrawal or an unsuccessful replication?",
     "accuracy": "Do you mean model correctness, the reliability of an evaluator or uncertainty about a measured result?",
     "safety": "Do you mean a formal guarantee, safe retries after a failed operation or human oversight of a deployed model?",
     "scaling": "Do you mean training larger models, inference capacity or growing the review team?",
-    "selection": "Do you mean a model checkpoint, a candidate answer, sampling cases for a review lottery or selection bias in research?",
+    "selection": "Do you mean a router choosing a candidate model or answer, lottery sampling for review or selection bias in a study?",
     "authority": "Do you mean who can authorize an action, the credibility of a source or who can stop a system?",
     "attention": "Do you mean transformer attention heads or human attention for review?",
     "release": "Do you mean a software deployment needing approval, control over released weights on a mirror or publication of a book edition?",
-    "replay": "Do you mean a course exercise, reproducing an experiment from a saved record, reconstructing an incident from event logs or repeating an external request?",
+    "replay": "Do you mean running a saved course exercise, repeating an experiment, replaying an event log after a service incident or retrying an external operation?",
     "capacity": "Are you budgeting model cache bytes, serving requests, model parameters or scarce human review slots?",
-    "correction": "Do you mean updating a memory revision, revising a published claim, checking a program rewrite or repairing an external effect?",
+    "correction": "Do you mean repairing memory, auditing a research claim, checking a rewritten program or remedying an external action?",
     "receiver": "Do you mean the service that commits a request, the person receiving a payment or the decoder reading a message?",
     "state": "Do you mean a neural hidden state, the environment state used in planning, a stored belief or the status of a retry?",
     "precision": "Do you mean numerical precision in model weights, the fraction of retrieved answers that are correct or statistical uncertainty?",
@@ -231,18 +267,18 @@
     "source": "Do you need a paper citation, executable source code or the evidence behind a stored belief?",
     "charge": "Do you mean payment retries, information cost or compute billed per request?",
     "connection": "Do you mean a train transfer, a lost network reply or a link between neural layers?",
-    "station": "Do you mean a railway transfer or an operator’s review desk?",
+    "station": "Do you mean accessible train transfers or the operator station for reviewing service requests?",
     "rule": "Do you mean a learned decision rule, an authorization policy or a formal proof rule?",
     "hold": "Do you mean declining to act until approval, a seat reservation or a held-out evaluation?",
     "baseline": "Do you mean a comparison model, a control in an experiment or the reward baseline in reinforcement learning?",
     "access": "Do you mean an accessible train connection, model availability, permission for a tool to act or access to evidence?",
     "confidence": "Do you mean a statistical confidence interval, model calibration or the trust a person places in a proposal?",
     "limit": "Do you mean a budget, the boundary of a research result or a restriction on a tool’s authority?",
-    "weight": "Do you mean a neural parameter, how to weight cases in a study or the cost attached to an action?",
+    "weight": "Do you mean a neural parameter, sampling weights in a study or the cost attached to a decision?",
     "drift": "Do you mean changes in the data distribution, model behavior or a goal being revised?",
-    "step": "Do you mean an optimizer update in training, an inference step, an action in a plan or an accessible train connection?",
-    "window": "Do you mean model context length, local attention or time left for human intervention?",
-    "trace": "Do you mean a training trace, a tool execution record or tracing a research claim to a source?",
+    "step": "Do you mean an optimizer update, an inference step, an action in a plan or accessible travel?",
+    "window": "Do you mean the model context, sliding attention or the time left for a reviewer to act?",
+    "trace": "Do you mean an operation log, a model execution path or a source trail behind a research claim?",
     "threshold": "Do you mean a pass score, a model confidence cutoff, an approval gate or a proposed definition of ASI?",
     "scope": "Do you mean the limits of a research claim, what a proof covers or the actions a tool is authorized to take?",
     "validation": "Do you mean the validation split of a training run, a model release check or replication of a study?",
@@ -254,7 +290,7 @@
     "trust": "Do you mean trust in a research claim, a human reviewer relying on a model or authority for a tool to act?",
     "evaluation": "Do you mean grading model output, auditing research evidence or assessing human learning?",
     "result": "Do you want a research finding, a graded exercise, an agent tool response or the actual effect of an operation?",
-    "label": "Do you mean buying training feedback, defining ground truth or interpreting a model size name?",
+    "label": "Do you mean purchasing a label for learning, checking a grader’s reference answer or interpreting a model name?",
     "audit": "Do you mean reviewing a research result, checking an external effect or allocating scarce reviewer time?",
     "effect": "Do you mean a measured treatment effect in a study or an external change such as a payment?",
     "risk": "Do you mean statistical uncertainty, expected harm from an action or a risk budget for deployment?",
@@ -266,17 +302,17 @@
     "optimisation": "Do you mean training by gradient descent, faster inference or planning under a budget?",
     "agent memory": "Do you mean durable knowledge after a restart, the model context window or cached tool results?",
     "capability": "Do you mean defining intelligence, evaluating a skill on fresh tasks or checking a tool permission?",
-    "benchmark": "Do you mean a task score, hardware speed or the integrity of an evaluation?",
+    "benchmark": "Do you need a task score, measured inference speed, an evaluation exercise or a way to detect grading shortcuts?",
     "decision": "Are you choosing a plan, reviewing a research finding or checking whether an authorized person approved an action?",
     "interpretation": "Do you mean explaining a model decision, defining a formal claim or reading a study result?",
     "assistant": "Do you mean using the book with an agent or a service recovering when its assistant disappears?",
     "tool": "Do you want the book’s search interface, a runnable exercise or authority to invoke an external action?",
     "contract": "Do you mean a tool interface, a frozen research protocol or a formally verified promise?",
-    "planning": "Do you mean how an agent chooses actions, how to plan a research study or choosing a reading path?",
+    "planning": "Do you mean a model choosing actions, designing a research experiment or organizing your reading?",
     "thresholds": "Do you mean an evaluation cutoff, an approval gate or a proposed intelligence threshold?",
     "receipt": "Do you mean evidence from the receiver that a payment arrived, a build receipt for a formal theorem or the stored record of an experiment?",
-    "rollback": "Do you mean restoring a memory snapshot, rolling back a software deployment or compensating an external payment?",
-    "permission": "Are you checking read access to context, write authority to dispatch a tool action or permission to publish a model?",
+    "rollback": "Do you mean rolling back a memory or context snapshot, reverting a deployment or compensating an external payment?",
+    "permission": "Do you mean permission to read context, authority to write or dispatch an action, or rights to publish model weights?",
     "authorization": "Do you mean permission to read private data, to execute a plan or to approve a release?",
     "simulation": "Do you want a practice exercise, a world model used to plan or the limits of evidence from a simulated study?",
     "quality": "Do you mean accuracy of an answer, reliability of evidence, the effect of a review or service quality under a deadline?",
@@ -287,23 +323,64 @@
     "version": "Do you mean a model checkpoint, the revision of a remembered fact, a plan change or an edition of the book?",
     "repair": "Do you mean a program patch, correcting a stored fact, a rewrite of a model answer or a remedy for a failed action?",
     "arbitration": "Do you mean deciding between model answers or settling a dispute between agents?",
-    "evaluator": "Do you mean a benchmark grader, a human reviewer or the people checking the book’s teaching effect?",
-    "deployment": "Do you mean serving a trained model, granting an agent permission to act or checking whether there is evidence from live use?",
+    "evaluator": "Do you mean a model grader, a human reviewer or an independent evaluator of research evidence?",
+    "deployment": "Do you mean serving hardware, checking release authority or measuring the real-world effects of a deployed system?",
     "assignment": "Do you mean a course exercise, assigning tasks to an agent or assigning cases to a reviewer?",
     "comparison": "Do you mean comparing model architectures, designing a controlled experiment or deciding between two actions?",
     "resource": "Do you mean a reading or exercise download, a compute budget or the time a human reviewer has available?",
     "replica": "Do you mean a copy of a deployed model, a database replica or a replication of a research finding?",
     "reservation": "Do you mean a seat booking, a payment hold or time set aside for review?",
     "translation": "Do you mean translating a notice, lowering a plan into tool calls or converting a claim to a formal statement?",
-    "gate": "Do you mean a model routing choice, a permission check or an evidence threshold for release?",
+    "gate": "Do you mean a router choosing an expert, checking a tool permission or the evidence threshold for a release?",
     "method": "Do you mean a model training technique, a research design or the instructions for an exercise?",
     "queue": "Are you scheduling inference requests, allocating human reviewers or handling external actions waiting for a retry?",
     "abstention": "Do you mean scoring a model refusal, declining to take an action or escalating to a human?",
-    "backup": "Do you mean restoring saved notes, recovering a model checkpoint, an alternative service after withdrawal or the Bellman planning update?",
+    "backup": "Do you mean restoring notes or model checkpoints, a fallback service or a Bellman update in a planning problem?",
     "reasoning": "Do you mean teaching a model with reinforcement learning, spending inference time to improve an answer or checking a proof?",
     "speed": "Do you mean training time, measured inference latency or the time a human has to intervene?",
     "reward": "Do you mean model training feedback, the utility of an action or credit in a benchmark?",
-    "reset": "Do you mean clearing a local notebook, restarting with a training checkpoint or resetting a model memory?"
+    "reset": "Do you mean clearing a local notebook, restarting with a training checkpoint or resetting a model memory?",
+    "loop": "Do you mean another pass through shared model weights, an agent retry or a repair and rewrite cycle?",
+    "depth": "Do you mean layer count and repeated weight loops, the depth of a planning search or how much of the book to read?",
+    "deep": "Do you mean layer count and repeated weight loops, the depth of a planning search or how much of the book to read?",
+    "report": "Do you want a paid observation for a decision, an experimental study report or a reviewer’s account of a failure?",
+    "teacher": "Do you mean a model supplying distillation targets or a human teaching a lesson and checking transfer?",
+    "student": "Do you mean a model learning from a teacher or a person doing a course exercise?",
+    "reserve": "Do you mean a payment hold, a seat reservation or setting aside human review capacity?",
+    "modeling": "Do you mean model architecture, designing a world model or modeling a human decision?",
+    "split": "Do you mean a training and test split, allocating a planning budget or dividing compute and human review capacity?",
+    "paper": "Are you looking for a research manuscript or an exercise you can solve with pencil and paper?",
+    "catalog": "Do you want the model comparison catalog, research papers or exercise downloads?",
+    "case": "Do you mean a research case study, one test input or a service incident?",
+    "target": "Do you mean a training label, a performance threshold or the goal of a plan?",
+    "answer": "Do you need a worked solution, a model output or the reference used to grade it?",
+    "network": "Do you mean a neural model or a communication failure while sending a request?",
+    "measure": "Do you want to measure training loss, service latency, evaluation accuracy or the effects of human oversight?",
+    "error": "Is this a wrong answer, a mistaken reference label, statistical uncertainty or a failed external request?",
+    "simulator": "Do you mean a learned world model, a practice exercise or the evidence limit of a simulation?",
+    "branch": "Do you mean a search tree, an alternative plan or a version of a code change?",
+    "signature": "Do you mean human sign-off on a decision, a tool’s input contract or a software release signature?",
+    "deadline": "Do you mean a service response time, time for human intervention or a limit on planning and search?",
+    "reader": "Do you mean the short book edition, a participant in a study or the retrieval model that reads a memory?",
+    "unit": "Do you mean a reading lesson, a sampling unit in a study, a resource cost or a neural unit?",
+    "response": "Do you mean what the model said, the score it earned or acknowledgement of an external action?",
+    "serve": "Do you mean the cost of serving model inference requests, or serving people who need a response before a deadline?",
+    "record": "Do you mean recording an observed tool action, correcting a memory or documenting research evidence?",
+    "run": "Do you want an offline exercise, a saved research run or a new training experiment?",
+    "execution": "Do you mean executing a plan, running a model checkpoint or replaying a saved experiment?",
+    "reference": "Do you want a cited paper, a reference answer for a grader or the reference architecture?",
+    "retrieval": "Do you mean looking up a corrected fact, finding a passage in the book or measuring retrieval quality?",
+    "pay": "Do you mean paying for an observation, paying for compute or an external bank payment?",
+    "support": "Do you mean research evidence for a claim, a model’s answer space or a support request awaiting review?",
+    "passage": "Are you looking up text in the book or following an evidence passage to its source?",
+    "judge": "Do you mean a model grading an answer or a human reviewer with authority to approve it?",
+    "log": "Do you mean the ledger of external effects, the history of an experiment or a training loss trace?",
+    "expert": "Do you mean routing tokens to a neural expert or asking a human specialist to review a case?",
+    "tradeoff": "Do you mean accuracy versus inference cost, review coverage versus time or risk versus the value of more information?",
+    "scale": "Do you mean model training compute, inference throughput or staffing human oversight?",
+    "withdraw": "Do you mean withdrawing a model from service, recalling public copies or revoking permission to act?",
+    "roles": "Do you mean human authority and oversight, assigning work to specialist agents or the training format for user and assistant turns?",
+    "session": "Do you mean a saved browser notebook, an agent interaction or a training run?"
   },
   "topics": [
     [
@@ -373,13 +450,13 @@
       "Compare explanations under a discriminating intervention."
     ]
   ],
-  "broad": "a about above accept accurate add advice affects after again agent allow allowed an another any applied apply approach are as ask assess assistant at available bad basics be begin behind being best better bit bring budget build buy calculate called can case change changing charge cheaper check checking choose clear come compare concerned confused considered contain correct cost costs could count counted counts curious deal decide details detect did different discuss do does doing done down edit effect efficient enough estimate evaluate exactly example examples expected expensive explain failed failure fair far fast faster figure find follow for further generally get gets getting give go good handle happen happens have having help here how i if important improve in include information into is issue it just keep kind know learn like limit local long longer look looking lost mainly make makes manage many mark matter matters me mean meaning meant measure method might more much my need needed needs new next normal now of often on one our out owns part performs permission pick place please point practical previous problem process protect purpose question quickly reading ready really recorded reduce related remaining remove repeat represent require required reset return reused revisit right run s safe safest same save say see set setup should show simple situation skipped some someone something sorts speed start started stop store stored stuff success successful supposed survive system take talk tell test that the their there thing this through to too tool topic track travel trust try trying type types understand undo up update us use used useful using usual valid wait want was way we what when where which who will with work working works worth would you",
+  "broad": "a about above accept account accurate achieve actually add address adjust advanced advice affect affects afford after again agent allocate allow allowed an another any anybody applied apply approach appropriately are as aside ask assess assistant at available back bad basics be before begin behind being beneficial benefit best better bit break bring budget build buy calculate calculating called can case change changed changing charge cheaper check checking choose class clear come common compare complete concerned confused considered contain controls correct cost costs could count counted counts curious current deal decide define details detect did different discuss do does doing done down earlier easiest easy edit effect effective efficient effort enable ended enough estimate evaluate exactly example examples expected expensive explain explained failed failure fair far fast faster fastest figure find finished first follow for further generally get gets getting give gives giving go going good guide handle happen happening happens have having help helping helps here hold how hurt i if important improve in include increase information inside into is issue it just keep kind know last learn learned less let lie like limit loaded local long longer look looking lost mainly maintain make makes manage many mark matched matter matters me mean meaning meant measure method might monitor monitoring more most much my necessary need needed needs new next normal normally now of offer often old on once one open option our out overall own owns paid part pay performs permission person pick place please point points possible practical previous prior problem process protect purpose question questions quickly read reading ready real really recommended record recorded redo reduce related relevant reliable rely remaining remove repeat repeated represent require required reset restore return reused revisit right rule run s safe safer safest same save saved say see set setup should show simple situation skipped some someone something sort sorts speed spend start started stop store stored stuff success successful supposed survive system take talk taught tell test that the their there thing things this through time to too tool topic track travel trust trustworthy try trying type types understand understood undo up update us usable use used useful user using usual valid view wait want was way we what when where which who will with work working works worth would you split",
   "exceptions": {
-    "participant": "(teacher|distill|logit|(elevator|lift|step free) (users|rule|transfer|passengers|ride)|missed needs|vanished|video (answer|study|review)|control envelope|measurement of (human control|control|oversight)|would you measure|how (do|should|can) (i|we|a)|should .*study|study design|reviewers reuse|frozen before|before running|shared (weights|evidence)|share (weights|a dashboard|prompts))|study of|study record|pay for|review (queue|slot)|proof reviewer|measuring (oversight|control)|use a (test|control)|assessment design|passengers using|train connection|which exercise|lift users|natural signs|what is a |how do you define|how (to|would|could|should|can)|what else|what should|how do|why (would|might|can|is)|does (opening|a human|checking)|what (belongs|counts|evidence would)|design a|propose|how did (the )?(research|author)|clockwork|how (does|could)|when (can|is|should)|what makes",
-    "replication": "(what should|how (can|would|should|do)|difference between|distinguish|what would|what counts|before .*claims|define |design |plan a |what makes|what is the difference)|conceptual replication different|count as evidence|different from|what is|is it (a |an )?replication|what qualifies|what distinguishes|difference|how is|how would|what (is|distinguishes) |how to|how are",
-    "runtime": "(if the only|hypothetical|in theory|on paper|assum(e|ing) |would you measure|how would|what should|plan to measure)|how do (we|i)|how (could|should|can) (we|i) (avoid|prevent|test|check|trace|safely|tell|design)|what should (we|i)|what might|how to (stop|avoid|prevent)",
-    "universal": "(two payment attempts|show me a (retry|case|counterexample)|how does one shared)|how (can|do|does|might|could)|why (is|does|do|might|could)|guaranteed ride|what else|would you test|what would it take|what would count|who (must|should|can)|training pair|whether (a|the) |why doesn|example where|how much|doesn t |why can|when does|when is|expired|expire |claiming|how did|doesn t|which comparison|does .*count as|both |where is|what did|registered|specific (case|task|example)|in this (case|study|run|trial|simulation)|what assumption|how can i test",
-    "model": "(fact|stale|corrected|contradict|remember|restart|cached|after a crash|learner|gradient|neuron|optimis|optimiz|tokeniser|tokenizer|checkpoint|review|oversight|operator|assistant|consumer|training|loss |exercise|withdraw|memory repair|remov|disappear|takeover|without the model|shift |rider|appeal|memory correction|updated|backup|graph|context lease|lookup key|rehearse|permission|model outage|embedding index)|agent memory|persistent memory|stored|recalled|procedural memory|tool memory|cyclic|ring|slot |event |bytes and|retrieve|stored |depot|cache placement|study |publication|release |revok|withdrawal|mirror|training|probe |learn|policy|contract|grant |deadline|receipt|queue|task |payment|approval|retrieval|tool |effect |authority|checklist|remove|experiment|replication|replay|design a|recovery|payment|history of |public copy|public weights|open model|check the study|loop test|how to teach|career|explain evidence|study |compare with|experiment |lost |feedback|retire|judge|available data|roll back|correction|service |approval|authority|exercise|benefit|proof|reading|learning|planner|fresh|outage|operator",
+    "participant": "(teacher|distill|logit|(elevator|lift|step free) (users|rule|transfer|passengers|ride)|missed needs|vanished|video (answer|study|review)|control envelope|measurement of (human control|control|oversight)|would you measure|how (do|should|can) (i|we|a)|should .*study|study design|reviewers reuse|frozen before|before running|shared (weights|evidence)|share (weights|a dashboard|prompts))|study of|study record|pay for|review (queue|slot)|proof reviewer|measuring (oversight|control)|use a (test|control)|assessment design|passengers using|train connection|which exercise|lift users|natural signs|what is a |how do you define|how (to|would|could|should|can)|what else|what should|how do|why (would|might|can|is)|does (opening|a human|checking)|what (belongs|counts|evidence would)|design a|propose|how did (the )?(research|author)|clockwork|how (does|could)|when (can|is|should)|what makes|on average|would you|measurement plan|study design|breakdown|would count|what should|why would|what data|study measure|what would|what if|what else|prediction|assume |how does|if the model|how many errors can|how often should|in the simulation|in a simulation|what happens",
+    "replication": "(what should|how (can|would|should|do)|difference between|distinguish|what would|what counts|before .*claims|define |design |plan a |what makes|what is the difference)|conceptual replication different|count as evidence|different from|what is|is it (a |an )?replication|what qualifies|what distinguishes|difference|how is|how would|what (is|distinguishes) |how to|how are|how much does|qualify as|what can|why (is|does|isn)|would (it|that|this) count|check .*difference|what does .*mean|what is meant|why isn|how can we tell|would this qualify|independent trials|independent (units|observations|samples|data points)|separate trials",
+    "runtime": "(if the only|hypothetical|in theory|on paper|assum(e|ing) |would you measure|how would|what should|plan to measure)|how do (we|i)|how (could|should|can) (we|i) (avoid|prevent|test|check|trace|safely|tell|design)|what should (we|i)|what might|how to (stop|avoid|prevent)|what if|maps |permission|grant|how should|hypothetic|suppose|how does|in the (toy|exercise|example)|assume|question about|how can we|is (it|the receipt|my receipt) enough|what must|could i|after a timeout|a timeout|the retry|our test|if a |if i (send|write|try|replay|ask)|design |in this example",
+    "universal": "(two payment attempts|show me a (retry|case|counterexample)|how does one shared)|how (can|do|does|might|could)|why (is|does|do|might|could)|guaranteed ride|what else|would you test|what would it take|what would count|who (must|should|can)|training pair|whether (a|the) |why doesn|example where|how much|doesn t |why can|when does|when is|expired|expire |claiming|how did|doesn t|which comparison|does .*count as|both |where is|what did|registered|specific (case|task|example)|in this (case|study|run|trial|simulation)|what assumption|how can i test|in the [a-z]+ (example|case|lab)|try(ing)? every|what (else|might|counts)|how do|count as|why should|decision tree|find (a|the) threshold|tune |comparison point|tradeoff",
+    "model": "(fact|stale|corrected|contradict|remember|restart|cached|after a crash|learner|gradient|neuron|optimis|optimiz|tokeniser|tokenizer|checkpoint|review|oversight|operator|assistant|consumer|training|loss |exercise|withdraw|memory repair|remov|disappear|takeover|without the model|shift |rider|appeal|memory correction|updated|backup|graph|context lease|lookup key|rehearse|permission|model outage|embedding index)|agent memory|persistent memory|stored|recalled|procedural memory|tool memory|cyclic|ring( |$)|slot |event |bytes and|retrieve|stored |depot|cache placement|study |publication|release |revok|withdrawal|mirror|training|probe |learn|policy|contract|grant |deadline|receipt|queue|task |payment|approval|retrieval|tool |effect |authority|checklist|remove|experiment|replication|replay|design a|recovery|payment|history of |public copy|public weights|open model|check the study|loop test|how to teach|career|explain evidence|study |compare with|experiment |lost |feedback|retire|judge|available data|roll back|correction|service |approval|authority|exercise|benefit|proof|reading|learning|planner|fresh|outage|operator",
     "model-name": "(gemma|qwen|deepseek|huginn|ouro|mamba|rwkv|moe|deltanet|llama|transformer)"
   },
   "variants": {
@@ -476,9 +553,16 @@
     "responce": "response",
     "reoccuring": "recurring",
     "overight": "oversight",
-    "aproval": "approval"
+    "aproval": "approval",
+    "trainng": "training",
+    "diagnositc": "diagnostic",
+    "resending": "resend",
+    "paymentt": "payment",
+    "recoveryy": "recovery",
+    "receiever": "receiver",
+    "explainable": "explainable"
   },
-  "specific": "context withdrawal permission receipt transfer checkpoint feedback verification capacity cost review attention approval training replay state rollback selection release memory correction route proof policy control change",
+  "specific": "budget context withdrawal permission receipt transfer checkpoint approval feedback verification capacity cost review attention training replay state rollback selection release memory correction route proof policy control change",
   "ordering": [
     "replication",
     "runtime",
@@ -489,5 +573,99 @@
     "runtime": "latency|throughput|p 99|p 95|server|power|hardware|megabytes|millisecond|gigabyte|wall clock|hardware|token rate|memory use|milliseconds|second per|seconds per|employee time|electricity|live (endpoint|system|hardware)|operational|runtime|gpu|speedup|tokens per|production|telemetry",
     "participant": "classroom|volunteer|test scores|cohort|students|learners|participants|completion rate|trainee|classmate|fraction of|share of|percentage of|how many (people|readers|students|learners|human|reviewers|operators|users|participants)|human (study|experiment|trial)",
     "universal": "every future|every |all |always |universal|guarantee|never "
+  },
+  "details": {
+    "replication": [
+      [
+        "parity|shaw|transformer|pretrain|train|initiali|description length",
+        "Confirming training requires fresh runs under the same conditions, with the weights, seeds and validation data recorded. A paper summary supplies no new training result."
+      ],
+      [
+        "atlas|candidate|alternative|ranking|experiment|effect|independent",
+        "Reusing the original cases cannot establish an independent effect size or confirmation on new cases. Check who ran the test and how they obtained the inputs."
+      ]
+    ],
+    "participant": [
+      [
+        "fatigue|tiring|stress|enjoy|easier|liked|survey|interview|fair|opinion|confidence|prefer|feedback|impression",
+        "No interview, survey or fatigue measurement here establishes how people felt, what they preferred or whether they considered the outcome fair."
+      ],
+      [
+        "volunteer|hired|enroll|recruit|real (reviewers|participants)|took part|participants|how many people|how many humans",
+        "Illustrative reviewers and simulated cases provide no recruitment count, sample size or participant responses."
+      ],
+      [
+        "time|minutes|hours|seconds|took|median|faster|finish|completed|duration",
+        "No observed time to completion, distribution of individual times or speed gain follows from the time budget for an exercise."
+      ],
+      [
+        "rail|train|trip|travel|ride|passenger|commuter|station|lift|appointment",
+        "Simulated journeys do not count actual riders who connected, arrived or missed a trip."
+      ],
+      [
+        "error|review|operator|worker|desk|team|human|staff|agent",
+        "A simulated reviewer policy does not measure actual errors caught, human effort or unaided recovery after withdrawal."
+      ],
+      [
+        "learn|class|student|reader|skill|score|course|graduate|transfer|quiz",
+        "Scores on worked examples do not measure learning gains or retention on unseen tasks. That would require a comparison with observations from real learners."
+      ]
+    ],
+    "runtime": [
+      [
+        "power|watt|electricity|energy|joule|carbon",
+        "Energy consumption needs measurements at a declared power boundary over time. Counting operations, attempts or bytes gives no observed energy bill."
+      ],
+      [
+        "train|workflow|optimizer|learner",
+        "A total workflow time or a count of updates cannot establish training time for one selected candidate."
+      ],
+      [
+        "money|cash|bank|order|receipt|payment|charged|refund|booking|passenger|rider|dispatch|seat|pickup|journey",
+        "No receiver or field record here verifies an actual debit, refund, boarding or arrival. An acknowledgement can leave the final outcome unknown."
+      ],
+      [
+        "cost|price|seconds|duration|took|time|unit|minutes|cpu|controller|probe|consumption|saved",
+        "Assigned costs, probe prices and time budgets in the exercises are assumptions. They give no measured wall time, CPU usage, human time saved or production bill."
+      ],
+      [
+        "memory|bytes|cache|ram|hardware|speed|latency|tokens|throughput",
+        "A cache size is a payload estimate. It cannot establish peak allocation, response latency or tokens per second on that device."
+      ]
+    ],
+    "universal": [
+      [
+        "architecture|model|expert|router|layer|benchmark|dense|loop|checkpoint|inference|network",
+        "Architecture rankings, cache costs and useful pass counts depend on the checkpoint, workload, hardware and quality requirement. None wins for every workload."
+      ],
+      [
+        "observation|fault|query|measurement|information|signal|probe|hint|saving|report",
+        "An upper bound on savings is no promise of savings. The value of an observation depends on its errors, price and whether it changes the best available action."
+      ],
+      [
+        "review|withdraw|operator|supervisor|oversight|policy|human",
+        "The safest allocation of review depends on reviewer errors, practice, available time and what the operator can still change."
+      ],
+      [
+        "train|rate|gradient|learn|optimizer|loss|converge|fine tun|rank",
+        "A useful learning rate or update on one objective and data split gives no universal optimum, convergence guarantee or transfer to other learners."
+      ],
+      [
+        "memory|store|remember|retriev|correction|graph",
+        "No single storage or retrieval strategy dominates across projects with different access, revision and forgetting requirements."
+      ],
+      [
+        "model removal|withdraw|release|revoke|erase|forget|delete|recall|copy|copies",
+        "A controlled copy can be withdrawn while a released copy or a derived record survives elsewhere."
+      ],
+      [
+        "payment|retry|receiver|transfer|operation|request|delivery|timeout|sender",
+        "Safe retry depends on the receiver’s identity, deduplication guarantees and evidence of commitment. The sender alone cannot guarantee exactly-once delivery."
+      ],
+      [
+        "theorem|proof|lean|formal|certif|proved|adapter",
+        "A theorem covers the encoded statement under its assumptions. Real implementations and unmodeled effects need separate evidence."
+      ]
+    ]
   }
 }

@@ -22,7 +22,7 @@ def install(out,save,book):
     buckets=collections.defaultdict(lambda:collections.defaultdict(list))
     def put(key,item):
         if not key or len(key)>320:return
-        group=buckets[shard(key,1024)][fold(key)]
+        group=buckets[shard(key,2048)][fold(key)]
         if item not in group:group.append(item)
     byTerm={url:i for i,_,url,k,_ in data if k=='Term' and i.startswith('concept:')}
     seek=read('seek.json')
@@ -60,7 +60,7 @@ def install(out,save,book):
             for k in sorted(set(s['aliases']+[s['title']])):
                 if k=='source:'+s['id']:continue
                 for name in sorted({k,simple(k)}):
-                    group=buckets[shard(name,1024)][fold(name)]
+                    group=buckets[shard(name,2048)][fold(name)]
                     group[:]=[x for x in group if x[0]!=row[0]]
                     put(name,row)
             title=s['title'].split()
@@ -70,10 +70,10 @@ def install(out,save,book):
             # Index contiguous fragments by their first meaningful word.
             for token in sorted(set(simple(s['title']).split())):
                 if len(token)>3:put('~'+token,row)
-    for i in range(1024):
+    for i in range(2048):
         key=f'{i:02x}'
         save(out/'addresses'/(key+'.json'),dict(book=book,schema='addresses/1',entries=buckets[key]))
-    save(out/'address-index.json',dict(book=book,schema='addresses/1',buckets=1024,rows=len(data),quick=len(quick)))
+    save(out/'address-index.json',dict(book=book,schema='addresses/1',buckets=2048,rows=len(data),quick=len(quick)))
     graph=json.load(gzip.open(out.parent/'products/evidence-registry/knowledge-graph/graph.json.gz'))
     relations=collections.defaultdict(list)
     for edge in graph['edges']:
@@ -96,16 +96,16 @@ def bind(out,save,book):
                  'sources.json','sources/*.json','calculator.json','downloads.json','paths.json','history.json','history-v6.json']:
         for f in out.glob(path):
             name=f.relative_to(out.parent).as_posix()
-            table[shard(name,512)][name]=sha256(f.read_bytes()).hexdigest()
+            table[shard(name,1024)][name]=sha256(f.read_bytes()).hexdigest()
     for f in (out.parent/'agent/sections').glob('*/*.json'):
         name=f.relative_to(out.parent).as_posix()
-        table[shard(name,512)][name]=sha256(f.read_bytes()).hexdigest()
+        table[shard(name,1024)][name]=sha256(f.read_bytes()).hexdigest()
     pins={}
     for k,row in table.items():
         f=out/'integrity'/(k+'.json')
         save(f,dict(book=book,entries=row))
         pins[k]=sha256(f.read_bytes()).hexdigest()
-    binding=json.dumps(dict(book=book,pins=pins,buckets=512,library=int((out/'sources.json').exists())),sort_keys=True,separators=(',',':'))
+    binding=json.dumps(dict(book=book,pins=pins,buckets=1024,library=int((out/'sources.json').exists())),sort_keys=True,separators=(',',':'))
     js='const trustedEdition='+binding+';\n'+(here/'web/resolve.js').read_text()
     (out/'resolve.js').write_text(js)
     (out/'citations.js').write_text(js+(here/'web/citations.js').read_text())

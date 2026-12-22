@@ -86,7 +86,7 @@ def install(src,out,volumes,book,page,read,save):
     for file in ('topics.psv','cues.psv'):
         for line in (HERE/file).read_text().splitlines()[1:]:
             key,a,b=line.split('|')
-            subjects.append([unique(a),unique(b),keys[key]])
+            subjects.append([' '.join(unique(a)),' '.join(unique(b)),keys[key]])
     index['subjects']=subjects
     index['guides']=routes
     save(out/'seek.json',index)
