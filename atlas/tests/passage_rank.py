@@ -42,7 +42,24 @@ def check(site):
     reads.clear()
     index['shortcuts']={'intro':0}
     assert run(rows[:2])==rows[:2]
+    # A large margin can challenge a shortcut. A smaller one needs a
+    # better text match and must preserve a request for practice.
+    index['passageRank']=dict(nodes='j00_g0_M0',offset=0)
+    assert run(rows[:2])[:2]==[rows[0],rows[2]]
+    index['passageRank']=dict(nodes='j00_o0_E0',offset=0)
+    assert run(rows[:2])==rows[:2]
+    signals=({2:(20,2)},*signals[1:])
+    assert run(rows[:2])[:2]==[rows[0],rows[2]]
+    signals=(*signals[:-1],'run')
+    assert run(rows[:2])==rows[:2]
+    signals=({1:(5,2),2:(20,2)},*signals[1:-1],'ordinary')
+    assert run(rows[:2])==rows[:2]
+    assert reads==[2,2]
+    reads.clear()
     index['shortcuts']={}
+    guide=[rows[0],rows[1][:3]+['Guide']]
+    signals=(*signals[:9],[3,3],*signals[10:])
+    assert run(guide)==guide and not reads
     for kind in ('Kit','Activity','Essay','Study'):
         pair=[rows[0],rows[1][:3]+[kind]]
         assert run(pair)==pair

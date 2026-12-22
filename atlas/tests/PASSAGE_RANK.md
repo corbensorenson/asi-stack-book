@@ -4,7 +4,15 @@ The initial results can miss a passage even when it scored well in a different f
 
 ## Selection
 
-The browser and local agent use [the JavaScript resolver](../web/resolve.js). The file client uses [compare_passages](../lookup.py). Each takes the union of up to ten leaders per field, retaining only passage ordinals. The first two distinct ordinary results compete with those passages. A guide supplies the reading already opened. Unopened guides, editorial shortcut pairs, interactive controls, kits, model essays, non-passage results and unbound or duplicate incumbents bypass this comparison. Exact addresses and evidence boundaries resolve upstream.
+The browser and local agent use [the JavaScript resolver](../web/resolve.js). The file client uses [compare_passages](../lookup.py). Each takes the union of up to ten leaders per field, retaining only passage ordinals. The first two distinct ordinary results compete with those passages. A guide supplies the reading already opened. Unopened guides, interactive controls, kits, model essays, non-passage results and unbound or duplicate incumbents bypass this comparison. Exact addresses and evidence boundaries resolve upstream.
+
+A challenger must beat the weaker reading by more than 0.10. For a pair containing an editorial shortcut, require more than 0.60, or more than 0.30 with all three conditions below.
+
+* The reader did not request an activity.
+* Fewer than two terms matched the displaced section text.
+* At least two terms matched the challenger’s section text.
+
+Keep a guide with at least two subject matches if the challenger has none. Also protect a topic match or a joint guide and decision match when the challenger has none of those signals. These margins are development choices on retired questions. They have no independent success estimate.
 
 | Feature offsets | Meaning |
 |---|---|

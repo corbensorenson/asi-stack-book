@@ -619,7 +619,7 @@ async function rank(q,d,get,ok,lead,raw=q){
      if(k===undefined||k>=d.passageCount||front.has(k))return rows;
      front.set(k,[slot,Number(r[3]==='Guide'),Number(preferred[0]?.[2]===r[2])]);
    }
-   if(Object.values(d.shortcuts).some(k=>front.has(k)))return rows;
+   const editorial=Object.values(d.shortcuts).some(k=>front.has(k));
    const roots=new Map(guides.map(([s,r])=>[r[0],s])),groups=new Map();
    d.guides.forEach(([,,r],j)=>{
      const strength=Math.round(10*(roots.get(r[0])||0));
@@ -657,14 +657,17 @@ async function rank(q,d,get,ok,lead,raw=q){
        const [order,top]=orders[j],value=field.get(k)||0;
        x.push(Math.round(value*10),order.get(k)||11,top?Math.round(100*value/top):0);
      });
-     support.set(k,[x[7],x[8],x[15]]);
+     support.set(k,x);
      prob.set(k,score(x));
      if(!front.has(k)&&(rival===undefined||prob.get(k)>prob.get(rival)))rival=k;
    }
    const [a,b]=front.keys(),old=prob.get(a)<prob.get(b)?a:b;
-   if(rival===undefined||prob.get(rival)-prob.get(old)<=.10)return rows;
-   const [prior,guide,decision]=support.get(old);
-   if((prior||guide&&decision)&&!support.get(rival).some(Boolean))return rows;
+   if(rival===undefined)return rows;
+   const advantage=prob.get(rival)-prob.get(old),current=support.get(old),other=support.get(rival);
+   if(advantage<=.10)return rows;
+   if(editorial&&advantage<=.60&&(advantage<=.30||current[5]||current[11]>=2||other[11]<2))return rows;
+   if(current[2]&&current[14]>=2&&!other[14])return rows;
+   if((current[7]||current[8]&&current[15])&&!(other[7]||other[8]||other[15]))return rows;
    const row=await landing(rival);
    if(!ok(row))return rows;
    pair[front.get(old)[0]]=row;

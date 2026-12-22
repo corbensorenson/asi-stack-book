@@ -454,16 +454,24 @@ def compare_passages(rows,index,lookup,landing,signals,alphabet,preferred):
         if k is None or k>=index['passageCount'] or k in front:return rows
         front[k]=(slot,int(r[3]=='Guide'),int(bool(preferred and r[2]==preferred[0][2])))
     # Editorial shortcuts include the reader's first exercise and its partner.
-    if any(k in front for k in index['shortcuts'].values()):return rows
+    editorial=any(k in front for k in index['shortcuts'].values())
     features=dict(passage_features(index,front,signals))
     estimates=dict(passage_scores(index['passageRank'],alphabet,features.items()))
     rival=max((k for k in estimates if k not in front),key=estimates.get,default=None)
     if rival is None:return rows
     old=min(front,key=lambda k:(estimates[k],-front[k][0]))
-    if estimates[rival]-estimates[old]<=.10:return rows
+    advantage=estimates[rival]-estimates[old]
+    if advantage<=.10:return rows
     # Preserve a reading supported by the topic prior or by a matching
     # guide and decision when the rival has none of those signals.
     current,other=features[old],features[rival]
+    # A hand-picked pair is a strong prior. Require either a large lead
+    # or a clear mismatch between the question and the displaced text.
+    if editorial and advantage<=.60:
+        if advantage<=.30 or current[5] or current[11]>=2 or other[11]<2:return rows
+    # Keep a focused reading if it names the subject repeatedly and
+    # the rival lacks a subject match altogether.
+    if current[2] and current[14]>=2 and not other[14]:return rows
     if (current[7] or current[8] and current[15]) and not (other[7] or other[8] or other[15]):return rows
     source=landing(rival)
     pair[front[old][0]]=source
