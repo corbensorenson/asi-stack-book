@@ -237,5 +237,13 @@ def install(src,out,volumes,book,page,read,save):
         save(out/'senses'/f'{group}.json',dict(book=book,entries=entries))
     index['members']=[[keys[s['id']] for s in read(out/'guides'/(row[0][6:]+'.json'))['sources']]
                       for _,_,row in routes]
+    # Keep query terms in the guide directory as space-delimited lists.
+    # Resolve short passage labels by URL, even when anchors repeat.
     index['guides']=routes
+    for a in ('architecture','guides'):
+        index[a]=[[' '.join(x),' '.join(y),r] for x,y,r in index[a]]
+    urls={'/'+v['path']+'#'+s['anchor']:keys[v['id']+'#'+s['anchor']]
+          for v in volumes for s in v['sections']}
+    index['shortcuts']={r[0]:urls[r[2]] for r in index['quick'] if r[2] in urls}
+    index['selection']=read(HERE/'selection.json')
     save(out/'seek.json',index)

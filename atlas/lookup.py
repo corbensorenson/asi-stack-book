@@ -83,7 +83,63 @@ def phrase_matches(tokens,entries):
     return scores
 
 
+def source_edits(rows, index, lookup, signals, request):
+    """Compare one source substitution at a time. Never change a tool or a file."""
+    second=next((r for r in rows[1:] if r[2]!=rows[0][2]),None)
+    if not second:return []
+    pair=[rows[0],second]
+    leader=[lookup.get(r[2],index['shortcuts'].get(r[0])) for r in pair]
+    sections,ranked,prox,subjects,preferred=signals
+    guide=next((j for j,(_,_,g) in enumerate(index['guides']) if any(r[0]==g[0] for r in pair)),None)
+    counts={}
+    for group in index['members']:
+        for k in group:counts[k]=counts.get(k,0)+1
+    def strength(k):
+        s,n=sections[k]
+        return s*n**.15
+    best=sorted(sections,key=lambda k:(-strength(k),k))[:3]
+    def facts(k):
+        if k not in sections:return [0]*8
+        return [strength(k),sections[k][1],int(k==best[0]),prox.get(k,(0,0))[0],
+                ranked.get(k,0),subjects.get(k,0),
+                int(guide is not None and k in index['members'][guide]),counts.get(k,0)]
+    context=request+[int(preferred is not None),int(any(r[0]=='parameter-history' for r in pair))]
+    proposals=[]
+    for k in best:
+        if k in leader:continue
+        new=facts(k)
+        for slot,old in enumerate(leader):
+            if pair[slot][3] not in ('Guide','Passage'):continue
+            current=facts(old)
+            kinds=[int(pair[j][3]==kind) for j in (slot,1-slot) for kind in ('Guide','Passage','Activity')]
+            values=context+new+current[:6]+[int(old==preferred and old in sections)]+current[6:]+[slot]+kinds
+            values+=[new[j]-current[j] for j in (0,1,3,4,5,6,7)]
+            proposals.append((k,slot,[int((x+.5)//1) for x in values]))
+    return proposals
+
+
+def best_edit(policy, proposals):
+    """Integer-valued trees trained on generic match features. Ties retain order."""
+    limit=policy['margin']
+    choice=None
+    for k,slot,features in proposals:
+        score=policy['bias']
+        for tree in policy['trees']:
+            while isinstance(tree,list):
+                field,threshold,left,right=tree
+                tree=left if features[field]<=threshold else right
+            score+=tree
+        if score>limit:
+            limit,choice=score,(k,slot)
+            # Require a wider margin before displacing the lead or a stronger
+            # source match. Decline a risky win instead of trying a runner-up.
+            if (slot==0 or features[13]>features[5]) and score<=policy['protect']:
+                choice=None
+    return choice
+
+
 class Reader:
+    choose_source=staticmethod(best_edit)
     def __init__(self,base):
         self.base=base
         self.cache={}
@@ -115,6 +171,7 @@ class Reader:
         def cues(group):
             scores=[]
             for a,b,r in d.get(group,[]):
+                a,b=a.split(),b.split()
                 x,y=terms.intersection(a),terms.intersection(b)
                 n=len(x|y)
                 if not x:continue
@@ -182,12 +239,17 @@ class Reader:
             ranked[best]=max(ranked.get(best,0),tasks[best]+1)
         candidates=[]
         passage_ids={}
-        for k in sorted(ranked,key=lambda k:(-ranked[k],k))[:4]:
+        lookup={}
+        def landing(k):
             r=self.get('explore/landing/%02x.json'%(k%512))['rows'][k//512]
+            lookup[r[2]]=k
+            return r
+        for k in sorted(ranked,key=lambda k:(-ranked[k],k))[:4]:
+            r=landing(k)
             candidates.append((ranked[k],r))
             passage_ids[r[2]]=k
         if tasks:
-            action=self.get('explore/landing/%02x.json'%(best%512))['rows'][best//512]
+            action=landing(best)
         if use_essay:
             contextual=bool(re.search(r'\b(rolling|sliding|window|latent|mla|grouped|head|heads|ring|slot|cyclic|token|tokens|cache|lookup|formula)\b',q))
             weight=(3.4 if model else (1.8 if compare and not contextual else 0))
@@ -212,7 +274,7 @@ class Reader:
             if prox:
                 k=max(prox,key=lambda j:prox[j][1]*prox[j][0]+ranked[j])
                 if prox[k][0]>=2:
-                    result=self.get('explore/landing/%02x.json'%(k%512))['rows'][k//512]
+                    result=landing(k)
                     hits=[result]+hits
                     if prox[k][0]>=3:return hits+preferred+guide+lead
                     return preferred+hits+guide+lead
@@ -245,7 +307,7 @@ class Reader:
             pair=rows[:1]+([second] if second else [])
             if any(r[3] in ('Kit','Activity','Essay') or r[0]=='parameter-history' for r in pair):return rows
             if any(top in members for (_,_,g),members in zip(d['guides'],d['members']) if g in pair):return rows
-            source=self.get('explore/landing/%02x.json'%(top%512))['rows'][top//512]
+            source=landing(top)
             if source[2] in [r[2] for r in pair]:return rows
             if rows[0][3]!='Passage' or any(rows[0][2]==r[2] for r in preferred):
                 if n<4 or total<33:return rows
@@ -302,7 +364,7 @@ class Reader:
             if not sections:return rows
             top=max(sections,key=lambda k:(strength(k),-k))
             if local.get(top,0)<28 or sections[top][1]<3:return rows
-            source=self.get('explore/landing/%02x.json'%(top%512))['rows'][top//512]
+            source=landing(top)
             if source[2] in (rows[0][2],second[2]):return rows
             guide=next((r for r in (rows[0],second) if r[3]=='Guide'),None)
             return [guide or rows[0],source]+rows
@@ -350,6 +412,16 @@ class Reader:
                         r[2]+=f'#reading-{n}'
                         r[4]=f'Start with passage {n}. '+r[4]
                 result.append(r)
+            activity=bool(set(q.split()).intersection(d['selection']['activity'].split()))
+            preference=d['shortcuts'].get(preferred[0][0],-1) if preferred else None
+            proposals=source_edits(result,d,lookup,(sections,ranked,prox,dict((k,v) for v,k in subjects),preference),
+                                   [len(ts),len(q.split()),int(activity)])
+            edit=self.choose_source(d['selection'],proposals)
+            if edit:
+                k,slot=edit
+                pair=[result[0],next(r for r in result if r[2]!=result[0][2])]
+                pair[slot]=landing(k)
+                return pair+result
             return result
         rows=choose(hits)
         pair=[]
