@@ -26,6 +26,10 @@ def install(out,save,book):
         if item not in group:group.append(item)
     import reviews
     reviewed=reviews.install(out,save,book,put,data)
+    import registry_readings
+    registry=list(registry_readings.sections(out.parent))
+    for row,_ in registry:
+        put(row[0],row)
     byTerm={url:i for i,_,url,k,_ in data if k=='Term' and i.startswith('concept:')}
     seek=read('seek.json')
     additions.extend(seek.get('activitiesIndex',[]))
@@ -111,6 +115,13 @@ def install(out,save,book):
     for node in graph['nodes']:
         identifier=node['id']
         docs[shard(identifier)][identifier]=dict(node=node,links=relations[identifier][:12],total=len(relations[identifier]))
+    for row,parts in registry:
+        key,heading,url=row[:3]
+        entries=docs[shard(key)]
+        if key in entries:raise ValueError('Evidence record collision '+key)
+        excerpt=' '.join(parts)
+        entries[key]=dict(id=key,heading=heading,excerpt=excerpt[:2000],
+                          truncated=len(excerpt)>2000,continuation=url,limit=row[4])
     for key,entries in docs.items():
         save(out/'records'/(key+'.json'),dict(book=book,entries=entries))
 

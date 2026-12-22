@@ -63,6 +63,8 @@ def kit_row(item):
 
 class Quickstart(HTMLParser):
     """Read rendered prose, omitting navigation, source code and child sections."""
+    excluded = ('script','style','pre','nav')
+
     def __init__(self,source):
         super().__init__()
         self.stack=[]
@@ -74,13 +76,13 @@ class Quickstart(HTMLParser):
     def handle_starttag(self,tag,attrs):
         if tag=='section':
             self.stack.append(dict(attrs).get('id'))
-        elif tag in ('script','style','pre','nav'):
+        elif tag in self.excluded:
             self.omit+=1
 
     def handle_endtag(self,tag):
         if tag=='section' and self.stack:
             self.stack.pop()
-        elif tag in ('script','style','pre','nav'):
+        elif tag in self.excluded:
             self.omit-=1
 
     def handle_data(self,text):
@@ -308,10 +310,13 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
         topics[shard(term,GROUPS)][term]=vector
     import readings
     extra=readings.postings(src,chunks,collections.Counter({w:len(v) for w,v in sections.items()}))
+    import registry_readings
+    registry=registry_readings.postings(src,chunks)
     for i in range(GROUPS):
         k=f'{i:02x}'
         data=dict(book=book,entries=groups[k],sections=sources[k],specific=specific[k],blocks=local[k],
                   pairs=phrases[k],features=cues[k],topics=topics[k],tasks=tasks[k],comparison=comparisons[k])
+        if k in registry:data['registry']=registry[k]
         if k in extra:data['readings']=extra[k]
         if k in relations:data['relations']=relations[k]
         if k in learned:data['profiles']=learned[k]

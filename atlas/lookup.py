@@ -61,6 +61,8 @@ def measurement_request(text,last,roles):
     if last.startswith('please '):last=text
     # Responsibility, interpretation and hypothetical harms can mention
     # people or deadlines without asking about measured performance.
+    if has('field') and has('latencyMetric') and has('claim') and has('service'):return 'runtime'
+    if has('localCondition') and not has('broadClaim') and not has('field') and not has('retrieve'):return 'method'
     if (has('interpret',last) and not has('invariant',last) and
             not has('retrieve') and not has('claim',last)):return 'method'
     # The reader can itself be a neural network. Keep bounded questions
@@ -731,6 +733,7 @@ class Reader:
         extra=list(dict.fromkeys(w for w in q.split() if (len(w)==2 or w.isdigit()) and w not in d['stop'] and w not in d['shortStop'] and w not in ts))
         comparisons={}
         readings={}
+        registry={}
         specific={}
         tags=[]
         relations=[]
@@ -743,6 +746,12 @@ class Reader:
         for t in ts+extra[:min(2,12-len(ts))]:
             data=self.get('explore/terms/'+shard(t,d['termBuckets'])+'.json')
             comparisons.update(data.get('comparison',{}))
+            entries=data.get('registry',{}).get(t,'')
+            for j in range(0,len(entries),3):
+                a,b,c=map(alphabet.index,entries[j:j+3])
+                k=a*128+b*2+c//32
+                score,n=registry.get(k,(0,0))
+                registry[k]=(score+c%32,n+1)
             code=data.get('readings',{}).get(t,'')
             for j in range(0,len(code),3):
                 a,b,c=map(alphabet.index,code[j:j+3])
@@ -941,6 +950,27 @@ class Reader:
             return [guide or rows[0],source]+rows
 
         def focus(rows):
+            result=focus_book(rows)
+            if registry:
+                # A few shared nouns are weak evidence. Require both term
+                # coverage and rare words, and never displace the lead.
+                def strength(k):
+                    score,n=registry[k]
+                    return score*score*n
+                best=max(registry,key=lambda k:(strength(k),-k))
+                score,n=registry[best]
+                # Keep an interactive second result and avoid replacing
+                # one precise registry destination with another.
+                protected=len(result)>1 and (result[1][3] in ('Activity','Kit') or
+                    result[1][2].startswith('/products/evidence-registry/') and '#' in result[1][2] or
+                    result[1][8:9]==[True] or result[0][8:9]==[True] and result[1][3]=='Guide')
+                if not protected and n>=3 and score>=35 and strength(best)>=8100:
+                    row=landing(best)
+                    if all(r[2]!=row[2] for r in result[:2]):
+                        result.insert(1,row)
+            return result
+
+        def focus_book(rows):
             result=resolve_sources(rows)
             result=comparison_reading(result,d,raw or q,terms,comparisons,alphabet)
             signals=(sections,ranked,scores,matches,specific,local,prox,tasks,subjects,tags,
@@ -1336,6 +1366,10 @@ class Reader:
             return next(item for item in self.get('explore/downloads.json')['records']
                         if 'kit:'+item['anchor'][5:]==k)
         if kind=='Guide':return self.get('explore/guides/'+k[6:]+'.json')
+        if kind=='Evidence passage' and k.startswith('registry:'):
+            item=self.get('explore/records/'+shard(k)+'.json')['entries'][k]
+            if item['id']!=k or item['continuation']!=url:raise ValueError('Wrong evidence section')
+            return item
         if kind in ('Essay','Activity'):return {'open':url,'limit':row[4]}
         if ':' in k:
             return self.get('explore/records/'+shard(k)+'.json')['entries'].get(k,{'open':url})

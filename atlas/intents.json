@@ -366,7 +366,8 @@
     "authorization": "By “authorization”, do you mean permission to read private data, to execute a plan or to approve a release?",
     "simulation": "By “simulation”, do you mean a planning model, an exercise with invented cases or evidence about real service performance?",
     "quality": "Do you mean accuracy of an answer, reliability of evidence, the effect of a review or service quality under a deadline?",
-    "price": "By “price”, do you mean the cost of an information query, a model call or a fee for an external payment?",
+    "status": "Do you need a receiver’s record of a committed write, the current evidence supporting a claim or a service health check?",
+    "price": "By “price”, do you mean the cost of an information query, a model inference call, a receiver status lookup or a fee for an external payment?",
     "metric": "By “metric”, do you mean a learning objective, a benchmark score or an operational cost and latency measure?",
     "reliability": "By “reliability”, do you mean model accuracy, agreement between reviewers, evidence quality or service recovery?",
     "intervention": "By “intervention”, do you mean changing an experimental variable or stopping an action before it has an effect?",
@@ -1142,6 +1143,9 @@
   },
   "ambiguity": {
     "actions": [
+      ["routing", "routing", "decisions decision choice better"],
+      ["memory", "memory", "left remaining available free much"],
+      ["status", "status", "current latest check find lookup look"],
       ["cost", "cost costs price pricing bill", "answer answers requests request response query completion"],
       ["batch", "batch batches microbatch", "size sizes big large small many"],
       ["depth", "network networks model models architecture layer layers", "depth deep deeper shallow"],

@@ -94,6 +94,11 @@ async function research(name,args,book,read){
       const record=await local('guides/'+id.slice(6)+'.json');
       return answer(url,{...info,...record},record.limit,'Use passage on a source ID for its text.');
     }
+    if(kind==='Evidence passage'&&id.startsWith('registry:')){
+      const item=(await local('records/'+bucket(id)+'.json')).entries[id];
+      if(item.id!==id||item.continuation!==url)throw Error('Wrong evidence section');
+      return answer(url,{...info,...item},item.limit,'Open the full section and check its scope before citing.');
+    }
     if(kind==='Essay'||kind==='Activity')return answer(url,info,info.scope,'Open the named section.');
     if(id.includes(':')){
       const graph=await local('records/'+bucket(id)+'.json'),entry=graph.entries[id];

@@ -338,12 +338,20 @@ async function rank(q,d,get,ok,lead,raw=q){
  const selected=[...new Set(content)].slice(0,12);
  const extra=[...new Set(words.filter(w=>(w.length===2||/^\d+$/.test(w))&&!d.stop.includes(w)&&!d.shortStop.includes(w)&&!selected.includes(w)))];
  const termsToRead=selected.concat(extra.slice(0,Math.min(2,12-selected.length)));
- const specific=new Map(),readings=new Map(),tags=[],relations=[],profiles=new Map();
+ const specific=new Map(),readings=new Map(),registry=new Map(),tags=[],relations=[],profiles=new Map();
  const posts=await Promise.all(termsToRead.map(t=>get('terms/'+bucket(t,d.termBuckets)+'.json')));
  const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
  const scores=new Map(),sections=new Map(),blocks=new Map(),local=new Map();
  posts.forEach(({entries,sections:source,blocks:parts,specific:field},j)=>{
    const t=termsToRead[j];
+   const records=posts[j].registry;
+   const codes=records&&Object.hasOwn(records,t)?records[t]:'';
+   for(let i=0;i<codes.length;i+=3){
+     const c=alphabet.indexOf(codes[i+2]);
+     const k=alphabet.indexOf(codes[i])*128+alphabet.indexOf(codes[i+1])*2+(c>>5);
+     const [s,n]=registry.get(k)||[0,0];
+     registry.set(k,[s+c%32,n+1]);
+   }
    const extra=posts[j].readings;
    const packed=extra&&Object.hasOwn(extra,t)?extra[t]:'';
    for(let i=0;i<packed.length;i+=3){
@@ -757,6 +765,23 @@ async function rank(q,d,get,ok,lead,raw=q){
    return [...pair,...rows.filter(r=>pair.every(item=>item[0]!==r[0]))];
  }
  async function focus(rows){
+   const result=await focusBook(rows);
+   if(registry.size){
+     const strength=([,[s,n]])=>s*s*n;
+     const best=[...registry].sort((a,b)=>strength(b)-strength(a)||a[0]-b[0])[0];
+     const [k,[score,n]]=best;
+     const second=result[1];
+     const protectedResult=second&&(['Activity','Kit'].includes(second[3])||
+        (second[2].startsWith('/products/evidence-registry/')&&second[2].includes('#'))||
+        second[8]===true||(result[0][8]===true&&second[3]==='Guide'));
+     if(!protectedResult&&n>=3&&score>=35&&strength(best)>=8100){
+       const row=await landing(k);
+       if(ok(row)&&!result.slice(0,2).some(r=>r[2]===row[2]))result.splice(1,0,row);
+     }
+   }
+   return result;
+ }
+ async function focusBook(rows){
    const chosen=await comparePassages(comparisonReading(await resolveSources(rows),d,raw,terms,posts,alphabet,ok));
    const result=focusGuides(chosen);
    const order=[...readings].sort((a,b)=>b[1][0]-a[1][0]);
@@ -890,6 +915,8 @@ function jointEvidence(scope,last,policy){
 function measurementRequest(text,last,roles){
  if(last.startsWith('please '))last=text;
  const has=(role,s=text)=>new RegExp('(?:^| )('+roles[role]+')(?= |$)').test(s);
+ if(has('field')&&has('latencyMetric')&&has('claim')&&has('service'))return 'runtime';
+ if(has('localCondition')&&!has('broadClaim')&&!has('field')&&!has('retrieve'))return 'method';
  if(has('interpret',last)&&!has('invariant',last)&&!has('retrieve')&&!has('claim',last))return 'method';
  if(!has('field')&&!has('invariant')&&!has('retrieve')&&(has('boundedOutcome')||has('possibility')))return 'method';
  if(has('localStudy')&&has('localAction')&&!has('field')&&!has('invariant')&&!has('retrieve'))return 'method';
