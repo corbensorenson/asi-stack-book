@@ -18,6 +18,10 @@ def unit():
     assert [t for t,_ in d.targets['offer']]==['Price both & compare']
     assert bound.count('id="note-')==4 and 'id="control"' in bound
     assert ' open' not in bound
+    parent=Disclosures('<section id="parent">'+source+'</section>')
+    assert parent.links('parent')==d.targets['offer']
+    assert d.links('offer')==d.targets['offer']
+    assert not d.links('unrelated')
     assert Disclosures(bound).bind(bound)==bound
     assert Disclosures('\n'+source).targets==d.targets
 
@@ -28,15 +32,19 @@ def check(site):
     pages={}
     for path in (site/'explore/landing').glob('*.json'):
         for row in json.loads(path.read_bytes())['rows']:
-            if row[3]!='Passage' or len(row)<8:continue
+            if row[3] not in ('Passage','Essay') or len(row)<8:continue
             key,title,url,kind,owner,op,canonical,links=row
             assert canonical==key and len({label for label,anchor in links})==len(links)
             sections.add(url)
             page=url.split('#')[0][1:]
             if page not in pages:pages[page]=(site/page).read_text()
             for label,anchor in links:
-                assert label and anchor.startswith('note-')
-                assert pages[page].count('<details id="'+anchor+'">')==1,(page,anchor)
+                assert label
+                if kind=='Essay':
+                    assert pages[page].count('<details class="branches" id="'+anchor+'">')==1
+                else:
+                    assert anchor.startswith('note-')
+                    assert pages[page].count('<details id="'+anchor+'">')==1,(page,anchor)
                 found+=1
     assert found>=150 and len(sections)>=150
     print(found,'secondary disclosure links across',len(sections),'passages')

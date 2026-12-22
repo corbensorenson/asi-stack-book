@@ -176,13 +176,13 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
     def corpus():
         from disclosures import Disclosures
         for v in volumes:
-            notes=Disclosures((src/v['path']).read_text()).targets
+            notes=Disclosures((src/v['path']).read_text())
             for s in v['sections']:
                 packet=json.loads((src/s['file']).read_bytes())
                 key=v['id']+'#'+s['anchor']
                 row=[key,s['heading'],'/'+v['path']+'#'+s['anchor'],'Passage',v['title'],'passage']
-                if s['anchor'] in notes:
-                    row.extend([key,notes[s['anchor']]])
+                links=notes.links(s['anchor'])
+                if links:row.extend([key,links])
                 yield row,packet['text'],s['heading']+' '+s['anchor']
         yield from extras
     evidence=[]

@@ -8,6 +8,7 @@ class Disclosures(HTMLParser):
     def __init__(self, doc):
         super().__init__()
         self.sections=[]
+        self.children=defaultdict(list)
         self.depth=0
         self.start=None
         self.label=None
@@ -24,9 +25,21 @@ class Disclosures(HTMLParser):
                 if unique:self.targets[anchor]=unique
                 else:del self.targets[anchor]
 
+    def links(self,anchor):
+        # An introductory section can own a short worked subsection.
+        # Don't turn a chapter heading into a directory of unrelated answers.
+        direct=self.targets.get(anchor,[])
+        if direct:return direct
+        children=self.children.get(anchor,[])
+        if len(children)>3:return []
+        notes=[note for key in children for note in self.targets.get(key,[])]
+        return notes if len({label for label,_ in notes})==len(notes)<=3 else []
+
     def handle_starttag(self, tag, attrs):
         if tag=='section':
-            self.sections.append(dict(attrs).get('id'))
+            section=dict(attrs).get('id')
+            if section and self.sections:self.children[self.sections[-1]].append(section)
+            self.sections.append(section)
         if tag=='details':
             # Leave controls with their own IDs, classes or open state alone.
             if not self.depth and self.sections and self.sections[-1] and self.get_starttag_text()=='<details>':

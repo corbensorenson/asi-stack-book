@@ -15,7 +15,7 @@
    h.append(link(title,url));li.append(meta,h);
    info.textContent=lesson?lesson[1]+'. Compare with '+lesson[2]+'. '+lesson[3]+' '+lesson[4]+'.':hint;
    li.append(info);
-   if(type==='Passage'&&row[7]){
+   if((type==='Passage'||type==='Essay')&&row[7]){
      const notes=document.createElement('div');
      for(const [label,key] of row[7]){
        const item=document.createElement('p');

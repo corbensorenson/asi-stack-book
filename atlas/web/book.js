@@ -3,13 +3,13 @@
   const revision = document.querySelector('meta[name="book-revision"]')?.content;
   // Fixed reading and disclosure IDs only. The search text never enters the address.
   function revealReading(){
-    if(!/^#(reading-[1-9][0-9]*|note-[0-9a-f]{12}(-[0-9]+)?)$/.test(location.hash))return;
+    if(!/^#[a-z0-9-]+$/.test(location.hash))return;
     const el=document.getElementById(location.hash.slice(1));
-    if(!el?.matches('details.reading,details[id^=note-]'))return;
+    if(!el?.matches('details.reading,details[id^=note-],details.branches[id]'))return;
     el.open=true;
     el.scrollIntoView({block:'start'});
   }
-  if(document.querySelector('details.reading,details[id^=note-]')){
+  if(document.querySelector('details.reading,details[id^=note-],details.branches[id]')){
     revealReading();
     window.addEventListener('hashchange',revealReading);
   }

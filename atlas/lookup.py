@@ -861,7 +861,7 @@ class Reader:
             matches.append(dict(id=k,title=title,url=url,kind=kind,edition=PIN['book'],scope=hint,
                 evidence='Reading lead. Check underlying support.',provenance='Edition directory',
                 follow=dict(name=op[0] if op else 'passage',arguments=dict(id=k,revision=PIN['book']))))
-            if kind=='Passage' and len(op)>2:
+            if kind in ('Passage','Essay') and len(op)>2:
                 matches[-1]['disclosures']=[dict(title=label,url=url.partition('#')[0]+'#'+target)
                                              for label,target in op[2]]
         result=dict(revision=PIN['book'],reason=reason,matches=matches)

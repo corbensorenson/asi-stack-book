@@ -139,6 +139,11 @@ def install(src,out,volumes,book,page,read,save):
         anchor=row[2].split('#')[1]
         block=essay.split('id="'+anchor+'"',1)[1]
         prose=re.split(r'<h[234] ',block,1)[0]
+        # This essay already supplies named branches outside Quarto sections.
+        notes=[(unescape(re.sub('<[^>]*>','',caption)).strip(),fragment)
+               for fragment,caption in re.findall(
+                   r'<details class="branches" id="([a-z0-9-]+)"><summary>(.*?)</summary>',prose,re.S)]
+        if notes:row.extend([row[0],notes])
         extra.append((row,unescape(re.sub('<[^>]*>',' ',prose)),row[1]))
     index['activitiesIndex']=[r for r,_,_ in extra if r[3]=='Activity']
     # File cards are addressed directly, and offered for file-oriented
