@@ -1109,6 +1109,13 @@ function cohortNotice(text,policy){
  }
  return [notice,...conditions.values()].join(' ');
 }
+function observationRecord(text,rules){
+ const hit=p=>new RegExp('(?:^| )('+p+')(?= |$)').test(text);
+ if(hit(rules.exclude)||!hit(rules.ask))return;
+ const contexts=new Set(Object.keys(rules.contexts).filter(k=>rules.contexts[k].every(hit)));
+ const found=rules.records.filter(([kind,tests])=>contexts.has(kind)&&tests.every(hit));
+ if(found.length===1)return found[0][2];
+}
 function operatingNotice(text,design){
  const policy=design?.operating;
  if(!policy)return;
@@ -1496,6 +1503,12 @@ async function resolveQuery(query,d,get,collection=''){
         (k==='participant'&&purpose==='concept')||(k==='runtime'&&purpose!=='concept'));
    }
  }
+ let record;
+ if(i?.recordTrigger&&!methods.length&&!candidates.some(([k])=>k==='replication'||k==='universal')&&
+    new RegExp('(?:^| )('+i.recordTrigger+')(?= |$)').test(key(query))){
+   record=observationRecord(key(query),await get('senses/evidence-records.json'));
+   if(record&&!candidates.length)return {gap:record,rows:[],why:'observation'};
+ }
  if(!methods.length&&!repeated()&&!/^(?:where|design|plan|how (?:can|should|do|could|would) (?:i|we|you)|help me) /.test(last)){
    const studies=(i?.studyBounds||[]).flatMap((conditions,j)=>
      conditions.every(p=>new RegExp('(?:^| )('+p+')').test(norm))?[j]:[]);
@@ -1540,7 +1553,7 @@ async function resolveQuery(query,d,get,collection=''){
    const specific=(followup&&outcome(last))||outcome(scope);
    const direct=['participantStudy','runtimeTrace','generalClaim'].includes(purpose)&&limits[0]!=='replication';
    const units=operatingNotice(scope,reasons.design);
-   const reason=units||joint||cohortNotice(last,reasons.design?.cohort)||designNotice(direct||followup?last:scope,reasons.design,specific,direct);
+   const reason=record||units||joint||cohortNotice(last,reasons.design?.cohort)||designNotice(direct||followup?last:scope,reasons.design,specific,direct);
    const details=reasons.details.filter(([pattern])=>evidenceMatch(pattern,'.')).slice(0,2).map(r=>r[1]);
    let rows=reasons.related.filter(([a,b,row])=>evidenceMatch(a,b)&&ok(row)).map(r=>r[2]);
    if(/where do i try|can i practice|can i try/.test(norm)&&lead('notice-budget'))rows.unshift(lead('notice-budget'));

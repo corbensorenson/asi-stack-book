@@ -351,6 +351,13 @@ def install(src,out,volumes,book,page,read,save):
     # Subjects and outcomes select a boundary. Fetch the explanation only
     # for the selected class, keeping the other notices out of ordinary search.
     policy=index['intents']
+    records=read(HERE/'observation-records.json')
+    policy['recordTrigger']=records.pop('trigger')
+    for context,tests,notice in records['records']:
+        patterns=[policy['recordTrigger'],records['ask'],records['exclude'],*records['contexts'][context],*tests]
+        if not tests or not notice.startswith('No ') or any(re.compile(p).match('') for p in patterns):
+            raise ValueError('Incomplete observation record')
+    save(out/'senses/evidence-records.json',pack_evidence(dict(book=book,**records)))
     policy['roles']=read(HERE/'measurement.json')
     policy['boundary']=lexicon.measurement_weights(read(HERE/'measurement-weights.json'))
     language=collections.defaultdict(list)

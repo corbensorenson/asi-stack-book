@@ -107,6 +107,17 @@ def cohort_notice(text,policy):
     return ' '.join([notice,*conditions.values()])
 
 
+def observation_record(text, rules):
+    """A personal record needs a matching subject, observation and context."""
+    def hit(pattern):
+        return re.search(r'(?:^| )('+pattern+r')(?= |$)',text)
+    if hit(rules['exclude']) or not hit(rules['ask']):return
+    contexts={k for k,v in rules['contexts'].items() if all(map(hit,v))}
+    found=[notice for kind,tests,notice in rules['records']
+           if kind in contexts and all(map(hit,tests))]
+    if len(found)==1:return found[0]
+
+
 def operating_notice(text, design):
     """A rate needs a unit and an operating context. Decline competing quantities."""
     policy=(design or {}).get('operating')
@@ -1850,6 +1861,11 @@ class Reader:
                         if k=='replication' or (k=='universal' and purpose!='condition')
                         or (k=='participant' and purpose=='concept')
                         or (k=='runtime' and purpose!='concept')]
+        record=None
+        if (i.get('recordTrigger') and not methods and not any(k in ('replication','universal') for k,_ in limits)
+                and re.search(r'(?:^| )('+i['recordTrigger']+r')(?= |$)',words(q))):
+            record=observation_record(words(q),self.get('explore/senses/evidence-records.json'))
+            if record and not limits:return [],record
         # A reader can ask for a result beyond a particular study. Prefer
         # the study's scope to a generic warning only on a unique match.
         # Preserve design questions and requests for independent replication.
@@ -1928,6 +1944,7 @@ class Reader:
                 leads=self.rank(t,d,[],q)
                 passages={row[2]:row for row in leads if row[3] in ('Passage','Guide')}
                 rows=worked_readings(list(passages.values())[:2],t,d)
+            reason=record or reason
             return rows,reason+(' Related reading only.' if rows else '')
         quotation=fold(q.strip('“”"'))
         if quotation.endswith('?') and len(quotation.split())>=5:
