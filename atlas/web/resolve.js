@@ -114,11 +114,14 @@ function meaningSubject(text,i){
  if(Object.hasOwn(i.clarify,term))return term;
  if(term.endsWith('s')&&Object.hasOwn(i.clarify,term.slice(0,-1)))return term.slice(0,-1);
 }
-function decisionSense(text,i){
+function decisionSense(text,i,contrast=false){
  const words=new Set(text.split(' '));
  if(words.size>16||/\d/.test(text))return;
  const cues=i.ambiguity,light=new Set((i.broad+' '+cues.light).split(' '));
- const specific=[...words].filter(w=>!light.has(w));
+ const entries=cues.actions||[],offset=cues.contrasts??entries.length;
+ const choicesForMode=contrast?entries.slice(offset):entries.slice(0,offset);
+ const filler=contrast?new Set((cues.frame||'').split(' ')):light;
+ const specific=[...words].filter(w=>!filler.has(w));
  for(const inflect of [false,true]){
    if(inflect&&words.size>10)break;
    const vocabulary=new Map(),choices=new Set();
@@ -138,11 +141,13 @@ function decisionSense(text,i){
      }
    }
    const matching=terms=>terms.split(' ').flatMap(k=>vocabulary.get(k)||[]);
-   for(const [sense,objects,actions] of cues.actions||[]){
+   for(const [sense,objects,actions] of choicesForMode){
      const a=matching(objects);
      if(!a.length)continue;
      const b=matching(actions),used=new Set([...a,...b]);
-     if(b.length&&used.size>1&&specific.filter(w=>!used.has(w)).length<=1)choices.add(sense);
+     if(!b.length||used.size<2)continue;
+     const allowed=contrast?(cues.qualifiers?.[sense]||'').split(' '):[];
+     if(specific.filter(w=>!used.has(w)&&!allowed.includes(w)).length<=(contrast?0:1))choices.add(sense);
    }
    if(choices.size)return choices.size===1?[...choices][0]:undefined;
  }
@@ -1429,6 +1434,8 @@ async function resolveQuery(query,d,get,collection=''){
  const namedTerm=i&&meaningSubject(norm,i);
  if(namedTerm)return sense(namedTerm);
  const subject=i&&questionSubject(query,i,norm);
+ const contrast=i&&decisionSense(subject,i,true);
+ if(contrast)return sense(contrast);
  const decision=i&&decisionSense(subject,i);
  const topic=i&&subject===norm&&clarify(norm,i);
  const clarifyText=i&&(namedSense(norm,i)||(topic&&(decision||topic)));

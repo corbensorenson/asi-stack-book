@@ -710,12 +710,19 @@ def meaning_subject(text,intent):
     return None
 
 
-def decision_sense(text,intent):
+def decision_sense(text,intent,contrast=False):
     """An action can qualify an overloaded object. Leave competing pairs unresolved."""
     words=set(text.split())
     if len(words)>16 or re.search(r'\d',text):return None
     cues=intent['ambiguity']
-    specific=words-set((intent['broad']+' '+cues['light']).split())
+    actions=cues.get('actions',())
+    boundary=cues.get('contrasts',len(actions))
+    if contrast:
+        actions=actions[boundary:]
+        specific=words-set(cues.get('frame','').split())
+    else:
+        actions=actions[:boundary]
+        specific=words-set((intent['broad']+' '+cues['light']).split())
     # Literal cues take precedence. A past tense or plural can supply a
     # missing cue, but one word must never fill both roles.
     def forms(word):
@@ -735,11 +742,15 @@ def decision_sense(text,intent):
             for form in forms(w) if inflect else (w,):
                 vocabulary.setdefault(form,set()).add(w)
         choices=set()
-        for sense,objects,actions in cues.get('actions',()):
+        for sense,objects,verbs in actions:
             a=set().union(*(vocabulary.get(k,()) for k in objects.split()))
             if not a:continue
-            b=set().union(*(vocabulary.get(k,()) for k in actions.split()))
-            if b and len(a|b)>1 and len(specific-a-b)<=1:choices.add(sense)
+            b=set().union(*(vocabulary.get(k,()) for k in verbs.split()))
+            if not b or len(a|b)<2:continue
+            unused=specific-a-b
+            if contrast:
+                unused.difference_update(cues.get('qualifiers',{}).get(sense,'').split())
+            if len(unused)<=(0 if contrast else 1):choices.add(sense)
         if choices:return next(iter(choices)) if len(choices)==1 else None
     return None
 
@@ -1738,6 +1749,8 @@ class Reader:
             if outside[1] and set((outside[0]+' '+outside[2]).split())<=broad:
                 return clarify(phrase)
         sense_text=question_subject(q,i,t)
+        contrast=decision_sense(sense_text,i,contrast=True)
+        if contrast:return clarify(contrast)
         decision=decision_sense(sense_text,i)
         terms=[w[:-1] if w not in i['clarify'] and w.endswith('s') and w[:-1] in i['clarify'] else w for w in sense_text.split()]
         terms=[i['senseForms'].get(w,w) for w in terms]

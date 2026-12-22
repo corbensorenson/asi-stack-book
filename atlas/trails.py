@@ -81,7 +81,7 @@ def decision_links(glossary, alternatives, sections):
             alternatives[term]=list({r[2]:r for r in old[:2]+rows+old[2:]}.values())
 
 
-def reader_choices(policy, alternatives, sections):
+def reader_choices(policy, alternatives, sections, filename='reader-choices.psv'):
     """Compile a pair of possible actions with the evidence for each.
 
     The normal action resolver still requires two cues and declines ties.
@@ -89,8 +89,12 @@ def reader_choices(policy, alternatives, sections):
     section links travel together in the existing glossary shards.
     """
     glossary=policy['clarify']
-    for line in (HERE/'reader-choices.psv').read_text().splitlines()[1:]:
-        term,objects,actions,left,first,right,second=line.split('|')
+    for line in (HERE/filename).read_text().splitlines()[1:]:
+        term,objects,actions,left,first,right,second,*modifiers=line.split('|')
+        if len(modifiers) != int(filename=='reader-contrasts.psv'):
+            raise ValueError('Invalid columns for '+term)
+        if modifiers and modifiers[0]:
+            policy['ambiguity'].setdefault('qualifiers',{})[term]=modifiers[0]
         if term in glossary or not term.strip() or first==second or not left or not right or left==right:
             raise ValueError('Invalid reader choice '+term)
         rows=[]
@@ -395,6 +399,16 @@ def install(src,out,volumes,book,page,read,save):
     examples(glossary,alternatives,sections)
     decision_links(glossary,alternatives,sections)
     reader_choices(policy,alternatives,sections)
+    # Only complete contrasts use the more restrictive routing rule. Keep
+    # the labels and both destinations in their ordinary sense shard.
+    policy['ambiguity']['contrasts']=len(policy['ambiguity']['actions'])
+    policy['ambiguity']['frame']=(
+        'a an the is it am are should will would can could do does did what how which who when '
+        'where why if as this these those that my our i you we they to of from in on at for '
+        'be been by really just please already now again here there kind sort about '
+        'need needs more most much any help with whether their themselves has have still '
+        'after happens happen going actually want make know and tell me')
+    reader_choices(policy,alternatives,sections,'reader-contrasts.psv')
     # Two signals are required. An overlapping word cannot do both jobs.
     for sense,objects,actions in policy['ambiguity']['actions']:
         a,b=set(objects.split()),set(actions.split())
