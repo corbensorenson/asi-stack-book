@@ -8,6 +8,11 @@ import json,re,gzip,zipfile,hashlib
 REG='products/evidence-registry/'
 GRAPH=REG+'knowledge-graph/'
 def load(p):return json.loads(p.read_bytes())
+def kit_anchor(path):
+    # The same filename can occur in several unrelated experiments.
+    return 'file-'+hashlib.sha256(path.encode()).hexdigest()[:16]
+
+
 def link(url,title):
     return f'<a href="{e(url)}">{e(title)}</a>'
 def graph(id):
@@ -124,7 +129,15 @@ def views(src,out,page,nodes,save,book):
         if 'inference' in path:route='/inference/guide.html'
         if 'training' in path:route='/training/guide.html'
         if path.startswith('architecture/'):route='/architecture/'
-        downloads.append(dict(path=path,title=p.name,purpose=purpose,contents=contents,bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),check=check,guide=guide,route=route))
+        downloads.append(dict(path=path,anchor=kit_anchor(path),title=p.name,purpose=purpose,contents=contents,bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),check=check,guide=guide,route=route))
     save(out/'downloads.json',dict(book=book,records=downloads))
-    kits=''.join(f'<details><summary>{e(r["title"])} · {e(r["purpose"])}</summary><p>{link("/"+r["path"],"Download")} · {r["bytes"]:,} bytes · {link(r["route"],"Lesson or registry")}</p><code>{r["sha256"]}</code><p><code>{e(r["check"])}</code></p><p>{e("Start with "+r["guide"] if r["guide"] else "Read the script and its dependencies first.")}</p><p>{e(" · ".join(r["contents"]))}</p></details>' for r in downloads)
+    kits=''.join(f'''<article id="{r['anchor']}" class="kit">
+<h2>{e(r['title'])} · {e(r['purpose'])}</h2>
+<p>{link("/"+r["path"],"Download")} · {r["bytes"]:,} bytes · {link(r["route"],"Lesson or registry")}</p>
+<p>SHA-256 <code>{r["sha256"]}</code></p>
+<p>Check locally with <code>{e(r["check"])}</code>.</p>
+<p>{e("Start with "+r["guide"] if r["guide"] else "Read the script and its dependencies first.")}</p>'''
+        + ('<details><summary>Archive contents</summary><ul>'
+           + ''.join('<li>'+e(name)+'</li>' for name in r['contents'])+'</ul></details>' if r['contents'] else '')
+        + '</article>' for r in downloads)
     page('kits/index.html','Replay catalog',box('Replay catalog',f'<p>Edition {book[:9]}. Compare the SHA-256 digest first. The Python 3 commands check the archive or syntax locally. Expect exit code zero. For the experiment, follow the listed guide in a clean directory, including its runtime and data requirements. The checks alone cannot reproduce a result.</p><p>{link("/training/guide.html","Training")} · {link("/inference/guide.html","Inference")} · {link("/explore/downloads.json","Agent catalog")} · {link("/appendices/research-experiment-templates.html#notice-budget","Try the notice desk")}</p>'+kits))

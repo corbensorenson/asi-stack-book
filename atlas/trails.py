@@ -87,7 +87,9 @@ def install(src,out,volumes,book,page,read,save):
         prose=re.split(r'<h[234] ',block,1)[0]
         extra.append((row,unescape(re.sub('<[^>]*>',' ',prose)),row[1]))
     index['activitiesIndex']=[r for r,_,_ in extra if r[3]=='Activity']
-    lexicon.build(src,out,save,book,volumes,extra)
+    # File cards are addressed directly, and offered for file-oriented
+    # requests only. Archive names alone are poor evidence of conceptual scope.
+    kit_rows=read(out/'downloads.json')['records']
     # Resolve cue addresses once. Use small ordinals on the wire and load the
     # same landing as lexical matches. Do not duplicate titles in the shell.
     keys={}
@@ -102,7 +104,28 @@ def install(src,out,volumes,book,page,read,save):
         for line in (HERE/file).read_text().splitlines()[1:]:
             key,a,b=line.split('|')
             subjects.append([' '.join(unique(a)),' '.join(unique(b)),keys[key]])
-    index['subjects']=subjects
+    actions=[]
+    for line in (HERE/'actions.psv').read_text().splitlines()[1:]:
+        key,topic,action=line.split('|')
+        actions.append([' '.join(unique(topic)),' '.join(unique(action)),keys[key]])
+    # Invert cues into the same buckets as passage postings. Tags record
+    # which half of each two-part query feature is present.
+    features=collections.defaultdict(list)
+    index['subjects']=[]
+    for j,(a,b,target) in enumerate(subjects+actions):
+        left,right=set(a.split()),set(b.split())
+        index['subjects'].append([target,len(left)+len(right)])
+        for word in sorted(left|right):
+            features[word].append(4*j+int(word in left)+2*int(word in right))
+    index['actions']=len(subjects)
+    skip=set(map(lexicon.stem,lexicon.STOP))
+    index['functionWords']={t:features.pop(t) for t in list(features) if len(t)<=2 or t in skip}
+    lexicon.build(src,out,save,book,volumes,extra,kit_rows,features)
+
+    index['files']=[[len(extra)+sum(len(v['sections']) for v in volumes)+n,
+                     ' '.join(unique(re.sub('[^a-z0-9]+',' ',r['path'].lower())))]
+                    for n,r in enumerate(kit_rows)]
+
     index['prior']=read(HERE/'domains.json')
     index['prior'].update(read(HERE/'companion.json'))
     # Clarification text is read only for the selected sense. Keep the key

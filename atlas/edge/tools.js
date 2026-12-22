@@ -68,6 +68,11 @@ async function research(name,args,book,read){
       if(!source)throw Error('Missing record');
       return answer(url,{...info,source},source.status,'Read the listed uses and check their limits.');
     }
+    if(kind==='Kit'){
+      const item=(await local('downloads.json')).records.find(x=>'kit:'+x.anchor.slice(5)===id);
+      if(!item)throw Error('Missing record');
+      return answer(url,{...info,...item,id},'A file check verifies packaging or syntax only.','Check the digest before opening the files.');
+    }
     if(kind==='Guide'){
       const record=await local('guides/'+id.slice(6)+'.json');
       return answer(url,{...info,...record},record.limit,'Use passage on a source ID for its text.');

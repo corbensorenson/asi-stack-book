@@ -39,6 +39,49 @@ def companion(q,d,stem):
             break
     return next(r for _,_,r in d['guides'] if r[0]=='guide:'+domain)
 
+def feature_matches(index,terms,features):
+    # Count each query term once, even if it supports both facets.
+    counts={}
+    for t in terms:
+        for tag in features.get(t,()):
+            key,side=divmod(tag,4)
+            n,left,right=counts.get(key,(0,0,0))
+            counts[key]=(n+1,left+(side&1),right+(side>>1))
+    groups=([],[])
+    for key,(n,left,right) in sorted(counts.items()):
+        if n>=2 and left and right:
+            row,length=index['subjects'][key]
+            groups[key>=index['actions']].append((n+left*.35+2/length,row))
+    return [sorted(group,key=lambda x:-x[0]) for group in groups]
+
+
+def phrase_matches(tokens,entries):
+    """Return the number and strength of adjacent word pairs in each passage."""
+    digits='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
+    def value(code):
+        a,b,c=map(digits.index,code)
+        return (a*64+b)*64+c
+    pairs=set(zip(tokens,tokens[1:]))
+    scores={}
+    for term,code in entries.items():
+        if not code:continue
+        wanted={2*value(entries[b][:3]) for a,b in pairs if a==term and entries.get(b)}
+        wanted.update(2*value(entries[a][:3])+1 for a,b in pairs if b==term and entries.get(a))
+        start=3
+        while wanted and start<len(code):
+            other=value(code[start:start+3])
+            size=digits.index(code[start+3])
+            start+=4
+            if other in wanted:
+                for pos in range(start,start+size*3,3):
+                    k=value(code[pos:pos+3])
+                    hits,weight=scores.get(k,(0,0))
+                    scores[k]=(hits+1,weight+1+6/(size+2))
+                wanted.remove(other)
+            start+=size*3
+    return scores
+
+
 class Reader:
     def __init__(self,base):
         self.base=base
@@ -71,25 +114,28 @@ class Reader:
         def cues(group):
             scores=[]
             for a,b,r in d.get(group,[]):
-                if group=='subjects':a,b=a.split(),b.split()
                 x,y=terms.intersection(a),terms.intersection(b)
                 n=len(x|y)
-                if not x or (n<2 and group=='subjects'):continue
-                if group=='subjects' and not y:continue
+                if not x:continue
                 score=n+len(x)*.35+2/(len(a)+len(b))
                 scores.append((score,r))
             return sorted(scores,key=lambda x:-x[0])
-        subjects=cues('subjects')
         guides=cues('guides')
         essay=cues('architecture')
         model=bool(re.search(r'\b(qwen|gemma|deepseek|ouro|huginn|mamba|rwkv|mla|deltanet)\b',q))
         use_essay=essay and (model or (lead and lead[0][0]=='parameter-history'))
         compare=bool(re.search(r'\b(layer|layers|parameter|parameters|attention|gemma|qwen|deepseek|mamba|expert|experts|moe|loop|depth|width|ouro|huginn|embedding)\b',q))
-        ts=list(dict.fromkeys(stem(w) for w in q.split() if len(w)>2 and w not in d['stop']))[:12]
+        content=[stem(w) for w in q.split() if len(w)>2 and w not in d['stop']]
+        ts=list(dict.fromkeys(content))[:12]
+        neighbours={}
+        features=d['functionWords'].copy()
         alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
         scores={};matches={}
         for t in ts:
-            code=self.get('explore/terms/'+shard(t,2048)+'.json')['entries'].get(t,'')
+            data=self.get('explore/terms/'+shard(t,2048)+'.json')
+            features.update(data['features'])
+            code=data['entries'].get(t,'')
+            neighbours[t]=data['pairs'].get(t,'')
             for j in range(0,len(code),3):
                 a,b,c=map(alphabet.index,code[j:j+3])
                 k=a*128+b*2+c//32
@@ -97,13 +143,31 @@ class Reader:
                 matches[k]=matches.get(k,0)+1
         matched={k:s*matches[k]**.65 for k,s in scores.items() if s>=14}
         ranked={k:s/25 for k,s in matched.items()}
+        subjects,actions=feature_matches(d,terms,features)
         for score,k in subjects:
             boosted=score+min(matched.get(k,0)/55,3)
             ranked[k]=max(ranked.get(k,0),boosted)
+        prox=phrase_matches(content,neighbours)
+        for k,(hits,w) in prox.items():
+            ranked[k]=ranked.get(k,0)+w*.8*hits
+        # A matched operation and a separate subject identify a task.
+        # File metadata only competes when the reader asks for an artifact.
+        tasks={k:s+min(matched.get(k,0)/60,2) for s,k in actions}
+        if re.search(r'\b(zip|download|downloadable|archive|script|syntax|checksum|hash|files?|offline|executable|bundle|utility|kit|unpack|contents|install)\b',q):
+            for k,description in d['files']:
+                tokens=set(description.split())-{'py','zip','experiments','experiment','products','evidenc','registry','lab'}
+                overlap=tokens & terms
+                if overlap and (len(overlap)>1 or any(len(x)>5 for x in overlap)):
+                    tasks[k]=2+len(overlap)+len(overlap)/(len(tokens)+1)
+        if tasks:
+            best=max(tasks,key=tasks.get)
+            ranked[best]=max(ranked.get(best,0),tasks[best]+1)
         candidates=[]
         for k in sorted(ranked,key=lambda k:(-ranked[k],k))[:4]:
             r=self.get('explore/landing/%02x.json'%(k%512))['rows'][k//512]
             candidates.append((ranked[k],r))
+        if tasks:
+            action=self.get('explore/landing/%02x.json'%(best%512))['rows'][best//512]
         if use_essay:
             contextual=bool(re.search(r'\b(rolling|sliding|window|latent|mla|grouped|head|heads|ring|slot|cyclic|token|tokens|cache|lookup|formula)\b',q))
             weight=(3.4 if model else (1.8 if compare and not contextual else 0))
@@ -123,6 +187,15 @@ class Reader:
         if preferred and len(candidates)>1 and candidates[1][0]>=4.2 and preferred[0][0] not in ('editor-test','parameter-history','notice-skill','notice-budget','last-shift-kit','withdrawal-drill','five-paths'):
             preferred=[]
         if preferred and hits and hits[0][2]==preferred[0][2]:hits=hits[1:]
+        if prox:
+            k=max(prox,key=lambda j:prox[j][1]*prox[j][0]+ranked[j])
+            if prox[k][0]>=2:
+                result=self.get('explore/landing/%02x.json'%(k%512))['rows'][k//512]
+                hits=[result]+hits
+                if prox[k][0]>=3:return hits+preferred+guide+lead
+                return preferred+hits+guide+lead
+        if tasks and (not preferred or not candidates or tasks[best]+1>=candidates[0][0]):
+            return preferred+[action]+hits+guide+lead
         context=companion(q,d,stem)
         # Fill an uncertain second slot. A confident direct passage
         # takes precedence over a general reading on the same topic.
@@ -247,6 +320,9 @@ class Reader:
         if kind=='Source' and PIN['library']:
             for r in self.get('explore/sources/'+shard(k[7:])+'.json')['entries'].values():
                 if 'source:'+r['id']==k:return r
+        if kind=='Kit':
+            return next(item for item in self.get('explore/downloads.json')['records']
+                        if 'kit:'+item['anchor'][5:]==k)
         if kind=='Guide':return self.get('explore/guides/'+k[6:]+'.json')
         if kind in ('Essay','Activity'):return {'open':url,'limit':row[4]}
         if ':' in k:

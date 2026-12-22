@@ -27,6 +27,11 @@ def install(out,save,book):
     byTerm={url:i for i,_,url,k,_ in data if k=='Term' and i.startswith('concept:')}
     seek=read('seek.json')
     additions.extend(seek.get('activitiesIndex',[]))
+    import lexicon
+    for item in read('downloads.json')['records']:
+        row=lexicon.kit_row(item)
+        additions.append(row)
+        put(item['title'],row)
     for group in ('guides','architecture'):
         additions.extend(r for _,_,r in seek.get(group,[]))
     for ident,title,url,kind,hint,*extra in data+quick+additions:

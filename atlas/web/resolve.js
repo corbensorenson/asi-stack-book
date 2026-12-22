@@ -68,6 +68,45 @@ function companion(q,d,stem){
  const key=refine(p.refine[domain]||[])||domain;
  return d.guides.find(([, ,r])=>r[0]==='guide:'+key)?.[2];
 }
+function featureMatches(index,terms,posts){
+ const features=Object.assign(Object.create(null),index.functionWords,...posts.map(p=>p.features));
+ const counts=new Map(),groups=[[],[]];
+ for(const term of terms)for(const tag of features[term]||[]){
+   const key=tag>>2,side=tag&3,[n,x,y]=counts.get(key)||[0,0,0];
+   counts.set(key,[n+1,x+(side&1),y+(side>>1)]);
+ }
+ for(const [j,[n,x,y]] of [...counts].sort((a,b)=>a[0]-b[0])){
+   if(n>=2&&x&&y){
+     const [row,length]=index.subjects[j];
+     groups[j>=index.actions?1:0].push([n+x*.35+2/length,row]);
+   }
+ }
+ return groups.map(group=>group.sort((a,b)=>b[0]-a[0]));
+}
+function phraseMatches(content,entries,digits){
+ const number=(code,p)=>(digits.indexOf(code[p])*64+digits.indexOf(code[p+1]))*64+digits.indexOf(code[p+2]);
+ const scores=new Map();
+ for(const [term,code] of entries){
+   if(!code)continue;
+   const wanted=new Set();
+   for(let j=1;j<content.length;j++){
+     const a=content[j-1],b=content[j];
+     if(a===term&&entries.get(b))wanted.add(2*number(entries.get(b),0));
+     if(b===term&&entries.get(a))wanted.add(2*number(entries.get(a),0)+1);
+   }
+   for(let p=3;wanted.size&&p<code.length;){
+     const other=number(code,p),n=digits.indexOf(code[p+3]);p+=4;
+     if(wanted.delete(other)){
+       for(let i=p;i<p+3*n;i+=3){
+         const k=number(code,i),[count,weight]=scores.get(k)||[0,0];
+         scores.set(k,[count+1,weight+1+6/(n+2)]);
+       }
+     }
+     p+=3*n;
+   }
+ }
+ return scores;
+}
 async function rank(q,d,get,ok,lead){
  if(!d.subjects)return lead;
  function stem(w){
@@ -79,18 +118,18 @@ async function rank(q,d,get,ok,lead){
  function cues(group){
    const scores=[];
    for(let [a,b,row] of d[group]||[]){
-     if(group==='subjects'){a=a.split(' ');b=b.split(' ')}
      const x=a.filter(w=>terms.has(w)),y=b.filter(w=>terms.has(w));
      const n=new Set([...x,...y]).size;
-     if(group!=='subjects'&&!ok(row)||!x.length||group==='subjects'&&(!y.length||n<2))continue;
+     if(!ok(row)||!x.length)continue;
      scores.push([n+x.length*.35+2/(a.length+b.length),row]);
    }
    return scores.sort((a,b)=>b[0]-a[0]);
  }
- const subjects=cues('subjects'),guides=cues('guides'),essay=cues('architecture');
+ const guides=cues('guides'),essay=cues('architecture');
  const model=/\b(qwen|gemma|deepseek|ouro|huginn|mamba|rwkv|mla|deltanet)\b/.test(q);
  const useEssay=essay.length&&(model||lead[0]?.[0]==='parameter-history');
- const selected=[...new Set(words.filter(w=>w.length>2&&!d.stop.includes(w)).map(stem))].slice(0,12);
+ const content=words.filter(w=>w.length>2&&!d.stop.includes(w)).map(stem);
+ const selected=[...new Set(content)].slice(0,12);
  const posts=await Promise.all(selected.map(t=>get('terms/'+bucket(t,2048)+'.json')));
  const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
  const scores=new Map();
@@ -105,10 +144,25 @@ async function rank(q,d,get,ok,lead){
  });
  const matched=new Map([...scores].filter(([,v])=>v[0]>=14).map(([k,[s,n]])=>[k,s*n**.65]));
  const ranked=new Map([...matched].map(([k,s])=>[k,s/25]));
+ const [subjects,actions]=featureMatches(d,terms,posts);
  for(const [score,k] of subjects){
    const boosted=score+Math.min((matched.get(k)||0)/55,3);
    ranked.set(k,Math.max(ranked.get(k)||0,boosted));
  }
+ const neighbours=new Map(selected.map((t,j)=>[t,Object.hasOwn(posts[j].pairs,t)?posts[j].pairs[t]:'']));
+ const prox=phraseMatches(content,neighbours,alphabet);
+ for(const [k,[hits,w]] of prox)ranked.set(k,(ranked.get(k)||0)+w*.8*hits);
+ const tasks=new Map(actions.map(([s,k])=>[k,s+Math.min((matched.get(k)||0)/60,2)]));
+ if(/\b(zip|download|downloadable|archive|script|syntax|checksum|hash|files?|offline|executable|bundle|utility|kit|unpack|contents|install)\b/.test(q)){
+   const skip=new Set(['py','zip','experiments','experiment','products','evidenc','registry','lab']);
+   for(const [k,description] of d.files){
+     const tokens=description.split(' ').filter(t=>!skip.has(t));
+     const overlap=tokens.filter(t=>terms.has(t));
+     if(overlap.length>1||overlap.some(x=>x.length>5))tasks.set(k,2+overlap.length+overlap.length/(tokens.length+1));
+   }
+ }
+ const best=[...tasks].sort((a,b)=>b[1]-a[1])[0];
+ if(best)ranked.set(best[0],Math.max(ranked.get(best[0])||0,best[1]+1));
  const top=[...ranked].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,4);
  const candidates=(await Promise.all(top.map(async([k,s])=>[s,(await get('landing/'+(k%512).toString(16).padStart(2,'0')+'.json')).rows[Math.floor(k/512)]]))).filter(x=>ok(x[1]));
  if(useEssay){
@@ -126,6 +180,18 @@ async function rank(q,d,get,ok,lead){
  if(model&&preferred.length&&preferred[0][0]!=='parameter-history')preferred.pop();
  if(preferred.length&&candidates[1]?.[0]>=4.2&&!['editor-test','parameter-history','notice-skill','notice-budget','last-shift-kit','withdrawal-drill','five-paths'].includes(preferred[0][0]))preferred.pop();
  if(preferred.length&&hits[0]?.[2]===preferred[0][2])hits.shift();
+ if(prox.size){
+   const weight=([k,[hits,w]])=>w*hits+ranked.get(k);
+   const [k,[hitsInText]]=[...prox].sort((a,b)=>weight(b)-weight(a))[0];
+   if(hitsInText>=2){
+     const row=(await get('landing/'+(k%512).toString(16).padStart(2,'0')+'.json')).rows[Math.floor(k/512)];
+     if(ok(row))return hitsInText>=3?[row,...hits,...preferred,...guide,...lead]:[...preferred,row,...hits,...guide,...lead];
+   }
+ }
+ if(best&&(!preferred.length||!candidates.length||best[1]+1>=candidates[0][0])){
+   const k=best[0],action=(await get('landing/'+(k%512).toString(16).padStart(2,'0')+'.json')).rows[Math.floor(k/512)];
+   if(ok(action))return [...preferred,action,...hits,...guide,...lead];
+ }
  const context=companion(q,d,stem);
  const slot=preferred.length?0:1;
  if(context&&ok(context)&&(!candidates[slot]||candidates[slot][0]<3||context[3]==='Activity')){
