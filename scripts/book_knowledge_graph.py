@@ -696,6 +696,7 @@ def evidence_records(graph):
         key = graph.node(
             "study", study["id"], STUDIES, locator, title=study["title"], question=study["question"], url=url,
             featured_run="study_run:" + study["featured_run"], summary=study["summary"],
+            decision=study["decision"],
             limit=study["limit"], disposition=study["disposition"], change=study["change"], date=study["date"],
         )
         if study.get("aliases"):
@@ -896,6 +897,8 @@ def search_metadata(node, display_title):
     context = [node.get(field, "") for field in ("definition", "question", "summary", "citation_title",
                                                   "disposition", "limit")]
     context.extend(node.get("aliases", []))
+    if "decision" in node and node.get("kind") == "study":
+        context.extend(node["decision"][key] for key in ("question", "observation", "advice"))
     context.extend(node.get("unmeasured", []))
     context.extend((citation, node["title"][len(display_title) - 1:] if display_title != node["title"] else ""))
     names = node.get("aliases", []) if node.get("dictionary_url") else []

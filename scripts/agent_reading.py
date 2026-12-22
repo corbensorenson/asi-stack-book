@@ -629,6 +629,7 @@ def section_exports(site, files, commit):
             elif volume["scope"] == "technical" and anchor == "minimum-viable-implementation":
                 passage["exercise_id"] = "appendix:appendix-implementation-horizons#check-" + volume["id"]
             record["section"] = describe_section(volume, position, passage["text"])
+            record["section"]["words"] = len(passage["text"].split())
             files.write(site / route, serialize(passage))
             sections.append(dict(anchor=anchor, heading=heading, file=route))
             routes[path, anchor] = route
@@ -715,7 +716,7 @@ def attach_sections(site, files, commit, records, routes):
     return evidence_paths
 
 
-EVIDENCE_FIELDS = ("id", "kind", "title", "measurement", "summary", "disposition", "method", "limit",
+EVIDENCE_FIELDS = ("decision", "id", "kind", "title", "measurement", "summary", "disposition", "method", "limit",
                    "source_section", "outside_question", "unmeasured", "case_id", "case_sources",
                    "result_sha256", "protocol_sha256", "featured_run", "record_version", "superseded_by", "certification_failures", "comparison")
 
@@ -959,7 +960,7 @@ def lookup_rows(records):
                 identity.endswith("-download") and row["title"].endswith("-replay.zip")):
             continue
         rows.append({key: row[key] for key in ("id", "title", "aliases", "question", "section_url",
-                                               "record_version", "superseded_by") if key in row})
+                                               "record_version", "superseded_by", "decision") if key in row})
     return rows
 
 
@@ -1116,7 +1117,7 @@ def publish(site, files, commit, read):
         raise ValueError("Agent index differs from the graph revision")
     # Keep discovery distinct from exact case lookup and the downloadable bulk graph.
     fields = ("id", "kind", "title", "aliases", "question", "measurement", "url", "locators", "record_version",
-              "compact_context")
+              "compact_context", "decision")
     records = []
     source_by_id = {}
     for row in catalog["records"]:
@@ -1202,9 +1203,32 @@ def publish(site, files, commit, read):
                  cli="products/evidence-registry/read_book.py",
                  example="agent/scifact-claim-7.md")
     files.write(site / "agent-index.json", serialize(index))
+    chapters = [v for v in subject["volumes"] if v["scope"] == "technical" and v["kind"] == "chapter"]
+    canonical = [c["id"] for part in json.loads(read("book_structure.json"))["parts"] for c in part["chapters"]]
+    chapters.sort(key=lambda v: canonical.index(v["id"]))
+    if [v["id"] for v in chapters] != canonical:
+        raise ValueError("incomplete technical index")
+    chapter_list = "\n".join(
+        f"{i}. [{v['title']}]({CHAPTER_INDEX_DIRECTORY}/{v['id']}.json) · {len(v['headings'])} sections"
+        for i, v in enumerate(chapters, 1))
+    from research_studies import short_table
+    decisions = json.loads(files.text(site / "products/evidence-registry/research-studies.json"))
+    if decisions["source_commit"] != commit:
+        raise ValueError("study edition drift")
+    table = "\n".join(short_table(decisions["studies"], "products/evidence-registry"))
     files.write(site / "llms.txt", f"""# The ASI Stack
 
-> Corben Sorenson’s living technical book on governed AI systems and the evidence behind its comparisons.
+Corben Sorenson’s book for people and agents building and checking AI systems. ASI means hypothetical capability far beyond human experts across many kinds of cognitive work. Edition {commit}.
+
+Thesis to test. Check permission, inspect the actual outcome and keep a way to repair it. Add structured records only when they improve decisions enough to pay for themselves. A proposal is to keep a pending note across owners. The incremental benefit remains open.
+
+Withdrawal. The [P4 comparison](products/evidence-registry/claim-citations.html#governed-usefulness.held-out-local-policy-effect) used the evaluator’s answer in release decisions. Its nine releases cannot establish a policy gain.
+
+[Can I retry after silence?](reader/quickstart.html#retry-table) Check the destination, grant and possible late arrivals before repeating a write.
+
+{table}
+
+[Download the decisions, costs, limits and run histories](products/evidence-registry/research-studies.json). Human time remains unpriced. A rule check establishes conformance to its assumptions. Use a separate observation to judge delivery.
 
 - [Mine this for your project](agent/project-mining.json). Cite a finding's linked evidence and open compact sections for missing detail. If nothing fits, use the [citable coverage and follow-up](agent/project-mining/no-fit.json).
 - [Compare release observers on your trace]({release_trace_tool.POLICY_EXPORT}). This compact policy includes the analyzer, its exact citation, and the separate scheduler and commit ledger requirements. [Download the analyzer]({release_trace_tool.TOOL_PATH}) to apply the policy. Trace-only placement stays unresolved.
@@ -1225,6 +1249,12 @@ def publish(site, files, commit, read):
 - [Find a chapter or Reader unit](agent/chapters.json), then open its section index and a matching section export. Follow a listed subsection when you need its details. The [complete section list](agent/sections.json) is available for bulk use.
 - [Replay SciFact claim 7](agent/scifact-claim-7.md) from the observation and result pointers.
 - [Reader instructions](products/evidence-registry/SKILL.md) explain how to cite scope and trace a correction.
+
+## Chapters in reading order
+
+Each index gives section sizes and links. Fetch only the passages you need.
+
+{chapter_list}
 """)
     files.write(site / "agent/scifact-claim-7.md", """# Replay SciFact claim 7
 

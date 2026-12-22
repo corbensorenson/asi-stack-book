@@ -209,6 +209,7 @@ def metrics(format_id: str, result: dict) -> dict:
             for name in ("conventional_status", "additional_endpoint", "matched_conventional_access")
         )
         return {
+            "tasks": len({row["task"] for row in pairs}),
             "pairs": len(pairs), "primary": sum(row["verified_closure"] for row in primary),
             "additional": sum(row["verified_closure"] for row in more),
             "matched": sum(row["verified_closure"] for row in matched),
@@ -337,7 +338,11 @@ def metrics(format_id: str, result: dict) -> dict:
                         or arms[name]["verified"] != arms["transactional"]["verified"]
                         or (path != "direct" and arms[name]["verified"])):
                     raise ValueError("Inconsistent consumer readback")
+        def tally(name):
+            return [sum(r[name][k] for r in views.values()) for k in
+                    ("n", "correct_close", "incorrect_close", "unresolved", "queries", "written_bytes")]
         return dict(wrong=sum(r["log_only"]["incorrect_close"] for r in views.values()),
+                    log=tally("log_only"), target=tally("transactional"), pending=tally("obligation"),
                     verified=views["direct"]["transactional"]["verified"],
                     bytes=sum(r["obligation"]["handoff_bytes"] for r in views.values()))
     if format_id == "precision_recheck":
@@ -473,6 +478,89 @@ def verify_input_history(runs: list[dict]) -> None:
             raise ValueError(f"{run['id']} needs original inputs from {revision} for {mismatches}")
 
 
+# The price and recommendation refer to this particular run, even when a
+# later trial is featured. Refuse to reuse the words for another instrument.
+DECISIONS = {
+    "scoped-git": (
+        "git-retrospective", "Should I add receipts?",
+        "Both accepted 2 of 4 matched paths. Extra receipts rose from 0 to 14.",
+        "Keep scoped Git for this known repair. Reconsider if the next owner cannot restore it."),
+    "consumer-readback": (
+        "consumer-delivery", "Did my change arrive?",
+        "In 54 cells the log closed 27 correctly and 18 wrongly, leaving 9 open. "
+        "A transaction with target readback closed 12 correctly, 0 wrongly and left 42 open.",
+        "Inspect the target. Price 18 avoided errors against 33 more open cases, 3 extra queries and "
+        "662 more written bytes. A pending record added 12,714 handoff bytes with no further gain."),
+    "crossed-receiver": (
+        "receiver-availability", "Should I move the check?",
+        "Across 288 simulations of four tasks, one source verified 48. With equal access both routes "
+        "verified 80 and agreed in every cell.",
+        "Check attribution and possible late writes first. Gateway placement saved 192 caller requests "
+        "for 54,168 extra status bytes. Use it here if one request costs more than 282.125 bytes."),
+    "correction-search": (
+        "missing-qualification", "Will another index catch it?",
+        "Register and graph both repaired 58 of 58 with intact authority at 29 opens. "
+        "Both missed all 29 shared omissions.",
+        "Seek an independent witness when the source is wrong. Retest the graph if it finds a repair "
+        "at fewer opens on fresh sources."),
+}
+# Price unit for each remaining featured decision. The counts and actual
+# recommendation come from the validated result and the study owner.
+PRICES = {
+    "verifier-rollout": "Read documents and serialized handoff bytes",
+    "forward-transfer": "Compare handle and expanded program size separately",
+    "claim-review": "Count useful citations at the matched search budget",
+    "verification-load": "Charge writes and pending checks separately",
+    "scientific-citation": "Charge the justified releases lost to the veto",
+    "citation-retrieval": "Charge the extra papers and failed certifications",
+    "matched-release": "Count requests and bytes across both hops",
+    "precision-budget": "Hold second passes fixed and price ranking separately",
+    "cache-placement": "Include directory capacity in the comparison",
+    "model-reviews": "Compare full access with the shorter unchecked view",
+    "compression": "Count source retrieval as well as packet length",
+    "review-capacity": "Account for missed useful proposals as well as harmful releases",
+}
+
+
+def decision(study):
+    identity = study["id"]
+    if identity in DECISIONS:
+        key, question, observation, advice = DECISIONS[identity]
+        run, = [r for r in study["runs"] if r["id"] == key]
+        checks = {
+            "git-retrospective": dict(pairs=4, accepted=2, governed_accepted=2, ordinary_files=0, governed_files=14),
+            "receiver-availability": dict(pairs=288, tasks=4, primary=48, additional=80, matched=80, agreement=288,
+                                          matched_calls=288, additional_calls=480, matched_bytes=130128,
+                                          additional_bytes=75960),
+            "consumer-delivery": dict(wrong=18, verified=12, bytes=12714,
+                                      log=[54,27,18,9,63,1986], target=[54,12,0,42,66,2648],
+                                      pending=[54,12,0,42,66,2648]),
+            "missing-qualification": dict(short=20, full=58, shared=29),
+        }
+        if run["metrics"] != checks[key]:
+            raise ValueError(f"reassess decision and cost before publishing {key}")
+    else:
+        key, question = study["featured_run"], study["question"]
+        run, = [r for r in study["runs"] if r["id"] == key]
+        observation = run["summary"]
+        advice = study["disposition"] + " " + PRICES[identity] + "."
+    return dict(question=question, observation=observation, advice=advice, run=key,
+                source=run["source_commit"], result_sha256=run["result_sha256"],
+                scope=run["limit"], reconsider=study["change"],
+                unpriced="Human time and the local value of a delayed or mistaken decision.",
+                locator=study_page(identity)+"#run-"+key)
+
+
+def short_table(studies, prefix):
+    items = {study["id"]: study for study in studies}
+    rows = ["| Decision | What happened here | What to do now |",
+            "|:---|:---|:---|"]
+    for name in DECISIONS:
+        row = decision(items[name])
+        rows.append(f"| [{row['question']}]({prefix}/{row['locator']}) | {row['observation']} | {row['advice']} |")
+    return rows
+
+
 def studies_from(manifest: dict, read) -> list[dict]:
     if manifest.get("schema_version") != "asi_stack.research_history.v1":
         raise ValueError("unknown research history format")
@@ -522,7 +610,8 @@ def studies_from(manifest: dict, read) -> list[dict]:
         # projection. The nested history is authoritative for exact citations.
         projection = {key: value for key, value in featured.items()
                       if key not in {"id", "study", "title", "question", "aliases"}}
-        studies.append({**entry, **projection, "runs": history})
+        study = {**entry, **projection, "runs": history}
+        studies.append({**study, "decision": decision(study)})
     if len(manifest["agenda"]) != 3 or any(item["study"] not in questions for item in manifest["agenda"]):
         raise ValueError("active agenda must identify three current studies")
     return studies
@@ -535,11 +624,21 @@ def study_page(study_id: str) -> str:
 def excerpt(studies: list[dict], prefix: str, *, home: bool) -> str:
     selected = HOME_STUDIES if home else None
     rows = ["<!-- Generated by scripts/research_studies.py. -->", ""]
+    rows += short_table(studies, prefix)
+    rows += ["", "These are local comparisons. Count the cost of waiting and human review separately. "
+             f"[Check a retry]({PUBLIC_REGISTRY.split('/products/')[0]}/reader/quickstart.html#retry-table) "
+             f"or [download decisions and run histories]({prefix}/research-studies.json).", "",
+             "<details><summary>Other outcomes, limits and follow-ups</summary>", ""]
     for study in studies:
         if selected is not None and study["id"] not in selected:
             continue
         link = f"{prefix}/{study_page(study['id'])}"
         rows.append(f"- **[{study['title']}]({link}).** {study['summary']}")
+        row = study["decision"]
+        if not home:
+            rows.append(f"  [Decision and price]({prefix}/{row['locator']}). {row['advice']} "
+                        f"{row['scope']} **Next test.** {row['reconsider']}")
+    rows += ["", "</details>", ""]
     rows += ["", f"[See the active research agenda]({prefix}/research-agenda.html).", ""]
     return "\n".join(rows)
 

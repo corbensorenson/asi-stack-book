@@ -1,5 +1,11 @@
 # The ASI Stack
 
+**An AI says the job is done. Would you let it ship?** This book is for people and agents building and checking AI systems. We use **artificial superintelligence (ASI)** for a hypothetical system that far exceeds human experts across many kinds of cognitive work. At high speed, one shared mistake can spread before anyone can intervene.
+
+[Read a case](https://corbensorenson.github.io/asi-stack-book/chapters/reflexive-model-world-systems.html) · [Learn training](https://corbensorenson.github.io/asi-stack-book/training/guide.html#ticket-bridge) and [inference](https://corbensorenson.github.io/asi-stack-book/inference/guide.html) · [Build a scoped writer](https://corbensorenson.github.io/asi-stack-book/reader/quickstart.html#scoped-writer) · [Inspect results](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/research-studies.json) · [Start as an agent](https://corbensorenson.github.io/asi-stack-book/llms.txt)
+
+Can all 27 tickets look right while 22 passengers go to the wrong stop? Check the destination before trusting the receipt. In a [known repair](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-scoped-git.html#run-git-retrospective), scoped Git matched the authorized decisions and saved 14 receipt files. [See why we withdrew a different claim](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/claim-citations.html#governed-usefulness.held-out-local-policy-effect) when a study read its own answer key.
+
 Two programs get all 48 bookings right. One never reads the booked train number. **What single change exposes it?**
 
 [Try the puzzle](https://corbensorenson.github.io/asi-stack-book/reader/first-lesson.html#train-puzzle) · [Run the experiment](https://corbensorenson.github.io/asi-stack-book/reader/first-lesson.html#run-booking) · [Inspect the evidence](https://corbensorenson.github.io/asi-stack-book/reader/first-lesson.html#booking-result)

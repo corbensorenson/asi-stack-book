@@ -39,6 +39,10 @@ tools. Then measure whether an explicit boundary improves fault localization
 or recovery enough to repay its coordination work. Those are the
 responsibilities the book calls a stack. They can live in one process.
 
+**Which change earned its cost?** A read adds information. An index organizes what you have. A gate enforces a rule. Test them separately. A perfect gate can enforce the wrong rule.
+
+{{< include ../editions/reader_manuscript/current/generated/research-studies.qmd >}}
+
 One way to make the ASI stress case testable is to turn up the rate of proposed
 work while holding checking capacity fixed. In a finite queue comparison, doubling
 arrivals from two to four jobs per tick left 32 checks pending at the last arrival.

@@ -1065,8 +1065,13 @@ def render_run(study: dict, row: dict, result: dict, cases: list[dict], replay: 
 
 def current_study_decision(study: dict) -> str:
     run = research_anchor(study["featured_run"])
+    choice = study["decision"]
     return (
         '<section id="current-decision"><h2>Current decision</h2>'
+        f'<p><a href="#{research_anchor(choice["run"])}">{escape(choice["question"])}</a> '
+        f'{escape(choice["observation"])}</p><p><strong>What to do now.</strong> '
+        f'{escape(choice["advice"])}</p><p>{escape(choice["scope"])}</p>'
+        f'<p>Unpriced here. {escape(choice["unpriced"])}</p><h3>Featured run</h3>'
         f'<p class="status"><strong>{escape(study["disposition"])}</strong></p>'
         f'<p>{escape(study["summary"])}</p>'
         f'<p><strong>Scope and limits.</strong> {escape(study["limit"])}</p>'

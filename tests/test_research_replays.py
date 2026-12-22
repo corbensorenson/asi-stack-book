@@ -33,3 +33,34 @@ class ReplayStudies(unittest.TestCase):
                     data["transfer"]["q4"]["full"]["count"] -= 1
                 with self.assertRaises(ValueError):
                     studies.metrics(kind, data)
+
+    def test_decisions_do_not_float_to_a_different_result(self):
+        manifest = json.loads((ROOT / studies.RECORDS).read_bytes())
+        questions = studies.studies_from(manifest, lambda path: (ROOT / path).read_bytes())
+        self.assertEqual({s["id"] for s in questions}, set(studies.DECISIONS) | set(studies.PRICES))
+        for s in questions:
+            row = s["decision"]
+            run, = [r for r in s["runs"] if r["id"] == row["run"]]
+            self.assertEqual(row["result_sha256"], run["result_sha256"])
+            self.assertEqual(row["locator"], f"study-{s['id']}.html#run-{run['id']}")
+            for key in ("scope", "reconsider", "unpriced", "advice", "observation"):
+                self.assertTrue(row[key])
+        for surface in (studies.HOME_EXCERPT, studies.READER_EXCERPT):
+            excerpt = (ROOT / surface).read_text()
+            for study in questions:
+                if study["id"] in studies.DECISIONS:
+                    for field in ("locator", "advice", "observation"):
+                        self.assertIn(study["decision"][field], excerpt)
+        runs = {r["id"]:r for s in questions for r in s["runs"]}
+        more = runs["receiver-availability"]["metrics"]
+        for change in ({"pairs":289}, {"matched_bytes":None},
+                       {"matched_calls":480, "additional_calls":288}):
+            original = more.copy()
+            more.update(change)
+            with self.assertRaises(ValueError):
+                studies.short_table(questions,".")
+            more.update(original)
+        runs["consumer-delivery"]["metrics"]["target"][2] += 1
+        with self.assertRaises(ValueError):
+            studies.short_table(questions,".")
+
