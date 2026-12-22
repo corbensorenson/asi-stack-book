@@ -1,5 +1,9 @@
 """December 19 review. Preserve the original reader integration packets.
 
+December 22. Rechecked the four chapter successors from 9f8d339b7.
+The new exercises concern confounding, review timing, partial recovery
+and steering controls. Their illustrative numbers change no measured result.
+
 December 20. The paired dispatch and recovery prompts and return link change no source,
 formalization or reviewer disposition in the two governed chapters.
 
@@ -16,15 +20,15 @@ from __future__ import annotations
 SUCCESSORS = {
     "chapters/governed-world-models-and-reality-grounding.qmd": [
         "8c3089bdd05fbbb584c06ba1f74a2187c54fc6ffe836491645a2ec205ab22565",
-        "05df03f1348852497986213f9fa60832103992eff52b3f88d06ff7fb039adbd8"
+        "f720e26ccefcc19c91b19be4398100553ac6ccc7c31cb68233516c8b1f6f0d53"
     ],
     "chapters/human-factors-and-meaningful-control-in-oversight.qmd": [
         "56faca92fd7591844209f7096df261f5b092da25cd6252586e5f658a74833c27",
-        "2332f717f7984b6c6bc4dab5fd6fa2e1711cb6945ae492bcfe5b4307e89fbcff"
+        "a5b1f1338a106428a79af79acdaab9239ec25e1ed600472a5a877882550960dd"
     ],
     "chapters/governed-operations-incident-command-and-graceful-degradation.qmd": [
         "3cb68633ddf32ea5693bce7db585bfe887755b428d9813593b7c0ade8e9b90df",
-        "6f8329198b662bfbeace2f0b8c5d20299857bd008103c864d4530e99d92d32f3"
+        "b5137beb7d101d5e0813f2f381b567c6fdd60a36ed6e7291ade5e8d2def27bd0"
     ],
     "scripts/validate_information_lifecycle_transaction.py": [
         "9148631b1f260530d6645afff7982859c8f73c0ab222a6000fdf4e91a7edbec3",
@@ -40,7 +44,7 @@ SUCCESSORS = {
     ],
     "chapters/white-box-evidence-interpretability-and-activation-governance.qmd": [
         "7b17b3d83b4317fecc7e4fed6503d2374f1394c9483e98b87b2e38000e7ffccc",
-        "89fba14a690ba425da6ac09ef244c593b61c23712bbdd624d4911f41b7a3284a"
+        "29f6e44dba433118ad4f7437fa4f852a021608e6d9096fcf4a284f90beaf9a31"
     ]
 }
 
