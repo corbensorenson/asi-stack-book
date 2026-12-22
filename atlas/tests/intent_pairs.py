@@ -39,6 +39,30 @@ def verify(root):
         links,note=reader.search(design)
         assert links and not note.startswith('No '),(design,note)
     print('Five additional measurement and design contrasts passed.')
+    for question, expected in [
+        ('Was the battery drain measured on my device?', 'joules'),
+        ('Did attendees report greater confidence?', 'self-reports'),
+        ('Which external team independently replicated the experiment on identical inputs?', 'same inputs'),
+        ('Did anyone independently repeat the experiment on a fresh sample?', 'new sample'),
+    ]:
+        _, note = reader.search(question)
+        assert note.startswith('No ') and expected in note, (question,note)
+    results,note=reader.search('How much staff time did the caller save by reducing gateway requests?')
+    assert note.startswith('No runtime') and 'operator time' in note, note
+    assert results[0][2].endswith('#receiver-break-even')
+    assert '192' in reader.open(results[0])['excerpt']
+    for question in ['What happens when every candidate in a batch earns zero reward?',
+                     'How should we measure battery drain on a new device?']:
+        links,note=reader.search(question)
+        assert links and not note.startswith('No '), (question,note)
+    for question, first, second in [
+        ('Can we approve this?', 'action', 'editorial'),
+        ('Which ticket?', 'train', 'token'),
+        ('Which routing?', 'tokens', 'model'),
+        ('Which budget?', 'spend', 'compute')
+    ]:
+        links,note=reader.search(question)
+        assert first in note and second in note and len(links)>=2,(question,note)
     for verb in ['read', 'cite']:
         _, note = reader.search(f'Can I {verb} an independent replication of this study?')
         assert note.startswith('No independent replication'), note

@@ -19,6 +19,10 @@ assert.equal(new URL(base).hostname,'127.0.0.1');
     ['Would a survey of workers be a good control?',/^(?!No participant)/,true],
     ['What was the measured distance on the physical robot?',/^No runtime/,false],
     ['How do I estimate a cache budget?',/cache|prefix|budget/i,true],
+    ['What was the measured power usage on our device?',/^No runtime.*joules/,false],
+    ['How much staff time did the caller save by reducing gateway requests?',/^No runtime.*operator time.*Related reading/,true],
+    ['Can we approve this?',/action.*editorial/,true],
+    ['Which ticket?',/train.*token/,true],
     ['Does gradient clipping fix overflows?',/^[^?]+$/,true]
    ];
    for(const [q,pattern,hasLinks]of cases){

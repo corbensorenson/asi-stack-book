@@ -205,8 +205,18 @@ def install(src,out,volumes,book,page,read,save):
     # Clarification text is read only for the selected sense. Keep the key
     # directory local to the first request, and hash-pin each payload.
     # Only a request for missing evidence needs the detailed explanations.
+    outcomes=read(HERE/'outcomes.json')
+    related=read(HERE/'related.json')
     for label,details in index['intents'].pop('details').items():
-        save(out/'senses'/f'evidence-{label}.json',dict(book=book,details=details))
+        # Related material may establish a different quantity. Bind each
+        # suggestion to a unique source, separate from the missing outcome.
+        links=[]
+        for subject,metric,key in related[label]:
+            [(v,s)]=sections[key]
+            links.append([subject,metric,[v['id']+'#'+s['anchor'],s['heading'],
+                          '/'+v['path']+'#'+s['anchor'],'Passage',v['title'],'passage']])
+        save(out/'senses'/f'evidence-{label}.json',
+             dict(book=book,details=details,outcomes=outcomes[label],related=links))
     glossary=index['intents']['clarify']
     directory={r[0]:r for r in index['quick']+index['activitiesIndex']+[r for _,_,r in routes]}
     alternatives={}

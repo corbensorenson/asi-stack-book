@@ -43,7 +43,8 @@ function reference(q){
 }
 function clarify(norm,i,offer=false){
  const broad=new Set(i.broad.split(' '));
- const words=norm.split(' ').map(w=>w.endsWith('s')&&Object.hasOwn(i.clarify,w.slice(0,-1))?w.slice(0,-1):w);
+ const words=norm.split(' ').map(w=>w.endsWith('s')&&Object.hasOwn(i.clarify,w.slice(0,-1))?w.slice(0,-1):w)
+   .map(w=>Object.hasOwn(i.senseForms,w)?i.senseForms[w]:w);
  const topics=words.filter(x=>Object.hasOwn(i.clarify,x));
  let k=topics.find(w=>!broad.has(w))||topics.find(w=>i.specific.split(' ').includes(w))||topics[0];
  for(let j=1;j<words.length;j++){
@@ -144,10 +145,19 @@ async function rank(q,d,get,ok,lead){
  const selected=[...new Set(content)].slice(0,12);
  const posts=await Promise.all(selected.map(t=>get('terms/'+bucket(t,d.termBuckets)+'.json')));
  const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
- const scores=new Map(),sections=new Map();
- posts.forEach(({entries,sections:source},j)=>{
+ const scores=new Map(),sections=new Map(),blocks=new Map(),local=new Map();
+ posts.forEach(({entries,sections:source,blocks:parts},j)=>{
    const t=selected[j],code=Object.hasOwn(entries,t)?entries[t]:'';
    const original=Object.hasOwn(source,t)?source[t]:'';
+   const passage=Object.hasOwn(parts,t)?parts[t]:'';
+   for(let i=0;i<passage.length;i+=4){
+     const c=alphabet.indexOf(passage[i+2]);
+     const k=alphabet.indexOf(passage[i])*128+alphabet.indexOf(passage[i+1])*2+(c>>5);
+     const block=k*64+alphabet.indexOf(passage[i+3]);
+     const [value,count]=blocks.get(block)||[0,0];
+     blocks.set(block,[value+c%32,count+1]);
+     if(count)local.set(k,Math.max(local.get(k)||0,(value+c%32)*(count+1)**.15));
+   }
    for(let pos=0;pos<original.length;pos+=3){
      const c=alphabet.indexOf(original[pos+2]);
      const k=alphabet.indexOf(original[pos])*128+alphabet.indexOf(original[pos+1])*2+(c>>5);
@@ -281,6 +291,19 @@ async function rank(q,d,get,ok,lead){
    });
    return choice?[rows[0],choice,...rows.slice(1)]:rows;
  }
+ async function nearby(rows){
+   if(!local.size||!sections.size||rows.length<2||preferred.length||model)return rows;
+   if(/\b(zip|kit|script|archive|file|lab|download|click|slider|exercise|open|browser|chart|button|practice|interactive|command|calculator|tool|drill|bundle)\b/.test(q))return rows;
+   const second=rows.find(r=>r[2]!==rows[0][2]);
+   if(!second||[rows[0],second].some(r=>!['Passage','Guide'].includes(r[3])))return rows;
+   const strength=([k,[value,count]])=>value*count**.15+(local.get(k)||0);
+   const [top,[,n]]=[...sections].sort((a,b)=>strength(b)-strength(a)||a[0]-b[0])[0];
+   if((local.get(top)||0)<28||n<3)return rows;
+   const source=(await get('landing/'+(top%512).toString(16).padStart(2,'0')+'.json')).rows[Math.floor(top/512)];
+   if(!ok(source)||[rows[0],second].some(r=>r[2]===source[2]))return rows;
+   const guide=[rows[0],second].find(r=>r[3]==='Guide');
+   return [guide||rows[0],source,...rows];
+ }
  async function focus(rows){
    if(alternatives.length&&rows.length){
      const [value,route]=alternatives[0];
@@ -293,7 +316,9 @@ async function rank(q,d,get,ok,lead){
      if(value>=3&&!guarded&&rows[0][3]!=='Kit'&&ok(alternative)&&alternative[2]!==rows[0][2])
        rows=[rows[0],alternative,...rows.slice(1)];
    }
-   return related(await original(rows)).map(r=>{
+   const selected=await nearby(related(await original(rows)));
+   const companionIds=new Set(selected.slice(0,2).filter(r=>r[3]==='Passage').map(r=>passageIds.get(r[2])));
+   return selected.map(r=>{
      if(r[3]!=='Guide'||['guide:effects','guide:receiver'].includes(r[0]))return r;
      const i=d.guides.findIndex(([,,v])=>v[0]===r[0]);
      const scores=d.members[i].map(k=>ranked.get(k)||0),best=Math.max(...scores);
@@ -301,6 +326,15 @@ async function rank(q,d,get,ok,lead){
      const text=d.members[i].map(k=>sections.get(k)?.[0]||0);
      const [first,second]=[...text,0].sort((a,b)=>b-a);
      if(first>=14&&first-second>=(n?5:1))n=1+text.indexOf(first);
+     const members=d.members[i];
+     if(n&&companionIds.has(members[n-1])){
+       let score=0;
+       members.forEach((k,j)=>{
+         if(companionIds.has(k)||text[j]<14||sections.get(k)[1]<2)return;
+         const strength=text[j]+(local.get(k)||0);
+         if(strength>score){score=strength;n=j+1}
+       });
+     }
      if(!n)return r;
      const next=r.slice();
      next[2]+='#reading-'+n;
@@ -376,9 +410,18 @@ async function resolveQuery(query,d,get,collection=''){
  const lead=(target)=>d.quick.find(r=>r[0]===target&&ok(r));
  if(limits){
    const reasons=await get('senses/evidence-'+limits[0]+'.json');
+   const reason=reasons.outcomes.find(([pattern])=>matches(pattern,'.'))?.[1];
    const details=reasons.details.filter(([pattern])=>matches(pattern,'.')).slice(0,2).map(r=>r[1]);
-   const gap=[limits[3],...details].join(' ');
-   return {gap,rows:/where do i try|can i practice|can i try/.test(norm)?[lead('notice-budget')].filter(Boolean):[],why:limits[0]};
+   const rows=reasons.related.filter(([a,b,row])=>matches(a,b)&&ok(row)).map(r=>r[2]);
+   if(/where do i try|can i practice|can i try/.test(norm)&&lead('notice-budget'))rows.unshift(lead('notice-budget'));
+   const gap=(reason||[limits[3],...details].join(' '))+(rows.length?' Related reading only.':'');
+   return {gap,rows,why:limits[0]};
+ }
+ const quotation=foldId(query.replace(/^[“”"]+|[“”"]+$/gu,''));
+ if(quotation.endsWith('?')&&quotation.split(' ').length>=5){
+   const table=(await get('addresses/'+bucket(quotation,2048)+'.json')).questions;
+   const rows=table?.[quotation]?.filter(ok);
+   if(rows?.length)return {rows,why:'Question in the text. Read the surrounding passage.'};
  }
  const v=key(query),compact=v.replaceAll(' ','');
  const models=d.quick.filter(r=>r[3]==='Model'&&ok(r)&&(['gemma','qwen','deepseek','huginn','ouro'].includes(compact)&&key(r[1]).startsWith(compact)||[r[1],r[0],r[1].replace(/-(pt|it|instruct|base)$/i,'')].some(t=>key(t).replaceAll(' ','')===compact)||

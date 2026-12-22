@@ -239,7 +239,7 @@
   ],
   "clarify": {
     "memory": "By “memory”, do you mean hardware capacity and the KV cache, stored facts and semantic corrections, a learned skill or human recall after a delay?",
-    "cache": "Do you mean reuse of a prompt prefix, model key and value cache storage or invalidation of stale answers?",
+    "cache": "Do you mean reuse of a prompt prefix, model key and value cache storage, invalidation of stale answers or checking whether a cached release record is still current?",
     "review": "By “review”, do you mean a source check before publication, a queue for human approval, model grading or an appeal by a passenger?",
     "transfer": "Do you mean a train connection, a payment, an operator handover, custody of a model artifact or generalization of a learned skill to a new task?",
     "approval": "By “approval”, do you mean permission to perform an action, a release readiness gate, editorial sign-off or buying feedback before approving a notice?",
@@ -273,10 +273,10 @@
     "change": "By “change”, do you mean a weight update, a correction in memory, a version rollback or compensation for an external effect?",
     "pass": "By “pass”, do you mean credit for a correct answer, a forward pass through a network or an extra application of a shared block?",
     "context": "By “context”, do you mean a model’s token window, information mounted for a task, the history of a decision or the situation in which evidence applies?",
-    "budget": "By “budget”, do you mean a cap on search, training or serving compute, paid observations or the number of reviewer slots?",
+    "budget": "By “budget”, do you mean authority to spend money, a cap on search, training or serving compute, paid observations or the number of reviewer slots?",
     "architecture": "Do you mean the layers and parameters of a checkpoint, the system architecture of cooperating components or the interactive model comparison?",
     "training": "By “training”, do you mean a reader course, practice for a human operator, fitting model weights or post-training with feedback?",
-    "routing": "By “routing”, do you mean choosing an expert, selecting a specialist model, deciding which institution has authority or planning a journey?",
+    "routing": "By “routing”, do you mean sending individual tokens to experts, choosing a whole model or specialist for a request, assigning institutional authority or planning a journey?",
     "score": "By “score”, do you mean a benchmark grade for a delivered answer, a training reward, an attention score or a selector’s estimate of candidate quality?",
     "learning": "By “learning”, do you mean training a model, storing a reusable procedure, transfer to a new task or how well people learn from a lesson?",
     "practice": "By “practice”, do you mean a hands-on exercise, operator rehearsal for model withdrawal or examples for a learner?",
@@ -292,7 +292,7 @@
     "accuracy": "By “accuracy”, do you mean a model’s answer score, the reliability of an observation or factual correctness of a source?",
     "safety": "Do you mean permission and oversight for an action, safety training for a model or evidence that a system remains safe under change?",
     "scaling": "By “scaling”, do you mean training larger models, inference capacity or growing the review team?",
-    "selection": "Do you mean choosing a candidate answer, sampling a study cohort, or allocating review slots to people or cases?",
+    "selection": "Do you mean choosing training data, picking a candidate answer, sampling a study cohort or allocating review slots to people or cases?",
     "authority": "By “authority”, do you mean permission for a particular action, the institution with jurisdiction, a human veto or the source of truth for a claim?",
     "attention": "Do you mean a transformer mechanism and its heads, KV memory costs or the limited attention of a human reviewer?",
     "release": "By “release”, do you mean a deployment approval gate, dispatch of an action, publishing a result or the limits on recall of released weights?",
@@ -975,6 +975,21 @@
         "proof|prov|theorem|guarantee|unconditional|optimal|certainty|necessarily"
       ],
       [
+        "runtime",
+        "gateway|caller|service|network|traffic|status requests?|payload|workload|server",
+        "(staff|employee|operator|reviewer|human|labor|labour) (time|hours?|minutes?|effort)|hours? of (labor|labour)"
+      ],
+      [
+        "runtime",
+        "actual|measured|reported|device|on (the|my|our)|did|observed|recorded",
+        "battery (drain|life|use)|power (use|usage|consumption)|joules?|watt hours?|(cpu|gpu|device|processor) utili[sz]ation|p ?(?:95|99) latency|tail latency"
+      ],
+      [
+        "participant",
+        "participant|respondent|attendee|enrolled|surveyed|real (passenger|customer|rider|operator)|people who",
+        "ages?( |$)|demographic|complain|appeal|confiden|trust|filed|felt|satisf|stress|their own words"
+      ],
+      [
         "participant",
         "(real|actual|enrolled|surveyed|interviewed|human) (customer|buyer|shopper|dispatcher|operator|staff|reviewer|passenger|worker|resident|patient|people|rider|reader|student|participant|learner|user)|participant|respondent",
         "knowledge|retain|later|unaided|remember|change|purchase|bought|behavio|benefit|react|learn|opinion|complet|still (knew|able|know)|month|week|follow up"
@@ -996,10 +1011,24 @@
       ]
     ]
   },
-  "bounded": "(paired|matched|same) (case|item|row|record|example|task|pair)|in (the|this) (paired|worked|invented|reported|published|saved|table|toy|sample)|top (one|1)|\\b[0-9]+ (of|out of|instead of) [0-9]+|shared (case|item)|fixed (panel|sample|checkpoint)|reported (comparison|run|result)|compression (result|test|example)|tested (config|run|case)",
+  "bounded": "(paired|matched|same) (case|item|row|record|example|task|pair)|in (the|this) (paired|worked|invented|reported|published|saved|table|toy|sample)|top (one|1)|\\b[0-9]+ (of|out of|instead of) [0-9]+|shared (case|item)|fixed (panel|sample|checkpoint)|reported (comparison|run|result)|compression (result|test|example)|tested (config|run|case)|every (member|completion|answer|candidate|item|sample) (in|of) |is (that|this|one .*?) enough (to|for)|would .* (let|allow|permit) |does .* (accuracy|score|result) (prove|show|mean|establish)|what does .* (need|require|mean)",
   "scope": {
     "participant": "No participant record here establishes that outcome in the requested population.",
     "runtime": "No runtime trace here establishes that measurement for the specified deployment.",
     "universal": "No universal guarantee follows from a particular example, benchmark or conditional proof."
+  },
+  "senseForms": {
+    "approve": "approval",
+    "approves": "approval",
+    "select": "selection",
+    "selects": "selection",
+    "authorize": "authority",
+    "authorizes": "authority",
+    "evaluate": "evaluation",
+    "evaluates": "evaluation",
+    "verify": "verification",
+    "verifys": "verification",
+    "replicate": "replication",
+    "replicates": "replication"
   }
 }

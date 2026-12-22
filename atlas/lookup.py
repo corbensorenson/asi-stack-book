@@ -132,7 +132,7 @@ class Reader:
         vectors=d['prior']['common'].copy()
         features=d['functionWords'].copy()
         alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
-        scores={};matches={};sections={}
+        scores={};matches={};sections={};blocks={}
         for t in ts:
             data=self.get('explore/terms/'+shard(t,d['termBuckets'])+'.json')
             features.update(data['features'])
@@ -140,6 +140,12 @@ class Reader:
             code=data['entries'].get(t,'')
             neighbours[t]=data['pairs'].get(t,'')
             body=data['sections'].get(t,'')
+            local=data['blocks'].get(t,'')
+            for j in range(0,len(local),4):
+                a,b,c,pos=map(alphabet.index,local[j:j+4])
+                block=(a*128+b*2+c//32,pos)
+                value,count=blocks.get(block,(0,0))
+                blocks[block]=(value+c%32,count+1)
             for j in range(0,len(body),3):
                 a,b,c=map(alphabet.index,body[j:j+3])
                 k=a*128+b*2+c//32
@@ -150,6 +156,9 @@ class Reader:
                 k=a*128+b*2+c//32
                 scores[k]=scores.get(k,0)+c%32
                 matches[k]=matches.get(k,0)+1
+        local={}
+        for (k,_),(s,n) in blocks.items():
+            if n>=2:local[k]=max(local.get(k,0),s*n**.15)
         matched={k:s*matches[k]**.65 for k,s in scores.items() if s>=14}
         ranked={k:s/25 for k,s in matched.items()}
         subjects,actions,alternatives=feature_matches(d,terms,features)
@@ -280,6 +289,24 @@ class Reader:
                     best=strength
             return [rows[0],choice]+rows[1:] if choice else rows
 
+        def nearby(rows):
+            # The best section and the best paragraph need not agree.
+            # Keep a guided route when present, and protect requested tools.
+            if not local or len(rows)<2 or preferred or model:return rows
+            if re.search(r'\b(zip|kit|script|archive|file|lab|download|click|slider|exercise|open|browser|chart|button|practice|interactive|command|calculator|tool|drill|bundle)\b',q):return rows
+            second=next((r for r in rows if r[2]!=rows[0][2]),None)
+            if not second or any(r[3] not in ('Passage','Guide') for r in (rows[0],second)):return rows
+            def strength(k):
+                total,count=sections[k]
+                return total*count**.15+local.get(k,0)
+            if not sections:return rows
+            top=max(sections,key=lambda k:(strength(k),-k))
+            if local.get(top,0)<28 or sections[top][1]<3:return rows
+            source=self.get('explore/landing/%02x.json'%(top%512))['rows'][top//512]
+            if source[2] in (rows[0][2],second[2]):return rows
+            guide=next((r for r in (rows[0],second) if r[3]=='Guide'),None)
+            return [guide or rows[0],source]+rows
+
         def focus(rows):
             if alternatives and rows:
                 value,route=alternatives[0]
@@ -296,7 +323,9 @@ class Reader:
                 if value>=3 and not guarded and rows[0][3]!='Kit' and alternative[2]!=rows[0][2]:
                     rows=rows[:1]+[alternative]+rows[1:]
             result=[]
-            for r in related(original(rows)):
+            selected=nearby(related(original(rows)))
+            companion_ids={passage_ids.get(r[2]) for r in selected[:2] if r[3]=='Passage'}
+            for r in selected:
                 if r[3]=='Guide':
                     i=next(i for i,(_,_,v) in enumerate(d['guides']) if v[0]==r[0])
                     scores=[ranked.get(k,0) for k in d['members'][i]]
@@ -308,6 +337,13 @@ class Reader:
                     first,second=sorted(text+[0],reverse=True)[:2]
                     if first>=14 and first-second>=(5 if n else 1):
                         n=text.index(first)+1
+                    # Avoid opening the exact same section on both links
+                    # when another passage independently matches the query.
+                    members=d['members'][i]
+                    if n and members[n-1] in companion_ids:
+                        rivals=[(s+local.get(k,0),-j) for j,(k,s) in enumerate(zip(members,text),1)
+                                if k not in companion_ids and s>=14 and sections[k][1]>=2]
+                        if rivals:n=-max(rivals)[1]
                     # The receiver comparisons belong to the guide introduction.
                     if n and r[0] not in ('guide:effects','guide:receiver'):
                         r=r.copy()
@@ -381,6 +417,7 @@ class Reader:
         if token in i['clarify']:return clarify(token)
         broad=set(i['broad'].split())
         terms=[w[:-1] if w.endswith('s') and w[:-1] in i['clarify'] else w for w in t.split()]
+        terms=[i['senseForms'].get(w,w) for w in terms]
         topics=[w for w in terms if w in i['clarify']]
         focus=[w for w in topics if w not in broad]
         target=next(iter(focus or [w for w in topics if w in i['specific'].split()] or topics),None)
@@ -427,10 +464,19 @@ class Reader:
                 if label==observed:return -1
                 return i['ordering'].index(label) if label=='replication' or matches(i['prefer'][label],'.') else 10
             label,why=min(limits,key=lambda pair:priority(pair[0]))
-            reasons=self.get(f'explore/senses/evidence-{label}.json')['details']
-            details=[s for pattern,s in reasons if matches(pattern,'.')]
-            why=' '.join([why]+details[:2])
-            return ([quick['notice-budget']] if re.search('where do i try|can i practice|can i try',t) else []),why
+            evidence=self.get(f'explore/senses/evidence-{label}.json')
+            reason=next((s for pattern,s in evidence['outcomes'] if matches(pattern,'.')),None)
+            if not reason:
+                details=[s for pattern,s in evidence['details'] if matches(pattern,'.')]
+                reason=' '.join([why]+details[:2])
+            rows=[row for a,b,row in evidence['related'] if matches(a,b)]
+            if re.search('where do i try|can i practice|can i try',t):
+                rows.insert(0,quick['notice-budget'])
+            return rows,reason+(' Related reading only.' if rows else '')
+        quotation=fold(q.strip('“”"'))
+        if quotation.endswith('?') and len(quotation.split())>=5:
+            table=self.get('explore/addresses/'+shard(quotation,2048)+'.json')['questions']
+            if quotation in table:return table[quotation],'Question in the text. Read the surrounding passage.'
         found=[(quick[k],why) for label,a,b,k,why in i['families'] if matches(a,b) and k in quick and not (nonmodel and label in ('architecture','model reference'))]
         found.extend((quick[k],why) for a,b,k,why in i['topics'] if matches(a,b))
         compact=t.replace(' ','')

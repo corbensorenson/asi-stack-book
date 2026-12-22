@@ -14,7 +14,7 @@ from addresses import shard
 
 STOP=set("""able about above across actual actually after again all almost also always and another answer any anyone anything are around ask asked asking back before being best better between big book both build can case check come could did does doing don each either else end enough even example explain few find first for from full get give go goes going good got had half handle happen happens has have heard help here how idea into just keep know let like likely look make makes many matter may mean means might more most much must my need new next not now once one only other ought our out over part people question read really right run same say says second see seen several she should show shows some someone something start still such supposed take task tell text than that the their them then there these they thing think this those time try trying two until us use used very want was way went were what when where whether which while who whole why will with without work worth would wrong yet you your""".split())
 DIGITS='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
-GROUPS=3584
+GROUPS=4608
 
 def stem(word):
     if len(word)<=4 or word.endswith('ss'):return word
@@ -108,6 +108,7 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights):
     postings=collections.defaultdict(list)
     sections=collections.defaultdict(list)
     pairs=collections.defaultdict(list)
+    blocks=collections.defaultdict(list)
     chunks=collections.defaultdict(list)
     def corpus():
         for v in volumes:
@@ -128,6 +129,15 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights):
         # A worked example can share words with many broad topic guides.
         # The direct score must survive their boosts and phrase rules.
         if row[3]=='Passage':
+            # Local agreement matters. Two terms in a short explanation
+            # are a different signal from words spread through a chapter.
+            # Never alias two blocks in a long passage to the same ordinal.
+            for position,block in enumerate(text.split('\n\n')[:64]):
+                tokens=terms(block)
+                if len(tokens)<4:continue
+                for word,n in collections.Counter(tokens).items():
+                    tf=n*2.25/(n+1.25*(.25+.75*len(tokens)/35))
+                    blocks[word].append((tf,idx,position))
             section=counts.copy()
             section.update(set(terms(row[1])))
             for word,n in section.items():
@@ -154,6 +164,13 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights):
         sources[shard(term,GROUPS)][term]=''.join(
             encode(idx//2)+DIGITS[32*(idx%2)+min(31,round(2*idf*tf))]
             for tf,idx in sorted(group,reverse=True)[:192])
+    local=collections.defaultdict(dict)
+    documents=sum(len(v['sections']) for v in volumes)
+    for term,group in blocks.items():
+        idf=math.log(1+documents*6/len(group))
+        local[shard(term,GROUPS)][term]=''.join(
+            triple(32*idx+min(31,round(2*idf*tf)))+DIGITS[position]
+            for tf,idx,position in sorted(group,reverse=True)[:160])
     phrases=neighbours(pairs,postings)
     cues=collections.defaultdict(dict)
     for term,flags in features.items():
@@ -163,5 +180,5 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights):
         topics[shard(term,GROUPS)][term]=vector
     for i in range(GROUPS):
         k=f'{i:02x}'
-        save(out/'terms'/(k+'.json'),dict(book=book,entries=groups[k],sections=sources[k],pairs=phrases[k],features=cues[k],topics=topics[k]))
+        save(out/'terms'/(k+'.json'),dict(book=book,entries=groups[k],sections=sources[k],blocks=local[k],pairs=phrases[k],features=cues[k],topics=topics[k]))
         if i<512:save(out/'landing'/(k+'.json'),dict(book=book,rows=chunks[i]))

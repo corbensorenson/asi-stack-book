@@ -75,9 +75,22 @@ def install(out,save,book):
             # Index contiguous fragments by their first meaningful word.
             for token in sorted(set(simple(s['title']).split())):
                 if len(token)>3:put('~'+token,row)
+    # Keep manuscript questions distinct from identifiers and aliases.
+    # Repeated wording retains all originating passages in reading order.
+    questions=collections.defaultdict(lambda:collections.defaultdict(list))
+    for v in read('../agent/sections.json')['volumes']:
+        for s in v['sections']:
+            row=[v['id']+'#'+s['anchor'],s['heading'],'/'+v['path']+'#'+s['anchor'],
+                 'Passage',v['title'],'passage']
+            body=read('../'+s['file'])['text']
+            for sentence in re.findall(r'[^.!?\n]+\?',body):
+                key=fold(sentence.strip(' “"'))
+                if len(key.split())<5 or len(key)>320:continue
+                matches=questions[shard(key,2048)][key]
+                if row not in matches:matches.append(row)
     for i in range(2048):
         key=f'{i:02x}'
-        save(out/'addresses'/(key+'.json'),dict(book=book,schema='addresses/1',entries=buckets[key]))
+        save(out/'addresses'/(key+'.json'),dict(book=book,schema='addresses/1',entries=buckets[key],questions=questions[key]))
     save(out/'address-index.json',dict(book=book,schema='addresses/1',buckets=2048,rows=len(data),quick=len(quick)))
     graph=json.load(gzip.open(out.parent/'products/evidence-registry/knowledge-graph/graph.json.gz'))
     relations=collections.defaultdict(list)

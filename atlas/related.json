@@ -1,0 +1,22 @@
+{
+  "runtime": [
+    ["gateway|caller|receiver|status requests?", "traffic|bytes?|payload|requests?|operator|staff|status read", "receiver-break-even"],
+    ["kv|key value|key and value", "memory|storage|capacity|footprint|bytes?|allocator", "kv-bytes"],
+    ["energy|power|electricity|watt", "data cent|hardware|capacity|peak|demand", "unit-24#energy-is-capacity-timing-and-reliability"],
+    ["latency|throughput|milliseconds?|response time", "measure|experiment|test|benchmark", "inference-protocol"]
+  ],
+  "participant": [
+    ["rider|passenger|traveler|traveller", "appeal|complaint|queue|filing|filed|report", "unit-06#the-rider-who-never-reached-the-queue"],
+    ["assistant|withdrawal|review slot", "shift|outage|recover|restore|drill", "withdrawal-drill"]
+  ],
+  "replication": [
+    ["parity|odd number of ones", "train|rule|seed|learner|gradient", "parity-start"],
+    ["digit|handwriting|handwritten", "teacher|distill|student", "reader-first-lesson#teacher-scale"],
+    ["inference|throughput|latency", "comparison|study|benchmark|measurement", "inference-protocol"]
+  ],
+  "universal": [
+    ["distill|teacher", "student|learn|improve|harm|accuracy", "reader-first-lesson#teacher-scale"],
+    ["kv|key value|key and value", "storage|capacity|memory|bytes?|cache", "kv-bytes"],
+    ["selector|router", "improve|ceiling|better|performance|accuracy", "selector-menu"]
+  ]
+}
