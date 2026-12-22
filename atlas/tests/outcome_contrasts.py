@@ -47,7 +47,7 @@ def controls():
         ('Which candidate would you recommend?', 'answer checkpoint'),
         ('Where do I look for changes made?', 'revision audit'),
         ('What about a ticket?', 'booking destination token'),
-        ('Who owns the review?', 'case reviewer'),
+        ('Who owns the review?', 'case reviewer release approval'),
         ('What counts as a release?', 'book software'),
         ('How do I replace a specialist?', 'model person'),
         ('Which source do I need?', 'cited status'),
