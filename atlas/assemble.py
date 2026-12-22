@@ -209,9 +209,18 @@ def pages(src,out,nodes,ui,models,volumes):
     art[0]=re.sub(r'#map/(\d+)',lambda m:'/explore/map/#unit-'+m[1].zfill(2),art[0])
     cards=[('Reader','26 units','Follow the book from first principles to recursive improvement.','/reader/'),('Architecture explorer','53 models','Compare model families, layer patterns and memory costs.','/architecture/'),('Reading connections','26 concepts','Trace links between memory, planning and learning.','/explore/map/')]
     tiles=''.join(f'<a class="tile t{i}" href="{url}"><div class="art">{art[i+1]}</div><div class="info"><small>{count}</small><h3>{name}</h3><p>{text}</p></div></a>' for i,(name,count,text,url) in enumerate(cards))
-    page('index.html','Explore',f'''<div class="cover"><div class="hero wrap"><div class="copy"><div class="eyebrow"><i></i>Interactive field guide</div><h1>The ASI Stack</h1><p>What makes an AI system more capable? Trace a decision from a model’s layers to the evidence behind it.</p>
+    page('index.html','Explore',f'''<div class="cover"><div class="hero wrap"><div class="copy"><div class="eyebrow"><i></i>Interactive field guide</div><h1>The ASI Stack</h1><p>An AI says the job is done. Would you let it ship?</p><p>A book for people and agents building and checking AI. Artificial superintelligence (ASI) means a hypothetical system far beyond human experts across many cognitive tasks.</p>
 <div class="row"><a class="btn primary" href="/reader/first-lesson.html#train-puzzle">Try the train puzzle</a><a class="btn" href="/explore/search/">Ask a question</a></div></div>{art[0]}</div></div>
-<div class="wrap portals"><h2>Explore the guide</h2><div class="tiles">{tiles}</div></div>
+<div class="wrap portals"><h2>What would you check first?</h2>
+<p>Check permission and the actual outcome. Keep a way to repair mistakes. Do extra records help enough to pay for themselves?
+In <a href="/products/evidence-registry/study-scoped-git.html#run-git-retrospective">one known repair</a>, scoped Git matched the decisions and saved 14 receipts.
+We <a href="/products/evidence-registry/claim-citations.html#governed-usefulness.held-out-local-policy-effect">withdrew a policy claim</a> when a study read its own answer key.</p>
+<p><a href="/training/guide.html#ticket-bridge">27 valid tickets, 22 wrong stops</a> ·
+<a href="/chapters/reflexive-model-world-systems.html#visibility-test">What if the model changes what we see?</a> ·
+<a href="/reader/quickstart.html#scoped-writer">Build a writer</a> ·
+<a href="/reader/quickstart.html#retry-table">Decide whether to retry</a> ·
+<a href="/llms.txt">Agent chapter index</a></p>
+<h2>Explore the guide</h2><div class="tiles">{tiles}</div></div>
 <div class="wrap investigations"><h2>Questions to investigate</h2><a href="/explore/paths/">Follow a newcomer, builder or researcher exercise</a><a href="{pair('google/gemma-3-12b-pt','google/gemma-4-12B-it')}">How can two 48-layer models differ?<span>Gemma 3 and 4</span></a><a href="/training/guide.html">How does training change a model?</a><a href="/inference/guide.html">What makes inference slow?</a><a href="/papers/">Which papers can I read here?</a><a href="/explore/frontier/">Which conclusions have changed?</a><a href="/explore/library/">Where does the book use each paper?</a><a href="/explore/evidence/">What could change a claim?</a><a href="/explore/kits/">Which experiments can I replay?</a><a href="/reader/quickstart.html">What can I try in twelve decisions?</a></div>''')
     research.install(src,out,page,save,BOOK)
     collections_site.views(src,out,page,nodes,save,BOOK)
