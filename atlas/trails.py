@@ -190,7 +190,17 @@ def install(src,out,volumes,book,page,read,save):
     # never issue their own requests and stay in the small shared table.
     prior['common']={t:weights.pop(t) for t in list(weights) if len(t)<=2 or t in skip}
     index['termBuckets']=lexicon.GROUPS
-    lexicon.build(src,out,save,book,volumes,extra,kit_rows,features,weights)
+    index['landingBuckets']=lexicon.LANDINGS
+    index['shortStop']=sorted(lexicon.SHORT_STOP)
+    # Give each source the same vocabulary used by its own catalogue entries.
+    aliases=collections.defaultdict(list)
+    for file in ('topics.psv','cues.psv','actions.psv','examples.psv','architecture.psv'):
+        for line in (HERE/file).read_text().splitlines()[1:]:
+            key,topic,action=line.split('|')
+            if file=='architecture.psv':key='architecture:'+key
+            aliases[keys[key]].extend((topic,action))
+    index['essays']={r[0]:keys[r[0]] for _,_,r in index['architecture']}
+    lexicon.build(src,out,save,book,volumes,extra,kit_rows,features,weights,aliases)
 
     offset=len(extra)+sum(len(v['sections']) for v in volumes)
     index['files']=[]

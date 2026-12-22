@@ -64,6 +64,10 @@ def measure(site,examples):
         if policy['activity']!=ACTIVITY:raise ValueError('Action vocabulary changed')
         options.extend(proposals)
     client.choose_source=record
+    # Reconstruct proposals at the original selector boundary. Later
+    # presentation choices cannot be part of the selector's labels.
+    client.match_sources=lambda rows,*_: rows
+    width=client.get('explore/seek.json').get('landingBuckets',512)
     for name,index,q,target in examples:
         options.clear()
         rows,_=client.search(q)
@@ -71,7 +75,7 @@ def measure(site,examples):
         prior=value(pair,target,guides)
         offers=[]
         for k,slot,x in options:
-            url=client.get('explore/landing/%02x.json'%(k%512))['rows'][k//512][2]
+            url=client.get('explore/landing/%02x.json'%(k%width))['rows'][k//width][2]
             after=value([url,pair[1-slot]],target,guides)
             offers.append((x,after,slot,url))
         yield name,index,prior,offers

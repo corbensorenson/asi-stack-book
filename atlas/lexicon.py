@@ -15,6 +15,7 @@ from addresses import shard
 STOP=set("""able about above across actual actually after again all almost also always and another answer any anyone anything are around ask asked asking back before being best better between big book both build can case check come could did does doing don each either else end enough even example explain few find first for from full get give go goes going good got had half handle happen happens has have heard help here how idea into just keep know let like likely look make makes many matter may mean means might more most much must my need new next not now once one only other ought our out over part people question read really right run same say says second see seen several she should show shows some someone something start still such supposed take task tell text than that the their them then there these they thing think this those time try trying two until us use used very want was way went were what when where whether which while who whole why will with without work worth would wrong yet you your""".split())
 DIGITS='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
 GROUPS=4608
+LANDINGS=1024
 
 def stem(word):
     if len(word)<=4 or word.endswith('ss'):return word
@@ -104,7 +105,49 @@ def supplement(src,out,book,read):
         row=[r['id'],r['claim'],r['source'],'Study',r['limit'][:160],'inspect_claim']
         yield row,' '.join(str(v) for v in r.values() if isinstance(v,str)),r['id'].replace('-',' ')+' '+r['claim']
 
-def build(src,out,save,book,volumes,extras,kit_rows,features,weights):
+def without_number(s):
+    return re.sub(r'^\s*(?:[A-Z]|\d+)(?:\.\d+)*[.)]?\s+','',s)
+
+
+SHORT_STOP=set("am an as at be by do he if in is it me no of on or so to up we".split())
+
+
+def source_terms(text):
+    """Keep short technical terms and quantities in this field only."""
+    words=re.findall(r'\d+(?:\.\d+)?|[^\W\d_]+',unicodedata.normalize('NFKD',text.lower()))
+    return [stem(w) for w in words if w not in STOP and w not in SHORT_STOP and (len(w)>1 or w.isdigit())]
+
+
+def source_index(documents):
+    """Look up explanations independently of task routes and selector training.
+
+    Heading frequency is computed from visible titles without section numbers.
+    A boilerplate title such as 'Summary' is a weaker locator than a named
+    example. Include the essay and use existing editorial terms at most once.
+    """
+    headings=collections.Counter(without_number(r[1]).lower() for _,r,_,_ in documents)
+    postings=collections.defaultdict(list)
+    for k,row,body,aliases in documents:
+        words=source_terms(without_number(body))
+        heading=without_number(row[1])
+        counts=collections.Counter(words)
+        for field in (heading,row[2].partition('#')[2],aliases):
+            counts.update(set(source_terms(field)))
+        length=.30+.70*len(words)/150
+        penalty=.5 if headings[heading.lower()]>4 else 1.
+        for word,n in counts.items():
+            postings[word].append((penalty*2.25*n/(n+1.25*length),k))
+    result=collections.defaultdict(dict)
+    for term,group in postings.items():
+        idf=math.log1p(len(documents)/len(group))
+        best=sorted(group,key=lambda pair:(-pair[0],pair[1]))[:256]
+        result[shard(term,GROUPS)][term]=''.join(
+            encode(k//2)+DIGITS[32*(k%2)+weight] for tf,k in best
+            if (weight:=min(31,round(2*idf*tf))))
+    return result
+
+
+def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
     postings=collections.defaultdict(list)
     sections=collections.defaultdict(list)
     pairs=collections.defaultdict(list)
@@ -118,8 +161,11 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights):
                 row=[key,s['heading'],'/'+v['path']+'#'+s['anchor'],'Passage',v['title'],'passage']
                 yield row,packet['text'],s['heading']+' '+s['anchor']
         yield from extras
+    evidence=[]
     for idx,(row,text,heading) in enumerate(corpus()):
-        chunks[idx%512].append(row)
+        if row[3] in ('Passage','Essay'):
+            evidence.append((idx,row,text,' '.join(aliases.get(idx,[]))))
+        chunks[idx%LANDINGS].append(row)
         words=terms(text)
         for pair in sorted(set(zip(words,words[1:]))):
             pairs[pair].append(idx)
@@ -147,8 +193,9 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights):
         for t,k in counts.items():
             tf=k/(k+1.2*(.4+.6*n/380))
             postings[t].append((.6+.7*tf+.2*(t in title),idx))
+    specific=source_index(evidence)
     for n, item in enumerate(kit_rows, idx+1):
-        chunks[n%512].append(kit_row(item))
+        chunks[n%LANDINGS].append(kit_row(item))
     groups=collections.defaultdict(dict)
     size=sum(map(len,chunks.values()))
     for term,group in postings.items():
@@ -180,5 +227,5 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights):
         topics[shard(term,GROUPS)][term]=vector
     for i in range(GROUPS):
         k=f'{i:02x}'
-        save(out/'terms'/(k+'.json'),dict(book=book,entries=groups[k],sections=sources[k],blocks=local[k],pairs=phrases[k],features=cues[k],topics=topics[k]))
-        if i<512:save(out/'landing'/(k+'.json'),dict(book=book,rows=chunks[i]))
+        save(out/'terms'/(k+'.json'),dict(book=book,entries=groups[k],sections=sources[k],specific=specific[k],blocks=local[k],pairs=phrases[k],features=cues[k],topics=topics[k]))
+        if i<LANDINGS:save(out/'landing'/(k+'.json'),dict(book=book,rows=chunks[i]))

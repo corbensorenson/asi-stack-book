@@ -144,11 +144,23 @@ async function rank(q,d,get,ok,lead){
  const useEssay=essay.length&&(model||lead[0]?.[0]==='parameter-history');
  const content=words.filter(w=>(w.length>2||/^\d{2}$/.test(w))&&!d.stop.includes(w)).map(stem);
  const selected=[...new Set(content)].slice(0,12);
- const posts=await Promise.all(selected.map(t=>get('terms/'+bucket(t,d.termBuckets)+'.json')));
+ const extra=[...new Set(words.filter(w=>(w.length===2||/^\d+$/.test(w))&&!d.stop.includes(w)&&!d.shortStop.includes(w)&&!selected.includes(w)))];
+ const termsToRead=selected.concat(extra.slice(0,Math.min(2,12-selected.length)));
+ const specific=new Map();
+ const posts=await Promise.all(termsToRead.map(t=>get('terms/'+bucket(t,d.termBuckets)+'.json')));
  const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
  const scores=new Map(),sections=new Map(),blocks=new Map(),local=new Map();
- posts.forEach(({entries,sections:source,blocks:parts},j)=>{
-   const t=selected[j],code=Object.hasOwn(entries,t)?entries[t]:'';
+ posts.forEach(({entries,sections:source,blocks:parts,specific:field},j)=>{
+   const t=termsToRead[j];
+   const keyed=Object.hasOwn(field,t)?field[t]:'';
+   for(let pos=0;pos<keyed.length;pos+=3){
+     const c=alphabet.indexOf(keyed[pos+2]);
+     const k=alphabet.indexOf(keyed[pos])*128+alphabet.indexOf(keyed[pos+1])*2+(c>>5);
+     const [value,count]=specific.get(k)||[0,0];
+     specific.set(k,[value+c%32,count+1]);
+   }
+   if(j>=selected.length)return;
+   const code=Object.hasOwn(entries,t)?entries[t]:'';
    const original=Object.hasOwn(source,t)?source[t]:'';
    const passage=Object.hasOwn(parts,t)?parts[t]:'';
    for(let i=0;i<passage.length;i+=4){
@@ -174,7 +186,7 @@ async function rank(q,d,get,ok,lead){
  });
  const matched=new Map([...scores].filter(([,v])=>v[0]>=14).map(([k,[s,n]])=>[k,s*n**.65]));
  const ranked=new Map([...matched].map(([k,s])=>[k,s/25]));
- const [subjects,actions,alternatives]=featureMatches(d,terms,posts);
+ const [subjects,actions,alternatives]=featureMatches(d,terms,posts.slice(0,selected.length));
  for(const [score,k] of subjects){
    const boosted=score+Math.min((matched.get(k)||0)/55,3);
    ranked.set(k,Math.max(ranked.get(k)||0,boosted));
@@ -196,7 +208,7 @@ async function rank(q,d,get,ok,lead){
  const top=[...ranked].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,4);
  const passageIds=new Map(),located=new Map();
  async function landing(k){
-   const row=(await get('landing/'+(k%512).toString(16).padStart(2,'0')+'.json')).rows[Math.floor(k/512)];
+   const row=(await get('landing/'+(k%d.landingBuckets).toString(16).padStart(2,'0')+'.json')).rows[Math.floor(k/d.landingBuckets)];
    located.set(row[2],k);
    return row;
  }
@@ -361,6 +373,55 @@ async function rank(q,d,get,ok,lead){
    pair[slot]=source;
    return [...pair,...rows];
  }
+ // Same source choice and guide focus as match_sources in the file client.
+ async function matchSources(rows){
+   if(!specific.size)return rows;
+   const pair=rows.slice(0,1),second=rows.find(r=>r[2]!==rows[0][2]);
+   if(second)pair.push(second);
+   const weights=new Map([...specific].map(([k,[v,n]])=>[k,Math.round(v*n**.15)]));
+   const weight=k=>weights.get(k)||0;
+   const stronger=(a,b)=>weight(a)>weight(b)||weight(a)===weight(b)&&a<b?a:b;
+   const top=[...weights.keys()].reduce(stronger);
+   const ids=pair.map(r=>located.get(r[2])??d.shortcuts[r[0]]??d.essays[r[0]]);
+   const opened=new Set();
+   for(const [j,row] of pair.entries()){
+     if(row[3]!=='Guide'||['guide:receiver','guide:effects'].includes(row[0]))continue;
+     const i=d.guides.findIndex(([,,g])=>g[0]===row[0]),members=d.members[i];
+     const [root,fragment]=row[2].split('#reading-');
+     const old=fragment?members[Number(fragment)-1]:undefined;
+     const eligible=members.filter(k=>!ids.includes(k)&&specific.get(k)?.[1]>=2);
+     const pick=eligible.length?eligible.reduce(stronger):undefined;
+     const threshold=Math.max(16,weight(old)+18,ids.includes(top)?1.6*weight(old):0);
+     if(pick!==undefined&&weight(pick)>=threshold){
+       const pos=members.indexOf(pick)+1,r=row.slice();
+       r[2]=root+'#reading-'+pos;
+       r[4]='Start with passage '+pos+'. '+d.guides[i][2][4];
+       pair[j]=r;
+       opened.add(pick);
+     }else if(old!==undefined)opened.add(old);
+   }
+   const rest=rows.filter(row=>pair.every(r=>row[0]!==r[0]));
+   const gain=weight(top);
+   if(gain<20)return [...pair,...rest];
+   const candidates=[...weights.keys()].filter(k=>weight(k)>=20&&specific.get(k)[1]>=2)
+     .sort((a,b)=>weight(b)-weight(a)||a-b).slice(0,3).filter(k=>!opened.has(k)&&!ids.includes(k));
+   const sources=(await Promise.all(candidates.map(landing))).filter(ok);
+   if(candidates[0]!==top||gain<24||!sources.length||located.get(sources[0][2])!==top)
+     return [...pair,...sources,...rest];
+   const activity=d.selection.activity.split(' ').some(w=>words.includes(w));
+   let slot,limit=14;
+   for(const [j,row] of pair.entries()){
+     if(!['Passage','Essay'].includes(row[3])||ids[j]===undefined)continue;
+     if(preferred.length&&(!j||row[0]===preferred[0][0]||specific.get(top)[1]<4))continue;
+     if(!j&&(activity||gain<36||specific.get(top)[1]<3))continue;
+     const current=weight(ids[j]);
+     if(current<26&&gain-current>=limit){slot=j;limit=gain-current}
+   }
+   if(slot===undefined)return [...pair,...sources,...rest];
+   const previous=pair[slot];
+   pair[slot]=sources.shift();
+   return [...pair,previous,...sources,...rest];
+ }
  async function focus(rows){
    if(alternatives.length&&rows.length){
      const [value,route]=alternatives[0];
@@ -375,7 +436,7 @@ async function rank(q,d,get,ok,lead){
    }
    const selected=await nearby(related(await original(rows)));
    const companionIds=new Set(selected.slice(0,2).filter(r=>r[3]==='Passage').map(r=>passageIds.get(r[2])));
-   return balance(selected.map(r=>{
+   return matchSources(await balance(selected.map(r=>{
      if(r[3]!=='Guide'||['guide:effects','guide:receiver'].includes(r[0]))return r;
      const i=d.guides.findIndex(([,,v])=>v[0]===r[0]);
      const scores=d.members[i].map(k=>ranked.get(k)||0),best=Math.max(...scores);
@@ -397,7 +458,7 @@ async function rank(q,d,get,ok,lead){
      next[2]+='#reading-'+n;
      next[4]='Start with passage '+n+'. '+next[4];
      return next;
-   }));
+   })));
  }
  const rows=await choose(),first=rows[0],second=rows.find(r=>r[2]!==first?.[2]);
  const direct=candidates[0]?.[1];
@@ -521,7 +582,8 @@ async function verifiedRead(path,revision,read) {
    if((obj.source_commit||obj.book)!==revision)throw Error('Revision mismatch');
    return obj;
  }
- const k=bucket(path,trustedEdition.buckets);
+ const k=path.startsWith('agent/sections/')?'s'+bucket(path,trustedEdition.sectionBuckets)
+                                          :bucket(path,trustedEdition.buckets);
  const d=await checked('explore/integrity/'+k+'.json',trustedEdition.pins[k]);
  return checked(path,d.entries[path]);
 }

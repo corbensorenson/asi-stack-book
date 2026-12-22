@@ -35,8 +35,9 @@ def check(site):
     rows[1][3]='Passage'
     [(ordinal,slot,features)]=make(rows,index,{},cues,[4,5,0])
     assert (ordinal,slot)==(2,1) and len(features)==36
+    width=index.get('landingBuckets',512)
     for label,ordinal in index['shortcuts'].items():
-        url=client.get('explore/landing/%02x.json'%(ordinal%512))['rows'][ordinal//512][2]
+        url=client.get('explore/landing/%02x.json'%(ordinal%width))['rows'][ordinal//width][2]
         assert [r[2] for r in index['quick'] if r[0]==label]==[url]
     print('Checked protected choices, distinct slots, feature count and',len(index['shortcuts']),'passage aliases')
 

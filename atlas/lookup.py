@@ -83,6 +83,66 @@ def phrase_matches(tokens,entries):
     return scores
 
 
+def match_sources(rows,index,lookup,values,preferred,activity,landing):
+    """Open a relevant reading or surface a stronger section beside the route.
+
+    Keep requested tools, fixed comparisons and the receiver introductions.
+    A marginal match can offer a third reading without replacing either lead.
+    """
+    if not values:return rows
+    pair=rows[:1]
+    second=next((r for r in rows[1:] if r[2]!=rows[0][2]),None)
+    if second:pair.append(second)
+    scores={k:int(v*n**.15+.5) for k,(v,n) in values.items()}
+    top=max(scores,key=lambda k:(scores[k],-k))
+    ids=[lookup.get(r[2],index['shortcuts'].get(r[0],index['essays'].get(r[0]))) for r in pair]
+
+    # Guide membership refers to source ordinals, never to a shared heading.
+    opened=set()
+    for j,row in enumerate(pair):
+        if row[3]!='Guide' or row[0] in ('guide:receiver','guide:effects'):continue
+        i=next(i for i,(_,_,g) in enumerate(index['guides']) if g[0]==row[0])
+        members=index['members'][i]
+        root,_,fragment=row[2].partition('#reading-')
+        old=members[int(fragment)-1] if fragment else None
+        eligible=[k for k in members if k not in ids and values.get(k,(0,0))[1]>=2]
+        pick=max(eligible,key=lambda k:(scores[k],-k),default=None)
+        # If the best source is already visible, its runner-up needs a
+        # clear advantage to replace a complementary reading.
+        current=scores.get(old,0)
+        threshold=max(16,current+18,1.6*current if top in ids else 0)
+        if pick is not None and scores[pick]>=threshold:
+            pos=members.index(pick)+1
+            r=row.copy()
+            r[2]=root+'#reading-'+str(pos)
+            r[4]=f'Start with passage {pos}. '+index['guides'][i][2][4]
+            pair[j]=r
+            opened.add(pick)
+        elif old is not None:opened.add(old)
+    rest=[row for row in rows if all(row[0]!=p[0] for p in pair)]
+    gain=scores[top]
+    if gain<20:return pair+rest
+    # Keep alternative readings available even if the first result already
+    # answers a different part of a mixed question.
+    candidates=sorted((k for k in scores if scores[k]>=20 and values[k][1]>=2),
+                      key=lambda k:(-scores[k],k))[:3]
+    sources={k:landing(k) for k in candidates if k not in opened and k not in ids}
+    if top not in sources or gain<24:return pair+list(sources.values())+rest
+    options=[]
+    for j,(row,k) in enumerate(zip(pair,ids)):
+        if row[3] not in ('Passage','Essay') or k is None:continue
+        if preferred and (j==0 or row[0]==preferred[0][0] or values[top][1]<4):continue
+        if not j and (activity or gain<36 or values[top][1]<3):continue
+        current=scores.get(k,0)
+        if current<26 and gain-current>=14:options.append((gain-current,j))
+    if options:
+        slot=max(options)[1]
+        old=pair[slot]
+        pair[slot]=sources.pop(top)
+        return pair+[old]+list(sources.values())+rest
+    return pair+list(sources.values())+rest
+
+
 def source_edits(rows, index, lookup, signals, request):
     """Compare one source substitution at a time. Never change a tool or a file."""
     second=next((r for r in rows[1:] if r[2]!=rows[0][2]),None)
@@ -140,6 +200,7 @@ def best_edit(policy, proposals):
 
 class Reader:
     choose_source=staticmethod(best_edit)
+    match_sources=staticmethod(match_sources)
     def __init__(self,base):
         self.base=base
         self.cache={}
@@ -158,7 +219,8 @@ class Reader:
             self.cache[path]=obj
         return self.cache[path]
     def get(self,path):
-        k=shard(path,PIN.get('buckets',256))
+        k=('s'+shard(path,PIN['sectionBuckets']) if path.startswith('agent/sections/')
+           else shard(path,PIN['buckets']))
         index=self.read('explore/integrity/'+k+'.json',PIN['pins'][k])
         return self.read(path,index['entries'].get(path))
     def rank(self,q,d,lead):
@@ -185,13 +247,24 @@ class Reader:
         compare=bool(re.search(r'\b(layer|layers|parameter|parameters|attention|gemma|qwen|deepseek|mamba|expert|experts|moe|loop|depth|width|ouro|huginn|embedding)\b',q))
         content=[stem(w) for w in q.split() if (len(w)>2 or (len(w)==2 and w.isdigit())) and w not in d['stop']]
         ts=list(dict.fromkeys(content))[:12]
+        # Reuse the ordinary term shards. Up to two spare positions can
+        # carry a short technical name or quantity that BM25 filtered out.
+        extra=list(dict.fromkeys(w for w in q.split() if (len(w)==2 or w.isdigit()) and w not in d['stop'] and w not in d['shortStop'] and w not in ts))
+        specific={}
         neighbours={}
         vectors=d['prior']['common'].copy()
         features=d['functionWords'].copy()
         alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
         scores={};matches={};sections={};blocks={}
-        for t in ts:
+        for t in ts+extra[:min(2,12-len(ts))]:
             data=self.get('explore/terms/'+shard(t,d['termBuckets'])+'.json')
+            field=data['specific'].get(t,'')
+            for j in range(0,len(field),3):
+                a,b,c=map(alphabet.index,field[j:j+3])
+                k=a*128+b*2+c//32
+                score,count=specific.get(k,(0,0))
+                specific[k]=(score+c%32,count+1)
+            if t not in ts:continue
             features.update(data['features'])
             if t in data['topics']:vectors[t]=data['topics'][t]
             code=data['entries'].get(t,'')
@@ -241,7 +314,8 @@ class Reader:
         passage_ids={}
         lookup={}
         def landing(k):
-            r=self.get('explore/landing/%02x.json'%(k%512))['rows'][k//512]
+            width=d['landingBuckets']
+            r=self.get('explore/landing/%02x.json'%(k%width))['rows'][k//width]
             lookup[r[2]]=k
             return r
         for k in sorted(ranked,key=lambda k:(-ranked[k],k))[:4]:
@@ -421,8 +495,8 @@ class Reader:
                 k,slot=edit
                 pair=[result[0],next(r for r in result if r[2]!=result[0][2])]
                 pair[slot]=landing(k)
-                return pair+result
-            return result
+                result=pair+result
+            return self.match_sources(result,d,lookup,specific,preferred,activity,landing)
         rows=choose(hits)
         pair=[]
         for row in rows:
