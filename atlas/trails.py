@@ -249,7 +249,7 @@ def install(src,out,volumes,book,page,read,save):
     # shortcuts whose own section has a verified second entry point.
     index['worked']={
         'shortcuts':sorted(r[0] for r in index['quick']+index['activitiesIndex'] if r[2] in worked),
-        'explain':r'why|how|what|when|which|who|does|did|do|would|will|can|could|should|is|are|answer|solution|explain|worked|calculate|compare|result|outcome|resend|retry|(?:send|submit|apply|issue|run)(?: [a-z]+){0,2} again',
+        'explain':r'why|how|what|when|which|who|does|did|do|would|will|can|could|should|is|are|answer|solution|explain|worked|calculate|compare|result|outcome|resend|retry|republish|resubmit|reissue|(?:send|submit|apply|issue|run)(?: [a-z]+){0,2} again',
         'practice':r'practice|practise|quiz|worksheet|exercise for|exercise to|(?:which|what) (?:[a-z]+ )?exercise|(?:do|run|edit|start|repeat|try) (?:a |an |the )?(?:[a-z]+ )?exercise|starter (?:code|file|kit)|command|try|attempt|by myself|on my own|no (?:answers?|solutions?|spoilers?)|without (?:the |an? )?(?:answers?|solutions?|spoilers?|help)|hint|download|where (?:can|do) i|find|locate'
     }
 

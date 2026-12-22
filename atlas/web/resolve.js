@@ -873,6 +873,7 @@ function jointEvidence(scope,last,policy){
 function measurementRequest(text,last,roles){
  if(last.startsWith('please '))last=text;
  const has=(role,s=text)=>new RegExp('(?:^| )('+roles[role]+')(?= |$)').test(s);
+ if(has('interpret',last)&&!has('invariant',last)&&!has('retrieve')&&!has('claim',last))return 'method';
  if(has('procedure',last)&&!has('invariant',last)&&!has('retrieve',last))return 'method';
  if(has('invariant')&&!has('explanation')){
    if(has('claim')&&!has('invariant',last)&&/^(did|has|have|was|were) /.test(last))return;
@@ -891,6 +892,7 @@ function measurementRequest(text,last,roles){
  if(has('conditional')&&has('scenario')&&!has('outside'))return 'condition';
  if((has('scenario')||has('experiment'))&&!has('outside'))return 'example';
  if(has('claim')){
+   if(has('service')&&has('energyUnit'))return 'runtime';
    if(has('experience')&&has('experienceMetric'))return 'participant';
    if(has('service')&&has('operation')&&!has('behavior'))return 'runtime';
    if(has('population')&&has('behavior'))return 'participant';

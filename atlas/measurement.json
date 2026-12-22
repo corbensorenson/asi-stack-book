@@ -1,4 +1,5 @@
 {
+  "interpret": "^can (?:i|we) (?:assume|infer|deduce) (?!.*(?:all|every|any) )|^who (?:handles|owns|must|should|is responsible)|^does .+ mean (?:i|we|you) can|^can .+ (?:mislead|manipulate|bias|deceive|trick)|^same (?:winner|choice|decision)$",
   "procedure": "^(?:how (?:can|could|might|do|should|would|to)|what (?:could|should|would) (?:i|we|you|a team)|where can .*practi[cs]e|help me (?:plan|design|test)|design (?:a|an))",
   "claim": "did|^has|^have|measur[a-z]*|observed|reported|said|say|was|were|what (?:number|proportion|fraction|share|percent[a-z]*)|how (?:many|much|long|often|fast|well|quickly)",
   "population": "actual|enrolled|human|paid|real|students?|volunteers?|workshop|participants?|(?:working|experienced|professional) (?:dispatchers?|operators?|programmers?)|people (?:assigned|trained)|study (?:group|participants?)",
@@ -6,6 +7,7 @@
   "experience": "actual|in the field|real|reported|feel|felt|found|find|judge[a-z]*|survey[a-z]*",
   "experienceMetric": "fair|fairness|unfair|satisf[a-z]*|stress[a-z]*|overwhelm[a-z]*|workload|fatigue|exhaustion|burnout|mental effort|cognitive load|mental workload",
   "service": "charged?|charges|cloud|deployed|deployment|live|production|provider|real|server|service|subscribers?|gateway|staff|operators?|engineers?",
+  "energyUnit": "joules?|watts?|power draw",
   "operation": "billed|charged? (?:twice|again)|duplicate (?:charges?|payments?)|downtime|interruptions?|outages?|cloud bill|pay (?:the|our|my)|stale|outdated|old (?:versions?|copies)|(?:operator|staff|employee|engineer|reviewer) (?:minutes?|hours?|time)",
   "invariant": "guarantee[a-z]*|always|never|regardless|universal[a-z]*|without exception|every possible|all possible|every future|every new|every conceivable",
   "explanation": "why (?:can t|doesn t|isn t|does not|do not)|why (?:a |the )?guarantee fails|counterexample|show (?:me )?a failure",

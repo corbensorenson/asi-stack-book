@@ -59,6 +59,10 @@ def measurement_request(text,last,roles):
     def has(role,clause=text):
         return re.search(r'(?:^| )('+roles[role]+r')(?= |$)',clause) is not None
     if last.startswith('please '):last=text
+    # Responsibility, interpretation and hypothetical harms can mention
+    # people or deadlines without asking about measured performance.
+    if (has('interpret',last) and not has('invariant',last) and
+            not has('retrieve') and not has('claim',last)):return 'method'
     if has('procedure',last) and not has('invariant',last) and not has('retrieve',last):return 'method'
     if has('invariant') and not has('explanation'):
         if has('claim') and not has('invariant',last) and re.match(r'(did|has|have|was|were) ',last):
@@ -78,6 +82,7 @@ def measurement_request(text,last,roles):
     if has('conditional') and has('scenario') and not has('outside'):return 'condition'
     if (has('scenario') or has('experiment')) and not has('outside'):return 'example'
     if has('claim'):
+        if has('service') and has('energyUnit'):return 'runtime'
         if has('experience') and has('experienceMetric'):return 'participant'
         if has('service') and has('operation') and not has('behavior'):return 'runtime'
         if has('population') and has('behavior'):return 'participant'
