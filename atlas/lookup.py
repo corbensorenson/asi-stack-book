@@ -35,6 +35,24 @@ def evidence_request(query,intent,full):
     return ' '.join(intent['variants'].get(w,w) for w in request.split())
 
 
+def design_notice(text, design, reason, direct):
+    """Keep a specific source limit. Otherwise join the observation to its conditions."""
+    if not design:return reason
+    def fits(tests):
+        return all(re.search(r'(?:^| )('+t+r')(?= |$)',text) for t in tests)
+    def match(slot):
+        for tests,action in design.get(slot,()):
+            if fits(tests):
+                return action
+    paired=match('paired')
+    if paired:return design['intro']+' '+paired
+    if reason and not direct:return reason
+    outcome=match('outcomes')
+    if not outcome:return reason
+    condition=match('conditions')
+    return ' '.join(s for s in (design['intro'],outcome,condition) if s)
+
+
 def joint_evidence(scope,last,policy):
     """Explain a conjunction only when the reader asks for multiple conditions."""
     if not policy:return None
@@ -88,6 +106,9 @@ def measurement_request(text,last,roles):
         if has('scopeWording') and has('claimObject'):return 'method'
         if has('operationalChoice') and has('resourceGrant'):return 'method'
     if not has('procedure',last) and not has('designRequirement',last):
+        if has('peopleStudy') and has('peopleResult') and has('humanAction'):return 'participantStudy'
+        if has('fieldMetric') and has('liveDevice') and has('observation'):return 'runtimeTrace'
+        if has('generalLaw') and has('proveLaw') and not has('localCondition'):return 'extrapolation'
         if has('reviewQueue') and has('reviewDelay') and has('past'):return 'participant'
         if has('pairedAssessment') and has('assessedSkill'):return 'participant'
         if has('respondentRating') and has('ratingSubject'):return 'participant'
@@ -1508,7 +1529,10 @@ class Reader:
             # when an incidental word also suggests replication.
             if purpose=='extrapolation':
                 purpose='general' if any(k=='universal' for k,_ in limits) else 'dominance'
-            if purpose=='method':
+            if purpose in ('participantStudy','runtimeTrace') and not evidence_match(roles['investigator'],'.'):
+                label='participant' if purpose=='participantStudy' else 'runtime'
+                limits=[(label,i['scope'][label])]
+            elif purpose=='method':
                 limits=[]
             elif purpose=='dominance' and not any(k=='replication' for k,_ in limits):
                 limits=[('universal',i['scope']['universal'])]
@@ -1559,6 +1583,9 @@ class Reader:
             if not reason and scope!=last and re.match(r'(how|what|which|did|was|were|where|has|have) ',last):
                 reason=outcome(last)
             reason=reason or outcome(scope)
+            focus=last if last!=scope and re.match(r'(how|what|which|did|was|were|where|has|have) ',last) else scope
+            reason=design_notice(focus,evidence.get('design'),reason,
+                                 purpose in ('participantStudy','runtimeTrace') and label!='replication')
             if not reason:
                 details=[s for pattern,s in evidence['details'] if evidence_match(pattern,'.')]
                 reason=' '.join([why]+details[:2])

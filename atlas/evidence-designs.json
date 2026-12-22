@@ -1,0 +1,65 @@
+{
+  "universal": {
+    "intro": "No universal conclusion follows from the selected observations alone.",
+    "outcomes": [
+      [["overwrit[a-z]*|evict[a-z]*|discard[a-z]*|delet[a-z]*|forgotten|lost", "recov[a-z]*|reconstruct[a-z]*|restor[a-z]*|retriev[a-z]*|recall"], "Knowing which value was lost does not recover its contents. Look for two different histories with identical surviving state and different required answers."],
+      [["ener[a-z]*|electric[a-z]*|power|cooling|joules?|carbon|emissions?"], "An energy or billing claim needs a load curve, overheads and prices for each schedule. Equal useful work alone fixes none of them."],
+      [["random[a-z]*|draws?|lotter[a-z]*|chance|stochastic|expect[a-z]*|on average", "correct[a-z]*|accuracy|score[a-z]*|success[a-z]*|wins?|rate|floor|minimum|at least"], "An expected score is not a floor on each draw. Keep the success counts fixed and see whether an allowed allocation can spend the budget on cases where it earns no extra credit."],
+      [["overlap[a-z]*|deduplicat[a-z]*|duplicates?|pool[a-z]*|shared cases"], "A pooled success rate depends on which successes overlap. Count each shared case once and bound the result over all feasible overlaps, including repeated successes."],
+      [["stop[a-z]*|halt[a-z]*|finish[a-z]*|converge[a-z]*|terminate[a-z]*|repeated look", "extra|exactly|bounds?|steps?|batches|time|delay|iterations?"], "A bound on stopping time needs the stopping rule, allowed observations and error budget. Change the rule while holding the observation sequence fixed."],
+      [["thresholds?|tolerance|floor|cutoff|ceiling|margin|minimum|maximum"], "A threshold crossed in the examples need not hold elsewhere. Try a case just across the proposed boundary while preserving every stated assumption."],
+      [["retriev[a-z]*|recall[a-z]*|remember[a-z]*|memor[a-z]*|lookup"], "A recall claim needs the admissible history length, capacity and interference assumptions. Test histories that compete for the same stored information."],
+      [["costs?|cheaper|expensive|savings?|faster|throughput|latency|speedup|efficien[a-z]*"], "A cost or speed advantage depends on the workload, budget and comparison policy. Look for a feasible setting where overhead outweighs the gain."],
+      [["better|beat[a-z]*|outperform[a-z]*|domin[a-z]*|optimal[a-z]*|superior|best"], "A ranking can reverse when workload or objective assumptions change. Require a dominance argument over the permitted alternatives at matched resources."],
+      [["impro[a-z]*|gains?|help[a-z]*|benefit[a-z]*|accuracy|skills?|learn[a-z]*"], "A gain on selected tasks cannot guarantee improvement on each new task. Hold the evaluation fixed and look for a regression hidden by an average gain."],
+      [["prevent[a-z]*|safe[a-z]*|avoid[a-z]*|harm[a-z]*|detect[a-z]*|catch[a-z]*|protect[a-z]*"], "A protection claim needs a failure model. Exhibit an admissible failure outside the checks or show why every such failure must be prevented or detected."],
+      [["correct[a-z]*|right|reliab[a-z]*|accurate|valid|true|work[a-z]*"], "Correctness on tested inputs leaves untested cases open. State the exact input contract and search for an allowed input with the wrong result."],
+      [["change[a-z]*|unchanged|invarian[a-z]*|same|equal[a-z]*|preserv[a-z]*|equivalent"], "An invariance claim needs a specified transformation and a quantity it must preserve. Check whether the transformation can change an unmeasured quantity on which the result depends."]
+    ],
+    "conditions": [
+      [["edit[a-z]*|patch[a-z]*|updat[a-z]*", "unrelated|side effects?|interfere[a-z]*|collateral|elsewhere|other facts?"], "Vary the update and the unrelated probes separately. A successful edit alone neither forces nor rules out changes elsewhere."],
+      [["policy|policies|rules?|methods?|protocols?|algorithms?|strategies|procedures?|variants?"], "A claim about every method requires covering the whole allowed class, including different decision rules."],
+      [["models?|architectures?|checkpoints?|networks?|learners?"], "Vary the model as well as its inputs. An argument for one architecture or checkpoint can rely on properties others lack."],
+      [["populations?|communities|users?|people|participants?|groups?|languages?|cultures?"], "Check the population assumptions. A group average can conceal a subgroup for which the claim fails."],
+      [["future|forever|indefinite[a-z]*|arbitrarily|unbounded|all time|lengths?"], "A finite test horizon leaves later failures possible. State the horizon or supply an invariant that survives each additional step."],
+      [["conditions?|environments?|settings?|domains?|deployments?|devices?|servers?|hardware|machines?|systems?|sites?"], "Specify which operating conditions can vary and show that the argument survives those changes."],
+      [["tasks?|workloads?|requests?|problems?|inputs?|cases?|examples?"], "Define the admissible cases before testing. A single permitted counterexample defeats the general claim."]
+    ]
+  },
+  "participant": {
+    "paired": [[["without (?:also )?(?:reject[a-z]*|los[a-z]*|discard[a-z]*|harm[a-z]*|block[a-z]*|break[a-z]*|miss[a-z]*)|while (?:keep[a-z]*|retain[a-z]*|preserv[a-z]*)", "correct|good|valid|legitimate|safe|useful|sound|appropriate|accurate", "spot[a-z]*|catch|caught|notice[a-z]*|detect[a-z]*|reject[a-z]*|block[a-z]*|flag[a-z]*"], "Count joint successes on the same trial. The person must detect the fault and preserve the valid response. Separate rates do not give that count."]],
+    "intro": "No participant estimate for that outcome follows from a demonstration alone.",
+    "outcomes": [
+      [["agree[a-z]*|concordance|consensus|consistency|inter rater|interrater", "raters?|reviewers?|judges?|graders?|encoders?|annotators?|coders?|experts?|people|humans?"], "Measure agreement on the same items from independent judgments before discussion. Retain disagreements and the chance baseline."],
+      [["spotted|spot|notice[a-z]*|noticing|caught|catch[a-z]*|detect[a-z]*|recogniz[a-z]*|flagged|flag|recognis[a-z]*", "stale|obsolete|outdated|cached|superseded|old|replaced|withdrawn|changed|invalid"], "Measure how often people identify an obsolete answer after the underlying record changes. Include unchanged records to count false alarms."],
+      [["spotted|spot|notice[a-z]*|noticing|caught|catch[a-z]*|detect[a-z]*|recogniz[a-z]*|flagged|flag|recognis[a-z]*|reject[a-z]*", "mistakes?|errors?|wrong|flaws?|failures?|invalid|mislead[a-z]*|incorrect|false|problem[a-z]*"], "For a fault, count detections among all reviewers shown that fault. Count false alarms on independently validated responses separately."],
+      [["identif[a-z]*|select[a-z]*|pick[a-z]*|choos[a-z]*|chose|chose[n]?|distinguish[a-z]*|find|found|locat[a-z]*", "correct[a-z]*|right|intended|accurate[a-z]*|valid|appropriate|relevant"], "Grade which option each person identified against a key fixed before the trial. Report the number correct and the number eligible."],
+      [["explain[a-z]*|understand[a-z]*|understood|comprehens[a-z]*|consult[a-z]*|inspect[a-z]*|check[a-z]*|verif[a-z]*"], "Observe the check or explanation each person actually gives. Score it with an independent rubric and keep incomplete attempts."],
+      [["delays?|wait[a-z]*|time|minutes?|seconds?|hours?|faster|quicker|longer|duration"], "Use individual start and finish times for the requested activity, including unfinished cases separately."],
+      [["transfer[a-z]*|abilit[a-z]*|skills?|competenc[a-z]*|performance|learn[a-z]*|improv[a-z]*"], "Measure performance on independently graded tasks with a matched comparison group and record prior experience."]
+    ],
+    "conditions": [
+      [["first (?:try|attempt|response|choice|answer)|at first|initial (?:answer|choice)"], "Score the first response before hints or retries and compare that rate across the stated conditions."],
+      [["before|deadline|in time|within|under", "minutes?|seconds?|deadline|time limit|timeout|expired"], "Record whether the action succeeded before the deadline on each trial."],
+      [["versus|compared|than|difference|relative to|instead|more often|which (?:one|of)|better"], "Compare the two conditions on matched assignments. Record who received each condition and how many succeeded in each."],
+      [["after|later|next|subsequent[a-z]*|follow up"], "Link the later observations to the original participants, report the interval and keep track of dropouts."]
+    ]
+  },
+  "runtime": {
+    "intro": "No runtime value for that operating condition follows from illustrative inputs alone.",
+    "outcomes": [
+      [["peak[a-z]*|highest|maximum|high water|worst case", "bytes?|scratch|memory|ram|vram|allocation[a-z]*|workspace|resident|storage"], "Record the peak live memory allocation on the target hardware during the actual run. Separate scratch space from persistent storage, weights and reserved capacity."],
+      [["cold start[a-z]*|start up|startup|boot[a-z]*|warm up|initialization|initialisation", "seconds?|time[a-z]*|latency|delay|faster|slower|duration"], "Time each cold start on the host from launch to readiness, resetting state between runs. Repeated build outputs cannot establish that delay."],
+      [["round trip|latency|response time|probe time|turnaround|elapsed|wall clock|milliseconds?|microseconds?"], "Measure latency from dispatch to the matching response on the live system. For added latency, compare both paths on matched requests."],
+      [["minimum|slowest|fastest|per user|per stream|individual|each user|each stream", "rate|throughput|tokens?|bandwidth|requests?|users?|streams?"], "Measure throughput per stream over a common interval. A combined rate leaves the individual rates and the slowest stream unknown."],
+      [["energy|joules?|electricity|battery|watts?|power draw"], "Meter energy in joules over the same workload and report the device, accounting boundary and number of completed requests."],
+      [["cost[a-z]*|bill[a-z]*|spent|spending|savings?|paid|dollars?|price[a-z]*"], "Match the actual usage record to the applicable prices and billing interval. A proposed budget cannot establish the amount paid."],
+      [["errors?|failure[a-z]*|incident[a-z]*|losses|crashes|violations?|mistakes?|defects?"], "Count observed failures and eligible operations in the same service window with independent outcome checks."]
+    ],
+    "conditions": [
+      [["same|matched|under identical|holding|fixed", "workload[a-z]*|requests?|inputs?|tasks?|jobs?|questions?|traffic|conditions?"], "Hold the task mix and acceptance rule fixed before attributing a difference to the intervention."],
+      [["percentile|p 99|p 95|tail|outlier[a-z]*"], "Retain the distribution across requests, including timeouts. The mean cannot establish a tail percentile."],
+      [["per day|per week|per month|per year|annual|monthly|daily|weekly"], "Measure over the stated interval. Include idle time and variation in demand."]
+    ]
+  }
+}

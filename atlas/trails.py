@@ -300,6 +300,12 @@ def install(src,out,volumes,book,page,read,save):
     # Only a request for missing evidence needs the detailed explanations.
     outcomes=read(HERE/'outcomes.json')
     joint=read(HERE/'joint-evidence.json')
+    designs=read(HERE/'evidence-designs.json')
+    for design in designs.values():
+        for slot in ('outcomes','conditions','paired'):
+            for tests,action in design.get(slot,()):
+                if not tests or not action or any(re.compile(t).match('') for t in tests):
+                    raise ValueError('Incomplete evidence requirement')
     related=read(HERE/'related.json')
     # Subjects and outcomes select a boundary. Fetch the explanation only
     # for the selected class, keeping the other notices out of ordinary search.
@@ -324,6 +330,7 @@ def install(src,out,volumes,book,page,read,save):
                           '/'+v['path']+'#'+s['anchor'],'Passage',v['title'],'passage']])
         save(out/'senses'/f'evidence-{label}.json',
              pack_evidence(dict(book=book,details=details,outcomes=outcomes[label],related=links,reasons=language[label],
+                  **({'design':designs[label]} if label in designs else {}),
                   **({'joint':joint[label]} if label in joint else {}))))
     # Bind each unsupported extrapolation to the passage describing the
     # narrower observation. Keep the full explanations off ordinary requests.
