@@ -1,0 +1,47 @@
+"""Secondary links keep the original search result and never reveal a solution by default."""
+from pathlib import Path
+import json
+import sys
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from disclosures import Disclosures
+
+
+def unit():
+    source="""<section id="offer"><details><summary>Price <em>both</em> &amp; compare</summary>10</details>
+<section id="second"><details><summary>Check</summary>5</details></section>
+<details id="control"><summary>Existing</summary></details>
+<details><summary>Same</summary></details><details><summary>Same</summary></details></section>"""
+    d=Disclosures(source)
+    bound=d.bind(source)
+    assert list(d.targets)==['offer','second']
+    assert [t for t,_ in d.targets['offer']]==['Price both & compare']
+    assert bound.count('id="note-')==4 and 'id="control"' in bound
+    assert ' open' not in bound
+    assert Disclosures(bound).bind(bound)==bound
+    assert Disclosures('\n'+source).targets==d.targets
+
+
+def check(site):
+    found=0
+    sections=set()
+    pages={}
+    for path in (site/'explore/landing').glob('*.json'):
+        for row in json.loads(path.read_bytes())['rows']:
+            if row[3]!='Passage' or len(row)<8:continue
+            key,title,url,kind,owner,op,canonical,links=row
+            assert canonical==key and len({label for label,anchor in links})==len(links)
+            sections.add(url)
+            page=url.split('#')[0][1:]
+            if page not in pages:pages[page]=(site/page).read_text()
+            for label,anchor in links:
+                assert label and anchor.startswith('note-')
+                assert pages[page].count('<details id="'+anchor+'">')==1,(page,anchor)
+                found+=1
+    assert found>=150 and len(sections)>=150
+    print(found,'secondary disclosure links across',len(sections),'passages')
+
+
+if __name__=='__main__':
+    unit()
+    if len(sys.argv)>1:check(Path(sys.argv[1]))

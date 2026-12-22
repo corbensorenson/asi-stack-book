@@ -37,7 +37,9 @@ async function research(name,args,book,read){
   });
   const local=path=>get('explore/'+path);
   const answer=(source,record,limit,next)=>({revision:book,source,record,limit,next,bytes,requests});
-  const metadata=([alias,title,url,kind,hint,op,id=alias])=>({id,title,url,kind,edition:book,provenance:'Reviewed book directory',
+  const metadata=([alias,title,url,kind,hint,op,id=alias,notes])=>({id,title,url,kind,
+    ...(kind==='Passage'&&notes?{disclosures:notes.map(([title,key])=>({title,url:url.split('#')[0]+'#'+key}))}:{}),
+    edition:book,provenance:'Reviewed book directory',
     evidence:'Discovery lead. Follow the record to check support.',scope:hint||'Bibliographic or reading lead only.',operation:op||'passage',
     follow:{name:op||'passage',arguments:{revision:book,id}}});
   if(name==='search'){

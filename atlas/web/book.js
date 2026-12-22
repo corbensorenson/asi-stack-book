@@ -1,15 +1,15 @@
 (() => {
   "use strict";
   const revision = document.querySelector('meta[name="book-revision"]')?.content;
-  // Fixed section numbers only. The search text never enters the address.
+  // Fixed reading and disclosure IDs only. The search text never enters the address.
   function revealReading(){
-    if(!/^#reading-[1-9][0-9]*$/.test(location.hash))return;
+    if(!/^#(reading-[1-9][0-9]*|note-[0-9a-f]{12}(-[0-9]+)?)$/.test(location.hash))return;
     const el=document.getElementById(location.hash.slice(1));
-    if(!el?.matches('details.reading'))return;
+    if(!el?.matches('details.reading,details[id^=note-]'))return;
     el.open=true;
     el.scrollIntoView({block:'start'});
   }
-  if(document.querySelector('details.reading')){
+  if(document.querySelector('details.reading,details[id^=note-]')){
     revealReading();
     window.addEventListener('hashchange',revealReading);
   }

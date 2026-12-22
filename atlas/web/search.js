@@ -15,6 +15,14 @@
    h.append(link(title,url));li.append(meta,h);
    info.textContent=lesson?lesson[1]+'. Compare with '+lesson[2]+'. '+lesson[3]+' '+lesson[4]+'.':hint;
    li.append(info);
+   if(type==='Passage'&&row[7]){
+     const notes=document.createElement('div');
+     for(const [label,key] of row[7]){
+       const item=document.createElement('p');
+       item.append(link('Open · '+label,url.split('#')[0]+'#'+key));notes.append(item);
+     }
+     li.append(notes);
+   }
    if(id==='parameter-history')li.append(link('Test two 48-layer Gemma 12B stacks','/explore/gemma/'));
    if(type==='Model'||type==='Proof'||type==='Case')li.append(document.createTextNode(' '+id));
    results.append(li);

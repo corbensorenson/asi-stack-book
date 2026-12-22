@@ -1,0 +1,72 @@
+"""Give named disclosures in a passage a stable, optional entry point."""
+from collections import Counter, defaultdict
+from hashlib import sha256
+from html.parser import HTMLParser
+
+
+class Disclosures(HTMLParser):
+    def __init__(self, doc):
+        super().__init__()
+        self.sections=[]
+        self.depth=0
+        self.start=None
+        self.label=None
+        self.targets=defaultdict(list)
+        self.patches=[]
+        self.used=set()
+        if '<details>' in doc:
+            self.feed(doc)
+            self.close()
+            # Repeated captions under one heading give no clue which to open.
+            for anchor,notes in list(self.targets.items()):
+                counts=Counter(label for label,key in notes)
+                unique=[entry for entry in notes if counts[entry[0]]==1]
+                if unique:self.targets[anchor]=unique
+                else:del self.targets[anchor]
+
+    def handle_starttag(self, tag, attrs):
+        if tag=='section':
+            self.sections.append(dict(attrs).get('id'))
+        if tag=='details':
+            # Leave controls with their own IDs, classes or open state alone.
+            if not self.depth and self.sections and self.sections[-1] and self.get_starttag_text()=='<details>':
+                self.start=self.getpos()
+            self.depth+=1
+        if tag=='summary' and self.start and self.depth==1:
+            self.label=[]
+
+    def handle_data(self,text):
+        if self.label is not None:
+            self.label.append(text)
+
+    def handle_endtag(self,tag):
+        if tag=='summary' and self.label is not None:
+            label=' '.join(''.join(self.label).split())
+            if label:
+                anchor=self.sections[-1]
+                code=sha256((anchor+'\n'+label).encode()).hexdigest()[:12]
+                key='note-'+code
+                n=1
+                while key in self.used:
+                    n+=1
+                    key=f'note-{code}-{n}'
+                self.used.add(key)
+                self.targets[anchor].append((label,key))
+                self.patches.append((*self.start,key))
+            self.label=None
+            self.start=None
+        elif tag=='details':
+            self.depth-=1
+            if not self.depth:self.start=None
+        elif tag=='section' and self.sections:
+            self.sections.pop()
+
+    def bind(self,doc):
+        if not self.patches:return doc
+        lines=doc.split('\n')
+        for line,col,key in reversed(self.patches):
+            s=lines[line-1]
+            if not s.startswith('<details>',col) or 'id="'+key+'"' in doc:
+                raise ValueError('Ambiguous disclosure target '+key)
+            lines[line-1]=s[:col]+'<details id="'+key+'">'+s[col+9:]
+        return '\n'.join(lines)
