@@ -28,12 +28,26 @@ if __name__=='__main__':
         verify(lookup)
         reader=runpy.run_path(str(lookup))['Reader'](str(site))
         for question,anchor in [
+            ('After revoking permissions may a replica undo an operation that already finished?', 'revocation-is-a-race'),
+            ('How do common storage dependencies affect a standby specialist during an outage?', 'the-strongest-objection'),
+            ('If monitor visibility fails and prior approval expires which checker can serve?', 'verifier-replacement-serving'),
+            ('Does a smaller cache peak free enough device memory to admit another session?', 'which-memory-saving-can-fund-another-job'),
+            ('At what bandwidth price is saving a caller request worth more than extra bytes at the gateway?', 'receiver-break-even'),
+            ('Can several responsibilities share one service or does every layer require an independent process?', 'logical-layers-not-a-service-tax'),
+            ('What evidence permits reinstating a disabled procedure and its downstream dependencies?', 'retirement-is-part-of-memory'),
+            ('How can we resolve a write when the receiver and second projection are both delayed?', 'crossed-receiver-comparison'),
+            ('Can a clerk assign the remaining seat after the dispatcher goes off duty?', 'dispatch-answer'),
+            ('Which experiment came first, reversing the train notices or relabeling bookings?', 'booking-result'),
+            ('How do I interpret the letters printed by the booking kit in the terminal?', 'run-booking'),
             ('Compare the actual carry state of a recurrent replacement','theseus-recurrent-replacement'),
             ('Does a decimal adder carry state across columns or revisit a block at each step?', 'where-does-the-carry-live'),
             ('Which first batch checks reveal a failed restart after the weights loaded?', 'recover-next-update'),
             ('Can a checkpoint missing sampler and optimizer state support serving but invalidate a training comparison?', 'two-honest-ways-to-continue-after-the-same-failure')
         ]:
-            first=reader.search(question)[0][:2]
+            rows,note=reader.search(question)
+            first=rows[:2]
+            if anchor=='which-memory-saving-can-fund-another-job':
+                assert note.startswith('No '),note
             def destination(row):
                 path,sep,n=row[2].partition('#reading-')
                 if sep:

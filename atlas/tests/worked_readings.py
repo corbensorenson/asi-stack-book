@@ -20,7 +20,9 @@ def check(site):
         if name not in docs:docs[name]=(site/name).read_text()
         assert docs[name].count('id="'+slug+'--worked" data-worked=""')==1,row
         assert docs[name].count('id="'+slug+'"')>=1
-        for practice in ['how do i try this','can i practice','where can i find this',
+        for action in ['retry after timeout','resend','submit this again','send the request again']:
+            assert profiles([row],action,d)==[alternate],(row[0],action)
+        for practice in ['retry exercise for beginners','send it again without help','how do i try this','can i practice','where can i find this',
                          'what is the exercise for this','give me a hint','could i do this without help',
                          'show me the question with no spoilers','how can i download the example']:
             assert profiles([row],practice,d)==[row],(row[0],practice)
