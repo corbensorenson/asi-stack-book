@@ -48,13 +48,13 @@ function clarify(norm,i){
  const k=topics.find(w=>!broad.has(w))||topics.find(w=>i.specific.split(' ').includes(w))||topics[0];
  if(k&&words.every(w=>w===k||broad.has(w)))return k;
 }
-function companion(q,d,stem){
+function companion(q,d,stem,vectors){
  const p=d.prior;
  if(!p)return;
  const scores=p.domains.map(()=>0);
  for(const t of new Set(q.split(' ').map(stem))){
-   if(!Object.hasOwn(p.weights,t))continue;
-   const row=p.weights[t];
+   const row=vectors.get(t);
+   if(!row)continue;
    for(let i=0;i<row.length;i+=2)scores[row[i]]+=row[i+1];
  }
  const [a,b]=scores.map((_,k)=>k).sort((i,j)=>scores[j]-scores[i]);
@@ -180,7 +180,12 @@ async function rank(q,d,get,ok,lead){
  if(model&&preferred.length&&preferred[0][0]!=='parameter-history')preferred.pop();
  if(preferred.length&&candidates[1]?.[0]>=4.2&&!['editor-test','parameter-history','notice-skill','notice-budget','last-shift-kit','withdrawal-drill','five-paths'].includes(preferred[0][0]))preferred.pop();
  if(preferred.length&&hits[0]?.[2]===preferred[0][2])hits.shift();
- const context=companion(q,d,stem);
+ const vectors=new Map(Object.entries(d.prior.common));
+ selected.forEach((t,j)=>{
+   const table=posts[j].topics;
+   if(Object.hasOwn(table,t))vectors.set(t,table[t]);
+ });
+ const context=companion(q,d,stem,vectors);
  async function choose(){
    if(prox.size){
      const weight=([k,[hits,w]])=>w*hits+ranked.get(k);

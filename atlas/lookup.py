@@ -17,12 +17,13 @@ def shard(s,mod=256):
 def words(s):
     return ' '.join(re.findall(r'\d+(?:\.\d+)?|[^\W\d_]+',fold(s)))
 
-def companion(q,d,stem):
+def companion(q,d,stem,vectors):
     """A learned topic prior can offer context, never change an exact record."""
     prior=d['prior']
+    table=prior.get('weights',vectors)
     scores=[0]*len(prior['domains'])
     for t in set(map(stem,q.split())):
-        weights=prior['weights'].get(t,[])
+        weights=table.get(t,[])
         for j,w in zip(weights[::2],weights[1::2]):scores[j]+=w
     order=sorted(range(len(scores)),key=lambda k:-scores[k])
     a,b=order[:2]
@@ -128,12 +129,14 @@ class Reader:
         content=[stem(w) for w in q.split() if len(w)>2 and w not in d['stop']]
         ts=list(dict.fromkeys(content))[:12]
         neighbours={}
+        vectors=d['prior']['common'].copy()
         features=d['functionWords'].copy()
         alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
         scores={};matches={}
         for t in ts:
             data=self.get('explore/terms/'+shard(t,2048)+'.json')
             features.update(data['features'])
+            if t in data['topics']:vectors[t]=data['topics'][t]
             code=data['entries'].get(t,'')
             neighbours[t]=data['pairs'].get(t,'')
             for j in range(0,len(code),3):
@@ -187,7 +190,7 @@ class Reader:
         if preferred and len(candidates)>1 and candidates[1][0]>=4.2 and preferred[0][0] not in ('editor-test','parameter-history','notice-skill','notice-budget','last-shift-kit','withdrawal-drill','five-paths'):
             preferred=[]
         if preferred and hits and hits[0][2]==preferred[0][2]:hits=hits[1:]
-        context=companion(q,d,stem)
+        context=companion(q,d,stem,vectors)
         def choose(hits):
             if prox:
                 k=max(prox,key=lambda j:prox[j][1]*prox[j][0]+ranked[j])

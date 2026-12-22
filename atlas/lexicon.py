@@ -5,6 +5,7 @@ Use a safe JSON alphabet so the local clients can decode without a library.
 """
 import collections
 import json
+from html.parser import HTMLParser
 import math
 from pathlib import Path
 import re
@@ -59,17 +60,51 @@ def kit_row(item):
             'Inspect the contents, verify the file and follow the experiment guide.', 'passage']
 
 
+class Quickstart(HTMLParser):
+    """Read rendered prose, omitting navigation, source code and child sections."""
+    def __init__(self,source):
+        super().__init__()
+        self.stack=[]
+        self.omit=0
+        self.blocks={}
+        self.feed(source)
+        self.close()
+
+    def handle_starttag(self,tag,attrs):
+        if tag=='section':
+            self.stack.append(dict(attrs).get('id'))
+        elif tag in ('script','style','pre','nav'):
+            self.omit+=1
+
+    def handle_endtag(self,tag):
+        if tag=='section' and self.stack:
+            self.stack.pop()
+        elif tag in ('script','style','pre','nav'):
+            self.omit-=1
+
+    def handle_data(self,text):
+        if not self.omit and self.stack and self.stack[-1] and text.strip():
+            self.blocks.setdefault(self.stack[-1],[]).append(text.strip())
+
+
 def supplement(src,out,book,read):
+    quick=Quickstart((src/'reader/quickstart.html').read_text()).blocks
     for line in Path(__file__).with_name('extra.psv').read_text().splitlines()[1:]:
         path,heading,terms=line.split('|')
         key='activity:'+(path.split('#')[-1] if '#' in path else (path.split('/')[-2] if path.endswith('index.html') else Path(path).stem))
+        if path.startswith('reader/quickstart.html#'):
+            terms+=' '+' '.join(quick.pop(path.partition('#')[2]))
         yield [key,heading,'/'+path,'Activity','Check the linked instructions and assumptions.','passage'],terms,heading
+    for anchor,parts in quick.items():
+        heading=parts[0]
+        yield ['quickstart:'+anchor,heading,'/reader/quickstart.html#'+anchor,'Activity',
+               'Read the example and its scope in the quickstart.','passage'],' '.join(parts),heading
     for r in read(out/'frontier.json')['records']:
         if '/study-' not in r['source']:continue
         row=[r['id'],r['claim'],r['source'],'Study',r['limit'][:160],'inspect_claim']
         yield row,' '.join(str(v) for v in r.values() if isinstance(v,str)),r['id'].replace('-',' ')+' '+r['claim']
 
-def build(src,out,save,book,volumes,extras,kit_rows,features):
+def build(src,out,save,book,volumes,extras,kit_rows,features,weights):
     postings=collections.defaultdict(list)
     pairs=collections.defaultdict(list)
     chunks=collections.defaultdict(list)
@@ -108,7 +143,10 @@ def build(src,out,save,book,volumes,extras,kit_rows,features):
     cues=collections.defaultdict(dict)
     for term,flags in features.items():
         cues[shard(term,GROUPS)][term]=flags
+    topics=collections.defaultdict(dict)
+    for term,vector in weights.items():
+        topics[shard(term,GROUPS)][term]=vector
     for i in range(GROUPS):
         k=f'{i:02x}'
-        save(out/'terms'/(k+'.json'),dict(book=book,entries=groups[k],pairs=phrases[k],features=cues[k]))
+        save(out/'terms'/(k+'.json'),dict(book=book,entries=groups[k],pairs=phrases[k],features=cues[k],topics=topics[k]))
         if i<512:save(out/'landing'/(k+'.json'),dict(book=book,rows=chunks[i]))

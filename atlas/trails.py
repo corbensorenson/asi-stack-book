@@ -121,7 +121,12 @@ def install(src,out,volumes,book,page,read,save):
     index['actions']=len(subjects)
     skip=set(map(lexicon.stem,lexicon.STOP))
     index['functionWords']={t:features.pop(t) for t in list(features) if len(t)<=2 or t in skip}
-    lexicon.build(src,out,save,book,volumes,extra,kit_rows,features)
+    prior=read(HERE/'domains.json')
+    weights=prior.pop('weights')
+    # Use the same word shards as the lexical index. Short and stop words
+    # never issue their own requests and stay in the small shared table.
+    prior['common']={t:weights.pop(t) for t in list(weights) if len(t)<=2 or t in skip}
+    lexicon.build(src,out,save,book,volumes,extra,kit_rows,features,weights)
 
     offset=len(extra)+sum(len(v['sections']) for v in volumes)
     index['files']=[]
@@ -131,7 +136,7 @@ def install(src,out,volumes,book,page,read,save):
         if r['title'].endswith('.zip'):labels+=' archive bundle'
         index['files'].append([offset+n,' '.join(unique(labels))])
 
-    index['prior']=read(HERE/'domains.json')
+    index['prior']=prior
     index['prior'].update(read(HERE/'companion.json'))
     # Clarification text is read only for the selected sense. Keep the key
     # directory local to the first request, and hash-pin each payload.

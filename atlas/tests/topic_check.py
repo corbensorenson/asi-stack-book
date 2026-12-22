@@ -22,7 +22,12 @@ def compare(site, paths):
     prior = fit_topics.build(paths)
     reader = runpy.run_path(str(site/'explore/lookup.py'))['Reader'](str(site))
     index = reader.get('explore/seek.json')
-    if json.loads(json.dumps(prior)) != {k:index['prior'][k] for k in prior}:
+    vectors=dict(index['prior']['common'])
+    for i in range(2048):
+        for term, values in reader.get(f'explore/terms/{i:02x}.json')['topics'].items():
+            if term in vectors:raise ValueError('Duplicate word vector')
+            vectors[term]=values
+    if json.loads(json.dumps(prior)) != dict(domains=index['prior']['domains'],weights=vectors):
         raise ValueError('Refit disagrees with shipped weights')
     guides = {'/explore/guides/'+f.stem+'/':[r['url'] for r in json.loads(f.read_bytes())['sources']]
               for f in (site/'explore/guides').glob('*.json')}
