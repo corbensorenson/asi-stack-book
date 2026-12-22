@@ -99,15 +99,15 @@
   "runtime": {
     "measures": [
       [["duplicat[a-z]*|twice|double (?:bill[a-z]*|charg[a-z]*|payment[a-z]*)", "settle[a-z]*|charg[a-z]*|payments?|transactions?|posted|posting", "prevent[a-z]*|avoid[a-z]*|block[a-z]*|stop[a-z]*"], "Estimate duplicate postings prevented against a matched comparison without the guard. A rejected retry need not have produced a second settlement."],
-      [["stale|obsolete|outdated|expired|superseded", "prevent[a-z]*|avoid[a-z]*|block[a-z]*|stop[a-z]*|intercept[a-z]*"], "Count releases of stale content blocked by the guard among all stale attempts. Verify each revision against the authority at decision time."],
-      [["installed|installs?|installations?|shipped|reached users"], "Trace distinct released builds to confirmed installations at the destination. Build and packaging logs cannot establish delivery."],
+      [["stale|obsolete|outdated|expired|superseded", "publish[a-z]*|releas[a-z]*|drafts?|posts?|documents?|versions?|edits?|reports?", "prevent[a-z]*|avoid[a-z]*|block[a-z]*|stop[a-z]*|intercept[a-z]*"], "Count releases of stale content blocked by the guard among all stale attempts. Verify each revision against the authority at decision time."],
+      [["installed|installs?|installations?|shipped|reached users", "shipped|reached users|builds?|packages?|confirmed|verified"], "Trace distinct released builds to confirmed installations at the destination. Build and packaging logs cannot establish delivery."],
       [["accessible|readable|retrievable|can still read|could still read"], "Inventory distinct surviving copies with authorized read checks. A deletion request cannot establish what another location still serves."],
       [["arriv[a-z]*|made it to|reached (?:their|the) destination", "journey[a-z]*|passengers?|trips?|trains?|buses"], "Match departures to observed arrivals. Count successful arrivals over all actual journeys, including interrupted trips."]
     ],
     "qualifiers": [
       [["net of|after (?:accounting for|subtracting|deducting)|adjusted for", "refund[a-z]*|reversal[a-z]*|chargeback[a-z]*"], "Link reversals and refunds to the original transactions and report gross and net effects separately."],
       [["(?:last|past|per|each|a|one) (?:hour|day|week|month|quarter|year)|during|rush hour|peak hours?"], "Restrict counts to the requested period and traffic conditions."],
-      [["production|remote|users?|client[a-z]*|currently|right now"], "Check the named environment at the requested time and report unreachable destinations separately."]
+      [["production|remote|users?|client[a-z]*|currently|right now", "install[a-z]*|shipped|reached users|accessible|readable|retrievable|can still read|could still read"], "Check the named environment at the requested time and report unreachable destinations separately."]
     ],
     "intro": "No runtime value for that operating condition follows from illustrative inputs alone.",
     "contrasts": [
