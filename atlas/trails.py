@@ -46,7 +46,7 @@ def examples(glossary, alternatives, sections):
         if len(actions)<2 and word not in glossary:
             continue
         rows=list(actions.values())
-        labels=[r[1][0].lower()+r[1][1:] for r in rows[:4]]
+        labels=[r[1][0].lower()+r[1][1:] for r in rows[:3]]
         if len(labels)>1:
             prompt='Do you want to '+', '.join(labels[:-1])+' or '+labels[-1]+'?'
         else:

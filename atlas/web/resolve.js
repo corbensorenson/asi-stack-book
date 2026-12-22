@@ -258,6 +258,29 @@ async function rank(q,d,get,ok,lead){
      return [rows[0],source,...rows];
    return [source,d.guides[i][2],...rows];
  }
+ function related(rows){
+   if(!sections.size||!rows.length)return rows;
+   const other=rows.find(r=>r[2]!==rows[0][2]);
+   if(!other||[rows[0],other].some(r=>['Guide','Activity','Kit','Essay'].includes(r[3])||r[0]==='parameter-history'))return rows;
+   if(/\b(zip|kit|script|archive|file|lab|download|click|slider|exercise|open|browser|chart|button)\b/.test(q))return rows;
+   const weight=k=>sections.get(k)[0]*sections.get(k)[1]**.15;
+   const order=[...sections.keys()].sort((a,b)=>weight(b)-weight(a)||a-b).slice(0,24);
+   const [total,n]=sections.get(order[0]);
+   if(n<3||total<22||order.slice(0,2).includes(passageIds.get(other[2])))return rows;
+   const evidence=new Map(order.map((k,j)=>[k,weight(k)/weight(order[0])/(1+.13*j)]));
+   const signals=new Map(guides.map(([s,r])=>[r[0],Math.min(5,s)]));
+   const first=passageIds.get(rows[0][2]);
+   let best=3,choice;
+   d.guides.forEach(([,,g],i)=>{
+     if(!ok(g))return;
+     const members=d.members[i];
+     if(!members.some(k=>evidence.has(k)&&k!==first))return;
+     const support=members.filter(k=>evidence.has(k)).map(k=>evidence.get(k)).sort((a,b)=>b-a);
+     const strength=support.slice(0,4).reduce((s,v,j)=>s+v*(4-j),0)+.65*(signals.get(g[0])||0);
+     if(strength>best){choice=g;best=strength}
+   });
+   return choice?[rows[0],choice,...rows.slice(1)]:rows;
+ }
  async function focus(rows){
    if(alternatives.length&&rows.length){
      const [value,route]=alternatives[0];
@@ -270,7 +293,7 @@ async function rank(q,d,get,ok,lead){
      if(value>=3&&!guarded&&rows[0][3]!=='Kit'&&ok(alternative)&&alternative[2]!==rows[0][2])
        rows=[rows[0],alternative,...rows.slice(1)];
    }
-   return (await original(rows)).map(r=>{
+   return related(await original(rows)).map(r=>{
      if(r[3]!=='Guide'||['guide:effects','guide:receiver'].includes(r[0]))return r;
      const i=d.guides.findIndex(([,,v])=>v[0]===r[0]);
      const scores=d.members[i].map(k=>ranked.get(k)||0),best=Math.max(...scores);

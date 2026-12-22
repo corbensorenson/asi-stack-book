@@ -255,6 +255,31 @@ class Reader:
         # strong phrase matches, tools, and the primary exercise reachable.
         # Attach a section locator after ranking, without mutating the
         # shared guide or changing its canonical address in exact lookup.
+        def related(rows):
+            """Use independent text hits to find a worked comparison in the second slot."""
+            if not sections or not rows:return rows
+            other=next((r for r in rows if r[2]!=rows[0][2]),None)
+            if not other or any(r[3] in ('Guide','Activity','Kit','Essay') or r[0]=='parameter-history'
+                                for r in (rows[0],other)):return rows
+            if re.search(r'\b(zip|kit|script|archive|file|lab|download|click|slider|exercise|open|browser|chart|button)\b',q):return rows
+            weight=lambda k:sections[k][0]*sections[k][1]**.15
+            order=sorted(sections,key=lambda k:(-weight(k),k))[:24]
+            total,n=sections[order[0]]
+            if n<3 or total<22 or passage_ids.get(other[2]) in order[:2]:return rows
+            evidence={k:weight(k)/weight(order[0])/(1+.13*j) for j,k in enumerate(order)}
+            cues={r[0]:min(5,s) for s,r in guides}
+            best=3
+            choice=None
+            first=passage_ids.get(rows[0][2])
+            for (_,_,g),members in zip(d['guides'],d['members']):
+                support=sorted((evidence[k] for k in members if k in evidence),reverse=True)
+                if not support:continue
+                strength=sum(a*b for a,b in zip(support,(4,3,2,1)))+.65*cues.get(g[0],0)
+                if strength>best and any(k in evidence and k!=first for k in members):
+                    choice=g
+                    best=strength
+            return [rows[0],choice]+rows[1:] if choice else rows
+
         def focus(rows):
             if alternatives and rows:
                 value,route=alternatives[0]
@@ -271,7 +296,7 @@ class Reader:
                 if value>=3 and not guarded and rows[0][3]!='Kit' and alternative[2]!=rows[0][2]:
                     rows=rows[:1]+[alternative]+rows[1:]
             result=[]
-            for r in original(rows):
+            for r in related(original(rows)):
                 if r[3]=='Guide':
                     i=next(i for i,(_,_,v) in enumerate(d['guides']) if v[0]==r[0])
                     scores=[ranked.get(k,0) for k in d['members'][i]]
