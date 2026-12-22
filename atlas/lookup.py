@@ -137,7 +137,7 @@ def worked_readings(rows,query,index):
     return result
 
 
-def task_choice(tags):
+def task_choice(tags,require_all=False):
     """A subject and decision need independent support. Abstain on a tie."""
     counts={}
     for tag in tags:
@@ -146,7 +146,9 @@ def task_choice(tags):
     offers=[]
     for k,(subject,decision,context) in counts.items():
         n=subject+decision+context
-        if subject and decision and n>=3:
+        if require_all:
+            if subject and decision and context and n>=4:offers.append((n,k,n))
+        elif subject and decision and n>=3:
             offers.append((2*n+int(context>0)+int(decision>1),k,n))
     offers.sort(reverse=True)
     if not offers or len(offers)>1 and offers[0][0]==offers[1][0]:return None
@@ -678,6 +680,7 @@ class Reader:
         readings={}
         specific={}
         tags=[]
+        relations=[]
         neighbours={}
         vectors=d['prior']['common'].copy()
         features=d['functionWords'].copy()
@@ -700,6 +703,7 @@ class Reader:
                 specific[k]=(score+c%32,count+1)
             if t not in ts:continue
             tags.extend(data.get('tasks',{}).get(t,()))
+            relations.extend(data.get('relations',{}).get(t,()))
             features.update(data['features'])
             if t in data['topics']:vectors[t]=data['topics'][t]
             code=data['entries'].get(t,'')
@@ -895,6 +899,13 @@ class Reader:
                 if n>=3 and named>=2 and score>=35 and margin>=8:
                     slot=2 if len(result)>1 and result[1][3] not in ('Guide','Passage') else 1
                     result.insert(slot,landing(k))
+            # Require a subject, operation and distinguishing condition. Keep
+            # the lead and requested tools, and skip already opened readings.
+            related=task_choice(relations,require_all=True)
+            if related and (len(result)<2 or result[1][3] in ('Guide','Passage')):
+                k,_=related
+                if all(visible_source(row,d,lookup)!=k for row in result[:2]):
+                    result.insert(1,landing(k))
             return result
 
         def resolve_sources(rows):

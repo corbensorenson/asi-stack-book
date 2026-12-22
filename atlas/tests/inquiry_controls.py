@@ -62,7 +62,7 @@ def verify(site, output):
         ('What is the cost?', ['batch', 'retries']),
         ('Which state should I keep?', ['optimizer', 'rights']),
         ('What about the route?', ['shortest', 'experts']),
-        ('Which reader should I choose?', ['edition', 'retrieval']),
+        ('Which reader should I choose?', ['edition', 'retrieval', 'recurrent model']),
     ]:
         check(q, words, choice=True)
     assert len(cases) == len({r['q'] for r in cases}) == 36

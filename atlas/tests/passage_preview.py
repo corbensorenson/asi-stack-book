@@ -39,13 +39,17 @@ def build(source,output,retag=False):
                  for j,r in enumerate(json.loads(f.read_bytes())['rows']) if r[3] in ('Passage','Essay','Activity')}
         assert index['termBuckets']==lexicon.GROUPS
         postings=lexicon.task_index(records)
+        relations=lexicon.task_index(records,'relations.psv')
         for p in (out/'terms').glob('*.json'):
             row=json.loads(p.read_bytes())
             updated=postings.pop(p.stem,{})
-            if row['tasks']!=updated:
+            relation=relations.pop(p.stem,{})
+            if row['tasks']!=updated or row.get('relations',{})!=relation:
                 row['tasks']=updated
+                if relation:row['relations']=relation
+                else:row.pop('relations',None)
                 save(p,row)
-        assert not postings
+        assert not postings and not relations
     index['passageCount']=len(keys)
     index['passageRank']=json.loads((ATLAS/'passage-rank.json').read_bytes())
     index['intents']['roles']=json.loads((ATLAS/'measurement.json').read_bytes())
@@ -59,5 +63,5 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source',type=Path)
     parser.add_argument('output',type=Path)
-    parser.add_argument('--retag',action='store_true',help='Rebuild the task facets from tasks.psv')
+    parser.add_argument('--retag',action='store_true',help='Rebuild the task facets from tasks.psv and relations.psv')
     build(**vars(parser.parse_args()))

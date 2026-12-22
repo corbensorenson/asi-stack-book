@@ -178,7 +178,7 @@ function workedReadings(rows,query,index){
    const item=row.slice();item[2]+='--worked';return item;
  });
 }
-function taskChoice(tags){
+function taskChoice(tags,requireAll=false){
  const counts=new Map();
  for(const tag of tags){
    const k=Math.floor(tag/3);
@@ -188,7 +188,9 @@ function taskChoice(tags){
  const offers=[];
  for(const [k,[subject,decision,context]] of counts){
    const n=subject+decision+context;
-   if(subject&&decision&&n>=3)offers.push([2*n+Number(context>0)+Number(decision>1),k,n]);
+   if(requireAll){
+     if(subject&&decision&&context&&n>=4)offers.push([n,k,n]);
+   }else if(subject&&decision&&n>=3)offers.push([2*n+Number(context>0)+Number(decision>1),k,n]);
  }
  offers.sort((a,b)=>b[0]-a[0]);
  if(!offers.length||offers[0][0]===offers[1]?.[0])return;
@@ -317,7 +319,7 @@ async function rank(q,d,get,ok,lead,raw=q){
  const selected=[...new Set(content)].slice(0,12);
  const extra=[...new Set(words.filter(w=>(w.length===2||/^\d+$/.test(w))&&!d.stop.includes(w)&&!d.shortStop.includes(w)&&!selected.includes(w)))];
  const termsToRead=selected.concat(extra.slice(0,Math.min(2,12-selected.length)));
- const specific=new Map(),readings=new Map(),tags=[];
+ const specific=new Map(),readings=new Map(),tags=[],relations=[];
  const posts=await Promise.all(termsToRead.map(t=>get('terms/'+bucket(t,d.termBuckets)+'.json')));
  const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
  const scores=new Map(),sections=new Map(),blocks=new Map(),local=new Map();
@@ -341,6 +343,8 @@ async function rank(q,d,get,ok,lead,raw=q){
    if(j>=selected.length)return;
    const roles=posts[j].tasks;
    if(roles&&Object.hasOwn(roles,t))tags.push(...roles[t]);
+   const related=posts[j].relations;
+   if(related&&Object.hasOwn(related,t))relations.push(...related[t]);
    const code=Object.hasOwn(entries,t)?entries[t]:'';
    const original=Object.hasOwn(source,t)?source[t]:'';
    const passage=Object.hasOwn(parts,t)?parts[t]:'';
@@ -736,6 +740,14 @@ async function rank(q,d,get,ok,lead,raw=q){
        const slot=result[1]&&!['Guide','Passage'].includes(result[1][3])?2:1;
        const reading=await landing(k);
        if(ok(reading))result.splice(slot,0,reading);
+     }
+   }
+   const related=taskChoice(relations,true);
+   if(related&&(!result[1]||['Guide','Passage'].includes(result[1][3]))){
+     const [k]=related;
+     if(result.slice(0,2).every(row=>visibleSource(row,d,located)!==k)){
+       const source=await landing(k);
+       if(ok(source))result.splice(1,0,source);
      }
    }
    return result;

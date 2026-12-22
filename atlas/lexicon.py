@@ -183,11 +183,11 @@ def comparison_index(evidence):
     return grouped
 
 
-def task_index(keys):
+def task_index(keys,filename='tasks.psv'):
     """Assign each stem a single role per passage and reuse existing term reads."""
     postings=collections.defaultdict(dict)
     seen=set()
-    for line in Path(__file__).with_name('tasks.psv').read_text().splitlines()[1:]:
+    for line in Path(__file__).with_name(filename).read_text().splitlines()[1:]:
         key,*facets=line.split('|')
         if key in seen or key not in keys or len(facets)!=3:raise ValueError('Invalid task '+key)
         seen.add(key)
@@ -263,6 +263,7 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
     specific=source_index(evidence)
     # Index exercises by task without treating them as source passages.
     tasks=task_index(locations)
+    relations=task_index(locations,'relations.psv')
     for n, item in enumerate(kit_rows, idx+1):
         chunks[n%LANDINGS].append(kit_row(item))
     groups=collections.defaultdict(dict)
@@ -298,6 +299,10 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
     extra=readings.postings(src,chunks,collections.Counter({w:len(v) for w,v in sections.items()}))
     for i in range(GROUPS):
         k=f'{i:02x}'
-        save(out/'terms'/(k+'.json'),dict(book=book,entries=groups[k],sections=sources[k],specific=specific[k],blocks=local[k],pairs=phrases[k],features=cues[k],topics=topics[k],tasks=tasks[k],comparison=comparisons[k],**({'readings':extra[k]} if k in extra else {})))
+        data=dict(book=book,entries=groups[k],sections=sources[k],specific=specific[k],blocks=local[k],
+                  pairs=phrases[k],features=cues[k],topics=topics[k],tasks=tasks[k],comparison=comparisons[k])
+        if k in extra:data['readings']=extra[k]
+        if k in relations:data['relations']=relations[k]
+        save(out/'terms'/(k+'.json'),data)
         if i<LANDINGS:save(out/'landing'/(k+'.json'),dict(book=book,rows=chunks[i]))
     return worked
