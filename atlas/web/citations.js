@@ -3,7 +3,7 @@ const citations=(()=>{
  const rev=document.querySelector('[name=book-revision]').content;
  let index;
  async function history(){
-   if(!index)index=fetch('/explore/history.json').then(r=>r.json()).then(data=>{
+   if(!index)index=load('history').then(data=>{
      if(data.book!==rev)throw Error('Wrong history');return data;
    }).catch(e=>{index=null;throw e});
    return index;
@@ -56,12 +56,13 @@ const citations=(()=>{
    if(c.edition!==rev){
      const h=await history(),p=h.pages[c.page];
      if(c.edition!==h.previous||!Object.hasOwn(p?.entries||{},c.heading)||p.old.unit!==c.unit||
-        ![p.old.source,'v1'].includes(c.source))throw Error('Unverified archive');
+        ![p.old.source,p.old.bookmarkSource].filter(Boolean).includes(c.source)&&!(c.source==='v1'&&!c.schema))throw Error('Unverified archive');
      const entry=p.entries[c.heading];
      return {schema:'archived/1',id:entry.id,edition:h.previous,release:h.release,title:entry.title,heading:c.heading,page:c.page,
        source:p.old.source,unit:p.old.unit,section:entry.section,excerpt:'Archived text · open the preserved edition.',evidence:'Archived text only.',uses:[]};
    }
    const r=await read(c.page,c.heading);
+   if(!c.schema&&c.source==='v1'&&c.unit===r.unit)return null;
    if(c.unit!==r.unit||c.source!==r.source||!c.schema&&c.canonical&&c.canonical!==r.canonical&&decodeURI(c.canonical)!==decodeURI(r.canonical)||c.schema&&Object.keys(r).some(k=>JSON.stringify(r[k])!==JSON.stringify(c[k])))
      throw Error('Conflicting passage');
    return r;

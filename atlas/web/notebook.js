@@ -25,7 +25,7 @@
    const front=await citations.load('frontier'),edition=await citations.load('citation-index');
    if(front.book!==revision)throw Error('Wrong edition');
    const records=new Map(front.records.map(r=>[r.id,r]));
-   const validate=async obj=>{validator??=calculator(await get('calculator')).verify;return validator(obj)};
+   const validate=async obj=>{validator??=calculator(await citations.load('calculator')).verify;return validator(obj)};
    for(const [id,r] of records)msg($('subject'),'option',r.claim).value=id;
    const subject=()=>passage?{id:passage.id,claim:passage.title,source:'/'+passage.page+'#'+passage.heading,
      finding:passage.excerpt,limit:passage.evidence}:active?.data.original||records.get($('subject').value);

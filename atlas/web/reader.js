@@ -1,9 +1,19 @@
-(() => {
+(async() => {
   const panel=document.querySelector('.atlas-reader'), box=document.getElementById('reading-tools');
   const rev=document.querySelector('[name=book-revision]').content;
   const {unit,page,source}=panel.dataset;
   const key='atlas.reading.v2', progress='atlas.scroll.'+rev+'.'+page;
-  const sections=[...document.querySelectorAll('main section[id]')];
+  let pages;
+  try{
+    const index=await citations.load('citation-index');
+    pages=(await citations.load('citations/'+index.paths[page])).records;
+    if(!Object.values(pages).every(r=>r.release===index.release&&r.page===page&&r.edition===rev&&r.unit===unit&&r.source===source))throw Error();
+  }catch{
+    box.append('Citation data unavailable. The chapter remains readable. ');
+    const retry=document.createElement('button');retry.textContent='Reload citations';
+    retry.onclick=()=>location.reload();box.append(retry);return;
+  }
+  const sections=[...document.querySelectorAll('main section[id]')].filter(s=>Object.hasOwn(pages,s.id));
   let chosen=null, memory=[], timer;
   const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
   const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return localStorage.getItem(k)===JSON.stringify(v)}catch{return false}};
@@ -11,7 +21,7 @@
   const text=(s)=>s?.querySelector('h2,h3,h4,h5')?.textContent.trim()||document.title;
   const active=()=>chosen||current();
   const book=()=>({page,heading:active().id});
-  const snapshot=async r=>({...await citations.read(r.page,r.heading),position:Math.round(scrollY)});
+  const snapshot=r=>({...pages[r.heading],position:Math.round(scrollY)});
   const address=r=>'/'+r.page+'#'+encodeURIComponent(r.heading);
   const message=document.createElement('span');
   message.setAttribute('role','status');
@@ -23,7 +33,7 @@
   let size=zoom(Math.min(180,Math.max(90,Number(read('atlas.size',110))||110)));
   const marks=()=>[...new Map([...read(key,[]),...memory].map(r=>[r.edition+address(r),r])).values()];
   async function save(){
-    let r;try{r=await snapshot(book())}catch{tell("Passage unavailable. Retry to save.");return}memory.push(r);
+    let r;try{r=snapshot(book())}catch{tell("Passage unavailable. Retry to save.");return}memory.push(r);
     const all=marks();
     if(keep(key,all)){memory=[];tell('Saved · '+r.title)}
     else tell('Temporary bookmark. Export before closing this page.');
@@ -65,11 +75,11 @@
       const copy=panel.querySelector('details').cloneNode(true);copy.open=true;editionBox.append(copy);
       const question=button(editionBox,'Ask privately about this passage',async()=>{
         choose(s);
-        const passage=await snapshot(book());
+        const passage=snapshot(book());
         location.href='/explore/notebook/?from=passage#'+encodeURIComponent(JSON.stringify([passage.edition,passage.release,passage.id]));
       });
       button(editionBox,'Copy citation',async()=>{
-        choose(s);const r=await snapshot(book());
+        choose(s);const r=snapshot(book());
         const citation=[r.title,document.title,r.canonical,'Book '+r.edition,'Source '+r.source,'Section '+r.section].join(' · ');
         try{await navigator.clipboard.writeText(citation);tell('Copied citation for '+r.title)}
         catch{const t=document.createElement('textarea');t.readOnly=true;t.value=citation;t.setAttribute('aria-label','Citation');editionBox.append(t);t.select()}

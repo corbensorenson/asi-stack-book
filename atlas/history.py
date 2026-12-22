@@ -2,7 +2,7 @@
 from pathlib import Path
 from html import escape
 from edition import read, sha, check
-import json,hashlib
+import json,hashlib,re
 
 def digest(row):
     return hashlib.sha256(json.dumps(row,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
@@ -46,6 +46,9 @@ def install(src,out,old,save,book,edition='history',moves=None):
         path=v['path']
         if path not in oldPages and edition=='history':continue
         owner=oldPages.get(path,dict(unit=v['id'],source=None,support=None))
+        check(sha(old/path)==manifest['files'][path][0],'historical page')
+        binding=re.search(r'class="atlas-reader"[^>]*data-source="([a-f0-9]{64})"',(old/path).read_text())
+        owner=dict(owner,bookmarkSource=binding[1] if binding else None)
         target=out/'archive'/previous/path
         target.parent.mkdir(exist_ok=True,parents=True)
         sections=[]; entries={}
