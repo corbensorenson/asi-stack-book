@@ -17,6 +17,28 @@ def shard(s,mod=256):
 def words(s):
     return ' '.join(re.findall(r'\d+(?:\.\d+)?|[^\W\d_]+',fold(s)))
 
+def companion(q,d,stem):
+    """A learned topic prior can offer context, never change an exact record."""
+    prior=d['prior']
+    scores=[0]*len(prior['domains'])
+    for t in set(map(stem,q.split())):
+        weights=prior['weights'].get(t,[])
+        for j,w in zip(weights[::2],weights[1::2]):scores[j]+=w
+    order=sorted(range(len(scores)),key=lambda k:-scores[k])
+    a,b=order[:2]
+    if scores[a]<9 or scores[a]-scores[b]<4:return None
+    domain=prior['domains'][a]
+    if domain=='architecture':
+        for pattern,key in prior['charts']:
+            if re.search(pattern,q):
+                return next(r for r in d['activitiesIndex'] if r[0]=='activity:'+key)
+        return None
+    for pattern,key in prior['refine'].get(domain,[]):
+        if re.search(pattern,q):
+            domain=key
+            break
+    return next(r for _,_,r in d['guides'] if r[0]=='guide:'+domain)
+
 class Reader:
     def __init__(self,base):
         self.base=base
@@ -101,13 +123,16 @@ class Reader:
         if preferred and len(candidates)>1 and candidates[1][0]>=4.2 and preferred[0][0] not in ('editor-test','parameter-history','notice-skill','notice-budget','last-shift-kit','withdrawal-drill','five-paths'):
             preferred=[]
         if preferred and hits and hits[0][2]==preferred[0][2]:hits=hits[1:]
-        if preferred and guide and hits and hits[0][0]!=preferred[0][0]:
-            # For broad exercise matches, pair the primary route with a
-            # comparison that covers the relevant decisions.
-            bundle={'last-shift-kit':'effects','withdrawal-drill':'takeover','five-paths':'start','notice-skill':'measurement'}
-            related=bundle.get(preferred[0][0])
-            if related and guide[0][0]=='guide:'+related and guides[0][0]>=3.5 and candidates[0][0]<4.5:
-                return preferred+guide[:1]+hits+guide[1:]+lead
+        context=companion(q,d,stem)
+        # Fill an uncertain second slot. A confident direct passage
+        # takes precedence over a general reading on the same topic.
+        slot=0 if preferred else 1
+        if context and (len(candidates)<=slot or candidates[slot][0]<3 or context[3]=='Activity'):
+            # Preserve executable and provenance hits. A topic match alone
+            # cannot overrule an explicitly requested action.
+            if hits and (hits[0][3] in ('Activity','Study') or hits[0][0].endswith('#withdrawal-drill')):
+                return preferred+hits[:1]+[context]+hits[1:]+guide+lead
+            return (preferred or hits[:1])+[context]+hits+guide+lead
         if guide and guides[0][0]>(candidates[0][0] if candidates else 0)+1.5:
             return preferred+guide[:1]+hits+guide[1:]+lead
         if len(hits)>=2 and candidates[1][0]>=2.3:

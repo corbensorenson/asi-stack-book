@@ -48,6 +48,26 @@ function clarify(norm,i){
  const k=topics.find(w=>!broad.has(w))||topics.find(w=>i.specific.split(' ').includes(w))||topics[0];
  if(k&&words.every(w=>w===k||broad.has(w)))return i.clarify[k];
 }
+function companion(q,d,stem){
+ const p=d.prior;
+ if(!p)return;
+ const scores=p.domains.map(()=>0);
+ for(const t of new Set(q.split(' ').map(stem))){
+   if(!Object.hasOwn(p.weights,t))continue;
+   const row=p.weights[t];
+   for(let i=0;i<row.length;i+=2)scores[row[i]]+=row[i+1];
+ }
+ const [a,b]=scores.map((_,k)=>k).sort((i,j)=>scores[j]-scores[i]);
+ if(scores[a]<9||scores[a]-scores[b]<4)return;
+ const domain=p.domains[a];
+ const refine=group=>group.find(([pattern])=>new RegExp(pattern).test(q))?.[1];
+ if(domain==='architecture'){
+   const key=refine(p.charts);
+   return d.activitiesIndex.find(r=>r[0]==='activity:'+key);
+ }
+ const key=refine(p.refine[domain]||[])||domain;
+ return d.guides.find(([, ,r])=>r[0]==='guide:'+key)?.[2];
+}
 async function rank(q,d,get,ok,lead){
  if(!d.subjects)return lead;
  function stem(w){
@@ -106,9 +126,13 @@ async function rank(q,d,get,ok,lead){
  if(model&&preferred.length&&preferred[0][0]!=='parameter-history')preferred.pop();
  if(preferred.length&&candidates[1]?.[0]>=4.2&&!['editor-test','parameter-history','notice-skill','notice-budget','last-shift-kit','withdrawal-drill','five-paths'].includes(preferred[0][0]))preferred.pop();
  if(preferred.length&&hits[0]?.[2]===preferred[0][2])hits.shift();
- const related={'last-shift-kit':'effects','withdrawal-drill':'takeover','five-paths':'start','notice-skill':'measurement'}[preferred[0]?.[0]];
- if(related&&guide[0]?.[0]==='guide:'+related&&hits.length&&hits[0][0]!==preferred[0][0]&&guides[0][0]>=3.5&&candidates[0][0]<4.5)
-   return [...preferred,guide[0],...hits,...guide.slice(1),...lead];
+ const context=companion(q,d,stem);
+ const slot=preferred.length?0:1;
+ if(context&&ok(context)&&(!candidates[slot]||candidates[slot][0]<3||context[3]==='Activity')){
+   if(hits.length&&(['Activity','Study'].includes(hits[0][3])||hits[0][0].endsWith('#withdrawal-drill')))
+     return [...preferred,hits[0],context,...hits.slice(1),...guide,...lead];
+   return [...(preferred.length?preferred:hits.slice(0,1)),context,...hits,...guide,...lead];
+ }
  if(guide.length&&guides[0][0]>(candidates[0]?.[0]||0)+1.5)
    return [...preferred,guide[0],...hits,...guide.slice(1),...lead];
  if(hits.length>=2&&candidates[1][0]>=2.3)

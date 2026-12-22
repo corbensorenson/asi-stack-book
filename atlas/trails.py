@@ -28,6 +28,21 @@ def install(src,out,volumes,book,page,read,save):
         links.append(f'<li><a href="{url}">{esc(title)}</a></li>')
         sources=[]
         parts=[]
+        launches={
+            'start':('decisions','booking','Try the booking rule'),
+            'takeover':('decisions','review','Run a withdrawal drill'),
+            'effects':('decisions','reply','Inspect the missing reply'),
+            'continuity':('dispatch','','Run the last shift'),
+            'incident':('dispatch','','Try the dispatch decision'),
+            'remedy':('dispatch','','Test the last ride'),
+            'access':('decisions','booking','Try the separate train renumbering exercise'),
+        }
+        launch=''
+        if slug in launches:
+            file,anchor,label=launches[slug]
+            target='/experiments/intelligence_development/'+file+'.html'+('#'+anchor if anchor else '')
+            launch=f'<p><a class="btn" href="{target}">{label}</a> in this browser</p>'
+
         for n,key in enumerate(keys.split(),1):
             [(v,s)]=sections[key]
             packet=read(src/s['file'])
@@ -46,7 +61,7 @@ def install(src,out,volumes,book,page,read,save):
         page('guides/'+slug+'/index.html',esc(title),f"""<article class="wrap page story">
 <p><a href="/explore/guides/">Research guides</a> / Guided reading</p>
 <h1>{esc(title)}</h1><p>{esc(decision)}</p>
-<h2>Compare the passages</h2>
+{launch}<h2>Compare the passages</h2>
 <p>Expand a section to read its text here. Use the original for equations, diagrams and table layout.</p>
 {''.join(parts)}
 <h2>Try a related exercise</h2><p>{LIMIT}</p>
@@ -88,5 +103,7 @@ def install(src,out,volumes,book,page,read,save):
             key,a,b=line.split('|')
             subjects.append([' '.join(unique(a)),' '.join(unique(b)),keys[key]])
     index['subjects']=subjects
+    index['prior']=read(HERE/'domains.json')
+    index['prior'].update(read(HERE/'companion.json'))
     index['guides']=routes
     save(out/'seek.json',index)

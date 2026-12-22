@@ -36,7 +36,7 @@ def media(p):
 
 def source_id():
     return sha(encode({p:sha(f.read_bytes()) for p,f in files(HERE)
-                  if p.split('/')[0] in {'web','routes.psv','architecture.psv','extra.psv','cues.psv','v1','map.json','topics.psv','source-terms.json','rivals.psv','aliases.json','p06.json','change.json','studies.psv','paths.json','intents.json','edge','approved.sha256'} or p.endswith('.py')}))
+                  if p.split('/')[0] in {'web','routes.psv','architecture.psv','extra.psv','cues.psv','domains.json','companion.json','v1','map.json','topics.psv','source-terms.json','rivals.psv','aliases.json','p06.json','change.json','studies.psv','paths.json','intents.json','edge','approved.sha256'} or p.endswith('.py')}))
 
 def local(url):
     return '/' + url[len(PUBLIC):] if url.startswith(PUBLIC) else url
