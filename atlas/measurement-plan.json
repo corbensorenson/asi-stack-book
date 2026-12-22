@@ -9,10 +9,24 @@
   "rules": [
     [
       [
-        "completions?|jobs?|arrivals?|visits?|shipments?|deliveries|orders?",
-        "before|deadline|on time|timely|within"
+        "arriv(?:e|ed|es|al|als|ing)|reach(?:ed|ing)?|got to|showed up|(?:get|got|bring|brought) (?:[a-z]+ ){0,5}to (?:the )?(?:sites?|jobs?|appointments?|destinations?)",
+        "before|deadline|on time|timely|within|late|earlier"
+      ],
+      "Compare arrival timestamps against the original promised times. Divide on-time arrivals by all assignments, including no-shows. Compare matched routes or cases under the original and proposed policies. Completion times cannot establish arrival."
+    ],
+    [
+      [
+        "completed|completions?|finish(?:ed|ing)?|done",
+        "before|deadline|on time|timely|within|late"
       ],
       "Count on-time completions over all assigned cases, including late and unfinished ones. Compare the rates with and without the change on matched workloads."
+    ],
+    [
+      [
+        "deliveries|arrivals?|jobs?|visits?|shipments?|orders?",
+        "before|deadline|on time|timely|within|late"
+      ],
+      "Name the event the deadline covers and verify it at its destination. Compare on-time events over all assignments under both policies, retaining missing observations. Dispatch, arrival and completion require separate timestamps."
     ],
     [
       [
@@ -23,8 +37,16 @@
     ],
     [
       [
-        "how long|time|sooner|later|slower|faster",
-        "alarm|outage|notice|respond|acknowledge|reaction|alert|alerts|notification",
+        "notice|notic(?:ing|ed)|detect(?:ed|ion)?|recogniz(?:e|ed)|acknowledg(?:e|ed|ement|ment)|alerted",
+        "time|minutes|hours|seconds|sooner|later|slower|faster|delay|longer|earlier|how long",
+        "staff|people|operators?|users?|human|reviewers?|employees?|teams?|on call|technicians?|agents?"
+      ],
+      "Time confirmed events from onset to the first independently logged sign of recognition. Record acknowledgement and corrective action separately. Compare both policies on matched events, defining the observation cutoff and reporting misses."
+    ],
+    [
+      [
+        "time|minutes|seconds|how long|sooner|later|slower|faster",
+        "alarm|outage|respond|response|reaction|alert|alerts|notification",
         "staff|people|operators?|users?|human|reviewers?|employees?|agents?|teams?|on call"
       ],
       "Time each confirmed event from onset to the first correct human response. Count missed events and false alarms separately and compare with the original procedure."

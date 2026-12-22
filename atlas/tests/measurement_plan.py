@@ -18,7 +18,11 @@ def test_measurement_plan():
         ('the machines recovered faster after a fault', 'verified restoration'),
         ('the two sites agreed on the final list', 'reconcile every item'),
         ('the second system used less energy on noisy input', 'integrate over time'),
-        ('more deliveries arrived on time under the new rule', 'on-time completions'),
+        ('more deliveries arrived on time under the new rule', 'arrival timestamps'),
+        ('more deliveries finished on time under the new rule', 'on-time completions'),
+        ('more deliveries were on time under the new rule', 'separate timestamps'),
+        ('the staff noticed alerts sooner', 'sign of recognition'),
+        ('the staff responded to alerts sooner', 'first correct human response'),
         ('the model solved more cases without help', 'denominator'),
     ]
     queries = [lead + q + '?' for lead in leads for q, _ in cases]
