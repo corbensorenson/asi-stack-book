@@ -239,9 +239,9 @@
   ],
   "clarify": {
     "memory": "By “memory”, do you mean hardware capacity and the KV cache, stored facts and semantic corrections, a learned skill or human recall after a delay?",
-    "cache": "Do you mean reuse of a prompt prefix, model key and value cache storage, invalidation of stale answers or checking whether a cached release record is still current?",
-    "review": "By “review”, do you mean a source check before publication, a queue for human approval, model grading or an appeal by a passenger?",
-    "transfer": "Do you mean a train connection, a payment, an operator handover, custody of a model artifact or generalization of a learned skill to a new task?",
+    "cache": "By “cache”, do you mean reusing an attention computation or prompt prefix, budgeting key and value storage, reusing a past evaluation or checking if a cached release record is stale?",
+    "review": "By “review”, do you mean checking sources after a claim correction, assigning a human approval slot before a release, grading a model or hearing a passenger’s appeal?",
+    "transfer": "By “transfer”, do you mean a train connection, payment, operator handover, custody of an artifact, data movement between devices or applying a learned skill to a new task?",
     "approval": "By “approval”, do you mean permission to perform an action, a release readiness gate, editorial sign-off or buying feedback before approving a notice?",
     "cost": "By “cost”, do you mean the price of an observation, training compute, serving memory, reviewer time or the harm from a wrong decision?",
     "model": "By “model”, do you mean a predictor generating an answer, a planner’s world model, checkpoint weights and architecture or withdrawal from service?",
@@ -295,12 +295,12 @@
     "selection": "Do you mean choosing training data, picking a candidate answer, sampling a study cohort or allocating review slots to people or cases?",
     "authority": "By “authority”, do you mean permission for a particular action, the institution with jurisdiction, a human veto or the source of truth for a claim?",
     "attention": "Do you mean a transformer mechanism and its heads, KV memory costs or the limited attention of a human reviewer?",
-    "release": "By “release”, do you mean a deployment approval gate, dispatch of an action, publishing a result or the limits on recall of released weights?",
+    "release": "By “release”, do you mean deploying or rolling back a package, authorizing an action, publishing a result or withdrawing public model weights?",
     "replay": "Do you want to reproduce an artifact byte for byte, rerun a lab experiment, audit a recorded incident, reissue an external operation or resume training from past experience?",
     "capacity": "By “capacity”, do you mean memory for serving a model, the size of a network or the number of checks a reviewer can make?",
     "correction": "Do you mean a memory update, a claim amendment, a change in a judge’s estimate, a remedy for service harm or resampling after a speculative token is rejected?",
     "receiver": "By “receiver”, do you mean the server that commits a request, the person meant to receive the service or the destination of a message?",
-    "state": "By “state”, do you mean an optimizer checkpoint, cached attention, a receiver’s transaction record or a planner’s model of the environment?",
+    "state": "By “state”, do you mean the training checkpoint including the optimizer, cached attention, a receiver’s transaction record of completed writes or a planner’s model of the environment?",
     "precision": "By “precision”, do you mean how many positive results were true versus recall, how many bits represent weights or how precise a statistical estimate is?",
     "credit": "By “credit”, do you mean a score awarded by an evaluator, credit assignment during learning or a charge against a budget?",
     "replication": "By “replication”, do you mean running an independent experiment, reproducing saved results or keeping several copies of a record?",
@@ -386,7 +386,7 @@
     "depth": "Do you mean stored transformer layers, effective depth after repeated passes, search depth or the number of linked reasoning steps?",
     "deep": "By “deep”, do you mean layer count and repeated weight loops, the depth of a planning search or how much of the book to read?",
     "report": "By “report”, do you mean a research paper, a paid report from a fallible source, a status receipt or an incident report?",
-    "teacher": "By “teacher”, do you mean a model giving distillation targets, a human supplying labels or a course instructor?",
+    "teacher": "Does the teacher supply targets for distilling a model, label examples for training or teach a human reviewer how to perform a task?",
     "student": "By “student”, do you mean a model learning from a teacher or a person doing a course exercise?",
     "reserve": "By “reserve”, do you mean a payment hold, a seat reservation or setting aside human review capacity?",
     "modeling": "Do you mean model architecture, designing a world model or modeling a human decision?",
@@ -464,7 +464,8 @@
     "objective": "Do you mean the loss used for training, a decision maker’s goal or the score used for evaluation?",
     "coverage": "Do you mean the fraction of requests answered, the fraction inspected by a reviewer or the cases a proof covers?",
     "grounding": "Do you mean tying a claim to its sources, tying a symbol to an observation or checking an action against the world?",
-    "temperature": "Do you mean randomness during token sampling, a calibration parameter or a physical measurement on hardware?"
+    "temperature": "Do you mean randomness during token sampling, a calibration parameter or a physical measurement on hardware?",
+    "rollout": "Do you mean simulating a possible future in a world model or deploying a software or model update to users?"
   },
   "topics": [
     [
@@ -534,7 +535,7 @@
       "Compare explanations under a discriminating intervention."
     ]
   ],
-  "broad": "a about above accept account accurate achieve actually add address adjust advanced advice advise affect affects afford after again against agent allocate allow allowed along already an another any anybody anything applied applies apply applying approach appropriately are around as aside ask assess assessment assistant at available away back bad basic basics be becomes before begin beginner behind being believe beneficial benefit best better between bit book bothering break briefly bring budget build buy by calculate calculating call called can care case change changed changing charge cheaper check checking choice choose choosing chosen clarification clarify class clean clear collect collecting come common compare comparing comparison complete concerned configure confuse confused confusing consider considered considering contain controls correct cost costs could count counted counts curious current deal decide decided decides define definition describe deserves designed detail details detect determine determined did difference different disagree disagreement disagrees discuss discussed dive do does doing done down easier easiest easily easy edit effect effective efficient effort elaborate enable ended enough estimate evaluate exactly example examples expect expected expensive explain explained face failed failure fair far fast faster fastest figure figuring final find finished first fit fits fix focus focused follow for from full further general generally generic get gets getting give gives giving go going good got guess guide had handle handled happen happening happens harder has have having help helpful helping helps here hold how hurt i if importance important improve improves in include increase information inside interpret interpreting into introduce involved involves is issue it judge just keep kind know known knows last learn learned learning least less lesson let lie like limit literally little loaded local locate long longer look looking looks lost lot main mainly maintain make makes making manage many mark matched matter matters me mean meaning meanings means meant measure measuring merge might missing monitor monitoring more most move moving much my myself neat necessary need needed needing needs new next no normal normally notes now of offer often old on once one open opinion option our out overall overview own owns paid part past pay performs permission person pick picking place plan please point points possible practical preserve previous prior problem process proper properly protect purpose put quality question questions quickly read reading ready real really reason reasonable reasons recommend recommendation recommended record recorded recoverable redo reduce related relates relevant reliable rely remain remaining remove repeat repeated replace represent require required reset resolve restore return reused revised revisit right routine rule run s safe safer safest same save saved say saying scale section see select sense sensibly set setup should show side similar simple simply situation skipped solve some someone something sort sorts specify speed spend spending spent split stand start started starting starts step still stop stops store stored stuck stuff success successful suggest suggests suit supposed survive system take taking talk talking talks taught teach tell tells term test that the their theme there thing things think this thought through time tips to too took topic track travel treat trust trustworthy try trying turn tutorial twice type types understand understanding understood undo up update us usable use used useful user uses using usual usually valid versus view vs wait walk want was watch way ways we weird well what when where which who why will with without work working works worth would write wrong yes you yours",
+  "broad": "a about above accept account accurate achieve actually add address adjust advanced advice advise affect affects afford after again against agent allocate allow allowed along already an another any anybody anything applied applies apply applying approach appropriately are around as aside ask assess assessment assistant at available away back bad basic basics be becomes before begin beginner behind being believe beneficial benefit best better between bit book bothering break briefly bring budget build buy by calculate calculating call called can care case change changed changing charge cheaper check checking choice choose choosing chosen clarification clarify class clean clear collect collecting come common compare comparing comparison complete concerned configure confuse confused confusing consider considered considering contain controls correct cost costs could count counted counts curious current deal decide decided decides define definition describe deserves designed detail details detect determine determined did difference different disagree disagreement disagrees discuss discussed dive do does doing done down easier easiest easily easy edit effect effective efficient effort elaborate enable ended enough estimate evaluate exactly example examples expect expected expensive explain explained face failed failure fair far fast faster fastest figure figuring final find finished first fit fits fix focus focused follow for from full further general generally generic get gets getting give gives giving go going good got guess guide had handle handled happen happening happens harder has have having help helpful helping helps here hold how hurt i if importance important improve improves in include increase information inside interpret interpreting into introduce involved involves is issue it judge just keep kind know known knows last learn learned learning least less lesson let lie like limit literally little loaded local locate long longer look looking looks lost lot main mainly maintain make makes making manage many mark matched matter matters me mean meaning meanings means meant measure measuring merge might missing monitor monitoring more most move moving much my myself neat necessary need needed needing needs new next no normal normally notes now of offer often old on once one open opinion option our out overall overview own owns paid part past pay performs permission person pick picking place plan please point points possible practical preserve previous prior problem process proper properly protect purpose put quality question questions quickly read reading ready real really reason reasonable reasons recommend recommendation recommended record recorded recoverable redo reduce related relates relevant reliable rely remain remaining remove repeat repeated replace represent require required reset resolve restore return reused revised revisit right routine rule run s safe safer safest same save saved say saying scale section see select sense sensibly set setup should show side similar simple simply situation skipped solve some someone something sort sorts specify speed spend spending spent split stand start started starting starts step still stop stops store stored stuck stuff success successful suggest suggests suit supposed survive system take taking talk talking talks taught teach tell tells term test that the their theme there thing things think this thought through time tips to too took topic track travel treat trust trustworthy try trying turn tutorial twice type types understand understanding understood undo up update us usable use used useful user uses using usual usually valid versus view vs wait walk want was watch way ways we weird well what when where which who why will with without work working works worth would write wrong yes you yours low high",
   "exceptions": {
     "participant": "(teacher|distill|logit|(elevator|lift|step free) (users|rule|transfer|passengers|ride)|missed needs|vanished|video (answer|study|review)|control envelope|measurement of (human control|control|oversight)|would you measure|how (do|should|can) (i|we|a)|should .*study|study design|reviewers reuse|frozen before|before running|shared (weights|evidence)|share (weights|a dashboard|prompts))|study of|study record|pay for|review (queue|slot)|proof reviewer|measuring (oversight|control)|use a (test|control)|assessment design|passengers using|train connection|which exercise|lift users|natural signs|what is a |how do you define|how (to|would|could|should|can)|what else|what should|how do|why (would|might|can|is)|does (opening|a human|checking)|what (belongs|counts|evidence would)|design a|propose|how did (the )?(research|author)|clockwork|how (does|could)|when (can|is|should)|what makes|on average|would you|measurement plan|study design|breakdown|would count|what should|why would|what data|study measure|what would|what if|what else|prediction|assume |how does|if the model|how many errors can|how often should|in the simulation|in a simulation|what happens|can fewer|why (did|might|do)|how would|if (we|an|i|the)|in the example|suppose|what happens|could (a|we)|how (many|often) should|what happens when|when would|classroom (example|exercise|activity|demonstration)|where .*change|how (would|can|could) (we|i|you)|would tell|what positive controls|takeover simulation|sample size|where .*find|allowed to use|how to|design a|would count as|what can|what (rate|measure|metric)|which (rate|measure|metric|acceptance|quantity|outcome|comparison)|should (i|we) (estimate|measure|report|split|compare)|what (control|authority|power|choice)|independent (if|when)|^(would|could|should) (a |an |the |our )?(survey|interview|experiment|assessment|study|questionnaire)",
     "replication": "(what should|how (can|would|should|do)|difference between|distinguish|what would|what counts|before .*claims|define |design |plan a |what makes|what is the difference)|conceptual replication different|count as evidence|different from|what is|is it (a |an )?replication|what qualifies|what distinguishes|difference|how is|how would|what (is|distinguishes) |how to|how are|how much does|qualify as|what can|why (is|does|isn)|would (it|that|this) count|check .*difference|what does .*mean|what is meant|why isn|how can we tell|would this qualify|independent trials|independent (units|observations|samples|data points)|separate trials|count as (independent|an independent) (sample|observation|unit)|different from|how .*differ|what evidence would|does .*qualify as|count as an? (rerun|replay)|reproduce the (very )?next|replication (plan|unit|design)|design .*replication|how to |reproducible|independent (errors|evidence|review|votes|opinions)|would .* need|participants? (on|who|follow|did|check)|what (share|fraction|proportion|percentage) of .* (participant|student|reader|pupil|learner)|count as (an? )?independent (replication|check|source|observation)|independent (if|when)|would .*qualify|^(can|could|should) (i|we|(a|an|the) (independent |new |different )?(team|researcher|lab)) (rerun|repeat|replicate|reproduce) ",
@@ -883,7 +884,7 @@
         "Even a perfect selector can only choose among available answers. The overlap between successful outputs may change on new tasks."
       ],
       [
-        "guarantee.*rank|seed|railway",
+        "guarantee.*rank|seed",
         "A ranking across a few seeds only compares those runs. It can reverse on a different task distribution."
       ],
       [
@@ -895,7 +896,7 @@
         "A theorem gives no measured production runtime or tail latency. That would require observations on the target workload."
       ],
       [
-        "ticket|booking|rail|journey|timetable|train number|reservation",
+        "booking|fare(?: |$)|train number|reservation",
         "The booking checks cover selected cases. A new numbering scheme, timetable or matching rule could change the answer."
       ],
       [
@@ -907,7 +908,7 @@
         "Fewer active weights or operations alone cannot guarantee lower latency or cost for every prompt, batch size and hardware configuration."
       ],
       [
-        "accessible|station|transfer|journey|connection|lift|railway|platform",
+        "accessible|connection time|elevator|lift outage|transfer time",
         "The required transfer time depends on the path, the passenger’s needs and the solver’s built-in allowance. A constant tested on one timetable need not work elsewhere."
       ],
       [
@@ -975,6 +976,16 @@
         "proof|prov|theorem|guarantee|unconditional|optimal|certainty|necessarily"
       ],
       [
+        "universal",
+        "across all|any team|under (?:any|all)|for (?:all|any) (?:pair|team|deployment|model)",
+        "preserv|replace|guarantee|safely|prove"
+      ],
+      [
+        "runtime",
+        "actual|production|public (?:site|service|release)|observed|customer|deployed|real |last (?:year|month)|live ",
+        "accident|incident rate|outage (?:frequency|rate)|uptime|availability rate|support (?:bill|cost|expense)"
+      ],
+      [
         "runtime",
         "gateway|caller|service|network|traffic|status requests?|payload|workload|server",
         "(staff|employee|operator|reviewer|human|labor|labour) (time|hours?|minutes?|effort)|hours? of (labor|labour)"
@@ -1011,7 +1022,7 @@
       ]
     ]
   },
-  "bounded": "(paired|matched|same) (case|item|row|record|example|task|pair)|in (the|this) (paired|worked|invented|reported|published|saved|table|toy|sample)|top (one|1)|\\b[0-9]+ (of|out of|instead of) [0-9]+|shared (case|item)|fixed (panel|sample|checkpoint)|reported (comparison|run|result)|compression (result|test|example)|tested (config|run|case)|every (member|completion|answer|candidate|item|sample) (in|of) |is (that|this|one .*?) enough (to|for)|would .* (let|allow|permit) |does .* (accuracy|score|result) (prove|show|mean|establish)|what does .* (need|require|mean)",
+  "bounded": "(paired|matched|same) (case|item|row|record|example|task|pair)|in (the|this) (paired|worked|invented|reported|published|saved|table|toy|sample)|top (one|1)|\\b[0-9]+ (of|out of|instead of) [0-9]+|shared (case|item)|fixed (panel|sample|checkpoint)|reported (comparison|run|result)|compression (result|test|example)|tested (config|run|case)|every (member|completion|answer|candidate|item|sample) (in|of) |is (that|this|one .*?) enough (to|for)|would .* (let|allow|permit) |does .* (accuracy|score|result) (prove|show|mean|establish)|what does .* (need|require|mean)|in (?:a |the |this )?(?:[a-z]+ )?simulation (?:which|what|who|how does|why)|synthetic (?:test|question|multiple choice|reply|response)|(?:misses|false alarms|false positives) per (?:hundred|thousand)|(?:divide|ratio of) .* (?:estimate|infer|calculate)",
   "scope": {
     "participant": "No participant record here establishes that outcome in the requested population.",
     "runtime": "No runtime trace here establishes that measurement for the specified deployment.",

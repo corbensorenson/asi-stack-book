@@ -23,6 +23,8 @@ assert.equal(new URL(base).hostname,'127.0.0.1');
     ['How much staff time did the caller save by reducing gateway requests?',/^No runtime.*operator time.*Related reading/,true],
     ['Can we approve this?',/action.*editorial/,true],
     ['Which ticket?',/train.*token/,true],
+    ['Is the additive rule guaranteed on every possible route?',/^No universal.*order/,false],
+    ['Which rollout?',/simulat.*deploy/,true],
     ['Does gradient clipping fix overflows?',/^[^?]+$/,true]
    ];
    for(const [q,pattern,hasLinks]of cases){

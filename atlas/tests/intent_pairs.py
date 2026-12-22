@@ -67,6 +67,16 @@ def verify(root):
     ]:
         links,note=reader.search(question)
         assert first in note and second in note and len(links)>=2,(question,note)
+    for question, required, forbidden in [
+        ('Will adding moves always generalize on every possible rail route?', 'sums ignore order', 'fare'),
+        ('Does the booking rule always work for every possible reservation?', 'fare', 'sums ignore order'),
+        ('Did actual users succeed on their first attempt without help?', 'first-attempt', 'delayed'),
+        ('What was the median time participants spent solving the task unaided?', 'timings', 'delayed'),
+        ('What was the observed uptime of a public service?', 'availability', 'training'),
+        ('Does a proof guarantee that every future adapter will enforce permissions?', 'refine', 'latency'),
+    ]:
+        _, note=reader.search(question)
+        assert note.startswith('No ') and required in note.lower() and forbidden not in note.lower(), (question,note)
     for verb in ['read', 'cite']:
         _, note = reader.search(f'Can I {verb} an independent replication of this study?')
         assert note.startswith('No independent replication'), note

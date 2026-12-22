@@ -465,7 +465,10 @@ class Reader:
                 return i['ordering'].index(label) if label=='replication' or matches(i['prefer'][label],'.') else 10
             label,why=min(limits,key=lambda pair:priority(pair[0]))
             evidence=self.get(f'explore/senses/evidence-{label}.json')
-            reason=next((s for pattern,s in evidence['outcomes'] if matches(pattern,'.')),None)
+            # Require both the mechanism and the requested outcome for
+            # conclusions that would otherwise apply to a neighboring task.
+            reason=next((s for pattern,s in evidence['outcomes']
+                         if (matches(*pattern) if isinstance(pattern,list) else matches(pattern,'.'))),None)
             if not reason:
                 details=[s for pattern,s in evidence['details'] if matches(pattern,'.')]
                 reason=' '.join([why]+details[:2])

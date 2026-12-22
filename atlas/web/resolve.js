@@ -410,7 +410,8 @@ async function resolveQuery(query,d,get,collection=''){
  const lead=(target)=>d.quick.find(r=>r[0]===target&&ok(r));
  if(limits){
    const reasons=await get('senses/evidence-'+limits[0]+'.json');
-   const reason=reasons.outcomes.find(([pattern])=>matches(pattern,'.'))?.[1];
+   const reason=reasons.outcomes.find(([pattern])=>
+     Array.isArray(pattern)?matches(...pattern):matches(pattern,'.'))?.[1];
    const details=reasons.details.filter(([pattern])=>matches(pattern,'.')).slice(0,2).map(r=>r[1]);
    const rows=reasons.related.filter(([a,b,row])=>matches(a,b)&&ok(row)).map(r=>r[2]);
    if(/where do i try|can i practice|can i try/.test(norm)&&lead('notice-budget'))rows.unshift(lead('notice-budget'));
