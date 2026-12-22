@@ -1,0 +1,21 @@
+fresh-effect-comparison|How many extra journal reads did the receiver workflow need to clear the four holds?
+fresh-effect-comparison|In the sixteen cases did the journal cut the retry count?
+fresh-effect-comparison|I have no second way of checking. What did the version with access to the receiving log pay to resolve its missing replies?
+crossed-receiver-comparison|If the status and journal are both stale does either workflow get a benefit from deduplication?
+crossed-receiver-comparison|What happens to the comparison when a receiver can ignore identical writes even during a status outage?
+crossed-receiver-comparison|When the new failure response describes an old version can its timestamp cause a double commit?
+matched-receiver-access|Giving the caller and gateway matched access sounds expensive. Compare their payloads.
+matched-receiver-access|Which placement uses fewer calls but more bytes for the same set of closures?
+matched-receiver-access|Why should a service owner count total traffic as well as caller requests when shifting checks to the endpoint?
+ordinary-change-control-comparison|Could ordinary scoped Git recover the repository repair after an interruption?
+ordinary-change-control-comparison|How does reverting a patch in Git stack up against the governed alternative on the four scenarios?
+ordinary-change-control-comparison|When a commit has landed does the simpler comparison use a revert or rewrite the branch?
+verifier-replacement-replay|Did the replacement verifier help with public copy but regress on protected records?
+verifier-replacement-replay|When does rollout reuse a qualification during the replay?
+verifier-replacement-replay|Is adapting the checker worthwhile in both scopes if it missed the specialist case?
+audit-booking|Would a cheaper join make us revisit the train booking rule?
+audit-booking|Under which conditions can we install the day and train key for reservations?
+audit-booking|When would you stop recommending that ticket matching method to a timetable maintainer?
+delivery-bill|Can I infer the sender's bill from a single prediction row in a database?
+delivery-bill|How many units are charged if I pay for duplicate sends of that prediction?
+delivery-bill|A receiver writes one record but the sender made several attempts. Compare pricing by attempt and by newly written row.

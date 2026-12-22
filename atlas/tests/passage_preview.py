@@ -35,8 +35,8 @@ def build(source,output,retag=False):
                 for j,r in enumerate(json.loads(f.read_bytes())['rows']) if r[3]=='Passage')
     assert keys and keys==list(range(len(keys)))
     if retag:
-        records=[(j*width+int(f.stem,16),r,'','') for f in (out/'landing').glob('*.json')
-                 for j,r in enumerate(json.loads(f.read_bytes())['rows']) if r[3] in ('Passage','Essay')]
+        records={r[0]:j*width+int(f.stem,16) for f in (out/'landing').glob('*.json')
+                 for j,r in enumerate(json.loads(f.read_bytes())['rows']) if r[3] in ('Passage','Essay','Activity')}
         assert index['termBuckets']==lexicon.GROUPS
         postings=lexicon.task_index(records)
         for p in (out/'terms').glob('*.json'):

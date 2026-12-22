@@ -144,8 +144,12 @@ def task_slot(rows,source,n,activity):
     if any(r[2]==source[2] for r in rows[:2]):return None
     if len(rows)<2:return len(rows)
     second=rows[1]
+    # Both receiver guides already summarize several comparisons. Prefer
+    # a direct exercise or a strongly identified case over that overview.
+    if second[0] in ('guide:receiver','guide:effects') and n<6 and source[3]!='Activity':
+        return 2
     fragment=second[2].partition('#')[2]
-    if (n<4 or activity and n<5 or second[0] in ('guide:receiver','guide:effects') or second[3] in ('Activity','Kit') or
+    if (n<4 or activity and n<5 or second[3] in ('Activity','Kit') or
         fragment.startswith('reading-') and n<5 or fragment and fragment==source[2].partition('#')[2]):
         return 2
     return 1
@@ -833,7 +837,9 @@ class Reader:
                 slot=task_slot(result,source,n,activity)
                 # A few everyday words should not displace a more specific
                 # passage, even if the result opens inside a guide.
-                if slot==1 and len(visible)>1 and n<6:
+                # Exercises have no score in the passage-only text index.
+                exercise=source[3]=='Activity' and result[1][3]=='Guide' and n>=5
+                if slot==1 and len(visible)>1 and n<6 and not exercise:
                     incumbent=specific.get(visible[1],(0,0))[0]
                     if incumbent>=28 and incumbent>specific.get(k,(0,0))[0]:slot=2
                 if slot is not None:result.insert(slot,source)

@@ -189,7 +189,8 @@ function taskSlot(rows,source,n,activity){
  if(rows.slice(0,2).some(r=>r[2]===source[2]))return;
  if(rows.length<2)return rows.length;
  const second=rows[1],fragment=second[2].split('#')[1]||'';
- if(n<4||activity&&n<5||['guide:receiver','guide:effects'].includes(second[0])||['Activity','Kit'].includes(second[3])||
+ if(['guide:receiver','guide:effects'].includes(second[0])&&n<6&&source[3]!=='Activity')return 2;
+ if(n<4||activity&&n<5||['Activity','Kit'].includes(second[3])||
     fragment.startsWith('reading-')&&n<5||fragment&&fragment===source[2].split('#')[1])return 2;
  return 1;
 }
@@ -706,7 +707,7 @@ async function rank(q,d,get,ok,lead,raw=q){
      const source=await landing(k);
      const activity=d.selection.activity.split(' ').some(w=>words.includes(w));
      let slot=taskSlot(result,source,n,activity);
-     if(slot===1&&visible.length>1&&n<6){
+     if(slot===1&&visible.length>1&&n<6&&!(source[3]==='Activity'&&result[1][3]==='Guide'&&n>=5)){
        const incumbent=specific.get(visible[1])?.[0]||0;
        if(incumbent>=28&&incumbent>(specific.get(k)?.[0]||0))slot=2;
      }

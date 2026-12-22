@@ -183,9 +183,8 @@ def comparison_index(evidence):
     return grouped
 
 
-def task_index(evidence):
+def task_index(keys):
     """Assign each stem a single role per passage and reuse existing term reads."""
-    keys={row[0]:idx for idx,row,_,_ in evidence}
     postings=collections.defaultdict(dict)
     seen=set()
     for line in Path(__file__).with_name('tasks.psv').read_text().splitlines()[1:]:
@@ -222,7 +221,10 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
                 yield row,packet['text'],s['heading']+' '+s['anchor']
         yield from extras
     evidence=[]
+    locations={}
     for idx,(row,text,heading) in enumerate(corpus()):
+        if row[3] in ('Passage','Essay','Activity'):
+            locations[row[0]]=idx
         if row[3] in ('Passage','Essay'):
             evidence.append((idx,row,text,' '.join(aliases.get(idx,[]))))
         chunks[idx%LANDINGS].append(row)
@@ -255,7 +257,8 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
             postings[t].append((.6+.7*tf+.2*(t in title),idx))
     comparisons=comparison_index(evidence)
     specific=source_index(evidence)
-    tasks=task_index(evidence)
+    # Index exercises by task without treating them as source passages.
+    tasks=task_index(locations)
     for n, item in enumerate(kit_rows, idx+1):
         chunks[n%LANDINGS].append(kit_row(item))
     groups=collections.defaultdict(dict)
