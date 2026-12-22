@@ -1266,6 +1266,13 @@ class Reader:
         lead=[r for r,_ in found] or [quick[k] for k in dict.fromkeys(ids) if k in quick]
         if nonmodel:lead=[r for r in lead if r[0]!='parameter-history']
         results=self.rank(t,d,lead,q)
+        # Repeated work and stored weights are different quantities. Keep
+        # the explanation and put the parameter chart beside it.
+        if (re.search(r'\b(loop|loops|repeated|recurrence|recurrent|shared|tied)\b',t)
+                and re.search(r'\b(copies|stored|storage|weights|parameters)\b',t)
+                and len(results)>2 and all(r[3]=='Passage' for r in results[:2])):
+            chart=next((j for j,r in enumerate(results) if r[0]=='parameter-history'),0)
+            if chart>1:results.insert(1,results.pop(chart))
         if methods:
             combined=methods+results
             return [r for j,r in enumerate(combined) if r[2] not in [p[2] for p in combined[:j]]],'Inspect the method and its limits. A procedure alone supplies no independent outcome.'

@@ -1046,6 +1046,12 @@ async function resolveQuery(query,d,get,collection=''){
  const ids=choices.length?choices.map(r=>r[3]):targets;
  const leads=ids.filter(k=>k!=='parameter-history'||!except('model')||except('model-name')).map(lead).filter(Boolean);
  const rows=(await rank(norm,d,get,ok,leads,query)).filter((r,j,a)=>a.findIndex(t=>t[2]===r[2])===j);
+ if(/\b(loop|loops|repeated|recurrence|recurrent|shared|tied)\b/.test(norm)&&
+    /\b(copies|stored|storage|weights|parameters)\b/.test(norm)&&
+    rows.length>2&&rows.slice(0,2).every(r=>r[3]==='Passage')){
+   const chart=rows.findIndex(r=>r[0]==='parameter-history');
+   if(chart>1)rows.splice(1,0,rows.splice(chart,1)[0]);
+ }
  if(methods.length){
    const combined=[...methods,...rows];
    return {rows:combined.filter((r,j)=>combined.findIndex(t=>t[2]===r[2])===j),
