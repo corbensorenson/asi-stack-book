@@ -8,11 +8,21 @@ import collections
 import hashlib
 import json
 import math
+import re
+import unicodedata
 from pathlib import Path
 import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from lexicon import terms
+from lexicon import STOP, stem
+
+
+def terms(text):
+    # Reproduce the six-panel fit with its original alphanumeric tokenizer.
+    # Separating digits in the passage index must not refit the topic prior.
+    tokens=re.findall(r'[^\W_]+',unicodedata.normalize('NFKD',text.lower()))
+    return [stem(t) for t in tokens if t not in STOP and len(t)>2]
+
 
 TOPICS=('access','effects','takeover','start','measurement','architecture','revision',
         'evidence','training','proof','plan','review')
