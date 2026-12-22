@@ -1553,7 +1553,7 @@ async function resolveQuery(query,d,get,collection=''){
    const specific=(followup&&outcome(last))||outcome(scope);
    const direct=['participantStudy','runtimeTrace','generalClaim'].includes(purpose)&&limits[0]!=='replication';
    const units=operatingNotice(scope,reasons.design);
-   const reason=record||units||joint||cohortNotice(last,reasons.design?.cohort)||designNotice(direct||followup?last:scope,reasons.design,specific,direct);
+   const reason=units||joint||record||cohortNotice(last,reasons.design?.cohort)||designNotice(direct||followup?last:scope,reasons.design,specific,direct);
    const details=reasons.details.filter(([pattern])=>evidenceMatch(pattern,'.')).slice(0,2).map(r=>r[1]);
    let rows=reasons.related.filter(([a,b,row])=>evidenceMatch(a,b)&&ok(row)).map(r=>r[2]);
    if(/where do i try|can i practice|can i try/.test(norm)&&lead('notice-budget'))rows.unshift(lead('notice-budget'));

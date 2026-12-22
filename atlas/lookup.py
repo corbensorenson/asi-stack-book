@@ -1926,7 +1926,8 @@ class Reader:
             direct=purpose in ('participantStudy','runtimeTrace','generalClaim') and label!='replication'
             cohort=cohort_notice(last,evidence.get('design',{}).get('cohort'))
             units=operating_notice(scope,evidence.get('design'))
-            reason=units or joint or cohort or design_notice(last if direct else focus,evidence.get('design'),reason,direct)
+            # A single record must not displace a multi-measurement request.
+            reason=units or joint or record or cohort or design_notice(last if direct else focus,evidence.get('design'),reason,direct)
             if not reason:
                 details=[s for pattern,s in evidence['details'] if evidence_match(pattern,'.')]
                 reason=' '.join([why]+details[:2])
@@ -1944,7 +1945,6 @@ class Reader:
                 leads=self.rank(t,d,[],q)
                 passages={row[2]:row for row in leads if row[3] in ('Passage','Guide')}
                 rows=worked_readings(list(passages.values())[:2],t,d)
-            reason=record or reason
             return rows,reason+(' Related reading only.' if rows else '')
         quotation=fold(q.strip('“”"'))
         if quotation.endswith('?') and len(quotation.split())>=5:
