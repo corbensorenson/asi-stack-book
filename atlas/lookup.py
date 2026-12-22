@@ -50,6 +50,37 @@ def evidence_request(query,intent,full):
     return ' '.join(intent['variants'].get(w,w) for w in request.split())
 
 
+def field_request(text):
+    """Only load the field study rules for observed outcomes with a condition."""
+    return (re.search(r'\b(how many|how often|how long|what (?:fraction|share|percentage|proportion|was)|did|were|could the)\b',text)
+        and re.search(r'\b(?:before|after|without|with|when|once|within|excluding|by|among|still|on their own|than|spent|per|hours|including|while|actually|instead|stopped|prior to|minutes|turn(?:ed)? off)\b',text))
+
+
+def field_notice(text,rules,existing):
+    """Read the action before an exclusion. A person mentioned there need not be the actor."""
+    def hit(pattern,s=text):
+        return re.search(r'(?:^| )('+pattern+r')(?= |$)',s)
+    if hit(rules['reject']):return
+    main=re.split(' excluding | except for | not counting ',text)[0]
+    machine=hit(rules['machine'],main)
+    person=hit(rules['human'],main)
+    if machine and (not person or machine.start()<person.start()):
+        if main!=text and hit('drop|dropped|failed|lost|disconnect[a-z]*|cancel[a-z]*',main):
+            return 'No runtime failure count is established here. Trace each eligible operation to its termination event. Separate system failures from user cancellations and unresolved cases before counting losses.'
+        return
+    if not person and not hit('staff hours|labor|labour'):return
+    if hit('rerout[a-z]*|redirect[a-z]*|reassign[a-z]*') and hit('sooner|faster|earlier|saved'):
+        return 'No field result establishes either the rate of changed assignments or their time benefit. Log eligible decisions and actual changes by the responsible operators. Compare arrival times with a matched unchanged route under the same conditions. An earlier arrival alone cannot establish the effect of reassignment.'
+    if existing:return
+    options=[(k,notice) for k,patterns,notice in rules['observations'] if all(hit(p) for p in patterns)]
+    if [k for k,_ in options]==['duration','completion']:options.pop()
+    if len(options)!=1:return
+    kind,notice=options[0]
+    extra=next((s for k,p,s in rules['situations'] if k==kind and hit(p)),None)
+    controls=[s for p,s in rules['controls'] if hit(p)]
+    return ' '.join(s for s in [notice,extra,*controls] if s)
+
+
 def cohort_notice(text,policy):
     """Combine only compatible human outcomes and actual sampling conditions."""
     if not policy:return
@@ -1804,6 +1835,11 @@ class Reader:
             if len(studies)==1:
                 row,reason=self.get('explore/senses/studies.json')['entries'][studies[0]]
                 return [row],reason+' See the linked passage for the scope of the evidence.'
+        if (not methods and not any(k in ('replication','universal') for k,_ in limits)
+                and field_request(t) and i.get('fieldActors')
+                and (re.search(r'\b(?:'+i['fieldActors']+r'|labor|labour|excluding|except for|not counting)\b',t))):
+            gap=field_notice(t,dict(self.get('explore/senses/evidence-observation.json'),human=i['fieldActors']),bool(limits))
+            if gap:return [],gap
         operational=roles and evidence_match(roles['operatorIndependence'],'.') and not evidence_match(roles['investigator'],'.')
         if operational and any(k=='replication' for k,_ in limits):
             limits=[(k,v) for k,v in limits if k!='replication']

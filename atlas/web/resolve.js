@@ -1056,6 +1056,32 @@ function evidenceRequest(query,intent,full){
  if(/\b(?:it|its|they|them|that|those|this|these|there|same|such|instead|above|former|latter)\b/.test(tail))return full;
  return request.split(' ').map(w=>Object.hasOwn(intent.variants,w)?intent.variants[w]:w).join(' ');
 }
+function fieldRequest(text){
+ return /\b(how many|how often|how long|what (?:fraction|share|percentage|proportion|was)|did|were|could the)\b/.test(text)
+   && /\b(?:before|after|without|with|when|once|within|excluding|by|among|still|on their own|than|spent|per|hours|including|while|actually|instead|stopped|prior to|minutes|turn(?:ed)? off)\b/.test(text);
+}
+function fieldNotice(text,rules,existing){
+ const hit=(p,s=text)=>new RegExp('(?:^| )('+p+')(?= |$)').exec(s);
+ if(hit(rules.reject))return;
+ const main=text.split(/ excluding | except for | not counting /)[0];
+ const machine=hit(rules.machine,main),person=hit(rules.human,main);
+ if(machine&&(!person||machine.index<person.index)){
+   if(main!==text&&hit('drop|dropped|failed|lost|disconnect[a-z]*|cancel[a-z]*',main))
+     return 'No runtime failure count is established here. Trace each eligible operation to its termination event. Separate system failures from user cancellations and unresolved cases before counting losses.';
+   return;
+ }
+ if(!person&&!hit('staff hours|labor|labour'))return;
+ if(hit('rerout[a-z]*|redirect[a-z]*|reassign[a-z]*')&&hit('sooner|faster|earlier|saved'))
+   return 'No field result establishes either the rate of changed assignments or their time benefit. Log eligible decisions and actual changes by the responsible operators. Compare arrival times with a matched unchanged route under the same conditions. An earlier arrival alone cannot establish the effect of reassignment.';
+ if(existing)return;
+ const options=rules.observations.filter(([,patterns])=>patterns.every(p=>hit(p)));
+ if(options.length===2&&options[0][0]==='duration'&&options[1][0]==='completion')options.pop();
+ if(options.length!==1)return;
+ const [kind,,notice]=options[0];
+ const extra=rules.situations.find(([k,p])=>k===kind&&hit(p))?.[2];
+ const controls=rules.controls.filter(([p])=>hit(p)).map(([,s])=>s);
+ return [notice,extra,...controls].filter(Boolean).join(' ');
+}
 function cohortNotice(text,policy){
  if(!policy)return;
  const hit=p=>new RegExp('(?:^| )('+p+')(?= |$)').test(text);
@@ -1460,6 +1486,11 @@ async function resolveQuery(query,d,get,collection=''){
      const [row,reason]=(await get('senses/studies.json')).entries[studies[0]];
      if(ok(row))return {rows:[row],gap:reason+' See the linked passage for the scope of the evidence.',why:'study'};
    }
+ }
+ if(!methods.length&&!candidates.some(([k])=>['replication','universal'].includes(k))&&fieldRequest(norm)
+    &&i.fieldActors&&new RegExp('\\b(?:'+i.fieldActors+'|labor|labour|excluding|except for|not counting)\\b').test(norm)){
+   const gap=fieldNotice(norm,{...await get('senses/evidence-observation.json'),human:i.fieldActors},!!candidates.length);
+   if(gap)return {rows:[],gap,why:'observation'};
  }
  const operational=i?.roles&&evidenceMatch(i.roles.operatorIndependence,'.')&&!evidenceMatch(i.roles.investigator,'.');
  if(operational&&repeated()){

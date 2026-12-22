@@ -1,0 +1,154 @@
+{
+  "reject": "how (?:should|can|would|might|do) (?:i|you|we)|how to|what if|suppose|assume|hypothetical|imagine|what would|design|worked example|toy|made up|in an example|how (?:can|could) (?:a|the)|show me how|what should|should we|why (?:does|did)|calculate|given|find the|download|where can|which (?:chapter|lesson|unit)|independent(?:ly)? replicat[a-z]*|replicat(?:ed|ion)|reproduced|simulation|in the table|model training|in this example|numerical example|made up|exercise says|calculation|dry run|hypothetical|replay|classify|practice file|simulated|calculator|toy model|supposed to",
+  "machine": "(?:algorithm|classifier|bot|agent|model|parser|software|machine|automation|automated|processor|server|system|scanner|service|detector|sensor)s?",
+  "observations": [
+    [
+      "attrition",
+      [
+        "dropouts?|dropped out|quit|left the course|abandoned|give up|gave up|stopped (?:attending|participating|reporting|logging)"
+      ],
+      "No participant dropout or attrition estimate is established here. Identify each entrant once across sessions. At each stage divide confirmed departures by those still at risk at its start. A missing log cannot distinguish stopping the activity from stopping reporting. Check a sample of nonrespondents independently."
+    ],
+    [
+      "duration",
+      [
+        "how long|time (?:did|that|spent)|median time|mean time|how many minutes|how many hours",
+        "spent|take|took|spend|working|checking|spent actively"
+      ],
+      "No participant timing measurement is established here. Define the start and first verified completion, include required rework and retain unfinished tasks as censored observations. Report the requested statistic across the eligible people."
+    ],
+    [
+      "effort",
+      [
+        "labor|labour|person hours|staff hours|person minutes|worker hours|human hours",
+        "save|saved|cost|spent|went into|per|each|total|including|combined|how many"
+      ],
+      "No observed labor total is established here. Sum active person-time across everyone involved, including preparation, retries and cleanup. Concurrent work adds to this total even when elapsed time stays fixed."
+    ],
+    [
+      "detection",
+      [
+        "spotted|noticed|caught|detected|catch|notice that|flagged|identified|recognized|spot",
+        "before|within|seconds|minutes|without|after|disabled|turned off|switched off|allowed|available|consult|given access"
+      ],
+      "No participant detection result is established for those conditions. Independently label the faults and log which ones each person correctly flagged, when, and with what assistance. Count false alarms separately."
+    ],
+    [
+      "reversal",
+      [
+        "reversed|switched|changed (?:their )?(?:minds?|votes?|decisions?|answers?)|retract(?:ed)?|overturned|reconsidered|withdrew",
+        "after|before|once|when|instead|following|initially"
+      ],
+      "No participant reversal rate is established here. Link original and revised decisions for the same cases to the intervention time. Keep the stated eligibility filter and divide changes by eligible people exposed. Count only decisions made before any further intervention. Grade both decisions independently."
+    ],
+    [
+      "retention",
+      [
+        "still|retained|retention|remember|forgot|remained|remains|survived",
+        "after|later|next|follow up|delayed|weeks?|months?|years?"
+      ],
+      "No participant retention result is established here. Follow the original cohort over the stated interval, compare performance at baseline and on each specified later attempt and report missing follow-ups. A single immediate pass cannot establish persistent ability."
+    ],
+    [
+      "completion",
+      [
+        "finished|finish|completed|complete|filed|registered|closed|approved|solved|passed|succeeded|resolved",
+        "by|before|within|on their own|in one|help|entire|without|stayed|accurately"
+      ],
+      "No observed participant completion rate is established here. Define one complete, independently checked success for the requested unit. Count distinct eligible units meeting every condition and include incomplete cases in the denominator."
+    ]
+  ],
+  "controls": [
+    [
+      "before|prior to",
+      "Timestamp the response before the specified event and exclude later corrections."
+    ],
+    [
+      "within|deadline|by (?:[a-z]+day|noon|midnight)|(?:had|under|within) [0-9]+ (?:seconds?|minutes?)",
+      "Apply the same deadline from a common start and report late responses separately."
+    ],
+    [
+      "without (?:the |a |any )?(?:help|support|hints?|tools?|access|assistance|video|coaching|guidance)|went away|turned off|disabled|switched off|unassisted|unaided|no access|was closed|not permitted|no web access",
+      "Verify which aids were unavailable and which remained. Separate aided and unaided attempts."
+    ],
+    [
+      "allowed|available|consult|permitted|could use|with help",
+      "Log which aids were allowed and which were actually used."
+    ],
+    [
+      "groups?|teams?|crews?|on their own|solo|in pairs",
+      "Compute both individual and team rates. Distinguish any member succeeding, every member succeeding and a shared result no one produced alone."
+    ],
+    [
+      "first try|first time|first attempt",
+      "Report the first attempt before retries and check prior exposure."
+    ],
+    [
+      "compared|versus|instead of|than|more often|save|saved",
+      "Compare matched groups at the same workload and quality threshold. Check allocation before attributing the difference to the change."
+    ]
+  ],
+  "situations": [
+    [
+      "duration",
+      "actively|active time|exclude waiting|leave out time",
+      "Measure only hands-on work for active time. Subtract waits using separate pause and resume records."
+    ],
+    [
+      "duration",
+      "median",
+      "Use the median of the individual times, with a stated rule for censoring."
+    ],
+    [
+      "duration",
+      "slowest tenth|90th|p90",
+      "Report the 90th percentile and the upper tail, including cases still open."
+    ],
+    [
+      "effort",
+      "per|each",
+      "Divide by verified successes and charge the effort of unsuccessful cases to the numerator."
+    ],
+    [
+      "completion",
+      "stayed|remained",
+      "Check each initial success again after the full follow-up period and count reopenings as failures."
+    ],
+    [
+      "detection",
+      "(?:share|percentage|fraction|proportion) of (?:the )?(?:[a-z]+ ){0,2}(?:problems|defects|errors|faults|references|claims|items|mistakes)",
+      "Divide the number detected by all confirmed faults shown, keeping repeated exposures distinct."
+    ],
+    [
+      "detection",
+      "how many|how often|what share|what proportion",
+      "For a person-level detection rate, divide distinct successful reviewers by all reviewers shown the fault."
+    ],
+    [
+      "retention",
+      "skipped|missed|absent",
+      "Keep those who missed the intervention in their assigned group and report outcomes by attendance as well."
+    ],
+    [
+      "attrition",
+      "repeat|return|revisit|again",
+      "Link repeat visits before identifying the last completed step. Set a return window before counting a departure."
+    ],
+    [
+      "completion",
+      "both|all members|every member",
+      "Group records by the parent unit before counting. Require all qualifying members in the same window and count each group once."
+    ],
+    [
+      "completion",
+      "by [a-z]+day|by noon|by midnight",
+      "Use verified completion times, not application starts. Record the permitted sources of help."
+    ],
+    [
+      "reversal",
+      "instead of|versus|compared",
+      "Compare the change rate across exposures for people meeting the same initial eligibility condition."
+    ]
+  ],
+  "human": "people|workers?|students?|learners?|[a-z]{3,}(?:ists|ians|ants|ees)|researchers|engineers|designers|jurors|voters|workers|technicians|trainees|developers|translators|programmers|apprentices|witnesses|dispatchers|adjusters|reviewers|readers|writers|callers|beginners|analysts|instructors|maintainers|practitioners|graders|inspectors|staff|users?|volunteers?|team|teams|nurses?|mechanics?|employees?|clerks?|crews?|officers?|pilots?|operators?|authorities|auditors?|families|adults?|parents?|children|patients?|applicants?|professionals?|editors?|participants?|members?|clinicians?|teachers?|drivers?|analysts?|scientists?|faculty|volunteers|cashiers|administrators|students|counselors|clients|tutors|audience|assistants|frontline personnel"
+}

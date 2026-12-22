@@ -310,6 +310,12 @@ def install(src,out,volumes,book,page,read,save):
             if not action or not tests or any(re.compile(t).match('') for t in tests):
                 raise ValueError('Incomplete measurement operation')
     joint['replication']['plan']=plan
+    observation=read(HERE/'observation-scope.json')
+    for kind,patterns,notice in observation['observations']:
+        if not patterns or not notice or any(re.compile(p).match('') for p in patterns):
+            raise ValueError('Incomplete observation scope')
+    index['intents']['fieldActors']=observation.pop('human')
+    save(out/'senses/evidence-observation.json',pack_evidence(dict(book=book,**observation)))
     designs=read(HERE/'evidence-designs.json')
     cohort=read(HERE/'cohort.json')
     for slot in ('events','conditions'):
