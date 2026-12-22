@@ -46,6 +46,7 @@ def check(site, output):
     assert len(prompts) == len(QUESTIONS)
 
     for q in [
+        'What should we budget for verification?',
         'How do I adjust decoder temperature?',
         'How do I set the temperature for distillation?',
         'How much context fits in GPU memory?',
@@ -60,7 +61,10 @@ def check(site, output):
         assert not module['decision_sense'](module['words'](q), intent, contrast=True), q
         rows, note = reader.search(q)
         assert note not in prompts, q
-        records.append(dict(q=q, note=note, links=[r[2] for r in rows[:2]], scope='question'))
+        # Ordinary reading leads have client-specific captions. A choice
+        # or a missing measurement must have the same notice everywhere.
+        scope = 'question' if '?' in note or note.startswith('No ') else 'reading'
+        records.append(dict(q=q, note=note, links=[r[2] for r in rows[:2]], scope=scope))
     output.write_text(json.dumps(records, ensure_ascii=False))
     print(len(prompts), 'paired questions and', len(records)-len(prompts), 'exclusions verified')
 

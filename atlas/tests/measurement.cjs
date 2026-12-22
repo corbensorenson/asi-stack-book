@@ -37,6 +37,7 @@ vm.runInNewContext(read('explore/tools.js').toString(),env);
     assert.equal(result.limit,note,q);
     assert.ok(view.notice===note||view.notice.startsWith(note+' · '),q+' '+view.notice);
    }else{
+    if(scope==='reading')assert.ok(!result.limit.includes('?')&&!view.notice.includes('?'),q);
     assert.ok(!result.limit.startsWith('No ')&&!view.notice.startsWith('No '),q);
    }
   }
