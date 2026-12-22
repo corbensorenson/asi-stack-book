@@ -1049,6 +1049,43 @@ function designNotice(text,design,reason,direct){
  const condition=match('conditions');
  return [design.intro,outcome,condition].filter(Boolean).join(' ');
 }
+function measurementPlan(query,policy){
+ if(!policy||Array.from(query).length>360)return;
+ const raw=query.normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ').replaceAll('×','x').replaceAll('’',"'");
+ if(new RegExp(policy.unsafe).test(raw))return;
+ const parts=raw.split(/[.!?] +/);
+ if(parts.length>2||raw.includes('? '))return;
+ const clean=s=>(s.match(/[a-z]+(?:'s)?|[0-9]+(?:[.][0-9]+)?[%x]?/g)||[]).join(' ');
+ const match=(pattern,s)=>new RegExp('(?:^| )('+pattern+')(?= |$)').exec(s);
+ const ask=clean(parts.at(-1));
+ if(!new RegExp(policy.ask).test(ask)||!match(policy.outside,ask)||match(policy.newSubject,ask))return;
+ const before=parts.length===2?clean(parts[0]):'';
+ const lead=before.replace(new RegExp(policy.attribution),'');
+ const embedded=new RegExp('\\b(?:'+policy.embed+')').exec(ask);
+ const reference=match(policy.refer,ask);
+ let outcome,bounds='';
+ if(lead&&reference&&match(policy.amount,lead)){
+   const rest=ask.slice(reference.index+reference[0].length).trim();
+   const split=match(policy.qualify,rest);
+   if(!split)return;
+   bounds=rest.slice(split.index).trim();
+   outcome=lead;
+ }else if(embedded)outcome=ask.slice(embedded.index+embedded[0].length);
+ else return;
+ const n=outcome.split(' ').length,m=bounds.split(' ').length;
+ if(n<4||n>24||m>20||(bounds&&m<3)||match(policy.personal,outcome+' '+bounds))return;
+ const select=(rules,text)=>rules.find(([terms])=>terms.every(p=>match(p,text)))?.[1];
+ const context=before&&!bounds&&match(policy.context,outcome)?before:'';
+ let action=select(policy.rules,outcome);
+ if(context&&(!action||/^(?:they|it|that|this|these|those) /.test(outcome)))action=select(policy.rules,context+' '+outcome);
+ if(!action)return;
+ const control=select(policy.control,bounds||outcome);
+ const result=[policy.prefix+' (“'+outcome+'”).',action];
+ if(bounds)result.push('Apply the stated condition (“'+bounds+'”) to the comparison.');
+ if(control)result.push(control);
+ return result.join(' ');
+}
+
 function subjectBoundary(text,last,roles){
  if(!roles?.studySubjects)return null;
  const find=(pattern,s)=>new RegExp('(?:^| )('+pattern+')(?= |$)').exec(s);
@@ -1390,7 +1427,7 @@ async function resolveQuery(query,d,get,collection=''){
  if(!candidates.length&&!methods.length&&suggestion&&suggestion!=='reading'&&purpose!=='method'){
    candidates=[[suggestion,null,null,i.scope[suggestion]||'No independent replication is established by this search.']];
  }
- const limits=candidates.sort(([a],[b])=>priority(a)-priority(b))[0];
+ let limits=candidates.sort(([a],[b])=>priority(a)-priority(b))[0];
  const choices=[...(i?.families||[]),...(i?.topics||[]).map(([a,b,k,why])=>['topic',a,b,k,why])].filter(([label,a,b])=>matches(a,b)&&(!['architecture','model reference'].includes(label)||!except('model')||except('model-name')))||[];
  const lead=(target)=>d.quick.find(r=>r[0]===target&&ok(r));
  if(limits){
@@ -1398,11 +1435,16 @@ async function resolveQuery(query,d,get,collection=''){
      const gap=subjectBoundary(norm,last,i.roles);
      if(gap)return {gap,rows:[],why:'replication'};
    }
+   if(['participant','runtime'].includes(limits[0])&&i?.roles&&/\b(?:whether|that|how often|how long)\b/.test(last)&&
+      new RegExp('\\b(?:'+i.roles.externalCheck+')\\b').test(last)){
+     const repeat=await get('senses/evidence-replication.json');
+     if(measurementPlan(query,repeat.joint?.plan))limits=['replication',null,null,null];
+   }
    const reasons=await get('senses/evidence-'+limits[0]+'.json');
    const outcome=clause=>reasons.outcomes.find(([pattern])=>
      [pattern].flat().every(p=>new RegExp('(?:^| )('+p+')').test(clause)))?.[1];
    const followup=last!==scope&&/^(how|what|which|did|was|were|where|has|have) /.test(last);
-   const joint=studyFrame(query,reasons.joint?.frame)||jointEvidence(scope,last,reasons.joint);
+   const joint=studyFrame(query,reasons.joint?.frame)||measurementPlan(query,reasons.joint?.plan)||jointEvidence(scope,last,reasons.joint);
    const specific=(followup&&outcome(last))||outcome(scope);
    const direct=['participantStudy','runtimeTrace','generalClaim'].includes(purpose)&&limits[0]!=='replication';
    const reason=joint||designNotice(direct||followup?last:scope,reasons.design,specific,direct);

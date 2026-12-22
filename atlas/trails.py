@@ -304,6 +304,12 @@ def install(src,out,volumes,book,page,read,save):
     for pattern in [frame[k] for k in ('pointer','signal','condition')]+[p for p,_ in frame['actions']]:
         if re.compile(pattern).match(''):raise ValueError('Empty frame selector')
     joint['replication']['frame']=frame
+    plan=read(HERE/'measurement-plan.json')
+    for group in ('rules','control'):
+        for tests,action in plan[group]:
+            if not action or not tests or any(re.compile(t).match('') for t in tests):
+                raise ValueError('Incomplete measurement operation')
+    joint['replication']['plan']=plan
     designs=read(HERE/'evidence-designs.json')
     for slot in ('observables','conditions','comparisons'):
         for tests,action in joint['replication'][slot]:

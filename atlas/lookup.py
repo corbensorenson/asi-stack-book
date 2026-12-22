@@ -74,6 +74,51 @@ def design_notice(text, design, reason, direct):
     return ' '.join(s for s in (design['intro'],outcome,condition) if s)
 
 
+def measurement_plan(query,policy):
+    """Extract an embedded outcome or a qualified follow-up, then design its test."""
+    if not policy or len(query)>360:return
+    raw=fold(query).replace('×','x').replace('’',"'")
+    if re.search(policy['unsafe'],raw):return
+    parts=re.split(r'[.!?] +',raw)
+    if len(parts)>2 or '? ' in raw:return
+    def clean(s):
+        return ' '.join(re.findall(r"[a-z]+(?:'s)?|[0-9]+(?:[.][0-9]+)?[%x]?",s))
+    def match(pattern,s):
+        return re.search('(?:^| )('+pattern+')(?= |$)',s)
+    ask=clean(parts[-1])
+    if not re.match(policy["ask"],ask) or not match(policy["outside"],ask) or match(policy["newSubject"],ask):return
+    before=clean(parts[0]) if len(parts)==2 else ''
+    lead=re.sub(policy['attribution'],'',before)
+    embedded=re.search(r'\b(?:'+policy['embed']+')',ask)
+    reference=match(policy['refer'],ask)
+    bounds=''
+    if lead and reference and match(policy['amount'],lead):
+        rest=ask[reference.end():].strip()
+        split=match(policy['qualify'],rest)
+        if not split:return
+        bounds=rest[split.start(1):]
+        outcome=lead
+    elif embedded:
+        outcome=ask[embedded.end():]
+    else:return
+    if not 4<=len(outcome.split())<=24 or len(bounds.split())>20:return
+    if bounds and len(bounds.split())<3:return
+    if match(policy['personal'],outcome+' '+bounds):return
+    def select(rules,text):
+        return next((action for terms,action in rules if all(match(p,text) for p in terms)),None)
+    # A pronoun can refer to a population introduced in the first sentence.
+    context=before if before and not bounds and match(policy['context'],outcome) else ''
+    action=select(policy['rules'],outcome)
+    if context and (not action or re.match(r'^(?:they|it|that|this|these|those) ',outcome)):
+        action=select(policy['rules'],context+' '+outcome)
+    if not action:return
+    control=select(policy['control'],bounds or outcome)
+    result=[policy['prefix']+' (“'+outcome+'”).',action]
+    if bounds:result.append('Apply the stated condition (“'+bounds+'”) to the comparison.')
+    if control:result.append(control)
+    return ' '.join(result)
+
+
 def subject_boundary(text,last,roles):
     """An ambiguous actor needs a matching outcome and a corroboration request."""
     if not roles or 'studySubjects' not in roles:return
@@ -1720,8 +1765,16 @@ class Reader:
             if label in ('participant','runtime','replication'):
                 boundary=subject_boundary(t,last,roles)
                 if boundary:return [],boundary
+            # An outside observation can also look like a participant or runtime
+            # question. Require an embedded outcome before changing its scope.
+            if (label in ('participant','runtime') and roles and
+                re.search(r'\b(?:whether|that|how often|how long)\b',last) and
+                re.search(r'\b(?:'+roles['externalCheck']+r')\b',last)):
+                repeat=self.get('explore/senses/evidence-replication.json')
+                if measurement_plan(q,repeat.get('joint',{}).get('plan')):label='replication'
             evidence=self.get(f'explore/senses/evidence-{label}.json')
-            if isinstance(why,int):why=evidence['reasons'][why]
+            plan=measurement_plan(q,evidence.get('joint',{}).get('plan'))
+            if isinstance(why,int) and not plan:why=evidence['reasons'][why]
             # Require both the mechanism and the requested outcome for
             # conclusions that would otherwise apply to a neighboring task.
             # Prefer a quantity named in the follow-up over one in its
@@ -1731,7 +1784,7 @@ class Reader:
                     terms=pattern if isinstance(pattern,list) else [pattern]
                     if all(re.search('(?:^| )('+p+')',clause) for p in terms):return text
             frame=study_frame(q,evidence.get('joint',{}).get('frame'))
-            joint=frame or joint_evidence(scope,last,evidence.get('joint'))
+            joint=frame or plan or joint_evidence(scope,last,evidence.get('joint'))
             reason=joint
             if not reason and scope!=last and re.match(r'(how|what|which|did|was|were|where|has|have) ',last):
                 reason=outcome(last)

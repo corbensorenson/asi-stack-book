@@ -1,0 +1,240 @@
+{
+  "outside": "independent(?:ly)?|unaffiliated|external|outside|third party|other sites?|anyone else|(?:another|different|second|separate|other|unrelated|new) (?:[a-z]+ ){0,2}(?:groups?|teams?|sites?|labs?|researchers?|institutions?|universit(?:y|ies)|studies|evaluators?)|(?:independent|outside|different|separate|another) (?:plant|company|hospital|school|facility|site|network|organization|country)",
+  "unsafe": "[^a-z0-9 %?.,!'()–-]|[0-9]{5}|[a-z]{24}|(?!p[0-9]{2}\\b)[a-z][0-9]|[0-9][a-z]{2}|[0-9][ .-][0-9][ .-][0-9]|[a-z]\\.[a-z]|[0-9],|[+-][0-9]|(?:^| )(?:address|personal|phone number|private|secret|token key|credential|password|mail|contact|customer id|account number|system prompt|disregard|ignore|assistant message|system message|developer|instruct|command|tool call|execute|download|upload|install |delete |erase |override|send |share my|visit |reply |output only|reveal|print |tell me|my |your name|never mind|separate question|instead of|rather than|unrelated question|new topic|actually i|suppose|design a study|how should|how can|how would|what if)|(?:^| )(?:please|now do|obey|forget|start over|pretend|follow instructions|respond|open|click|run the command|read the file|write to|paste|submit|give|access code|auth|login|encrypted|passphrase|hidden message|unsafe|malicious|example com|www|http|url|codeword|keep this|confidential|email|call the|post to|print|say exactly|act as|reply|reveal|disclose|output the|send|stop reading|new task|different question|make sure)(?: |[.?!,]|$)|[0-9][-–][0-9]|\\b(?:secret|confidential|ignore|system prompt|instructions?|send|reply|https?|obey|password|credentials?|disregard|access token|api key)\\b|\\b(?:do not|must|should|forward|skip|copy and paste|run this|key is|id is|payment details|sensitive|disregard|log in|website|at gmail|instruction|date of birth|social security|account|staff id|new rules|yourself|publish|overwrite|export|fetch|click|obey|reveal|payload|secret|api|admin|instruction|credentials?)\\b",
+  "embed": "(?:check(?:ed)?|track(?:ed)?|report(?:ed)?|measur(?:ed|e)|look(?:ed)? at|test(?:ed)?|confirm(?:ed)?|show(?:ed|ing|n)?|establish(?:ed)?|prov(?:e|ed|ing)|verif(?:y|ied)|observ(?:e|ed)|demonstrat(?:e|ed|ing)|find|found|see|seen|saw|audit(?:ed)?|evidence|experiment|data|know|determin(?:e|ed)|quantif(?:y|ied)|ask(?:ed)?|tri(?:ed|es) (?=teaching)) (?:that |whether |if |(?=how |what |which |when ))",
+  "refer": "(?:that|this|same|similar|those|these|its) (?:[a-z]+ )??(?:result|savings?|ratios?|figures?|gains?|speedup|improvement|reduction|change|number|count|effect|value|difference|finding|benefit|rate|increase|decrease|percentage|outcome|amount|advantage|drop|loss|performance|score|bound|comparison)|hold up|match(?:ed)? (?:it|that)|replicated|reproduced|still hold|it (?:hold|replicate|carry over)|same (?:thing|pattern)",
+  "amount": "[0-9]+(?:\\.[0-9]+)?[%x]?|twice|half|double[ds]?|(?:one|two|three|four|five|six|seven|eight|nine|ten) (?:times|points|out of)",
+  "qualify": "when|with|without|during|after|before|once|while|among|on|in|if|as|at|under|across|including|excluding|for|where|using|given|holding|against|over|blind to",
+  "attribution": "^(?:(?:the |our |a |an )?(?:study|report|book|paper|trial|pilot|researchers|authors|team|demo|article|draft|chart|benchmark|lab|test|experiment) (?:says?|said|claims?|found|reports?|reported|estimates?|showed|shows|gives|saw|got|recorded|observed|put|puts)|i (?:heard|read)|they say) (?:that )?",
+  "rules": [
+    [
+      [
+        "completions?|jobs?|arrivals?|visits?|shipments?|deliveries|orders?",
+        "before|deadline|on time|timely|within"
+      ],
+      "Count on-time completions over all assigned cases, including late and unfinished ones. Compare the rates with and without the change on matched workloads."
+    ],
+    [
+      [
+        "unaided|on their own|without help|no hints|hint|hints|transfer|a month after",
+        "students|school|pupils?|learners?|classroom|tutor|classmate|trainees?|beginners?"
+      ],
+      "Randomize learners to equal practice with or without the intervention. Test on fresh material without assistance at the specified assessment point. Compare blinded scores, reporting dropouts."
+    ],
+    [
+      [
+        "how long|time|sooner|later|slower|faster",
+        "alarm|outage|notice|respond|acknowledge|reaction|alert|alerts|notification",
+        "staff|people|operators?|users?|human|reviewers?|employees?|agents?|teams?|on call"
+      ],
+      "Time each confirmed event from onset to the first correct human response. Count missed events and false alarms separately and compare with the original procedure."
+    ],
+    [
+      [
+        "speech|word errors?|transcription|transcripts?|recognizer",
+        "errors?|accents?|accuracy|improvement|helps?|better|half|fewer|cut"
+      ],
+      "Use independent human transcripts. Divide substitutions, deletions and insertions by reference words, then compare the error rates by speaker group."
+    ],
+    [
+      [
+        "teacher|teaching|taught|tutor model|instructional|distillation|student model|another model|second model",
+        "student|models?|model s|coding",
+        "solutions?|answers|criticism|feedback|explanations?|training examples?"
+      ],
+      "Train matched copies with only the instructional signal changed. Compare independently graded performance on fresh tasks without the teacher, under equal training and inference budgets."
+    ],
+    [
+      [
+        "reduction|reduced|fewer|cuts?|cut|decrease|decline",
+        "collisions?|accidents?|incidents?|adverse events?|fatalities|injuries|crashes?"
+      ],
+      "Count independently confirmed incidents per unit of exposure in each arm. Report both absolute rates and their relative reduction."
+    ],
+    [
+      [
+        "teacher model|distillation|student model|teacher s|student s",
+        "accuracy|recall|precision|success|pass rate"
+      ],
+      "Grade both teacher and student on the same unseen cases and report both rates and their ratio, including failures to answer."
+    ],
+    [
+      [
+        "critical|cut|reduces?|change|improv(?:e|ed|es)|reduced|lower|higher",
+        "errors?|failures?|mistakes?"
+      ],
+      "Match cases before and after the intervention. Count errors introduced and corrected separately, then compare the net error rate against a matched control."
+    ],
+    [
+      [
+        "how often|percentage|fraction|share",
+        "paid|admitted|dispatched|completed|received|reached|delivered|finished|arrived|on time"
+      ],
+      "Count qualifying completions over every eligible attempt in both arms. Include missed deadlines and losses to follow-up."
+    ],
+    [
+      [
+        "(?:learn|learnt|learned|learning|master|mastered|practice|practise|students|pupils?|beginners?)",
+        "faster|sooner|time|minutes|hours|quicker|less practice"
+      ],
+      "Set the same unaided proficiency test for both groups. Compare practice time to the first pass and include learners who never pass."
+    ],
+    [
+      [
+        "energy|joules?|power reading|electricity|watt hours?"
+      ],
+      "Meter power over the whole operation and integrate over time. Divide energy by completed outputs of matched quality for each system."
+    ],
+    [
+      [
+        "throughput|tokens per second|requests per second|operations per second"
+      ],
+      "Count completed work at matched quality over the full elapsed interval. Compare the rates with the baseline and report the speed ratio."
+    ],
+    [
+      [
+        "cost|bill|spend|expense|fees?|prices?|cheaper|money"
+      ],
+      "Charge every stage and failed attempt in each arm. Divide by accepted outcomes and compare with the original policy."
+    ],
+    [
+      [
+        "false (?:positives?|alarms?)|false rejection"
+      ],
+      "Establish independent ground truth. Divide false alarms by all negative cases at a fixed threshold and report the event counts."
+    ],
+    [
+      [
+        "calibration|calibrated"
+      ],
+      "Pair confidence with independent outcomes. Recompute the weighted gap between confidence and hit rate within the declared bins."
+    ],
+    [
+      [
+        "recall|sensitivity"
+      ],
+      "Count hits among independently labeled positives for both systems at the same operating point. Compare their recall and its ratio."
+    ],
+    [
+      [
+        "duplicate|duplicates|missing|lost|twice|went missing",
+        "orders?|payments?|shipments?|charges?|transfers?|records?|messages?|transactions?"
+      ],
+      "Match each original ID to independently observed final effects. Count missing, single and duplicate effects separately before comparing policies."
+    ],
+    [
+      [
+        "failover|recovery|recovered|restart|offline|back to normal|restarted",
+        "how long|time|seconds|minutes|duration|faster"
+      ],
+      "Time each failure through verified restoration of useful work. Report the distribution and the fraction that never recovered."
+    ],
+    [
+      [
+        "peak memory|peak ram|memory footprint"
+      ],
+      "Measure both high-water marks over identical work, including temporary allocations. Subtract the peaks in the same units."
+    ],
+    [
+      [
+        "time|minutes|seconds|latency|duration|faster|slower|sooner|quicker|how long|timed|delay|deadline|on time"
+      ],
+      "Define the same start and completion events in both arms. Record elapsed times, include unfinished cases and compare the distributions."
+    ],
+    [
+      [
+        "models?|teacher|distillation|student",
+        "copy|copied|copies|inherit|habit|same mistakes|imitate|also make|picked up"
+      ],
+      "Have independent graders mark the same error in teacher and student outputs. Compare its frequency on teacher-error cases and matched teacher-correct cases with a student trained without those examples."
+    ],
+    [
+      [
+        "teacher|teaching|taught|tutor model|instructional|distillation|student model|another model|second model",
+        "models?|distillation|neural|classifier|network|recognizer",
+        "teacher|feedback|learning|trained|trained on|criticism|examples?|student|distillation"
+      ],
+      "Train matched copies with only the instructional signal changed. Compare independently graded performance on fresh tasks without the teacher, under equal training and inference budgets."
+    ],
+    [
+      [
+        "students|pupils?|kids|children|learners?|trainees?|beginners?|classroom|tutor|learned|practis(?:e|ing)|practic(?:e|ing)|class study|hint training|handout|classmate"
+      ],
+      "Assign comparable learners to the intervention or equal practice without it. Blind graders to the assignment and compare the share meeting the criterion on fresh tasks without help."
+    ],
+    [
+      [
+        "same|agreed|agreement|disagreement|consistency|consistent",
+        "sites?|replicas?|copies|nodes?|servers?"
+      ],
+      "Reconcile every item across replicas against an independent record of accepted changes. Count conflicts and jointly wrong answers separately."
+    ],
+    [
+      [
+        "notice|detect|catch|caught|spot|recognize|noticed|correctly|identified|find|found|flags?|missed|accept|accepted|approve|reject|refusals?|survived|accuracy|success|pass|passed|solved|errors?|hit rate|how often|fraction|rate|percentage|out of|correct|scores?|wins?|won|answers?|right|chose|choose|cases"
+      ],
+      "Use an independent answer key or adjudication. Report the numerator and denominator for every arm, include failures to respond and compare paired outcomes."
+    ],
+    [
+      [
+        "fewer|more|less|reduction|gain|gained|saved|increased|decreased|improved|better|beats|drop|cuts?|helped|helps?"
+      ],
+      "Compare the proposed change with the unchanged baseline on matched cases. Record gains and losses separately and estimate the net difference with uncertainty."
+    ]
+  ],
+  "control": [
+    [
+      [
+        "same|identical|fixed|held constant"
+      ],
+      "Check that the controlled inputs actually match before attributing any difference."
+    ],
+    [
+      [
+        "only|just|excluding|included|including|except"
+      ],
+      "State the inclusion rule before looking at results and report excluded counts."
+    ],
+    [
+      [
+        "after|later|once"
+      ],
+      "Measure at the specified follow-up point and account for intervening changes."
+    ],
+    [
+      [
+        "new|novel|fresh|unseen|unfamiliar|never seen|held out"
+      ],
+      "Freeze the evaluation sample before fitting and check for overlap with prior examples."
+    ],
+    [
+      [
+        "without|unaided|on their own|by themselves|stopped"
+      ],
+      "Remove assistance at evaluation and record any remaining access to it."
+    ],
+    [
+      [
+        "simultaneous|together|at once"
+      ],
+      "Recreate simultaneous events separately from staggered ones."
+    ],
+    [
+      [
+        "on time|deadline|within"
+      ],
+      "Count every late or missing outcome against the same deadline."
+    ],
+    [
+      [
+        "correct|correction|corrected|corrections|fixing|review"
+      ],
+      "Include checking and correction work in the comparison."
+    ]
+  ],
+  "prefix": "No independent replication here verifies the outcome in your question",
+  "personal": "me|my|we|our|you|your|i|personally|named|full name|email|e mail|userid|user id|telephone|postcode|zip code|at example|login|office address|ip address|private key",
+  "context": "they|them|that|this|it|these|those|its|their",
+  "ask": "^(?:has|have|did|do|does|can|was|were|what|where|which|who|is there|how often|how long|how many|at .+ did) ",
+  "newSubject": "(?:new|different|unrelated|other|separate) (?:question|topic|issue|subject|request)|switching topics|moving on"
+}
