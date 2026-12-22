@@ -1,5 +1,5 @@
 """Edition-pinned, read-only ASI Stack discovery. Python 3.9+, no dependencies."""
-import argparse, hashlib, math, json, re, sys, unicodedata
+import argparse, base64, hashlib, math, json, re, sys, unicodedata
 from pathlib import Path
 from urllib.parse import quote
 from urllib.request import urlopen
@@ -626,7 +626,10 @@ class Reader:
             if not base.endswith('.json') or folder not in PIN['folders']:
                 raise ValueError('Resource outside edition')
             key=str(PIN['folders'].index(folder))+'/'+base[:-5]
-        return self.read(path,index['entries'].get(key))
+        digest=index['entries'].get(key)
+        if digest and not path.startswith('agent/sections/') and PIN.get('searchDigest')=='base64':
+            digest=base64.b64decode(digest,validate=True).hex()
+        return self.read(path,digest)
     def rank(self,q,d,lead,raw=None):
         """Combine cue pairs with capped BM25 postings. Reserve a second angle."""
         def stem(w):
@@ -655,6 +658,7 @@ class Reader:
         # carry a short technical name or quantity that BM25 filtered out.
         extra=list(dict.fromkeys(w for w in q.split() if (len(w)==2 or w.isdigit()) and w not in d['stop'] and w not in d['shortStop'] and w not in ts))
         comparisons={}
+        readings={}
         specific={}
         tags=[]
         neighbours={}
@@ -665,6 +669,12 @@ class Reader:
         for t in ts+extra[:min(2,12-len(ts))]:
             data=self.get('explore/terms/'+shard(t,d['termBuckets'])+'.json')
             comparisons.update(data.get('comparison',{}))
+            code=data.get('readings',{}).get(t,'')
+            for j in range(0,len(code),3):
+                a,b,c=map(alphabet.index,code[j:j+3])
+                k=a*128+b*2+c//32
+                total,n,named=readings.get(k,(0,0,0))
+                readings[k]=(total+c%16+6*bool(c&16),n+1,named+bool(c&16))
             field=data['specific'].get(t,'')
             for j in range(0,len(field),3):
                 a,b,c=map(alphabet.index,field[j:j+3])
@@ -857,7 +867,18 @@ class Reader:
             signals=(sections,ranked,scores,matches,specific,local,prox,tasks,subjects,tags,
                      context,guides,ts,q)
             result=compare_passages(result,d,lookup,landing,signals,alphabet,preferred)
-            return focus_guides(result,d,lookup,signals)
+            result=focus_guides(result,d,lookup,signals)
+            # A named comparison outside the ordinary chapter packets can
+            # supply another reading. Keep the lead and any requested tool.
+            order=sorted(readings,key=lambda k:-readings[k][0])
+            if order:
+                k=order[0]
+                score,n,named=readings[k]
+                margin=score-(readings[order[1]][0] if len(order)>1 else 0)
+                if n>=3 and named>=2 and score>=35 and margin>=8:
+                    slot=2 if len(result)>1 and result[1][3] not in ('Guide','Passage') else 1
+                    result.insert(slot,landing(k))
+            return result
 
         def resolve_sources(rows):
             if alternatives and rows:
@@ -1194,6 +1215,12 @@ class Reader:
         if kind=='Source' and PIN['library']:
             for r in self.get('explore/sources/'+shard(k[7:])+'.json')['entries'].values():
                 if 'source:'+r['id']==k:return r
+        if kind=='Evidence passage' and k.startswith('reading:'):
+            key='evidence_passage:'+k[8:]
+            entry=self.get('explore/records/'+shard(key)+'.json')['entries'][key]
+            node=entry['node']
+            if node['id']!=key or '/'+node['url']!=url:raise ValueError('Wrong reading')
+            return dict(entry,excerpt=node['summary'],continuation=url,limit=row[4])
         if kind=='Kit':
             return next(item for item in self.get('explore/downloads.json')['records']
                         if 'kit:'+item['anchor'][5:]==k)

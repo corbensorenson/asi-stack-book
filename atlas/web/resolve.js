@@ -317,12 +317,20 @@ async function rank(q,d,get,ok,lead,raw=q){
  const selected=[...new Set(content)].slice(0,12);
  const extra=[...new Set(words.filter(w=>(w.length===2||/^\d+$/.test(w))&&!d.stop.includes(w)&&!d.shortStop.includes(w)&&!selected.includes(w)))];
  const termsToRead=selected.concat(extra.slice(0,Math.min(2,12-selected.length)));
- const specific=new Map(),tags=[];
+ const specific=new Map(),readings=new Map(),tags=[];
  const posts=await Promise.all(termsToRead.map(t=>get('terms/'+bucket(t,d.termBuckets)+'.json')));
  const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
  const scores=new Map(),sections=new Map(),blocks=new Map(),local=new Map();
  posts.forEach(({entries,sections:source,blocks:parts,specific:field},j)=>{
    const t=termsToRead[j];
+   const extra=posts[j].readings;
+   const packed=extra&&Object.hasOwn(extra,t)?extra[t]:'';
+   for(let i=0;i<packed.length;i+=3){
+     const c=alphabet.indexOf(packed[i+2]);
+     const k=alphabet.indexOf(packed[i])*128+alphabet.indexOf(packed[i+1])*2+(c>>5);
+     const [s,n,named]=readings.get(k)||[0,0,0];
+     readings.set(k,[s+c%16+(c&16?6:0),n+1,named+(c&16?1:0)]);
+   }
    const keyed=Object.hasOwn(field,t)?field[t]:'';
    for(let pos=0;pos<keyed.length;pos+=3){
      const c=alphabet.indexOf(keyed[pos+2]);
@@ -719,7 +727,18 @@ async function rank(q,d,get,ok,lead,raw=q){
  }
  async function focus(rows){
    const chosen=await comparePassages(comparisonReading(await resolveSources(rows),d,raw,terms,posts,alphabet,ok));
-   return focusGuides(chosen);
+   const result=focusGuides(chosen);
+   const order=[...readings].sort((a,b)=>b[1][0]-a[1][0]);
+   if(order.length){
+     const [k,[score,n,named]]=order[0];
+     const margin=score-(order[1]?.[1][0]||0);
+     if(n>=3&&named>=2&&score>=35&&margin>=8){
+       const slot=result[1]&&!['Guide','Passage'].includes(result[1][3])?2:1;
+       const reading=await landing(k);
+       if(ok(reading))result.splice(slot,0,reading);
+     }
+   }
+   return result;
  }
  async function resolveSources(rows){
    if(alternatives.length&&rows.length){
@@ -977,13 +996,27 @@ async function resolveQuery(query,d,get,collection=''){
  }
  return {rows:fallback,why:'Shared terms in the chapter question or title'};
 }
+// Pinned search entries carry the complete SHA-256 in standard Base64.
+// Some offline readers provide Web Crypto without a browser's btoa.
+function digestBase64(bytes){
+ if(bytes.toBase64)return bytes.toBase64();
+ if(typeof btoa==='function')return btoa(String.fromCharCode(...bytes));
+ const abc='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+ let text='';
+ for(let i=0;i<bytes.length;i+=3){
+   const n=(bytes[i]<<16)|(bytes[i+1]<<8)|bytes[i+2];
+   text+=abc[n>>18]+abc[(n>>12)&63]+(i+1<bytes.length?abc[(n>>6)&63]:'=')+(i+2<bytes.length?abc[n&63]:'=');
+ }
+ return text;
+}
 async function verifiedRead(path,revision,read) {
  if(revision!==trustedEdition.book)throw Error('Revision mismatch');
- async function checked(file,digest){
+ async function checked(file,digest,compact=false){
    if(!digest)throw Error('Changed input');
    let bytes;
    try{bytes=await read(file)}catch{throw Error('Transport failure')}
-   const observed=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+   const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+   const observed=compact?digestBase64(hash):Array.from(hash,x=>x.toString(16).padStart(2,'0')).join('');
    if(observed!==digest)throw Error('Changed input');
    const obj=JSON.parse(new TextDecoder().decode(bytes));
    if((obj.source_commit||obj.book)!==revision)throw Error('Revision mismatch');
@@ -998,5 +1031,6 @@ async function verifiedRead(path,revision,read) {
    if(folder<0||!path.endsWith('.json'))throw Error('Resource outside edition');
    name=folder+'/'+path.slice(split+1,-5);
  }
- return checked(path,Object.hasOwn(d.entries,name)?d.entries[name]:undefined);
+ return checked(path,Object.hasOwn(d.entries,name)?d.entries[name]:undefined,
+                trustedEdition.searchDigest==='base64'&&!path.startsWith('agent/sections/'));
 }

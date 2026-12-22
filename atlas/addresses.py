@@ -88,11 +88,13 @@ def install(out,save,book):
                 if len(key.split())<5 or len(key)>320:continue
                 matches=questions[shard(key,2048)][key]
                 if row not in matches:matches.append(row)
+    graph=json.load(gzip.open(out.parent/'products/evidence-registry/knowledge-graph/graph.json.gz'))
+    import readings
+    readings.addresses(out.parent,buckets,put,{r['id']:r for r in graph['nodes']})
     for i in range(2048):
         key=f'{i:02x}'
         save(out/'addresses'/(key+'.json'),dict(book=book,schema='addresses/1',entries=buckets[key],questions=questions[key]))
     save(out/'address-index.json',dict(book=book,schema='addresses/1',buckets=2048,rows=len(data),quick=len(quick)))
-    graph=json.load(gzip.open(out.parent/'products/evidence-registry/knowledge-graph/graph.json.gz'))
     relations=collections.defaultdict(list)
     for edge in graph['edges']:
         for key,other in [('from','to'),('to','from')]:
@@ -108,6 +110,7 @@ def install(out,save,book):
 def bind(out,save,book):
     """Pin the small index in each client. Never trust the edition string alone."""
     from hashlib import sha256
+    from base64 import b64encode
     here=Path(__file__).parent
     table=collections.defaultdict(dict)
     # The long chapter paths belong to opening a passage. Keep them out
@@ -125,7 +128,8 @@ def bind(out,save,book):
             key=str(folders.index(directory))+'/'+base.removesuffix('.json')
             entries=table[shard(name,search_buckets)]
             if key in entries or not base.endswith('.json'):raise ValueError(name)
-            entries[key]=sha256(f.read_bytes()).hexdigest()
+            # Keep all 32 bytes, saving twenty characters per search entry.
+            entries[key]=b64encode(sha256(f.read_bytes()).digest()).decode('ascii')
     for f in (out.parent/'agent/sections').glob('*/*.json'):
         name=f.relative_to(out.parent).as_posix()
         table['s'+shard(name,section_buckets)][name]=sha256(f.read_bytes()).hexdigest()
@@ -134,7 +138,7 @@ def bind(out,save,book):
         f=out/'integrity'/(k+'.json')
         save(f,dict(book=book,entries=row))
         pins[k]=sha256(f.read_bytes()).hexdigest()
-    binding=json.dumps(dict(book=book,pins=pins,folders=folders,buckets=search_buckets,sectionBuckets=section_buckets,library=int((out/'sources.json').exists())),sort_keys=True,separators=(',',':'))
+    binding=json.dumps(dict(book=book,pins=pins,folders=folders,searchDigest="base64",buckets=search_buckets,sectionBuckets=section_buckets,library=int((out/'sources.json').exists())),sort_keys=True,separators=(',',':'))
     js='const trustedEdition='+binding+';\n'+(here/'web/resolve.js').read_text()
     (out/'resolve.js').write_text(js)
     (out/'citations.js').write_text(js+(here/'web/citations.js').read_text())

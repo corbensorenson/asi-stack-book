@@ -294,8 +294,10 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
     topics=collections.defaultdict(dict)
     for term,vector in weights.items():
         topics[shard(term,GROUPS)][term]=vector
+    import readings
+    extra=readings.postings(src,chunks,collections.Counter({w:len(v) for w,v in sections.items()}))
     for i in range(GROUPS):
         k=f'{i:02x}'
-        save(out/'terms'/(k+'.json'),dict(book=book,entries=groups[k],sections=sources[k],specific=specific[k],blocks=local[k],pairs=phrases[k],features=cues[k],topics=topics[k],tasks=tasks[k],comparison=comparisons[k]))
+        save(out/'terms'/(k+'.json'),dict(book=book,entries=groups[k],sections=sources[k],specific=specific[k],blocks=local[k],pairs=phrases[k],features=cues[k],topics=topics[k],tasks=tasks[k],comparison=comparisons[k],**({'readings':extra[k]} if k in extra else {})))
         if i<LANDINGS:save(out/'landing'/(k+'.json'),dict(book=book,rows=chunks[i]))
     return worked

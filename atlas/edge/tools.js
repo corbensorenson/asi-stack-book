@@ -77,6 +77,13 @@ async function research(name,args,book,read){
       if(!source)throw Error('Missing record');
       return answer(url,{...info,source},source.status,'Read the listed uses and check their limits.');
     }
+    if(kind==='Evidence passage'&&id.startsWith('reading:')){
+      const key='evidence_passage:'+id.slice(8);
+      const entry=(await local('records/'+bucket(key)+'.json')).entries[key];
+      if(entry.node.id!==key||'/'+entry.node.url!==url)throw Error('Changed input');
+      return answer(url,{...info,...entry,excerpt:entry.node.summary,continuation:url},
+                    info.scope,'Read the linked passage and check its scope.');
+    }
     if(kind==='Kit'){
       const item=(await local('downloads.json')).records.find(x=>'kit:'+x.anchor.slice(5)===id);
       if(!item)throw Error('Missing record');
