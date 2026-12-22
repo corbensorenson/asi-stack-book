@@ -85,6 +85,15 @@ def measurement_request(text,last,roles):
             and not re.search(r'\b(?:actual|live|real|measured|participants?|deployed|replication|production)\b',text)):return 'method'
     if has('dominance') and not has('restricted') and not has('explanation') and not has('procedure',last):return 'dominance'
     if has('humanWork') and has('timeRecord') and not has('procedure',last):return 'participant'
+    # Select the observed unit before general service or participant cues.
+    # Staff minutes per incident belong to the incident log. Staff effort
+    # on a task comparison needs a matched observation of the people doing it.
+    if (not has('procedure',last) and not has('invariant') and not has('designRequirement',last)
+            and not has('investigator') and has('claim')):
+        if has('staffDuration') and has('workChange'):
+            return 'runtime' if has('operationalTime') else 'participant'
+        if has('actual') and has('physicalService') and has('liveDuration'):return 'runtime'
+        if has('deliveryPopulation') and has('deliveryRate') and has('delivered'):return 'runtime'
     if has('actual') and not has('procedure',last) and not has('designRequirement',last):
         if has('humanTime') and has('humanWork') and not has('operationalTime') and (has('claim') or has('retrieve') or has('past') or 'paid' in text.split()):return 'participant'
         if has('quantile') or has('fieldBill'):return 'runtime'
@@ -179,6 +188,15 @@ def worked_readings(rows,query,index):
     def asks(field):
         return re.search(r'(?:^| )('+rules[field]+r')(?= |$)',query)
     if not asks('explain') or asks('practice'):return rows
+    # Keep the original essay and pair it with the calculation for this
+    # specific model size. Leave practice, source and chart requests alone.
+    comparison=rules.get('comparison')
+    if comparison and any(r[0]==comparison['essay'] for r in rows[:2]):
+        match=lambda pattern:re.search(r'(?:^| )('+pattern+r')(?= |$)',query)
+        if not match(comparison['exclude']) and all(map(match,comparison['requires'])):
+            rows=[r for r in rows if r[2]!=comparison['row'][2]]
+            slot=next(j for j,r in enumerate(rows[:2]) if r[0]==comparison['essay'])
+            rows.insert(1-slot,comparison['row'])
     result=[]
     for row in rows:
         if (row[3] in ('Passage','Activity') and '#' in row[2] and

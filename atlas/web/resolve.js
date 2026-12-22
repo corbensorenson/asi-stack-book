@@ -178,11 +178,19 @@ function featureMatches(index,terms,posts){
  return groups.map(group=>group.sort((a,b)=>b[0]-a[0]));
 }
 // Keep each stem in one role per passage. A topic alone is insufficient.
-function workedReadings(rows,query,index){
+function workedReadings(rows,query,index,allowed=()=>true){
  const rules=index.worked;
  if(!rules)return rows;
  const asks=field=>new RegExp('(?:^| )('+rules[field]+')(?= |$)').test(query);
  if(!asks('explain')||asks('practice'))return rows;
+ const comparison=rules.comparison;
+ if(comparison&&allowed(comparison.row)&&rows.slice(0,2).some(r=>r[0]===comparison.essay)){
+   const match=pattern=>new RegExp('(?:^| )('+pattern+')(?= |$)').test(query);
+   if(!match(comparison.exclude)&&comparison.requires.every(match)){
+     rows=rows.filter(r=>r[2]!==comparison.row[2]);
+     rows.splice(1-rows.findIndex(r=>r[0]===comparison.essay),0,comparison.row);
+   }
+ }
  return rows.map(row=>{
    if(!['Passage','Activity'].includes(row[3])||!row[2].includes('#')||
       !(row[8]===true||rules.shortcuts.includes(row[0])))return row;
@@ -961,6 +969,11 @@ function measurementRequest(text,last,roles){
  if(has('localInquiry')&&!has('invariant')&&!has('retrieve')&&!/\b(?:actual|live|real|measured|participants?|deployed|replication|production)\b/.test(text))return 'method';
  if(has('dominance')&&!has('restricted')&&!has('explanation')&&!has('procedure',last))return 'dominance';
  if(has('humanWork')&&has('timeRecord')&&!has('procedure',last))return 'participant';
+ if(!has('procedure',last)&&!has('invariant')&&!has('designRequirement',last)&&!has('investigator')&&has('claim')){
+   if(has('staffDuration')&&has('workChange'))return has('operationalTime')?'runtime':'participant';
+   if(has('actual')&&has('physicalService')&&has('liveDuration'))return 'runtime';
+   if(has('deliveryPopulation')&&has('deliveryRate')&&has('delivered'))return 'runtime';
+ }
  if(has('actual')&&!has('procedure',last)&&!has('designRequirement',last)){
    if(has('humanTime')&&has('humanWork')&&!has('operationalTime')&&(has('claim')||has('retrieve')||has('past')||text.split(' ').includes('paid')))return 'participant';
    if(has('quantile')||has('fieldBill'))return 'runtime';
@@ -1110,7 +1123,7 @@ async function resolveQuery(query,d,get,collection=''){
    const intro=typeof limits[3]==='number'?reasons.reasons[limits[3]]:limits[3];
    if(!rows.length&&(suggestion==='reading'||['participant','runtime','universal'].includes(limits[0]))){
      const mode=suggestion==='reading'?'reading':'exercise';
-     rows=workedReadings(await rank(scope,d,get,ok,[],scope,mode),scope,d);
+     rows=workedReadings(await rank(scope,d,get,ok,[],scope,mode),scope,d,ok);
    }
    const gap=(reason||[intro,...details].join(' '))+(rows.length?' Related reading only.':'');
    return {gap,rows,why:limits[0]};
@@ -1160,7 +1173,7 @@ async function resolveQuery(query,d,get,collection=''){
    const suggestion=await sense(offer);
    return {...suggestion,rows:[...rows,...suggestion.rows.filter(r=>!rows.some(t=>t[2]===r[2]))]};
  }
- if(rows.length)return {rows:workedReadings(rows,norm,d),why:choices.length&&lead(choices[0][3])?.[2]===rows[0][2]?choices[0][4]:'Related passage · topic or text match'};
+ if(rows.length)return {rows:workedReadings(rows,norm,d,ok),why:choices.length&&lead(choices[0][3])?.[2]===rows[0][2]?choices[0][4]:'Related passage · topic or text match'};
  const fallback=await lexical(query,get,ok);
  // Keep exact results and quoted or structured requests outside spelling help.
  if(!fallback.length&&i&&question!==norm&&/^[a-z]{4,24}$/.test(question)&&/^[a-zA-Z ]+[?]?$/.test(query)){

@@ -6,7 +6,7 @@
   "humanTime": "minutes?|hours?|time|effort|labo[u]?r",
   "humanWork": "maintainers?|operators?|staff|reviewers?|technicians?|workers?|employees?|people|persons?|participants?|readers?|students?|volunteers?|trainees?",
   "fieldBill": "cloud (?:hosting|provider|bill|cost)|hosting (?:cost|bill|fee)|spen[td] (?:on|per|for) (?:the |each )?(?:service|answer|request|cloud|server|hosting|processing|provider)",
-  "operationalTime": "production|deployed|live|incident|outages?|downtime|interruptions?",
+  "operationalTime": "production|deployed|live|incident|outages?|downtime|interruptions?|on call",
   "operatorIndependence": "independently (?:owned|operated|managed|run|hosted|maintained|administered|deployed) (?:[a-z]+ ){0,2}(?:gateways?|systems?|services?|sites?|receivers?|servers?|outages?|clusters?|centers?)",
   "investigator": "reproduc|replicat|reran|rerun|repeat|team|researcher|laborator|third party",
   "actual": "paid|actual|actually|enrolled|deployed|measured|observed|live|real|field study|professional|in production",
@@ -55,7 +55,14 @@
   "past": "^did|were|was|found|reported|observed|measured|did (?:the|a|an|our|this|that)|how (?:much|many|often|long)",
   "decision": "should (?:i|we|the|a|an)|what (?:could|should|would)|which (?:action|decision|record|option)",
   "activeTime": "time (?:[a-z]+ ){1,5}spent|(?:minutes?|hours?|seconds?) (?:[a-z]+ ){1,5}(?:spent|needed|took)",
-  "rateObservation": "(?:observed|measured|recorded|logged|actual) (?:end to end |decode |generation |serving )?(?:throughput|(?:tokens?|requests?|queries) per second)",
+  "rateObservation": "(?:observed|measured|recorded|logged|actual) (?:end to end |decode |generation |serving )?(?:throughput|(?:tokens?|requests?|queries) per second)|(?:observed|measured|recorded|logged|actual) (?:network|link|transfer|upload|download) (?:speed|rate|throughput|bandwidth)",
   "contractPremise": "(?:(?:if|when|assuming|given|provided) (?:[a-z]+ ){0,4}(?:guarantees?|guaranteed)|(?:must|should|does|do|would) (?:[a-z]+ ){1,5}(?:have to |need to )?guarantee(?:$| to| for| before))",
-  "absoluteClaim": "always|never|every|all|any possible|regardless|universal[a-z]*|without exception|no matter|guarantee[a-z]* (?:success|safety|zero|no|exactly|that)"
+  "absoluteClaim": "always|never|every|all|any possible|regardless|universal[a-z]*|without exception|no matter|guarantee[a-z]* (?:success|safety|zero|no|exactly|that)",
+  "staffDuration": "(?:(?:minutes?|seconds?|hours?) (?:of |per )?(?:paid |active |manual )?(?:human|staff|maintainer|engineer|operator|reviewer|developer|technician|worker)(?:s| s)?(?: effort| work| time| labo[u]?r)?|(?:maintainer|engineer|operator|reviewer|developer|technician|worker|staff|human)(?:s| s)? (?:effort|work time|hours?|minutes?|labo[u]?r))",
+  "workChange": "sav(?:e|ed|es|ing)|spent|spend|reduc(?:ed|tion|e)|freed|eliminat(?:ed|e)|cut|avoided|per (?:case|task|fix|repair|ticket)",
+  "physicalService": "robots?|gantr(?:y|ies)|drones?|vehicles?|machines?|actuators?|deployed controllers?",
+  "liveDuration": "how long|how many (?:seconds|minutes|hours|days)|uptime|time (?:in service|to recover)|how (?:far|fast)",
+  "deliveryPopulation": "(?:production|deployed|live|public|operational) (?:[a-z]+ )?(?:mirrors?|replicas?|sites?|servers?|endpoints?|installations?|clients?|devices?|subscribers?)",
+  "deliveryRate": "(?:what|which) (?:fraction|share|proportion|percentage|percent)|how many|how often",
+  "delivered": "served|delivered|received|returned|installed|fetched|propagated|updated|reached|distributed"
 }
