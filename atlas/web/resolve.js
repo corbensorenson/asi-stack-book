@@ -1079,9 +1079,10 @@ function measurementRequest(text,last,roles){
  }
  if(!has('procedure',last)&&!has('designRequirement',last)){
    const asked=key=>has(key,last);
-   if(asked('elsewhere')&&asked('researchers')&&asked('repeatStudy'))return 'externalStudy';
+   if(asked('reportedStudy')&&!asked('methodFrame')&&
+      asked('elsewhere')&&asked('researchers')&&asked('repeatStudy'))return 'externalStudy';
    if(asked('sweeping')&&asked('inference')&&!asked('localCondition'))return 'generalClaim';
-   if(asked('observedQuestion')){
+   if(asked('observedQuestion')&&!asked('methodFrame')){
      if(asked('respondents')&&(asked('testimony')||asked('respondentAction')))return 'participantStudy';
      if(asked('fieldObservation')&&asked('fieldEvent'))return 'runtimeTrace';
    }

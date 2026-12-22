@@ -110,9 +110,10 @@ def measurement_request(text,last,roles):
         # Ask which unit was observed in the request itself. A setup can
         # mention a different experiment, person or machine.
         def asked(key):return has(key,last)
-        if asked('elsewhere') and asked('researchers') and asked('repeatStudy'):return 'externalStudy'
+        if (asked('reportedStudy') and not asked('methodFrame') and
+                asked('elsewhere') and asked('researchers') and asked('repeatStudy')):return 'externalStudy'
         if asked('sweeping') and asked('inference') and not asked('localCondition'):return 'generalClaim'
-        if asked('observedQuestion'):
+        if asked('observedQuestion') and not asked('methodFrame'):
             if asked('respondents') and (asked('testimony') or asked('respondentAction')):return 'participantStudy'
             if asked('fieldObservation') and asked('fieldEvent'):return 'runtimeTrace'
         if (has('finiteSet') and has('localAnalysis') and not has('field')
