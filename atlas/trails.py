@@ -249,6 +249,13 @@ def install(src,out,volumes,book,page,read,save):
     # shortcuts whose own section has a verified second entry point.
     index['worked']={
         'shortcuts':sorted(r[0] for r in index['quick']+index['activitiesIndex'] if r[2] in worked),
+        'comparison':{
+            'essay':'architecture:can-the-same-diagram-use-a-different-cache',
+            'requires':[r'gemmas?',r'12 bs?',r'cache|kv|memory|keys|retention|eviction|mib|gib'],
+            'exclude':r'plot|chart|slider|axis|graph|filter|catalog|catalogue|source|citations?|download|provenance',
+            'row':['activity:gemma-retention','Compare the two 12B cache calculations',
+                   '/explore/gemma/#calculation','Activity','BF16 payload with and without local eviction. Actual allocation requires a runtime trace.','passage']
+        },
         'explain':r'why|how|what|when|which|who|does|did|do|would|will|can|could|should|is|are|answer|solution|explain|worked|calculate|compare|result|outcome|resend|retry|republish|resubmit|reissue|(?:send|submit|apply|issue|run)(?: [a-z]+){0,2} again',
         'practice':r'practice|practise|quiz|worksheet|exercise for|exercise to|(?:which|what) (?:[a-z]+ )?exercise|(?:do|run|edit|start|repeat|try) (?:a |an |the )?(?:[a-z]+ )?exercise|starter (?:code|file|kit)|command|try|attempt|by myself|on my own|no (?:answers?|solutions?|spoilers?)|without (?:the |an? )?(?:answers?|solutions?|spoilers?|help)|hint|download|where (?:can|do) i|find|locate'
     }

@@ -89,6 +89,20 @@
 })();
 if(document.getElementById('all-tokens')){
   const el=document.getElementById('all-tokens'),launch=document.getElementById('launch');
+  const calculation=el.closest('details#calculation');
+  let openedByLink=false;
+  function showCalculation(){
+    if(!calculation)return;
+    if(location.hash==='#calculation'){
+      if(!calculation.open){calculation.open=true;openedByLink=true}
+      calculation.scrollIntoView({block:'start'});
+    }else if(openedByLink){
+      calculation.open=false;
+      openedByLink=false;
+    }
+  }
+  showCalculation();
+  window.addEventListener('hashchange',showCalculation);
   el.onchange=()=>{
     const bill=document.getElementById('bill');
     const costs=JSON.parse(bill.dataset.costs)[el.checked?'full':'bounded'];
