@@ -209,7 +209,8 @@ def pack_search(index):
     index['vocabulary']=' '.join(words)
     # Store repeated titles and route prefixes once. Preserve array order
     # (including identical records) and keep the search identity outside.
-    directory={k:index[k] for k in ('quick','guides','architecture') if k in index}
+    route_keys=('quick','guides','architecture','activitiesIndex','files')
+    directory={k:index[k] for k in route_keys if k in index}
     original=json.dumps(directory,ensure_ascii=False,separators=(',',':'))
     payload=json.dumps(directory,ensure_ascii=True,separators=(',',':'))
     if 256<len(payload)<=64**3:

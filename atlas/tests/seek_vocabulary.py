@@ -38,6 +38,13 @@ if __name__=='__main__':
     route=['service:@@~00','Which station? 🚉','/station/é.html#@1','Model','~ticket']
     example=dict(intents=repeated,guides=[],quick=[route]*90+[route[::-1]])
     assert 'routesWire' in json.loads(check(example))
+    # Activity routes and their file scopes share prefixes and keep their order.
+    activities=[['activity:'+str(i), 'Open', '/architecture/#'+str(i), 'Action',
+                 'Select a candidate implementation'] for i in range(30)]
+    catalog=dict(activitiesIndex=activities, files=[[i,'project source and exercise'] for i in range(30)],
+                 intents={}, guides=[])
+    packed=json.loads(check(catalog))
+    assert 'routesWire' in packed and 'activitiesIndex' not in packed and 'files' not in packed
     # Preserve order, empty groups, repeated entries and named destinations.
     example=dict(intents={},guides=[],members=[[],[0,79,80,4096,6399]*10],
                  subjects=[[0,0],['activity:~~',7],[6399,79],['activity:~~',5]]*5)

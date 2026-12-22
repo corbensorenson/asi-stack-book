@@ -2,6 +2,7 @@ const {chromium}=require('playwright'),fs=require('fs'),vm=require('vm'),assert=
 const [base,site]=process.argv.slice(2),read=k=>fs.readFileSync(site+'/'+k),d=JSON.parse(read('explore/seek.json'));
 const env={TextDecoder,TextEncoder,URL,crypto:require('crypto').webcrypto};
 vm.runInNewContext(read('explore/tools.js').toString(),env);
+if(d.routesWire)env.unpackSearch(d);
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE});
  const page=await b.newPage({viewport:{width:1280,height:900}}),errors=[];
