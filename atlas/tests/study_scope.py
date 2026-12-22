@@ -34,6 +34,10 @@ PAIRS = [
      'What happened in one placebo comparison?', 'independent draws'),
     ('Are deleted lemmas required in every proof?',
      'Why replay a proof after a library change?', 'policy'),
+    ('How long did the workflow spend on optimizer updates?',
+     'What is the role of an optimizer in training?', 'elapsed'),
+    ('How much faster was the prover across new tasks after removing a lemma?',
+     'How does a prover search for a lemma?', 'families'),
 ]
 
 
