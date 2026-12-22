@@ -5,13 +5,21 @@ unit_id: "unit-22"
 
 ## The Candidate That Passed Yesterday's Test
 
-[Allocate one review](https://corbensorenson.github.io/asi-stack-book/chapters/evidence-states-and-claim-discipline.html#review-under-shift) in the offline lab.
-
-[Count independent projects](https://corbensorenson.github.io/asi-stack-book/chapters/learning-theory-generalization-and-scaling-science.html#independent-projects) in the offline lab.
-
 A team wants an AI system to publish security updates. The dashboard
 reports a pass from an evaluator retired after a fixture defect. Would
 you rely on it today? Hold this hypothetical release.
+
+One slot remains. Inspect a changed dependency that could invalidate the release, or repeat a stable score?
+
+<details><summary>Price the displaced check</summary>
+
+Suppose the expected losses are eight and two units. Check the dependency and accept two units of exposure. Reverse the prices and reconsider, unless a required check still blocks release.
+
+</details>
+
+[Allocate one review](https://corbensorenson.github.io/asi-stack-book/chapters/evidence-states-and-claim-discipline.html#review-under-shift) in the offline lab.
+
+[Count independent projects](https://corbensorenson.github.io/asi-stack-book/chapters/learning-theory-generalization-and-scaling-science.html#independent-projects) in the offline lab.
 
 | Decision | What the reviewer takes in | What the reviewer hands on |
 |---|---|---|
@@ -19,20 +27,11 @@ you rely on it today? Hold this hypothetical release.
 | Apply the commitment | The new assessment and the policy in force | The required safeguards and review before the release can proceed |
 | Decide where it may serve | The candidate, current approvals, verified controls and recovery scope | A bounded disposition, such as shadow use or a time-limited canary |
 
-A repeatable ordinary checklist can carry these decisions for one release
-with clear ownership. The architecture adds work only when the checklist
-cannot keep the record current across dependencies, replacements, or
-consumers. Later in the unit, a shared-cache migration gives the reader a
-chance to decide where that boundary falls.
+Keep a checklist while one owner can keep it current.
 
 ### Authorize only the version the monitor can observe {#verifier-replacement-serving}
 
-The [route from Unit 19](unit-19-routing-and-replaceable-cognitive-substrates.qmd#verifier-replacement-route)
-names the public-copy specialist, the prior record-change verifier, and the
-candidate's mandatory failures. The release owner also needs current approval
-and a monitor for the exact version and scope. A fresh monitor for the same
-candidate can restore monitoring eligibility. The candidate still needs
-evidence that it meets the must-pass floor before it may serve.
+[Unit 19](unit-19-routing-and-replaceable-cognitive-substrates.qmd#verifier-replacement-route) keeps separate scopes. Verify both the monitor version and the must-pass floor.
 
 Issue a scoped disposition naming the observed monitor, the stop condition,
 and the next eligible route. Loss of the current monitor stops the candidate.

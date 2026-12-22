@@ -5,6 +5,8 @@ unit_id: "unit-11"
 
 ## The Branch That Passed
 
+A gantry moves a load on a rail. Suppose its model issues a warning and the trial stops. Can a quiet log distinguish a prevented failure from one nobody could observe? Predict the [two dashboard readings](#visibility-test) before opening the simulation.
+
 [Compare review policies](https://corbensorenson.github.io/asi-stack-book/chapters/governed-world-models-and-reality-grounding.html#who-received-review) in the offline lab.
 
 The hypothetical gantry patch from Unit 10 now builds from the intended
@@ -434,7 +436,7 @@ granting every new model the power to certify its own progress.
 Start with ten jobs. Four would fail. Predict the dashboard rate after a
 warning prevents two failures. Now predict it if the dashboard simply
 drops two failed jobs. Log jobs 1–10. Failures are 1–4. Predict the next estimate
-if it copies the observed rate. Close both panels to reset.
+if it copies the observed rate. Keep these ten outcomes fixed as you change the intervention or the log.
 
 <details>
 <summary>Switch intervention on, observe everyone</summary>
@@ -458,6 +460,33 @@ can recover a never-seen group without extra assumptions.
 | No warning, full log | 4/10 · 40% | 4/10 · ■■■■ |
 | Warning prevents two, full log | 2/10 · 20% | 2/10 · ■■ |
 | No warning, hide two failures | 2/8 · 25% | 4/10 · ■■■■ |
+
+```{=html}
+<fieldset hidden>
+<legend>Replay the ten jobs</legend>
+<label><input type="checkbox"> Prevent failures on 1 and 2</label><br>
+<label><input type="checkbox"> Omit jobs 1 and 2 from the log</label>
+<p><output aria-live="polite"></output></p>
+</fieldset>
+<script>
+(() => {
+  const box = document.currentScript.previousElementSibling
+  const [prevent, omit] = box.querySelectorAll('input')
+  const show = () => {
+    const actual = prevent.checked ? 2 : 4
+    const shown = omit.checked ? 2 : actual
+    const total = omit.checked ? 8 : 10
+    box.querySelector('output').textContent = 'Actual failures ' + actual + '/10. Observed ' +
+      shown + '/' + total + '. Next estimate ' + (100*shown/total) + '%.'
+  }
+  box.addEventListener('change',show)
+  show()
+  box.hidden = false
+})()
+</script>
+```
+
+With both switches on, the dashboard still reads 25% while only two jobs fail. The same screen fits two actual outcomes.
 
 Each square represents one actual failure. Follow the arrows from warning
 to action to outcome, then through the logging rule to the next model.

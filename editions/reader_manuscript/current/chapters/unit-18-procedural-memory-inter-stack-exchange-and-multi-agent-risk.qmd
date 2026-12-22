@@ -5,6 +5,21 @@ unit_id: "unit-18"
 
 ## The Workflow That Escaped Its Lesson
 
+**The reply timed out. May the replacement worker repeat the write?** At tick 1 the receiver shows nothing. Predict the final count in each possible history if the replacement writes at 1.5.
+
+| History | At 1 | At 2 |
+|:--|:--|:--|
+| Original disappeared | Absent | Nothing arrives |
+| Original delayed | Absent | Original arrives |
+
+<details><summary>Count the writes</summary>
+
+An unprotected repeat yields one in the first history and two in the second. A receiver that atomically honors the same key and payload throughout both arrivals yields one each. A label in a worker’s notes cannot do this. If permission expired, neither history permits another write. Hand the open case to the grant owner. If the read can lag, even waiting until the arrival deadline can leave the result invisible.
+
+[Trace the exact retry table](../quickstart.qmd#retry-table) before saving this as a reusable procedure.
+
+</details>
+
 Continue the hypothetical repository story, not a reported deployment. An
 earlier attempt returned local success without the intended package outcome.
 The repaired route preserved job identity, inspected the package, observed

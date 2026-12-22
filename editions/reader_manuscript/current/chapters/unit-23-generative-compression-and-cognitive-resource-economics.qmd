@@ -8,26 +8,26 @@ can draft a citation in seconds. A stronger model can read the whole
 repository, but you have one slot left and only a few minutes of
 human review. Where would you spend them?
 
-In this hypothetical assignment you may keep a local copy and prepare
-edits. Each idea needs a link to the chapter that explains it. Readers
-must be able to tell which results the paper reports and which ideas
-it proposes. Existing claims keep their support levels. Publication
-is a separate decision.
+You can draft privately. Link each idea to a current chapter and distinguish findings from proposals. Publication and support changes need separate decisions.
 
-Try the local draft first. If it assigns the paper to a retired
-chapter, a link check might catch the error cheaply. If the link
-works but the draft credits the paper with a result it only proposes,
-the same check will pass. Spend the scarce review on the passage
-that decides between those readings.
+A link check catches retired chapters cheaply. Spend the scarce review on a working link that may promise a finding the paper only proposes.
 
-Now compare that route with asking the stronger model to do the
-whole job. Count the time to find and repair a bad citation on
-either route. A cheap draft can be the most expensive way to get
-a paragraph the editor can actually use.
+Charge both routes for finding and fixing errors.
 
 {{< include ../generated/unit-23-status.qmd >}}
 
 ## Which request gets the last review? {#the-complete-bill}
+
+**When does the cheaper batch lose?** Ten attempts cost 60 units including repair. The alternative delivers ten correct acceptances for 100. What if only five cheap answers pass both acceptance and correctness?
+
+
+<details><summary>Divide the full bill</summary>
+
+At five, 60/5 = 12 loses to 10. Six tie on price but leave four unanswered. Seven cost about 8.57 each. With zero successes the ratio is undefined. If every request must succeed, price the remaining work before switching.
+
+</details>
+
+{{< include ../_price.qmd >}}
 
 One reviewer has time for a single check. A literal copy costs 12 units.
 A compact one costs 4 to store, 3 to decode, 2 to check and, one time
@@ -45,12 +45,7 @@ for each offer.
 
 </details>
 
-Unit 2 asks [whether allocation and reuse pay off at all](unit-02-the-efficient-asi-hypothesis.qmd#three-policies-compete).
-Here you have to choose an offer. Record the direct price of each route, then
-add three estimates: the queue and verifier time required before use, the
-frequency and cost of repair or fallback, and the upkeep needed to keep the
-route qualified. Assign an owner to each cost. Leave an unmeasured line open
-when you cannot price it.
+Use [Unit 2’s cost boundary](unit-02-the-efficient-asi-hypothesis.qmd#three-policies-compete). Price waiting, fallback and upkeep. Name who pays and leave missing costs open.
 
 Suppose a fast unverified transform costs 2.3 synthetic units, a route that
 hides a residual costs 8.2, a bounded transform plus verifier costs 14.2, and a

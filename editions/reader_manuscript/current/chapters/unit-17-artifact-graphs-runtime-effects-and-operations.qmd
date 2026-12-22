@@ -12,13 +12,21 @@ version from the release API. A customer still gets the old package.
 Would you run the command again? Before deciding, trace each green
 report back to the thing it measured.
 
-Both reports came from the same control-plane record. A downstream replication
-step partially failed after the release API committed. The observer compared
-the expected version with another projection of the command record rather than
-with the package actually served. The rollback tool restored the control-plane
-pointer but did not remove two newly written cache objects containing the old
-package. An operator sees a
-green release, a green verification, and users receiving vulnerable code.
+```text
+Release row ─┬─ command report ✓
+             └─ version display ✓
+Customer download ── old bytes
+```
+
+Buy a third display or inspect the download?
+
+<details><summary>Follow the arrows</summary>
+
+Inspect the download. Even a perfect third copy inherits a stale row. A fresh read from another customer checks a different path.
+
+</details>
+
+Replication failed after the release row changed. Rolling back the pointer left two old cache objects in place. A customer can still receive vulnerable code.
 
 The failure crosses three boundaries.
 

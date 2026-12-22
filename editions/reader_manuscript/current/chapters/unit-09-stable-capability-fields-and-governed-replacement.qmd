@@ -210,6 +210,19 @@ the candidate from 9 to 11 correct on twelve public-copy cases. On twelve
 record-change cases, it falls from 12 to 8. All four losses send drafts that
 needed specialist review to ordinary review. These are authored test cases.
 
+**Draw your own paired table.** The public case `copy-09` failed both ways. Can any formerly correct public answer have regressed? Try to fill the cells before revealing them.
+
+<details><summary>Recount 12 distinct drafts per scope</summary>
+
+| Correct verdicts | Both | Earlier only | Candidate only | Neither |
+|:--|--:|--:|--:|--:|
+| Public copy | 9 | 0 | 2 | 1 |
+| Record change | 8 | 4 | 0 | 0 |
+
+The candidate missed just one public case. That shared miss uses the only available slot. The two rescues were `copy-04` and `copy-05`. On record changes, all four disagreements went the other way. [Check the paired decisions](https://github.com/corbensorenson/asi-stack-book/blob/bc705e8eb7c1a7026b6d6909ce901a8a4c131277/experiments/verifier_replacement_comparison/results/2026-11-20-local.json) under `model_results`. If you count one copied verdict twice, the row sum exceeds 12. Even with a sum of 12, check for duplicate identities and a missing draft.
+
+</details>
+
 Keep the two scopes in the qualification record. The next owner needs the
 versions, the affected consumer, and the protected cases each version fails.
 Both verifiers missed `copy-09`, a case that required specialist review.

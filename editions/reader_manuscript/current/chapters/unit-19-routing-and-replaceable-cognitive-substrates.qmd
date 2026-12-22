@@ -5,10 +5,6 @@ unit_id: "unit-19"
 
 ## The Best Model for the Wrong Job
 
-[Generate a stroke](https://corbensorenson.github.io/asi-stack-book/chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#two-strokes) in the offline lab.
-
-[Fit three rivals](https://corbensorenson.github.io/asi-stack-book/chapters/routing-heads-and-specialist-cores.html#rivals-on-projects) in the offline lab.
-
 The patch is correct. The command to verify it uses a flag the package
 manager has never supported. Would you switch models, send the check to
 a specialist, or let the same model call a tool that reads the lockfile?
@@ -53,6 +49,18 @@ in Unit 22](unit-22-evaluation-readiness-thresholds-and-structured-assurance.qmd
 The old router reviewed every ambiguous promise. Two reviews succeeded. How well would automation have done? Its outcome is missing for both. Compare the two routes in shadow on fresh ambiguous cases before changing the default. [Worked comparison](https://corbensorenson.github.io/asi-stack-book/chapters/routing-heads-and-specialist-cores.html#router-log-support)
 
 A [grammar](https://corbensorenson.github.io/asi-stack-book/chapters/fast-generation-architectures.html#grammar-action-correctness) can spell a wrong transfer perfectly. For numeric inputs, compare a [rule and boosted tree](https://corbensorenson.github.io/asi-stack-book/chapters/routing-heads-and-specialist-cores.html#tabular-escalation) before adding context.
+
+**Spend the next unit.** Suppose the tool route costs six credits and a repair costs twenty more half the time. A direct check costs fourteen. Which gets the job?
+
+<details><summary>Include the repair</summary>
+
+Six plus ten is sixteen. Use the direct check. If a supported flag removes the repair, try the tool again. Check the actual installed version in either case.
+
+</details>
+
+[Generate a stroke](https://corbensorenson.github.io/asi-stack-book/chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#two-strokes) in the offline lab.
+
+[Fit three rivals](https://corbensorenson.github.io/asi-stack-book/chapters/routing-heads-and-specialist-cores.html#rivals-on-projects) in the offline lab.
 
 ## Capability Identity Is Not Model Identity
 
@@ -202,7 +210,7 @@ load or APIs change. Quarantine a broken route. Merge specialists when
 a generalist matches their results after deployment, security, migration,
 monitoring and incident costs.
 
-## Composition Needs an Owner
+### Composition Needs an Owner
 
 One owner must answer for the joined result when one service retrieves
 a dependency, a second patches it and a third tests it. Specify the
@@ -321,7 +329,7 @@ preserve if it changes which key the query favors?
 
 BridgeKV lets the larger model read the prompt and a smaller model generate from a translated cache. Compare all-small, translated, and all-large answers on the same cases. The reported 8B-to-1B speedup of 3.0× was measured against all-large on one A40. The 70B serving comparison was simulated. Test quality again because the small decoder chooses the output. [BridgeKV: Large-Model Prefill and Small-Model Decoding for LLM Inference via KV Cache Translation](https://arxiv.org/pdf/2611.11761v1)
 
-## Checkpoints Must Preserve More Than Weights
+### Checkpoints Must Preserve More Than Weights
 
 Replacement often fails because a checkpoint is treated as a weight file.
 Operational state may also include optimizer, tokenizer, retrieval index,
@@ -341,7 +349,7 @@ artifacts and requalification rather than pretending to convert hidden state.
 Rollback uses the same complete inventory. Restoring weights while retaining a
 poisoned cache or changed policy is not restoration.
 
-## Stateful Substrates Need Isolation and Concurrency Rules
+### Stateful Substrates Need Isolation and Concurrency Rules
 
 One request can change the next through a cache, adaptation, retrieval
 or recurrent memory. Name the tenant, job, version, readers and writers.
@@ -355,7 +363,7 @@ state. Vary evaluation order and rebuild a clean baseline. A later
 customer or test can inherit an earlier answer. Measure useful adaptation
 separately from inference speed.
 
-## Architecture Tournaments Need Full Costs
+### Architecture Tournaments Need Full Costs
 
 Freeze the workloads, exclusions, interventions, metrics and stop rules. Give each deployable baseline the same tuning budget and access to tools, caches and batching. Count failed candidates. Price retrieval, verification, fallback, host work and human cleanup alongside latency, memory and energy.
 
@@ -563,7 +571,7 @@ formatter paired input bits and attention did fixed averaging. When comparing
 with ordinary digit-stream addition, who aligns the input, what does state
 carry, and which operation computes the sum? [Technical example and invariant](https://corbensorenson.github.io/asi-stack-book/chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#adder-state-and-encoding) · [AdderBoard review](https://github.com/anadim/AdderBoard/issues/42)
 
-## Cyclic Memory Needs Residue and History
+### Cyclic Memory Needs Residue and History
 
 Return to [the eight-slot notebook](unit-14-virtual-context-and-durable-semantic-memory.qmd#reader-slot-and-field).
 Events 7, 15, 23 and 31 all use slot 7. The residue gives the
@@ -593,7 +601,7 @@ state, while copying all adapted state can cross an isolation boundary. Neither
 multi-timescale memory nor favorable prefill timing establishes solved forgetting
 or a lower complete-system cost.
 
-## Coil and CoilRA Are Candidate Contracts
+### Coil and CoilRA Are Candidate Contracts
 
 Coil Attention treats cyclic position, memory, and recurrence as explicit
 structures. CoilRA and MultiCoil RoPE explore low-rank adaptation, multiple

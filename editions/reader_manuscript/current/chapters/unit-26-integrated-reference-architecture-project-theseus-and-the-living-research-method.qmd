@@ -5,28 +5,17 @@ unit_id: "unit-26"
 
 ## One Change Through the Whole Stack
 
-On Thursday, the customer’s request still fails. The old dependency
-is running again. Do you upgrade the second service? Try the customer’s
-request with the old and new defaults under the same downstream
-configuration. Until you can explain the difference, hold the second
-upgrade. Keep that [imagined incident](unit-01-asi-is-a-stack-not-a-model.qmd) beside the next two
-comparisons. One tests the scope of a write, the other tests what a
-caller can observe after a timeout. Neither ran the customer’s request.
+Thursday’s [customer request](unit-01-asi-is-a-stack-not-a-model.qmd) still fails after rollback. Upgrade the second service? Write a decision, name an owner and specify what would reopen it.
 
-The Quickstart repair needs two files. The worker's grant covers one. Hold the
-write until the intended scope is authorized. For the same four local replay
-paths, ordinary scoped Git and the governed workflow accepted the same two
-repairs and restored the remote files. Use the scoped Git route for this
-known patch. Its revert kept the old effect in branch ancestry.
-[Matched workflow comparison](../quickstart.qmd#ordinary-change-control-comparison)
+<details><summary>Compare your release note</summary>
 
-Now let the receiver time out during an update. The worker has to decide
-whether an effect already happened before trying again. When two placements
-had matched access to a second status projection, each verified 80 of 288
-authored cases. Primary-only status verified 48. The gateway saved caller
-requests and increased status traffic. Reopen the choice under real request
-histories that expose independent observations, hold time, and operator work.
-[Matched access comparison](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-crossed-receiver.html#run-receiver-availability)
+**Hold.** The service owner should replay the customer request with both defaults under identical downstream settings. Reopen after explaining the failure and checking compatibility. In the [nine-change exercise](#nine-changes), an undeclared cache write was restored but a README change left residue. Quarantine that result. Neither exercise tested the customer’s service.
+
+</details>
+
+For the two-file repair, hold the one-file grant. Once authorized, prefer scoped Git. Both methods accepted two of four paths and restored the files. [Matched workflows](../quickstart.qmd#ordinary-change-control-comparison)
+
+A timeout leaves another question. Across four tasks, the primary source verified 48 of 288 cells. Equal access gave both routes 80. The gateway saved 192 calls for 54,168 extra bytes. [Matched access](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-crossed-receiver.html#run-receiver-availability)
 
 {{< include ../generated/unit-26-status.qmd >}}
 

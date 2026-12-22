@@ -3,10 +3,6 @@ title: "Adjudicated Persistence, Generalization, Feedback, Continual Learning, a
 unit_id: "unit-21"
 ---
 
-Two patches pass the same tests. One team needs to remember a missing
-step. The other needs to fix a tool. Decide which is which before
-[checking what a later training stage can erase](https://corbensorenson.github.io/asi-stack-book/appendices/research-experiment-templates.html#typed-reader-study).
-
 ## The Same Green Patch, Two Different Lessons
 
 In this fictional repository, both dependency upgrades pass review
@@ -14,18 +10,9 @@ and merge. You can add one reminder to the team’s instructions.
 Where would it help? Where would it leave a preventable failure in
 every other project that uses the same tool?
 
-The first patch succeeds because the maintainer remembers an undocumented
-compatibility condition. The dependency may be upgraded only after a generated
-schema has been rebuilt. The code change is routine; the missing knowledge is
-the defect. A dated semantic-memory entry, linked to the affected package and
-its source evidence, may be the smallest durable correction.
+The first maintainer remembered to rebuild the schema before upgrading. That prerequisite was undocumented.
 
-The second patch succeeds only after a reviewer notices that the tool used to
-edit the manifest silently drops an optional field. The maintainer did not lack
-knowledge. The tool violated its contract. Another memory entry would warn
-future agents while leaving the faulty mechanism in place. A typed regression check can block the lossy transformation while the tool is
-repaired or replaced. The check is not the repair itself; an admitted manual
-route may carry the work until the corrected implementation is qualified.
+The second maintainer caught the editing tool dropping an optional field. A reminder leaves every other caller exposed.
 
 Try the smallest change that would prevent a repeat. If the missing
 fact matters only for one release, when should the reminder disappear?
@@ -38,6 +25,22 @@ Record the proposed cause, a competing explanation and the place
 where the change will take effect. Name who can approve it, what
 would show it failed and how to retire it. Removing a rule later
 can stop future uses. Earlier decisions may still need repair.
+
+Which intervention reaches the right people?
+
+| Change | Who encounters it |
+|:--|:--|
+| Dated package note | Readers of that package |
+| Tool repair | Every caller using the fixed version |
+| Weight update | Users of the changed model, including unrelated tasks |
+
+Before editing weights, try [checking what a later training stage can erase](https://corbensorenson.github.io/asi-stack-book/appendices/research-experiment-templates.html#typed-reader-study).
+
+<details><summary>Change the audience</summary>
+
+A one-off exception may need only a local note. A recurring dropped field needs a tool check across callers. Test a broader learned change only when the narrow repair leaves a demonstrated gap.
+
+</details>
 
 ### Decide the two patches while the evidence is in view
 

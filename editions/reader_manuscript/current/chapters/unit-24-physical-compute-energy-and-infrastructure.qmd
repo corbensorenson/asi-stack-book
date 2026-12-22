@@ -166,6 +166,19 @@ One appliance boots Linux and starts a model server. Another boots a kernel that
 
 Would you replace Linux for speed? The revised Anima measurements on one machine put the custom kernel slightly ahead for a small model at eight workers and behind for sustained decoding on a 7B model. The Linux baseline had been measured months earlier. You cannot price the switch from those figures alone.
 
+**Predict the faster placement before changing model size.** Reported decode tokens per second from [ProbeLogits v3, Table 4](https://arxiv.org/pdf/2604.11943v3#page=8), eight workers versus eight threads.
+
+| Model | Anima | Earlier Linux baseline |
+|:--|--:|--:|
+| SmolLM2 135M | 1,344 | 1,301 |
+| Qwen2.5 7B | 12.73 sustained | 15.0 |
+
+<details><summary>Does the choice travel?</summary>
+
+The lead reverses. Keep Linux as the reference and rerun under matched conditions. The table supplies no joules per correct update. Leave that cell unknown.
+
+</details>
+
 Choose a deadline and an energy budget for a correct answer on your own device. Repeat cold starts and sustained runs with the same weights, then interrupt an update. Write down what boots, who can read the previous image, and when verified answers resume. A faster decoder helps only to the extent that it improves the service the owner needs. [Boot paths, corrected throughput table and BugBrain design](https://corbensorenson.github.io/asi-stack-book/chapters/physical-compute-infrastructure-energy-and-environmental-constraints.html#inference-kernel-placement)
 
 ### Put the writer and the rule on one board {#reader-writer-board}

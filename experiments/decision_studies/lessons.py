@@ -48,7 +48,7 @@ def fit(rows):
     # One-sparse coding chooses one direction and one coefficient per item.
     basis = []
     for j in (0,1,3):
-        basis.append(tuple(sum(h[j]*h[k] for *_,h in rows)/len(rows) for k in range(4)))
+        basis.append([sum(h[j]*h[k] for *_,h in rows)/len(rows) for k in range(4)])
     return probe,basis
 
 

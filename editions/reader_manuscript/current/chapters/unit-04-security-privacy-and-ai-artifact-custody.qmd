@@ -43,6 +43,26 @@ can outlive the decision to withdraw them.
 
 {{< include ../generated/unit-04-status.qmd >}}
 
+### Open the manifest before running anything {#package-map}
+
+Suppose the package arrives with this inventory. Which permission would you check again if only the last line changed?
+
+```text
+Bundle
+├─ Report       → may cite the published result
+├─ Adapter      → requires a particular base revision
+├─ Test prompts → private correspondence, keep out of the example
+└─ Runner       → proposes reading local replacements
+```
+
+The runner now asks to save its results in a shared folder.
+
+<details><summary>Decide what can cross the boundary</summary>
+
+Pause the run. A local reading grant says nothing about that write or who can read it. Use an approved local destination and permitted replacements if that answers the question. If you only need to describe the paper, skip the run. Call it a reported result. Even a successful run with new prompts would describe the replacement exercise.
+
+</details>
+
 ## A Change Can Be Correct and Still Be Unsafe
 
 Suppose the paper's script produces exactly the output described by its author.

@@ -169,6 +169,14 @@ weight. The restored run gets velocity 4.6 and weight 1.54. The reset
 run gets velocity 1 and weight 1.90. The two checkpoints could give
 identical predictions just before that step.
 
+```text
+                  Load       Next batch     Updated weight
+Velocity saved     2            same              1.54
+Velocity reset     2            same              1.90
+```
+
+The load column alone would miss the failure. When a comparison reports equality of selected serialized fields, stop at that column. Now change only the sample order. Even matching velocities cannot guarantee the next gradient. Keep the batch identity with your result.
+
 To test a real resume, save the remaining inputs to the next step
 too. Compare against an uninterrupted run on the same batch. A
 different batch would introduce a second explanation for the gap.

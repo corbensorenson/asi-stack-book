@@ -428,6 +428,40 @@ qualified reuse changes the full tradeoff. Escalate or abstain where neither
 route satisfies the predicate. The architecture earns its place through those
 decisions, not through having more components.
 
+### Buy setup once or pay every time? {#setup-price}
+
+Try a different, hypothetical bill. A repeat costs 9 units with the existing script. A reusable routine costs 24 upfront and 5 per use, including validation. Assume every answer passes. How many uses make the routine strictly cheaper?
+
+```{=html}
+<fieldset hidden>
+<legend>Change the number of successful uses</legend>
+<label>Uses <input type="range" min="0" max="15" value="5"></label>
+<p><output aria-live="polite"></output></p>
+</fieldset>
+<script>
+(() => {
+  const box = document.currentScript.previousElementSibling
+  const input = box.querySelector("input")
+  const show = () => {
+    const n = Number(input.value)
+    box.querySelector("output").textContent = n + " uses. Script " + 9*n + " units. Routine " +
+      (24+5*n) + " units. " + (n === 6 ? "Tie." : n > 6 ? "Routine wins." : "Script wins.")
+  }
+  input.addEventListener("input",show)
+  show()
+  box.hidden = false
+})()
+</script>
+```
+
+<details><summary>Check it on paper</summary>
+
+At five uses compare 45 with 49. At six both cost 54. At seven compare 63 with 59. Each use saves four, so the seventh earns the first net saving. Now expire the routine after four uses. You recover only 16 of 24 before rebuilding. Stick with the script.
+
+</details>
+
+The arithmetic assumes stable quality. [The external synthesis run](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-forward-transfer.html#run-sygus-external-transfer) tests that assumption on eleven tasks under two size rules. Check its empty-library rival before paying for extraction.
+
 ## Reuse Is the Main Long-Term Bet
 
 Routing saves work within one task. Compilation and memory can save work across

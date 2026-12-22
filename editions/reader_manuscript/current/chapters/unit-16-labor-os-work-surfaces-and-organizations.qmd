@@ -45,6 +45,16 @@ These concerns belong together because automation does not merely complete
 tasks. It changes where work is represented, who can see it, which layer owns
 the consequence, and whether human participation remains meaningful.
 
+### The second build {#second-build}
+
+Yesterday you had only a success message. Today you can inspect the new package. Its digest matches the approved revision and its dependency list is correct. The operator may deliver it to an internal test group. May the team close the customer incident?
+
+<details><summary>Separate two decisions</summary>
+
+Proceed with the permitted test. Keep the customer incident open. You inspected the package but no customer response. Now add a current customer release grant, complete the release and obtain a matching download from the affected route. That can close this delivery check. It leaves the impact of the earlier exposure for the incident owner.
+
+</details>
+
 ## Work Needs One Identity
 
 The security update should receive a stable job identity before anyone acts.

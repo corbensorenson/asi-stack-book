@@ -3,18 +3,17 @@ title: "Constitutions, Moral Uncertainty, and Objective Formation"
 unit_id: "unit-07"
 ---
 
-Consider a hypothetical repository optimization. It passes every test that
-was written for it.
-It removes duplicated checks, shortens the publication path, and makes routine
-updates cheaper. The agent presents a clean diff and a compelling estimate of
-the time that future maintainers will save. Nothing in the local test suite
-fails. Nothing in the optimization objective says the change is wrong.
+A hypothetical patch removes duplicate checks and speeds publication. Every test passes. Would you approve it?
 
-One maintainer objects. The checks are not merely duplicated computations, she
-argues. One preserves a protected review boundary. Another gives affected
-contributors time to contest a public change. The delay is part of the
-project's governance, not accidental friction. Removing it would make the
-pipeline faster by changing whose interests can interrupt it.
+A maintainer objects. One check gives contributors time to contest a release. Removing the delay changes who can interrupt it.
+
+**Apply two rules to the same hour.** Release at noon or wait for an appeal window ending at 13:00? First minimize delay. Then require a full appeal window.
+
+<details><summary>Which dispute remains?</summary>
+
+Noon wins on speed. The second rule forbids it. Check a disputed timestamp against the clock. Take a disputed right to whoever can amend the rule.
+
+</details>
 
 Try a smaller change. Run the two identical computations once and
 send the result to both reviewers. Keep the time each person has to

@@ -1,0 +1,26 @@
+```{=html}
+<fieldset hidden aria-label="Cost per accepted correct result">
+  <legend>Change the batch</legend>
+  <p>Spend 60 units on ten attempts. Compare with a route delivering all ten correctly for 100 units.</p>
+  <label>Accepted and correct out of ten
+    <input type="range" min="0" max="10" value="6" step="1">
+  </label>
+  <p><output aria-live="polite"></output></p>
+</fieldset>
+<script>
+(() => {
+  const box = document.currentScript.previousElementSibling
+  const input = box.querySelector('input')
+  const show = () => {
+    const n = Number(input.value)
+    const price = n ? (60 / n).toFixed(2) + ' units per success.' : 'No finite price per success.'
+    const comparison = n > 6 ? 'Lower price.' : n === 6 ? 'Price tie.' : 'Use the alternative.'
+    box.querySelector('output').textContent = n + ' successes. ' + price + ' ' + comparison + ' ' +
+      (10 - n) + ' still need a correct answer.'
+  }
+  input.addEventListener('input', show)
+  show()
+  box.hidden = false
+})()
+</script>
+```

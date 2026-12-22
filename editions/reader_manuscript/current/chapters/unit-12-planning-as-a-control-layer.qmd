@@ -5,6 +5,21 @@ unit_id: "unit-12"
 
 ## A Plan That Survives Contact
 
+A fictional rail gantry stopped early when the load oscillated. The team also found a stale setting. Should it throw away every result, or trust a rerun of the last step?
+
+```text
+Planned   configuration → build → test → trial
+          simulation ────────────────────┘
+Changed   setting → rebuild → repeat test ─┐
+          simulation using that setting ───┴→ reassess trial
+```
+
+<details><summary>Mark the dependencies</summary>
+
+A changed shared setting reopens the build, its tests and the simulation. A spelling correction to a separate report need not. If the simulator never used the changed value, show its inputs before paying to rerun it. Neither answer authorizes a physical test.
+
+</details>
+
 [Price the tracks](https://corbensorenson.github.io/asi-stack-book/chapters/planning-as-a-control-layer.html#pricing-the-track) in the offline lab.
 
 Continue the hypothetical failed gantry trial. It has produced three

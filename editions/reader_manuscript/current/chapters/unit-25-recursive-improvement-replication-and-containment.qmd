@@ -7,7 +7,9 @@ unit_id: "unit-25"
 
 You have two checkpoints and enough compute for one more round of editing. The successor now solves more math problems than its parent. Both can write candidate changes to another model. Which checkpoint gets the editor’s job?
 
-**Make two entries in the release record.** In the solver entry, compare how the two checkpoints answer the same held-out problems. In the editor entry, compare what happens to a fresh model after each checkpoint edits it. A solver can learn a mathematical shortcut without learning how to teach that shortcut to another model.
+<details><summary>Separate the two jobs</summary>
+
+Keep the parent as reference editor. Test whether the better solver can improve a fresh model under the same editing budget.
 
 In Table 2 of the SELFWRITE preprint, the current checkpoint wrote candidate low-rank edits and an external grading rule selected them. Four edits were accepted over five generations. On 500 separate problems from the same math corpus, mean accuracy over four sampled answers rose from 76.30% to 77.75%. That is a 1.45 percentage-point gain for the solver. The release record still has an empty cell for the editor: how much would the original and successor each improve the same untouched target? [Five generations and the held-out comparison](https://arxiv.org/html/2611.29513v1)
 
@@ -17,12 +19,13 @@ In Table 2 of the SELFWRITE preprint, the current checkpoint wrote candidate low
 | The same proposal, grading and compute allowances | Total work, including rejected edits and runs that produced no accepted change |
 | An unchanged acceptance rule owned by a separate evaluator | Whether a useful change survives a new target and can be reversed if it fails |
 
-**Which role changes?** Keep the solver result for this sample and
-the parent as the reference editor. Four draws per problem share a
-problem. Before promoting the solver, ask for uncertainty over paired
-problems, failures on previously solved items and the cost of the loop. I would change that appointment if the successor’s edits improved fresh targets more reliably within the same budget while preserving required capabilities. A tie favors retaining the incumbent. If neither can produce an acceptable change, stop the round. This paired trial is a proposal. [Technical chapter and comparison](https://corbensorenson.github.io/asi-stack-book/chapters/recursive-self-improvement-boundaries.html#better-model-or-better-editor)
+**Which role changes?** Four draws share one problem. Check paired uncertainty, regressions and cost before changing solvers. Prefer the cheaper incumbent on an editing tie. Stop if neither meets the floor. [Proposed trial](https://corbensorenson.github.io/asi-stack-book/chapters/recursive-self-improvement-boundaries.html#better-model-or-better-editor)
 
-For a short route through the rest of the unit, follow [who freezes the improvement contract](#freeze-the-improvement-contract), [what happens when the candidate also changes the test](#improvement-can-rewrite-its-own-test), and [which permissions descendants inherit](#descendants-inherit-history-not-authority).
+</details>
+
+**Does growth grant permission?** A hypothetical 10% gain compounds from 100 to 110 to 121. With only 115 available successes, the second gain cannot persist. Even without saturation, a higher score grants no right to edit a successor. Seek a separate authorization.
+
+Check [who sets the rule](#freeze-the-improvement-contract), [changed tests](#improvement-can-rewrite-its-own-test) and [inherited limits](#descendants-inherit-history-not-authority).
 
 ## When the Verifier Proposes Its Successor
 

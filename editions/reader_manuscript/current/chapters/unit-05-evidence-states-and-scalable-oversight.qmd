@@ -33,6 +33,23 @@ adopt the adapter also needs the comparison that the caption leaves out.
 
 {{< include ../generated/unit-05-status.qmd >}}
 
+### Could the reviewer have known? {#label-loop}
+
+Consider two paths from a patch to a score. Cover both occurrences of the private answer wherever they appear. Which decision still has all its inputs?
+
+```text
+Patch + public checks → decision → compare with answer
+Patch + answer        → decision → compare with answer
+```
+
+<details><summary>Change only the private answer</summary>
+
+The first decision can stand even if a corrected answer changes its score. The second may change before anyone judges it. In [the withdrawn P4 comparison](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/claim-citations.html#governed-usefulness.held-out-local-policy-effect), the original rule released nine of 15 admitted candidates. The baseline released none. Changing the acceptance set alone changed all nine release decisions. A real reviewer would not have that answer set. Keep the replay as a warning and withdraw the inference that the policy helped.
+
+Try a third path. Publish the allowed file names to both workers. Changing a public grant can legitimately change a release. Changing tomorrow's private grade cannot.
+
+</details>
+
 ## A Passing Test Is Not a General Verdict
 
 A log can be genuine even when the caption is false. Suppose a cached

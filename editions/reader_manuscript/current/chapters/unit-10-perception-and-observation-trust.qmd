@@ -5,6 +5,20 @@ unit_id: "unit-10"
 
 ## Four Reports About One Patch
 
+A gantry moves a load along a rail. In this fictional test the team must decide whether the controller acted on a current observation. Two displays show a stop sign. How many views of the track have you bought?
+
+```text
+                    ┌→ operator display
+sign → one camera ──┤
+                    └→ recorded playback
+```
+
+<details><summary>Cover the camera</summary>
+
+Both screens can repeat its last frame. A second display helps another person see the report. To challenge it, compare a separately timed observation of the sign. Even two cameras can share a bad clock. Ask which failure your second view would survive.
+
+</details>
+
 [Read the sign](https://corbensorenson.github.io/asi-stack-book/chapters/perception-sensor-fusion-and-observation-trust.html#read-the-sign) in the offline lab.
 
 Continue with a hypothetical controller for a lab gantry. The repository

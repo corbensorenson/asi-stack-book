@@ -5,6 +5,8 @@ unit_id: "unit-01"
 
 ## The Change That Worked
 
+Here, **artificial general intelligence** means broad competence across unfamiliar intellectual tasks. **Artificial superintelligence** means substantially exceeding human experts across them. We use AGI and ASI as working terms. Which check would you still demand of either?
+
 On Monday, a maintainer approves a dependency upgrade prepared by an AI
 assistant. Every test in the repository passes. On Thursday, a downstream
 service fails. It relied on a default the upgrade changed, and its test ran
@@ -37,20 +39,9 @@ assistant is unavailable. Who still knows which customer to call,
 how to test the old default and when to stop the rollout? Carry that
 question to [the last shift](unit-26-integrated-reference-architecture-project-theseus-and-the-living-research-method.qmd#last-shift).
 
-The maintainer opens the change record. She can see the approved patch, the
-green checks, and the version running in production. She still needs to know
-whether the downstream test had been run. If it passed, she would investigate
-what differed in production. If it never ran, she would try the affected
-service against both versions before reopening the change. The local test log
-has no entry for that service. The approved patch and the passing tests are
-genuine, and they leave her question open.
+**Follow the missing copy.** Approval → repository tests → deployed version → customer response **?** Two histories fit the first three boxes. Only one restores service. A new build log cannot separate them. If the customer test passes, check the second service separately before expanding the rollout.
 
-The same problem appears earlier, while the assistant is preparing the change.
-It can find a dependency, propose a patch, and run the local tests. The team
-still needs someone to judge what those tests cover and decide whether to
-release. A more capable model could help find the missing test. The decision
-about what the resulting evidence permits belongs to the people and controls
-responsible for the service.
+The assistant can propose a patch or find a missing test. The service owner still decides what that test covers and whether to release.
 
 The book calls those distinguishable responsibilities a stack. Permission to
 change a dependency, evidence that the change works, and observation that
