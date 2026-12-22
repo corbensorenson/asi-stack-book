@@ -1066,6 +1066,9 @@ function measurementRequest(text,last,roles){
  }
  if(!has('procedure',last)&&!has('designRequirement',last)){
    if(has('reviewQueue')&&has('reviewDelay')&&has('past'))return 'participant';
+   if(has('pairedAssessment')&&has('assessedSkill'))return 'participant';
+   if(has('respondentRating')&&has('ratingSubject'))return 'participant';
+   if(has('measuredClock')&&has('clockDevice'))return 'runtime';
    if(has('magnitude')&&has('observedSetting')&&has('errorRate')&&has('observedChange'))return 'runtime';
    if(has('magnitude')&&has('effectSize')&&has('attribution')&&!has('restricted'))return 'runtime';
    if(has('fault')&&has('diagnosis')&&!has('counterfactual'))return 'runtime';

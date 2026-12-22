@@ -89,6 +89,9 @@ def measurement_request(text,last,roles):
         if has('operationalChoice') and has('resourceGrant'):return 'method'
     if not has('procedure',last) and not has('designRequirement',last):
         if has('reviewQueue') and has('reviewDelay') and has('past'):return 'participant'
+        if has('pairedAssessment') and has('assessedSkill'):return 'participant'
+        if has('respondentRating') and has('ratingSubject'):return 'participant'
+        if has('measuredClock') and has('clockDevice'):return 'runtime'
         if has('magnitude') and has('observedSetting') and has('errorRate') and has('observedChange'):return 'runtime'
         if has('magnitude') and has('effectSize') and has('attribution') and not has('restricted'):return 'runtime'
         if has('fault') and has('diagnosis') and not has('counterfactual'):return 'runtime'

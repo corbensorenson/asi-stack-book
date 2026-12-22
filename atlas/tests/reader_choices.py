@@ -42,6 +42,15 @@ def check(site, output):
         assert len(rows) >= 2 and '?' in note and a in note and b in note, (q, note)
 
     for q, terms in [
+        ('Did students later check citations as they said they would?', ('stated intention', 'observed')),
+        ('Did the people report feeling more confident?', ('self-reports', 'confidence')),
+        ('Did trainees improve their pretest and posttest scores?', ('baseline', 'follow-up')),
+        ('Have patients rated the service as fair?', ('ratings', 'fairness')),
+        ('Who independently repeated the experiment with newly written clinical cases and different graders?',
+         ('fresh sample', 'independent annotations')),
+        ('What are the observed processor timings for each phase?', ('timing trace', 'stage start')),
+        ('Do extra passes always improve accuracy?', ('accuracy gain', 'lost')),
+        ('Can we prove that patching always beats fresh generation?', ('repair', 'generation')),
         ('Does agreement always mean better decisions?', ('agreement', 'outcomes')),
         ('Can a simulation guarantee physical safety?', ('simulation', 'physical')),
         ('Can a verified contract guarantee user intent?', ('intent', 'specification')),
@@ -60,6 +69,8 @@ def check(site, output):
     for q in ['How should we test simulated controls before deployment?',
               'How can we test for a hardware failure?',
               'What are the tradeoffs of better reviewers in the simulation?',
+              'How should we collect device timings?',
+              'What if the test performance improves on a new task?',
               'How could I measure detection errors for deceptive behavior?',
               'How should we measure errors made by reviewers?']:
         rows, note = lookup(q)
