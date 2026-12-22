@@ -17,8 +17,8 @@ Git comparison](#ordinary-change-control-comparison), and [replay](#run-it).
 ## Build a scoped writer {#scoped-writer}
 
 Can a receipt say success while the file says something else?
-[Download the course lab](../../experiments/course_lab/course-lab-v1.zip)
-and [verify the SHA-256](../../experiments/course_lab/course-lab-v1.sha256).
+[Download the course lab](../experiments/course_lab/course-lab-v1.zip)
+and [verify the SHA-256](../experiments/course_lab/course-lab-v1.sha256).
 Extract into an empty folder and open the directory containing `check.py`.
 Use CPython 3.12 with its standard library. The ticket checker replays
 saved work. The workshop makes fresh local writes in a new temporary
