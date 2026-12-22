@@ -27,6 +27,8 @@ assert.equal(new URL(base).hostname,'127.0.0.1');
     ['How far did the machine travel after a stop command was issued?',/^No runtime.*position trace/,false],
     ['Can someone else reproduce it from the instructions?',/Inspect the method/,true],
     ['Did users notice a change in quality?',/^No participant.*noticed/,false],
+    ['What if we change the agent memory again?',/durable knowledge.*context window/,true],
+    ['Could you help me understand the latency?',/benchmark hardware.*competing answers/,true],
     ['Is this fresh information?',/status observation.*inventory/,true],
     ['Could we keep the branches open a little longer?',/alternative plan.*context/,true],
     ['Would it be safe to interrupt the run?',/search.*physical/,true],

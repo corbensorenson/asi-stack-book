@@ -43,7 +43,12 @@ function reference(q){
 }
 function clarify(norm,i,offer=false){
  const broad=new Set(i.broad.split(' '));
- const words=norm.split(' ').map(w=>w.endsWith('s')&&Object.hasOwn(i.clarify,w.slice(0,-1))?w.slice(0,-1):w)
+ if(!offer)for(const phrase of Object.keys(i.clarify)){
+   if(!phrase.includes(' '))continue;
+   const query=' '+norm+' ',term=' '+phrase+' ';
+   if(query.includes(term)&&query.replace(term,' ').trim().split(/ +/).every(w=>!w||broad.has(w)))return phrase;
+ }
+ const words=norm.split(' ').map(w=>!Object.hasOwn(i.clarify,w)&&w.endsWith('s')&&Object.hasOwn(i.clarify,w.slice(0,-1))?w.slice(0,-1):w)
    .map(w=>Object.hasOwn(i.senseForms,w)?i.senseForms[w]:w);
  const topics=words.filter(x=>Object.hasOwn(i.clarify,x));
  let k=topics.find(w=>!broad.has(w))||topics.find(w=>i.specific.split(' ').includes(w))||topics[0];

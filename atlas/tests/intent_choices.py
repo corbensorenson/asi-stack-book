@@ -7,6 +7,11 @@ import sys
 def check(root):
     client=runpy.run_path(str(root/'explore/lookup.py'))['Reader'](str(root))
     rules=client.get('explore/seek.json')['intents']
+    assert not set(rules['senseForms']).intersection(rules['clarify'])
+    for word in ('agent memory','latency','thresholds'):
+        direct=client.get('explore/senses/%d.json'%rules['clarify'][word])['entries'][word][0]
+        for text in ['Could you help me understand the '+word+'?', 'What if we change the '+word+' again?']:
+            assert client.search(text)[1]==direct,(word,text)
     for key in set(rules['senseForms'].values())|{r[0] for r in rules['ambiguity']['pairs']+rules['ambiguity']['phrases']}:
         assert key in rules['clarify'],key
     for text,first,second in [

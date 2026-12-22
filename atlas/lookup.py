@@ -601,7 +601,14 @@ class Reader:
         token=re.sub(r'^(tell me about|what about|explain|help with|show me|how about|what is|which|i need help with) (the )?','',t)
         if token in i['clarify']:return clarify(token)
         broad=set(i['broad'].split())
-        terms=[w[:-1] if w.endswith('s') and w[:-1] in i['clarify'] else w for w in t.split()]
+        # Preserve a named phrase and an explicitly indexed plural. A
+        # neighboring verb must not split the two nouns into different topics.
+        for phrase in i['clarify']:
+            if ' ' not in phrase:continue
+            outside=(' '+t+' ').partition(' '+phrase+' ')
+            if outside[1] and set((outside[0]+' '+outside[2]).split())<=broad:
+                return clarify(phrase)
+        terms=[w[:-1] if w not in i['clarify'] and w.endswith('s') and w[:-1] in i['clarify'] else w for w in t.split()]
         terms=[i['senseForms'].get(w,w) for w in terms]
         topics=[w for w in terms if w in i['clarify']]
         focus=[w for w in topics if w not in broad]
