@@ -40,7 +40,7 @@
         demand(/^\d+$/.test(n) && +n>=min && +n<=max);
         return +n;
       };
-      let url = '/explore/';
+      let url = '/';
       if (mode==='read'||mode==='map') {
         demand(args.length<=(mode==='map'?1:2));
         const unit = data.units[number(args[0]??1,26,1)];
@@ -80,12 +80,26 @@
   const theme=document.createElement('button');
   const apply=dark=>{theme.textContent=dark?'Light':'Dark';document.body.classList.toggle('atlas-night',dark);document.documentElement.dataset.theme=dark?'dark':'light'};
   let dark=false;try{dark=localStorage.getItem('atlas.theme')==='dark'}catch{}
-  apply(dark);bar.append(theme);
+  apply(dark);
+  const actions=bar.querySelector('.u-actions')||bar;
+  const drawer=bar.querySelector('.u-drawer');
+  const resize=()=>{
+    const mobile=matchMedia('(max-width:38rem)').matches;
+    const host=mobile&&drawer?drawer:actions;
+    if(theme.parentElement!==host)host.append(theme);
+  };
+  resize();addEventListener('resize',resize);
+  const menu=bar.querySelector('.u-menu');
+  if(menu){
+    menu.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}});
+    document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false});
+    menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))menu.open=false});
+  }
   theme.onclick=()=>{dark=!dark;apply(dark);try{localStorage.setItem('atlas.theme',dark?'dark':'light')}catch{}};
   const prev=document.referrer;
-  if(prev && new URL(prev).origin===location.origin && new URL(prev).pathname!==location.pathname){
+  if(prev && !document.body.matches('.u-cover') && new URL(prev).origin===location.origin && new URL(prev).pathname!==location.pathname){
     const a=document.createElement('a');a.textContent='Return to passage';a.href=prev;
-    a.onclick=e=>{if(history.length>1){e.preventDefault();history.back()}};bar.append(a);
+    a.onclick=e=>{if(history.length>1){e.preventDefault();history.back()}};(document.querySelector(".atlas-reader")||drawer||bar).append(a);
   }
 })();
 if(document.getElementById('all-tokens')){
@@ -123,7 +137,7 @@ if(document.getElementById('all-tokens')){
     const b=add('Pin paper',()=>{
       try{localStorage.setItem('atlas.paper',page);b.textContent='Pinned for reading'}catch{b.textContent='Storage unavailable'}
     });
-    const a=document.createElement('a');a.textContent='Chapter citations';a.href='/explore/library/#'+page.slice(7,-5);bar.append(a);
+    const a=document.createElement('a');a.textContent='Chapter citations';a.href='/explore/library/#'+page.slice(7,-5);(document.querySelector(".atlas-reader")||drawer||bar).append(a);
   }
   if(page?.startsWith('chapters/')||page?.startsWith('reader/chapters/')){
     let saved;try{saved=localStorage.getItem('atlas.paper')}catch{}
@@ -172,3 +186,15 @@ if(document.getElementById('all-tokens')){
  addEventListener('beforeprint',()=>document.querySelectorAll('main details:not([open])').forEach(el=>{el.dataset.printOpen='';el.open=true}));
  addEventListener('afterprint',()=>document.querySelectorAll('[data-print-open]').forEach(el=>{el.open=false;delete el.dataset.printOpen}));
 })();
+
+// Expand the original introduction before landing on a historical fragment.
+if(document.querySelector('.u-contents')){
+  const reveal=()=>{
+    const target=document.querySelector('.u-contents :target');
+    if(!target)return;
+    for(let node=target;node;node=node.parentElement)if(node.matches('details'))node.open=true;
+    target.scrollIntoView({block:'start'});
+  };
+  addEventListener('hashchange',reveal);
+  reveal();
+}

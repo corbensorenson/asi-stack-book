@@ -1,6 +1,7 @@
 """Project an approved, fully tested book onto the private Sites installation."""
 import argparse, hashlib, html, json, mimetypes, os, re, shutil, subprocess, sys
 from pathlib import Path
+import front
 import edition, addresses, reader, discover, collections_site, research, augment
 from urllib.parse import urlsplit, unquote, urlencode
 
@@ -190,9 +191,13 @@ def enhance(p,doc,ui,src,nodes):
         doc=doc.replace('</html>', '<script>'+v1[v1.index('function plain('):v1.index('const murl')]+'</script></html>')
         head+='<script defer src="/explore/experiment.js"></script>'
         doc=doc.replace('<section class="compare" id="compare">','<section class="compare" id="compare"><div class="atlas-lab"><a href="/explore/gemma/">Predict the 12B result</a> · <a href="#branches">Inspect global keys</a> · <a href="/reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#parameter-history-reader">Return to Unit 19</a><div id="geometry"></div><details><summary>Restore a historical Atlas v1 file</summary><input type="file" id="historical" accept=".json" aria-label="Historical scenario"><p id="conversion" role="status"></p></details></div>')
-    nav='<aside id="atlas-bar" aria-label="Research edition"><a href="/explore/">The ASI Stack</a><a href="/reader/first-lesson.html#train-puzzle">Try the train puzzle</a><a href="/explore/search/">Ask or find an ID</a>'+menu()+'<a href="/explore/notebook/">Notebook</a></aside>'
-    if p.endswith('.html'):
-        doc=doc.replace('id="quarto-search"', 'id="quarto-search" aria-label="Find words in this volume" title="Find words in this volume"')
+    target=re.search(r'<main\b[^>]*\sid="([^"]+)"',doc)
+    if not target:
+        doc,count=re.subn(r'<main\b','<main id="main"',doc,count=1)
+        if not count:
+            doc=re.sub(r'<(article|h1|section)\b(?![^>]*\sid=)',r'<\1 id="main"',doc,count=1)
+    doc=re.sub(r'<a class="asi-skip-link"[^>]*>.*?</a>','',doc)
+    nav=front.masthead(p,target[1] if target else 'main')
     base='../'*p.count('/')
     head=head.replace('href="/explore/', 'href="'+base+'explore/').replace('src="/explore/','src="'+base+'explore/')
     doc=doc.replace('src="/explore/reader.js"','src="'+base+'explore/reader.js"')
@@ -204,19 +209,6 @@ def enhance(p,doc,ui,src,nodes):
         return re.sub(r'(<body\b[^>]*>)',lambda m:m[1]+nav,doc,count=1,flags=re.I)
     return re.sub(r'<(?:header|main|nav|article|h1|section)\b',lambda m:nav+m[0],doc,count=1,flags=re.I)
 
-def menu():
-    return """<details class="atlas-menu"><summary>Browse</summary><div>
-<a href="/reader/">Reader</a> · 26 units for a continuous explanation
-<a href="/products/architecture-reference/">Technical reference</a> · all 89 chapters. Condensed hides repeated workflow sections in the same technical text.
-<a href="/explore/paths/">Three investigations</a>
-<a href="/explore/map/">Reading connections</a>
-<a href="/explore/evidence/">Research evidence</a>
-<a href="/explore/library/">Sources</a>
-<a href="/architecture/">Models</a>
-<a href="/explore/agents/">Agent access</a>
-<a href="/products/narrative-book/">Historical candidate</a> · 22 entries in an earlier editorial projection
-</div></details>"""
-
 def pages(src,out,nodes,ui,models,volumes):
     def page(name,title,body):
         target=out/name
@@ -224,28 +216,31 @@ def pages(src,out,nodes,ui,models,volumes):
         target.write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{title} · The ASI Stack</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="book-revision" content="{BOOK}"><meta name="atlas-build" content="{ui}">
 <link rel="icon" href="/explore/stack.svg"><link rel="stylesheet" href="/explore/style.css"><link rel="stylesheet" href="/explore/menu.css"><script defer src="/explore/book.js"></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header><div class="bar wrap"><a class="brand" href="/explore/"><img width="34" height="34" src="/explore/stack.svg" alt="">The ASI Stack</a>
-<nav aria-label="Edition"><a href="/reader/first-lesson.html#train-puzzle">Try the train puzzle</a>{menu()}<a href="/explore/notebook/">Notebook</a></nav>
-<div class="actions"><a class="btn" href="/explore/search/">Ask or find an ID</a></div></div></header>
+<body>{front.masthead('explore/'+name)}
 <main id="main">{body}</main><footer><div class="wrap top"><a href="/">Complete book</a><a href="/explore/agents/">Agent access</a> · <a href="/agent-index.json">Agent index</a><a href="/explore/guide.json">Reader text, profiles and directory (JSON)</a><a href="/explore/release.json">Edition {BOOK[:9]}</a></div></footer></body></html>''')
     js='import {stack,thumb} from "./art.js";console.log(JSON.stringify([stack(),thumb(0),thumb(1),thumb(2)]))'
     art=json.loads(subprocess.check_output(['node','--input-type=module','-e',js],cwd=out))
     art[0]=re.sub(r'#map/(\d+)',lambda m:'/explore/map/#unit-'+m[1].zfill(2),art[0])
     cards=[('Reader','26 units','Follow the book from first principles to recursive improvement.','/reader/'),('Architecture explorer','53 models','Compare model families, layer patterns and memory costs.','/architecture/'),('Reading connections','26 concepts','Trace links between memory, planning and learning.','/explore/map/')]
     tiles=''.join(f'<a class="tile t{i}" href="{url}"><div class="art">{art[i+1]}</div><div class="info"><small>{count}</small><h3>{name}</h3><p>{text}</p></div></a>' for i,(name,count,text,url) in enumerate(cards))
-    page('index.html','Explore',f'''<div class="cover"><div class="hero wrap"><div class="copy"><div class="eyebrow"><i></i>Interactive field guide</div><h1>The ASI Stack</h1><p>An AI says the job is done. Would you let it ship?</p><p>A book for people and agents building and checking AI. Artificial superintelligence (ASI) means a hypothetical system far beyond human experts across many cognitive tasks.</p>
-<div class="row"><a class="btn primary" href="/reader/first-lesson.html#train-puzzle">Try the train puzzle</a><a class="btn" href="/explore/search/">Ask a question</a></div></div>{art[0]}</div></div>
-<div class="wrap portals"><h2>What would you check first?</h2>
-<p>Check permission and the actual outcome. Keep a way to repair mistakes. Do extra records help enough to pay for themselves?
-In <a href="/products/evidence-registry/study-scoped-git.html#run-git-retrospective">one known repair</a>, scoped Git matched the decisions and saved 14 receipts.
-We <a href="/products/evidence-registry/claim-citations.html#governed-usefulness.held-out-local-policy-effect">withdrew a policy claim</a> when a study read its own answer key.</p>
-<p><a href="/training/guide.html#ticket-bridge">27 valid tickets, 22 wrong stops</a> ·
-<a href="/chapters/reflexive-model-world-systems.html#visibility-test">What if the model changes what we see?</a> ·
-<a href="/reader/quickstart.html#scoped-writer">Build a writer</a> ·
-<a href="/reader/quickstart.html#retry-table">Decide whether to retry</a> ·
-<a href="/llms.txt">Agent chapter index</a></p>
-<h2>Explore the guide</h2><div class="tiles">{tiles}</div></div>
-<div class="wrap investigations"><h2>Questions to investigate</h2><a href="/explore/paths/">Follow a newcomer, builder or researcher exercise</a><a href="{pair('google/gemma-3-12b-pt','google/gemma-4-12B-it')}">How can two 48-layer models differ?<span>Gemma 3 and 4</span></a><a href="/training/guide.html">How does training change a model?</a><a href="/inference/guide.html">What makes inference slow?</a><a href="/papers/">Which papers can I read here?</a><a href="/explore/frontier/">Which conclusions have changed?</a><a href="/explore/library/">Where does the book use each paper?</a><a href="/explore/evidence/">What could change a claim?</a><a href="/explore/kits/">Which experiments can I replay?</a><a href="/reader/quickstart.html">What can I try in twelve decisions?</a></div>''')
+    home = front.home((out.parent/'index.html').read_text(), art[0], BOOK, ui)
+    for path in ['index.html','latest/index.html']:
+        (out.parent/path).write_text(home)
+    page('index.html','Investigate',f'''<div class="wrap page story"><h1>Investigate a result</h1>
+<p>Start with a decision, inspect the record and try a different input.</p>
+<p><a href="{front.TRAIN}">Try the train puzzle</a> · <a href="/explore/paths/">Three investigations</a> · <a href="/explore/evidence/">Check a claim</a></p>
+<h2>What would you check first?</h2>
+<p><a href="{front.GIT}">When plain Git tied our method</a> · <a href="{front.CORRECTION}">Why we withdrew a policy claim</a></p>
+<p><a href="/training/guide.html#ticket-bridge">27 valid tickets, 22 wrong stops</a> · <a href="{front.REFLEX}">What if a system changes what we see?</a></p>
+<p><a href="/reader/quickstart.html#scoped-writer">Build a writer</a> · <a href="/reader/quickstart.html#retry-table">Decide whether to retry</a> · <a href="/llms.txt">Agent chapter index</a></p></div>
+<div class="wrap tiles">{tiles}</div>
+<div class="wrap investigations"><h2>Continue investigating</h2>
+<a href="{pair('google/gemma-3-12b-pt','google/gemma-4-12B-it')}">Compare two 48-layer models</a>
+<a href="/training/guide.html">Train a model</a><a href="/inference/guide.html">Improve inference</a>
+<a href="/papers/">Read a paper</a><a href="/explore/frontier/">Check revised conclusions</a>
+<a href="/explore/library/">Trace a source</a><a href="/explore/kits/">Replay an experiment</a>
+<a href="/reader/quickstart.html">Try twelve decisions</a></div>
+<details class="wrap"><summary>Explore the system by layer</summary>{art[0]}</details>''')
     research.install(src,out,page,save,BOOK)
     collections_site.views(src,out,page,nodes,save,BOOK)
     investigation=read(src/'agent-index.json')['investigations']
