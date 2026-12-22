@@ -637,6 +637,20 @@ def comparison_reading(rows,d,raw,terms,postings,alphabet):
     return pair+rows
 
 
+def unpack_search(index):
+    if 'vocabulary' not in index:return
+    words=index.pop('vocabulary').split()
+    def expand(value):
+        if isinstance(value,str):
+            return re.sub('~(~|[a-z0-9]{2})',lambda m:'~' if m[1]=='~' else words[int(m[1],36)],value)
+        if isinstance(value,list):return [expand(v) for v in value]
+        if isinstance(value,dict):return {k:expand(v) for k,v in value.items()}
+        return value
+    index['intents']=expand(index['intents'])
+    for row in index['guides']:
+        row[0],row[1],row[2][4]=map(expand,(row[0],row[1],row[2][4]))
+
+
 class Reader:
     choose_source=staticmethod(best_edit)
     match_sources=staticmethod(match_sources)
@@ -655,6 +669,7 @@ class Reader:
             if hashlib.sha256(data).hexdigest()!=digest:raise ValueError('Changed input')
             obj=json.loads(data)
             if obj.get('source_commit',obj.get('book'))!=PIN['book']:raise ValueError('Revision mismatch')
+            if path=='explore/seek.json':unpack_search(obj)
             self.cache[path]=obj
         return self.cache[path]
     def get(self,path):

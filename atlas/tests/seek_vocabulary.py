@@ -1,0 +1,40 @@
+"""Both offline runtimes must decode every routing value, including literal escapes."""
+from pathlib import Path
+import json
+import runpy
+import subprocess
+import sys
+import copy
+
+HERE=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(HERE))
+from addresses import pack_search
+from lookup import unpack_search
+
+
+def check(source):
+    packed=copy.deepcopy(source)
+    pack_search(packed)
+    serialized=json.dumps(packed,ensure_ascii=False,separators=(',',':'))
+    unpack_search(packed)
+    assert packed==source
+    script="""
+    const fs=require('fs'),vm=require('vm'),c={};
+    vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'),c);
+    const index=JSON.parse(fs.readFileSync(0,'utf8'));
+    c.unpackSearch(index);
+    process.stdout.write(JSON.stringify(index));
+    """
+    recovered=subprocess.check_output(['node','-e',script,str(HERE/'web/resolve.js')],input=serialized.encode())
+    assert json.loads(recovered)==source
+    return serialized
+
+
+if __name__=='__main__':
+    check(dict(intents={'~':[['~aa~00~~ñ','training '*12],True,None,2]},guides=[]))
+    site=Path(sys.argv[1])
+    index=runpy.run_path(str(site/'explore/lookup.py'))['Reader'](str(site)).get('explore/seek.json')
+    encoded=check(index)
+    size=lambda x:len(json.dumps(x,ensure_ascii=False,separators=(',',':')).encode())
+    assert size(index)>len(encoded.encode())
+    print('Exact Python and JavaScript round trips.',size(index),'to',len(encoded.encode()),'bytes.')

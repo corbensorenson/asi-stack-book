@@ -114,11 +114,40 @@ def install(out,save,book):
     for key,entries in docs.items():
         save(out/'records'/(key+'.json'),dict(book=book,entries=entries))
 
+def pack_search(index):
+    """Share repeated words in routing rules and guides. Keys, URLs and IDs stay literal."""
+    if 'vocabulary' in index:return
+    counts=collections.Counter()
+    def visit(value,apply):
+        if isinstance(value,str):return apply(value)
+        if isinstance(value,list):return [visit(v,apply) for v in value]
+        if isinstance(value,dict):return {k:visit(v,apply) for k,v in value.items()}
+        return value
+    def fields(apply):
+        index['intents']=visit(index['intents'],apply)
+        for row in index['guides']:
+            row[0],row[1],row[2][4]=map(apply,(row[0],row[1],row[2][4]))
+    def count(s):
+        counts.update(re.findall('[A-Za-z]{5,}',s))
+        return s
+    fields(count)
+    alphabet='0123456789abcdefghijklmnopqrstuvwxyz'
+    # Each use costs three bytes, each dictionary entry a word and a space.
+    savings=[((len(t)-3)*n-len(t)-1,t) for t,n in counts.items()]
+    words=[t for saving,t in sorted(savings,reverse=True) if saving>0][:36**2]
+    refs={t:'~'+alphabet[i//36]+alphabet[i%36] for i,t in enumerate(words)}
+    fields(lambda s:re.sub('[A-Za-z]{5,}',lambda m:refs.get(m[0],m[0]),s.replace('~','~~')))
+    index['vocabulary']=' '.join(words)
+
+
 def bind(out,save,book):
     """Pin the small index in each client. Never trust the edition string alone."""
     from hashlib import sha256
     from base64 import b64encode
     here=Path(__file__).parent
+    index=json.loads((out/'seek.json').read_bytes())
+    pack_search(index)
+    save(out/'seek.json',index)
     table=collections.defaultdict(dict)
     # The long chapter paths belong to opening a passage. Keep them out
     # of term lookups without increasing the total number of pinned keys.

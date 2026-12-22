@@ -30,7 +30,16 @@ def check(site):
         ('We can replay it. How would we design a replication study?', 'reproducibility-and-replication'),
     ]:
         rows,note=client.search(query)
-        assert any(r[2].endswith('#'+anchor) for r in rows[:2]),(query,note,rows[:2])
+        # A solution request can open the worked heading on the same section.
+        # Require the canonical record, the declared alternate and its real DOM marker.
+        def reaches(row):
+            path,_,fragment=row[2].partition('#')
+            if fragment==anchor:return True
+            if fragment!=anchor+'--worked' or len(row)<=8 or row[8] is not True:return False
+            if row[0].partition('#')[2]!=anchor:return False
+            html=(site/path.lstrip('/')).read_text()
+            return html.count('id="'+fragment+'" data-worked=""')==1 and 'id="'+anchor+'"' in html
+        assert any(reaches(r) for r in rows[:2]),(query,note,rows[:2])
         assert len({r[2] for r in rows})==len(rows)
     for text in [
         'Our lab knows how to repeat the run. Did anyone independently verify this result?',

@@ -1067,6 +1067,27 @@ function digestBase64(bytes){
  }
  return text;
 }
+function unpackSearch(index){
+ if(!Object.hasOwn(index,'vocabulary'))return;
+ const words=index.vocabulary.split(' ');
+ delete index.vocabulary;
+ function expand(value){
+   if(typeof value==='string'){
+     return value.replace(/~(~|[a-z0-9]{2})/g,(_,code)=>{
+       if(code==='~')return '~';
+       const word=words[parseInt(code,36)];
+       if(!word)throw Error('Invalid search vocabulary');
+       return word;
+     });
+   }
+   if(value && typeof value==='object')for(const k of Object.keys(value))value[k]=expand(value[k]);
+   return value;
+ }
+ expand(index.intents);
+ for(const row of index.guides){
+   row[0]=expand(row[0]);row[1]=expand(row[1]);row[2][4]=expand(row[2][4]);
+ }
+}
 async function verifiedRead(path,revision,read) {
  if(revision!==trustedEdition.book)throw Error('Revision mismatch');
  async function checked(file,digest,compact=false){
@@ -1078,6 +1099,7 @@ async function verifiedRead(path,revision,read) {
    if(observed!==digest)throw Error('Changed input');
    const obj=JSON.parse(new TextDecoder().decode(bytes));
    if((obj.source_commit||obj.book)!==revision)throw Error('Revision mismatch');
+   if(file==='explore/seek.json')unpackSearch(obj);
    return obj;
  }
  const k=path.startsWith('agent/sections/')?'s'+bucket(path,trustedEdition.sectionBuckets)
