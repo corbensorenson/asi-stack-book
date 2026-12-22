@@ -54,6 +54,20 @@ Hold the page. The [translation into HTML](#worked-lowering-publish-the-summary-
 lost a restriction. Replace the address with a public reference and
 inspect the finished file again, including its metadata.
 
+## Where did the weekend go? {#lost-weekend}
+
+Start from a request the tiny compiler actually accepts, “Publish to staff on weekdays only.” It parses a typed record `Export("staff", True)`. The generated predicate checks both audience and whether the day index is less than five. The page generator then makes a visible or hidden page for each case.
+
+Predict what happens if the compiler retains the audience check but drops the time check. The program still runs. A Wednesday preview for a staff reader still looks right.
+
+<details><summary>Test every audience and day</summary>
+
+Two audiences times seven days gives fourteen rendered outcomes. Comparing against the original requirement catches exactly two extra pages, staff on Saturday and Sunday. The intact translation disagrees on zero. A checker built from the damaged predicate would miss both. The parser recognizes only this sentence. Other wordings must fail explicitly.
+
+</details>
+
+[Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 35`.
+
 ## Chapter status
 
 | Field | Value |

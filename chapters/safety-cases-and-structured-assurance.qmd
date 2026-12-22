@@ -22,6 +22,23 @@ open_evidence_gaps:
 
 The [synthetic case](#worked-trace-a-stale-control-result-and-an-unresolved-defeater) preserves that objection. A link to an earlier result can point to the right file while the argument about the new version still needs evidence.
 
+## Which assumption breaks the release argument? {#break-the-case}
+
+Use a textual [Goal Structuring Notation](https://www.scsc.uk/gsn-standard) case. A goal states a claim, a strategy explains the split and a solution points to evidence.
+
+* **G1**. The clean local run may close the fare update.
+  * **C1, context**. One request to change fare 4 to 5 on 301 with seat 9 unchanged on 302.
+  * **A1, assumption**. The observation reads the file independently of the worker's response.
+  * **S1, strategy**. Check both authority and delivery.
+    * **G2**. Permission was current at commit. **Sn1**. Inspect the authorization event and compare the revoked run.
+    * **G3**. Exactly one matching effect reached 301. **Sn2**. Inspect the target bytes and operation row in the [writer trace](../reader/quickstart.html#scoped-writer). Compare the neighbor and reused-serial cases.
+
+<details><summary>Both displays now use the worker's completion message. Does the argument stand?</summary>
+
+A1 fails. The stale example can report success with fare 7. Reopen G3 and therefore G1. Independent file access could restore this argument. It would still cover only this local run.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

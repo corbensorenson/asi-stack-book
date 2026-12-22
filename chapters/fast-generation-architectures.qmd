@@ -110,6 +110,25 @@ a tuning result survives a second control](#tuning-trial).
 [Last shift · deadline](open-research-agenda-and-bibliography-plan.qmd#last-shift-kit). For LS-28 add an unnecessary lookup. Count confirmations by the deadline, even if every calculation finishes correctly.
 
 ::: {.asi-human-only}
+
+## Where did the saved steps go? {#clock-a-draft}
+
+A verifier can check several guesses in one pass. Does that save time after paying for every rejected guess? [Work out the cycle price](../inference/speculative-generation.qmd#draft-cycle) and [trace the first rejection](../inference/speculative-generation.qmd#first-rejection). Keep the four-symbol output contract fixed.
+
+We retrained the course models locally and timed eight alternating, warmed sweeps on one arm64 CPU thread. Every one of the 27 final answers matched direct greedy decoding and the reference. Each sweep proposed 118 tokens in 62 cycles and accepted 61 proposals. All recorded cycle lists matched the [saved run](../inference/speculative-generation.qmd#first-rejection).
+
+| Per sweep | Median ms |
+|:--|--:|
+| Direct target | 23.78 |
+| Draft forward calls | 14.19 |
+| Target verification calls | 14.03 |
+| Other work including trace and timers | 2.12 |
+| Speculative end to end | 30.31 |
+
+Medians need not add. Reducing target work left only about 9.75 ms for everything else. Drafting alone exceeded that. Prefer direct decoding here. Both models recompute prefixes. A batched accelerator could change the balance. This comparison gives no accelerator latency.
+
+[Inspect the costs](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/cycle.json) or run `python3 -IB experiments/decision_studies/cycle.py` with PyTorch 2.8.0 from the repository. This unit tests greedy equality. For random sampling also [check the residual distribution](../inference/speculative-generation.qmd#residual-sampling).
+
 ## Human Reading Path
 
 **Concrete lens.** The smallest fully resident model meeting the task contract is the strongest baseline, followed by unified-memory and ordinary offload paths; streaming must beat them after transfer, verification, recovery, and residual cost.
@@ -240,20 +259,22 @@ This makes speed a governed policy choice. A low-risk autocomplete can use a che
 
 ## Generation-mode taxonomy
 
-| Mode family | Architectural role | Verification burden | Current book status |
-|---|---|---|---|
-| Autoregressive baseline | The fallback and measurement baseline for left-to-right generation. | Verify final output, citations, tests, and artifacts according to task risk. | Planned baseline; not run |
-| Multi-token prediction | Draft several future tokens or short continuations from one state. | Count accepted tokens separately from proposed tokens; fallback on rejection. | Source-noted external literature; no local test |
-| Speculative decoding | Cheap model proposes candidate tokens that a stronger verifier accepts or rejects. | Preserve correctness relative to acceptance predicate and count rejected work. | Source-noted external literature; no local test |
-| Multi-head internal drafting | Extra heads propose future tokens or branches without a separate draft model. | Verify branch acceptance and watch backbone/head drift. | Source-noted external literature; no local test |
-| Feature-level or latent drafting | Propose future internal states rather than surface tokens. | Verify that latent proposals preserve output distribution and task success. | Source-noted external literature; no local test |
-| Lookahead and trie retrieval | Retrieve or branch likely continuations from prior patterns. | Verify branches and prevent stale procedural-memory shortcuts. | Lookahead source-noted; trie retrieval remains unmined |
-| Diffusion language modeling | Sketch or denoise many positions in parallel rather than strict left-to-right decoding. | Verify span commitments, uncertainty repair, and final task success. | Source-noted external literature; no local test |
-| Multi-seed diffusion | Run multiple denoising trajectories and select, merge, or repair candidates. | Prove useful solution per second improves after verifier and parallel compute costs. | Speculative research direction |
-| Hybrid AR, MTP, and diffusion | Combine left-to-right drafting, parallel repair, and verifier-guided refinement. | Record route, mode transitions, fallback, and accepted-output accounting. | Speculative research direction |
-| Early exit and self-speculative inference | Use intermediate layers as cheap drafts and deeper layers as verifiers. | Check when early outputs are reliable and when later layers must correct. | Source-noted external literature; no local test |
-| State-space or recurrent alternatives | Reduce sequence-processing cost through different sequence substrate. | Separate cheaper long-context processing from multi-token acceptance. | Source-noted external literature; no local test |
-| KV-cache and serving-layer accelerators | Improve memory layout, batching, and throughput around generation. | Separate aggregate serving throughput from single-request verified output. | Source-noted external literature; no local test |
+| Mode family | Architectural role | Verification burden |
+| --- | --- | --- |
+| Autoregressive baseline | The fallback and measurement baseline for left-to-right generation. | Verify final output, citations, tests, and artifacts according to task risk. |
+| Multi-token prediction | Draft several future tokens or short continuations from one state. | Count accepted tokens separately from proposed tokens; fallback on rejection. |
+| Speculative decoding | Cheap model proposes candidate tokens that a stronger verifier accepts or rejects. | Preserve correctness relative to acceptance predicate and count rejected work. |
+| Multi-head internal drafting | Extra heads propose future tokens or branches without a separate draft model. | Verify branch acceptance and watch backbone/head drift. |
+| Feature-level or latent drafting | Propose future internal states rather than surface tokens. | Verify that latent proposals preserve output distribution and task success. |
+| Lookahead and trie retrieval | Retrieve or branch likely continuations from prior patterns. | Verify branches and prevent stale procedural-memory shortcuts. |
+| Diffusion language modeling | Sketch or denoise many positions in parallel rather than strict left-to-right decoding. | Verify span commitments, uncertainty repair, and final task success. |
+| Multi-seed diffusion | Run multiple denoising trajectories and select, merge, or repair candidates. | Prove useful solution per second improves after verifier and parallel compute costs. |
+| Hybrid AR, MTP, and diffusion | Combine left-to-right drafting, parallel repair, and verifier-guided refinement. | Record route, mode transitions, fallback, and accepted-output accounting. |
+| Early exit and self-speculative inference | Use intermediate layers as cheap drafts and deeper layers as verifiers. | Check when early outputs are reliable and when later layers must correct. |
+| State-space or recurrent alternatives | Reduce sequence-processing cost through different sequence substrate. | Separate cheaper long-context processing from multi-token acceptance. |
+| KV-cache and serving-layer accelerators | Improve memory layout, batching, and throughput around generation. | Separate aggregate serving throughput from single-request verified output. |
+
+[Source and implementation status by family](#family-status).
 
 The taxonomy is deliberately plural. Generation governance must not collapse all speed work into one bucket. A decoding trick, a training objective, a serving memory system, and a sequence-model substrate solve different bottlenecks. They can be combined, but their evidence records must stay separate.
 
@@ -1457,6 +1478,26 @@ result, hardware transfer, or promoted generation mode.
 | `ext_recurrent_transformer_2026` | Layerwise recurrent KV memory, exact tiling, effective-depth/width tradeoffs, cache pressure, and standard autoregressive decoding cost as a current recurrent comparator. | Metadata-first source note only; small-model and asymptotic results are not reproduced and do not establish useful end-to-end speed, quality, recurrent-state correctness, or transfer. |
 
 ## Source crosswalk
+
+### Evidence by family {#family-status}
+
+| Family | Repository scope |
+|:--|:--|
+| Autoregressive baseline | [Greedy CPU comparison](#clock-a-draft) on 27 examples. Broader deployment remains untested. |
+| Multi-token prediction | Source-noted external literature; no local test |
+| Speculative decoding | [Greedy CPU comparison](#clock-a-draft) on 27 examples. Broader deployment remains untested. |
+| Multi-head internal drafting | Source-noted external literature; no local test |
+| Feature-level or latent drafting | Source-noted external literature; no local test |
+| Lookahead and trie retrieval | Lookahead source-noted; trie retrieval remains unmined |
+| Diffusion language modeling | Source-noted external literature; no local test |
+| Multi-seed diffusion | Speculative research direction |
+| Hybrid AR, MTP, and diffusion | Speculative research direction |
+| Early exit and self-speculative inference | Source-noted external literature; no local test |
+| State-space or recurrent alternatives | Source-noted external literature; no local test |
+| KV-cache and serving-layer accelerators | Source-noted external literature; no local test |
+
+### Source assignments
+
 
 | Source ID | Planned use | Readiness |
 |---|---|---|

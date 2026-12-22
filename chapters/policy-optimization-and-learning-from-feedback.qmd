@@ -63,6 +63,18 @@ and [audit the reward](../training/reinforcement-learning-and-reasoning.qmd#veri
 The [paired results](../training/experimental-training-science.qmd#paired-results)
 show what changed when a preference objective replaced continued imitation.
 
+## Which update got more travelers home? {#reward-versus-tickets}
+
+A pairwise loss rewards preferring one ticket to another. A traveler needs the generated ticket to name the correct destination. In the [course comparison](../training/preference-learning-and-alignment.qmd#preference-evidence), supervised starting models got 5, 2 and 6 complete journeys right out of 27 at seeds 13, 37 and 73. Direct preference optimization got **one at every seed**. Continued imitation got 5, 6 and 11.
+
+At seed 13 the pair win count stayed at 18 while four exact answers disappeared from the total. [Compute the margin](../training/preference-learning-and-alignment.qmd#dpo-step). A ratio can improve as both absolute probabilities fall. For example, preferred and rejected probabilities .4 and .2 become .3 and .1. The ratio rises from two to three. A third answer could now win.
+
+<details><summary>Would a different reward rule settle it?</summary>
+
+Measure the same free generations and keep the rejection costs. A method that learned these constructed negatives could still fail unfamiliar journeys. The result is a reason to keep the imitation comparison on this split. It cannot rank every preference method.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |
@@ -347,15 +359,17 @@ The sufficiency proxy reached 0.940 while the exact faithfulness score dropped f
 
 The external literature named in the browser packet is best organized by what the update is trying to do.
 
-| Family | Role in the stack | Current repository status |
-|---|---|---|
-| Foundational policy gradients | Minimal reward-learning substrate: REINFORCE-style estimators, baselines, RLOO, ReMax-like critic-free simplifications. | Source-noted via `ext_reinforce_style_rlhf_2024` and `ext_remax_2023`; no local trainer |
-| Trust-region and clipped online RL | Bounded online exploration with update-size control: TRPO, PPO, PPO-RLHF, GRPO, and descendants. | Source-noted via `ext_trpo_2015`, `ext_ppo_2017`, `ext_dapo_2025`, and `ext_gspo_2025`; no local online RL run |
-| Zeroth-order and evolution strategies | Optimize outcome-level fitness through parameter perturbations when action-level gradients, critics, or differentiable objectives are unavailable. | Source-noted via `ext_openai_es_2017` and `ext_eggroll_hyperscale_es_2026`; no local ES run |
-| Offline preference optimization | Stable updates from static preference or binary feedback data: DPO, IPO, ORPO, KTO, SimPO. | Source-noted via `ext_dpo_2023`, `ext_ipo_preference_2023`, `ext_orpo_2024`, `ext_kto_2024`, and `ext_simpo_2024`; no local preference baseline |
-| Verifier-based RL / RLVR | Learn from exact, process, tool, context, governance, or efficiency verifiers. | Source-noted via `ext_longrlvr_2026`; process-reward sources beyond this remain queued |
-| Reasoning-budget and latency-aware RL | Learn when to think, stop, retrieve, verify, use tools, or switch generation modes. | Source-noted via `ext_deepseek_r1_2025`, `ext_s_grpo_2025`, and `ext_rlhf_limitations_2023`; no local reasoning-budget run |
-| Control-policy RL | Train planner, router, VCM, execution, and generation-mode policies rather than only answer style. | Planned ASI Stack experiments |
+| Family | Role in the stack | Work one step |
+| --- | --- | --- |
+| Foundational policy gradients | Minimal reward-learning substrate: REINFORCE-style estimators, baselines, RLOO, ReMax-like critic-free simplifications. | [Derive one gradient](../training/reinforcement-learning-and-reasoning.qmd#reinforce) |
+| Trust-region and clipped online RL | Bounded online exploration with update-size control: TRPO, PPO, PPO-RLHF, GRPO, and descendants. | [Clip a probability ratio](../training/reinforcement-learning-and-reasoning.qmd#reusing-samples-with-ppo) |
+| Zeroth-order and evolution strategies | Optimize outcome-level fitness through parameter perturbations when action-level gradients, critics, or differentiable objectives are unavailable. | [Try paired perturbations](../training/alternative-learning-rules.qmd#mirrored-queries) |
+| Offline preference optimization | Stable updates from static preference or binary feedback data: DPO, IPO, ORPO, KTO, SimPO. | [Take a preference step](../training/preference-learning-and-alignment.qmd#dpo-step) |
+| Verifier-based RL / RLVR | Learn from exact, process, tool, context, governance, or efficiency verifiers. | [Inspect verifier access](../training/reinforcement-learning-and-reasoning.qmd#verifier-lab) |
+| Reasoning-budget and latency-aware RL | Learn when to think, stop, retrieve, verify, use tools, or switch generation modes. | [Charge thinking time](../training/reinforcement-learning-and-reasoning.qmd#thinking-and-tool-budgets) |
+| Control-policy RL | Train planner, router, VCM, execution, and generation-mode policies rather than only answer style. | [Choose the action](../training/reinforcement-learning-and-reasoning.qmd#policy-loop) |
+
+[Source and implementation status by family](#family-status).
 
 Policy optimization should not become an acronym catalog. Acronyms change quickly; the architectural question remains stable: what policy is being updated, what reward is admissible, and what gate decides whether the update survives?
 
@@ -663,6 +677,21 @@ policy chapter's target evaluations, retained-capability checks, causal probes,
 authority review, effect-complete rollback, and monitoring obligations pass.
 
 ## Source crosswalk
+
+### Evidence by family {#family-status}
+
+| Family | Repository scope |
+|:--|:--|
+| Foundational policy gradients | Source-noted via `ext_reinforce_style_rlhf_2024` and `ext_remax_2023`; no local trainer |
+| Trust-region and clipped online RL | Source-noted via `ext_trpo_2015`, `ext_ppo_2017`, `ext_dapo_2025`, and `ext_gspo_2025`; no local online RL run |
+| Zeroth-order and evolution strategies | Source-noted via `ext_openai_es_2017` and `ext_eggroll_hyperscale_es_2026`; no local ES run |
+| Offline preference optimization | Source-noted via `ext_dpo_2023`, `ext_ipo_preference_2023`, `ext_orpo_2024`, `ext_kto_2024`, and `ext_simpo_2024`; no local preference baseline The [local ticket comparison](#reward-versus-tickets) covers DPO only. |
+| Verifier-based RL / RLVR | Source-noted via `ext_longrlvr_2026`; process-reward sources beyond this remain queued |
+| Reasoning-budget and latency-aware RL | Source-noted via `ext_deepseek_r1_2025`, `ext_s_grpo_2025`, and `ext_rlhf_limitations_2023`; no local reasoning-budget run |
+| Control-policy RL | Planned ASI Stack experiments |
+
+### Source assignments
+
 
 | Source ID | Title | Layer | Planned use | Readiness |
 |---|---|---|---|---|

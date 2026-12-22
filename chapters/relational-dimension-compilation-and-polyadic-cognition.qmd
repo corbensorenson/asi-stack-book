@@ -20,6 +20,18 @@ open_evidence_gaps:
 
 A list that connects Alice with Bob and Carol with the file can lose the word “if.” Give the simpler representation a fair chance. Name the transfer and link it to a release event as its condition. Now ask which parts of that story the [worked example](#worked-ternary-compilation-three-roles-one-qualified-candidate) actually checks.
 
+## Can every pair agree while every triple differs? {#parity-tensor}
+
+Three switches have eight possible settings. One log contains 000, 011, 101, 110. Another contains 001, 010, 100, 111. Cover any one column. In either log each remaining pair occurs once. No function of those pair counts can distinguish the logs, since its inputs are identical.
+
+A binary tensor $T_{ijk}$ stores one count per setting. Summing over $k$ gives the first pair table and loses the difference. A hypergraph can instead record each observed triple as one edge joining three labeled choices.
+
+<details><summary>The first two switches are on. Predict the third.</summary>
+
+The even log requires zero and the odd log requires one. For this task a single parity bit per log suffices once the rule is known. The example proves loss for pair counts. It does not require a large tensor for every workload.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

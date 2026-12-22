@@ -33,6 +33,20 @@ calls might explain the higher score. The missed stop alone disqualifies
 the candidate under the stated rules, even if the score improvement is
 real.
 
+## What should a two-slot archive remember? {#two-shelves}
+
+An evolutionary search offers four tiny programs with (score, memory) pairs (10,9), (9,7), (8,2) and (7,1). A new device allows three memory units and needs score eight. Keep two entries.
+
+Ranking by score stores the first two and delivers nothing that fits. Split memory into at most three and above three. Keeping the best in each cell stores (8,2) and (10,9). One fits and passes. Both strategies screen four candidates. [MAP-Elites](https://arxiv.org/pdf/1504.04909) uses a map of behavioral niches to retain high-quality alternatives. This example compares retention only. It runs no mutation search.
+
+<details><summary>The device limit is one. Does diversity still win?</summary>
+
+The map discarded the only feasible program and it would have missed the score floor anyway. Change the bins or the search objective before claiming the archive transfers.
+
+</details>
+
+[Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 28`.
+
 ## Chapter status
 
 | Field | Value |

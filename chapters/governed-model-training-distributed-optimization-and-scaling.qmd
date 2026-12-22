@@ -60,6 +60,21 @@ and [take the same update twice](../training/training-recipes-and-optimization.q
 Then ask which parts of a checkpoint have to survive for the next
 update to agree. The [training course](../training/guide.qmd) starts with one weight.
 
+## Can the same weights take a different next step? {#tomorrows-step}
+
+Resume at $w=2$, velocity four. Update $v\gets .9v+g$, then $w\gets w-.1v$. With gradient one the restored velocity gives 1.54 for the next weight. Resetting velocity gives 1.90. [Derive the memory term](../training/training-recipes-and-optimization.qmd#optimizer-memory).
+
+| Restore choice | First | Second | Third |
+|:--|--:|--:|--:|
+| All fields | 1.54 | 1.326 | 1.4334 |
+| Reset velocity | 1.90 | 2.01 | 2.409 |
+| Advance data cursor | 1.44 | 1.236 | 1.1524 |
+| Different random signs | 1.74 | 1.706 | 1.3754 |
+
+The toy cycles gradients of magnitude one, two and three with seeded signs. Predict which row could pass a weight-only equality check at load time. All four could. Compare the [next update](../training/training-recipes-and-optimization.qmd#recover-next-update) as well. For a sharded job, [price the stored states](../training/training-recipes-and-optimization.qmd#parallel-budget) before choosing how often to checkpoint. Three matching steps would still leave later steps untested.
+
+[Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 57`.
+
 ## Chapter status
 
 | Field | Value |

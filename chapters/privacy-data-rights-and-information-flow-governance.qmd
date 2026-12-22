@@ -33,6 +33,18 @@ open_evidence_gaps:
 
 The [four-copy example](#worked-deletion-request-four-known-copies-unknown-influence) supports a precise update about the source row. The other three entries still need a decision of their own.
 
+## Did the release hide a row or remove its influence? {#two-privacy-tests}
+
+Suppose a randomized count satisfies pure $\epsilon$-differential privacy for datasets differing in one person. For any output event with probability .10 without that person, $\epsilon=\log 2$ bounds its probability with them by .20 and below by .05. Apply the bound in both directions. This is a ratio between sampling probabilities, not a chance that someone was identified. [NIST SP 800-226](https://csrc.nist.gov/pubs/sp/800/226/final) explains why the privacy unit and implementation matter.
+
+Now fit a mean to 2, 4 and 12. Removing 12 moves it from six to three. That change of three measures influence on a particular fitted value. Noise on the published count need never touch that stored mean.
+
+<details><summary>Can a privacy guarantee serve as a deletion receipt?</summary>
+
+Ask separately about the record, fitted state and already released statistics. [Try a refit that changes a prediction](data-engines-continual-learning-and-unlearning.qmd#remove-a-point). Only compare influence for the same estimator, inputs and deletion unit.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

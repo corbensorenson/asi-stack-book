@@ -54,6 +54,18 @@ open_evidence_gaps:
 
 In the [device comparison](#worked-hive-placement-the-three-minute-rented-gpu-loses), the rental accepts only public notes and synthetic data. The home computer can do both parts of the job once you approve it on your phone.
 
+## Which placement can meet the deadline? {#time-a-device}
+
+Start with an actual [single-thread CPU measurement](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/cycle.json). On the local arm64 machine the median direct sweep of 27 tiny journeys took 23.78 ms after warmup. Python 3.12.5 and PyTorch 2.8.0. That excludes queue, model startup and training.
+
+Give this warmed process an illustrative 100 ms batch deadline. It has about 76 ms of slack at the median. A remote device that computes in ten but spends 95 in transit already misses. With a local 90 ms queue and a remote 20 ms transfer the median calculation reverses. Do not mistake either remote price for a measurement.
+
+<details><summary>What if the draft must stay on this device?</summary>
+
+The remote alternative is ineligible even if faster. Try a later deadline or a smaller authorized workload. Benchmark both devices and tail latency before promising a service level. Only one physical endpoint was available for this comparison.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

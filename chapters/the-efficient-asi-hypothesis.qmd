@@ -49,6 +49,18 @@ threshold and matched tuning. Count indexing, verification, fallback,
 operator time, and delayed repair. Adopt the extra machinery only if the
 advantage survives that bill.
 
+## Where is the eighth use coming from? {#pay-for-reuse}
+
+The 28 and 20 above count verified cells on sixteen repeated tasks. Holding the proposal limit fixed but changing queue priority yields eight for whole programs against twenty for routines. Changing to a work limit is a different intervention. None gives a price per future use. [Inspect both schedules](cognitive-method-transfer-and-qualification.qmd#external-sygus-transfer).
+
+Suppose each independently checked correct transformation costs 11 minutes from scratch. Building and qualifying a reusable version costs 21 once, then eight per transformation, including lookup and retesting. For $n$ uses, $21+8n<11n$ only when $n>7$. At seven uses both cost 77. At eight, reuse saves three.
+
+<details><summary>What if a quarter of lookups also require an eleven-minute repair?</summary>
+
+That adds 2.75 minutes per use in expectation. The saving falls to a quarter minute. Break-even moves to 84 uses, with the first strict saving at 85. Match correctness and unresolved work before applying either price.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

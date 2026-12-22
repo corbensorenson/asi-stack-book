@@ -44,6 +44,23 @@ look mistaken. Preserve the [earlier decision](#worked-trace-revise-the-claim-wi
 Recheck the briefing and the prompt before either guides another
 application in the affected class.
 
+## What did the editor know on Friday? {#two-dates}
+
+Use [two time axes](https://martinfowler.com/articles/bitemporal-history.html). In this illustrative calendar an editor approves a comparison on Monday, cites it Friday, then learns the next Tuesday that grading information had entered the original policy.
+
+| Question about Friday | Knowledge cutoff | Answer |
+|:--|:--|:--|
+| What evidence did the writer rely on? | Friday | The recorded approval |
+| Does that comparison warrant the advice? | Following Tuesday | No, the original test was compromised |
+
+Truth maintenance asks which conclusions depended on that justification. Withdraw support for choosing the policy. Retain the observation that a recorded run produced those counts. [Follow P4](evidence-states-and-claim-discipline.qmd#withdraw-inference) as a real example of the distinction, without assigning these fictional dates to it.
+
+<details><summary>A second source also justified one sentence. Delete the sentence?</summary>
+
+Check the independent justification against the exact wording. A valid remaining basis may support a narrower sentence. Two citations copied from the same disputed result supply only one basis.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

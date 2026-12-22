@@ -26,6 +26,18 @@ open_evidence_gaps:
 
 The [two cases](#worked-fusion-boundary-roots-7-and-9-still-share-one-hidden-cause) have the same visible labels. In one case a common cause can explain both readings. A rule that sees only the pair will make the same decision in both cases.
 
+## Why does the second sensor help so little? {#shared-noise}
+
+Write each reading as truth plus a shared offset $B$ plus private noise $E_i$. Assume centered, independent components with $\operatorname{Var}(B)=3$ and $\operatorname{Var}(E_i)=1$. Each sensor has variance four. Averaging them keeps all the shared offset. The variance becomes $3+(1+1)/4=3.5$.
+
+Treating the two total errors as independent would give two. You can recover the correct result from $(4+4+2×3)/4$ using their covariance. With entirely shared noise the average buys nothing.
+
+<details><summary>Would you buy a third identical sensor or recalibrate?</summary>
+
+A third independent private error takes variance down to about 3.33. Even unlimited sensors leave three. An independent calibration that halved the shared variance would reach two with the original pair. Compare actual calibration cost and check for systematic bias, which the centered model omits.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

@@ -34,6 +34,21 @@ A signature can identify who sent the translation. It cannot recover
 the missing meaning. Ask for a corrected translation and compare the
 restriction in both versions before [settling the account](#worked-trace-the-translated-analysis-with-a-disputed-receipt).
 
+## Can a message ID prevent a duplicate? {#retry-is-a-contract}
+
+Read two contracts before retrying.
+
+* [MCP, November 2025 authorization](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization) targets the resource receiving a token. [Tool annotations](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) from untrusted servers are untrusted hints. A reply identifier correlates messages. It gives no transaction guarantee.
+* [A2A specification, section 3.3.1](https://a2a-protocol.org/latest/specification/) allows a receiver to use `messageId` to detect repeated sends. It requires idempotent cancellation. Repeating a cancellation need not yield identical reply text.
+
+A caller loses the acknowledgment for an order. The order ID, sender identity and RPC ID answer three different questions. Before resending, require a receiver contract binding the same order and content through the retry window.
+
+<details><summary>A cancel request succeeded twice. Has the order been undone?</summary>
+
+Look at the destination. Repeated cancellation may have the same effect on a task that already sent an order. A service that cannot establish order state owes reconciliation. Keep the caller responsible until the handoff is accepted.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

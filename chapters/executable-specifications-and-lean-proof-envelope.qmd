@@ -37,6 +37,18 @@ A deployment still needs measured executions, eligibility checks and a full
 cost account. The decision changes if those observations put the inexpensive
 modeled route outside its assumptions. [Inspect the selector declaration](../products/evidence-registry/proof-declarations.html)
 
+## How can a valid theorem accept the wrong file? {#same-observation}
+
+The job authorizes a write to 301. Change only the observation to 302 and leave its success flag true. A checker that looks only for successful kinds of events can still accept. The theorem about those flags has no premise requiring equality of targets.
+
+Compare the [Lean counterexample](https://github.com/corbensorenson/asi-stack-book/blob/main/tests/proof_premises.lean) with the [live exercise on disposable files](../reader/quickstart.html#scoped-writer). Bind observation to operation, attempt, version and object. Now the wrong receipt fails before mutation. Removing that check admits the bad case. The 128-case finite comparison tests agreement on its listed combinations.
+
+<details><summary>Does adding the equality prove that disk and journal always agree?</summary>
+
+Stop the local writer between the file update and the journal append. A reader can find the expected bytes but no attributable completion. Hold for reconciliation. A proof about related records still needs a faithful implementation and an observation of the actual object.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

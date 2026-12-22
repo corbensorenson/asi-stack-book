@@ -42,6 +42,22 @@ saw. Reopen each conclusion that depended on the old interface. The new
 evidence may answer the objection, but someone still has to compare the
 two.
 
+## How can a stranger check shortest? {#route-certificate}
+
+A supplier claims A → B → D is cheapest. Edges cost 1 for AB, 2 for BD and 5 for AD. A path alone proves an upper bound of three. Ask also for labels $h(A)=0,h(B)=1,h(D)=3$.
+
+Check every edge $u→v$ for $h(v)-h(u) \le w(u,v)$. Add the inequalities along any path. Interior labels cancel, so every route costs at least $h(D)-h(A)=3$. Matching bounds certify shortest without trusting how the supplier searched.
+
+This is a certifying algorithm's division of labor. [Proof-carrying code](https://www.cs.cmu.edu/~fp/courses/15414-f13/lectures/17-pcc.pdf) similarly asks a consumer to check evidence against an agreed policy. Here the policy concerns one small graph.
+
+<details><summary>Now make the direct edge cost two.</summary>
+
+The old path still exists. Its lower-bound certificate fails on the changed edge. The checker also rejects the original five-cost direct route with the original labels. Verify the graph itself first. Missing an edge could give a valid answer to a different problem.
+
+</details>
+
+[Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 42`.
+
 ## Chapter status
 
 | Field | Value |

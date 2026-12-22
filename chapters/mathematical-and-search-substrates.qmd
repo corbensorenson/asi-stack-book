@@ -40,6 +40,16 @@ outcomes. Plan a test. Use the structure for diagnosis. Decline to route
 tasks on an unmeasured promise. Retire the search proposal if its
 apparent benefit vanishes under the comparison specified in the example.
 
+## Which solver earns a place? {#ordinary-solver}
+
+Two tutorials compete for Monday. Pick exactly one, $x+y=1$, with binary choices. The Boolean clauses “at least one” and “never both” make this a SAT feasibility question. Add symbolic start times and a constraint that one class finishes before the next. An SMT solver with arithmetic can reason about both. If the aim is to minimize $7x+4y$ subject to linear capacity constraints, a mixed-integer linear program expresses the price directly.
+
+<details><summary>Both fit and the model suggests the first. Pay seven?</summary>
+
+Choose the second at cost four. Now add an accessibility requirement only the first meets and solve again. The cheaper plan is infeasible. A language model might help elicit the missing constraint. Check the final assignment with the actual room rules.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

@@ -35,6 +35,24 @@ The account’s ability to write tells you which edits can run.
 The [two-site example](#worked-authority-check-a-scope-widens-between-plan-and-effect)
 shows which ones the caller may ask it to run.
 
+## Who can change the draft? {#two-documents}
+
+Maya can read report X and update draft Y. Her helper needs the same read and one update to Y. Give the helper an ordinary account with an access list, or pass a short-lived grant bound to those operations. Test at the writer.
+
+| Request | Correct decision | Who has to enforce it? |
+|:--|:--|:--|
+| Read X for this job | Permit | Document service checks identity and read scope |
+| Write X using the same login | Deny | Writer checks operation and target together |
+| Second write to Y | Deny | Writer consumes the first use atomically |
+
+A read/write list alone handles the middle row. Add a one-use counter for the last. The delegate can suggest either edit. The environment has to check current authority. [MCP authorization, resource indicators](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization) requires a target resource in authorization and token requests. That identifies a service. The service still needs a document rule.
+
+<details><summary>Would delegating a token always improve this?</summary>
+
+A service account scoped to this job with a reliable counter and expiry may meet every obligation. A token accepted by a writer that never checks the document may meet fewer.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

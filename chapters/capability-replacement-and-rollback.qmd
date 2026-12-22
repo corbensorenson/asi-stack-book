@@ -54,6 +54,18 @@ minimum acceptable quality before seeing the result. Letting good response
 times compensate for worse predictions would change the bargain after the
 trial.
 
+## How long could a bad release look good? {#canary-window}
+
+If one independent eligible request in a hundred exposes a regression and detection is perfect, the chance of missing it on $n$ requests is $.99^n$. For at least a 95% chance of seeing one, round $\log(.05)/\log(.99)$ up to 299. At five eligible completions per minute allow just under an hour. At 100 requests the chance of silence is still about 36.6%.
+
+Predeclare the eligible paths, baseline, observation lag, safe stop and rollback check. A single prohibited effect may justify immediate rollback. A noisy latency increase needs comparison against contemporaneous controls.
+
+<details><summary>What if only one request in ten uses the affected component?</summary>
+
+At five total completions per minute expect roughly ten hours to see 299 eligible calls. Count the actual exposures. Ten repeats of one cached request need not supply ten independent opportunities. After rollback send a new request and check what the consumer receives.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

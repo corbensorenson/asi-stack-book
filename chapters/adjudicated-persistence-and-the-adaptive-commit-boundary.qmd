@@ -38,6 +38,28 @@ the stale value. The second case calls for a check on the fields the
 calculator receives. Changing the stored fact in both systems risks
 damaging a correct record.
 
+## Which layer deserves the fix? {#repair-the-field}
+
+Cross a requested bit and a color bit to make four synthetic records. The output should copy the request. A faulty rule copies color instead. Keep the records fixed while changing one part of the response path.
+
+| Explicit rule | Correct / 4 |
+|:--|--:|
+| Keep color | 2 |
+| Prompt analogue, prefer request when set | 3 |
+| Memory analogue, consult request on blue only | 3 |
+| Correct the field mapping | 4 |
+| Set linear weights to (1, 0) and threshold at .5 | 4 |
+
+These are executable rules. The first two interventions are stand-ins for changes to instructions or memory. No language model was trained. If the defect is in a shared converter, fix and test that mapping for all callers. Overwriting a predictor duplicates knowledge of the schema.
+
+<details><summary>What if blue is one person's temporary preference?</summary>
+
+Use a scoped reversible note. A global change would spread the exception to other users. Cross two users with the four records before deciding.
+
+</details>
+
+[Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 80`.
+
 ## Chapter status
 
 | Field | Value |

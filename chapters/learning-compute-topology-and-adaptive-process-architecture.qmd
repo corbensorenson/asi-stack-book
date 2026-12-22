@@ -25,6 +25,18 @@ open_evidence_gaps:
 
 Count the [histories that survive](#adaptive-identity). In the first arrangement there is one shared history to recover. The second can leave four different versions with separate histories.
 
+## Whose average is it? {#averaging-workers}
+
+Two workers start together. One example moves the first model by ten. Nine examples move the other by two on average. With one step of equal learning rate on mean gradients, an equal-worker average moves six. Weight by example count and the step is $(10+9×2)/10=2.8$. Decide whether the population of interest consists of workers or examples.
+
+[Local SGD](https://arxiv.org/abs/1805.09767) allows updates between synchronizations. [Federated averaging](https://proceedings.mlr.press/v54/mcmahan17a.html) combines local models trained on distributed data. With several local steps, gradients can be evaluated at different parameters. The arithmetic above no longer establishes equivalence to pooled training.
+
+<details><summary>One worker now trains with a different learning rate. Average anyway?</summary>
+
+If the aim is to explore schedules, [population-based training](https://arxiv.org/pdf/1711.09846) can retain and perturb competing settings. Select by outcomes on a common evaluation. An average update alone could erase the very difference you want to test.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

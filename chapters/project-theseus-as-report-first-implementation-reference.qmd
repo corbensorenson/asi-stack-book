@@ -27,15 +27,19 @@ open_evidence_gaps:
   - "No support-state promotion, benchmark result, model-quality result, deployment readiness, public-compute readiness, autonomous-improvement success, or raw source publication is implied."
 ---
 
-**Can we still read the original artifact?** The public record for Project
-Theseus says an earlier replay succeeded. The record passes its own checks
-today. A colleague takes that as evidence that the original bytes still
-decode correctly.
+**Could you rerun the gate from this report alone?** Check the [retained artifact question](#worked-implementation-reference-trace-one-retained-artifact-under-pressure) against the record below.
 
-The [report check](#worked-implementation-reference-trace-one-retained-artifact-under-pressure) can answer what the source recorded. To settle
-the colleague's question, someone needs the retained artifact and an
-independent comparison with the expected bytes. Leave current agreement
-open if the artifact is unavailable.
+## What can an outsider check today? {#read-one-gate}
+
+Read [the recorded decisions at the June 18 snapshot](https://github.com/corbensorenson/asi-stack-book/blob/9f8d339b7/experiments/theseus_import/fixtures/valid/architecture_gate_public_report.valid.json#L65-L76) beside the [gate definition](https://github.com/corbensorenson/asi-stack-book/blob/9f8d339b7/sources/source_notes/theseus_architecture_gate.md#thesis). The rule-router evaluation reports selection and risk scores of 1.0. The learned-head promotion line reports exact and risk scores of 1.0. Both pass bits are set. They describe different checks.
+
+Run `python3 scripts/validate_theseus_report.py` to check the imported summary against the local contract. A claim that today's router still passes would require the actual inputs, corresponding implementation and a new observation. The source checkout was marked dirty at review. A short revision name alone cannot recover those inputs.
+
+<details><summary>What should a citation say if no model files accompany the report?</summary>
+
+Attribute the gate decision to the dated report. Leave present behavior and independent replay open. Checking the copied report answers neither question.
+
+</details>
 
 ## Chapter status
 

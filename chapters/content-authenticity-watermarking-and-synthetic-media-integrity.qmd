@@ -29,6 +29,16 @@ Keep the credential with the [source photograph](#worked-transformation-a-valid-
 this example gives the viewer no way to connect that signature to a
 particular part of the new image.
 
+## What does one flag mean in a quiet month? {#rare-signals}
+
+Suppose ten out of 10,000 submitted totals are wrong. A detector catches nine and flags 100 correct ones. Sensitivity is 90%. The false alarm rate is about 1% of 9,990 sound totals. Only $9/109$, about 8.3% of flags, identify an error. Budget for 109 reviews and one missed error.
+
+<details><summary>Keep the same approximate rates but raise prevalence to ten percent.</summary>
+
+Expect 900 true flags and about 90 false alarms in 10,000. About 91% of flags now identify an error. Check the actual deployment mix and capacity. A change in the share of useful alerts need not mean the detector changed.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

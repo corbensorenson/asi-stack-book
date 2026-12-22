@@ -41,6 +41,20 @@ only a limited trial with the publishing gate closed. Decide now what a
 single missed referral would trigger.
 [Take the trial on duty](capability-replacement-and-rollback.qmd) with that decision written down.
 
+## What would a caller be entitled to assume? {#replace-at-the-interface}
+
+[Liskov and Wing](https://www.cs.cmu.edu/~wing/publications/LiskovWing94.pdf) ask whether properties clients depend on survive substitution. If yesterday's parser accepted every valid draft and today's requires an extra header, clients must do more. Either supply an adapter that preserves the guarantee or retain the old path for that class.
+
+A statistical service also needs a population and failure measure. In the public-copy example the pair table is nine both right, two candidate-only, zero old-only and one both wrong. Net gain $2/12=16.7$ points. With two independent equally likely directions of disagreement under a null, the exact two-sided probability of a split this extreme is .5.
+
+For scale, bound each discordant proportion by a two-sided 97.5% exact binomial interval and subtract opposite endpoints. The conservative joint 95% interval for the gain is about −29.1 to +52.5 points under independent draws. Authored cases need not be draws. No interval fixes the remaining mandatory referral.
+
+<details><summary>What would reversing this change repair?</summary>
+
+The old route also misses the referral. Send that class to a specialist. Reversal can still help the separate record-change panel where the old route handled all twelve and the candidate missed four referrals.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

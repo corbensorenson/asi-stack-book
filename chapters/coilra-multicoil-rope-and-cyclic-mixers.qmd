@@ -26,6 +26,20 @@ open_evidence_gaps:
 
 The [recorded counts](#worked-receipt-to-refusal-trace-the-128-channel-block-cyclic-candidate) give a factor of sixteen between the largest and smallest. They give no time measurement for that comparison.
 
+## Why does moving both positions leave the score alone? {#relative-turn}
+
+Rotate a two-coordinate query by angle $m\theta$ and its key by $n\theta$. Call the ordinary planar rotation matrix $R$. Its transpose reverses the angle. The dot product is
+
+$$(R(m\theta)q)^T R(n\theta)k=q^T R((n-m)\theta)k.$$
+
+Take $q=k=(1,0)$ with a quarter turn per position. Adjacent positions score zero. Positions two apart score −1. Adding five to both indices changes neither gap. [RoFormer](https://arxiv.org/pdf/2104.09864) extends this idea across pairs of dimensions.
+
+<details><summary>Shift a cached key without shifting its query?</summary>
+
+A one-step gap may become two, turning zero into −1. The derivation holds for fixed input vectors and frequencies. It cannot promise invariance when the prefix, attention mask or frequency rule also changes. [Test the shifted cache](../inference/attention-and-state.qmd#cache-equivalence).
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

@@ -25,6 +25,26 @@ open_evidence_gaps:
 
 Time one lookup near the end. In the [index example](#worked-compression-lease-exact-replay-failed-random-access), the decoder has to read so much earlier material that the request arrives late.
 
+## When is the index larger than the archive? {#codec-index}
+
+Write numbered lines of exactly 26 bytes. Compress the same bytes with zstd level three and zlib. Verify full decoding. Separately store one four-byte big-endian offset per original line and seek to the last row.
+
+| Lines | Raw bytes | Offsets only | zstd bytes | zlib bytes |
+|--:|--:|--:|--:|--:|
+| 1 | 26 | 4 | 39 | 30 |
+| 32 | 832 | 128 | 121 | 111 |
+| 256 | 6,656 | 1,024 | 204 | 599 |
+
+At 256 lines even the offsets exceed either compressed stream. They index the raw data. Adding them to a compressed file would not grant random access inside a compressed block. The ranking between codecs also flips.
+
+<details><summary>Can you remove the whole index?</summary>
+
+For fixed-width raw records, multiply the zero-based row by 26. Variable lengths would remove that shortcut. A fair random-access test must also charge block metadata, lookup time and bytes decoded. This run measures size and correctness on repeated synthetic lines only.
+
+</details>
+
+[Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 65` and zstd on your path.
+
 ## Chapter status
 
 | Field | Value |

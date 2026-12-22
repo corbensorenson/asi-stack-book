@@ -32,6 +32,21 @@ open_evidence_gaps:
 
 The [capacity example](#worked-capacity-edge-two-workloads-consume-every-declared-margin) leaves no room for even one additional unit during that interval.
 
+## How many watt-hours bought a correct answer? {#meter-a-result}
+
+[An inference energy model](https://arxiv.org/abs/2509.20241) estimates a median .34 Wh per query and an interquartile range .18–.67 Wh for models above 200 billion parameters under its H100 assumptions. That is a modeled distribution over query workloads. A laptop run needs its own meter.
+
+Copy this worksheet and change any input. Count repeated calls in $N$, energy per call in $e$, other energy in $F$ and distinct accepted correct results in $K$. Divide $(Ne+F)$ by $K$. Avoid counting cooling twice if the estimate already includes it.
+
+```python
+def price(N=12, e=.34, F=.72, K=8):
+    return None if K == 0 else (N*e + F)/K
+for rate in (.18, .34, .67):
+    print(round(price(e=rate), 3))
+```
+
+The illustrative outputs are .36, .60 and 1.095 Wh per useful answer. Drop to four useful results with the same bill and all prices double. This is sensitivity to three inputs, without a confidence interval on a new deployment.
+
 ## Chapter status
 
 | Field | Value |

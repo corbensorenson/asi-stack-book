@@ -21,6 +21,24 @@ open_evidence_gaps:
 
 In the [example](#worked-protected-computation-the-enclave-is-valid-the-fallback-leaks), another worker took the request under load. The report and the answer can both be accurate while describing different machines.
 
+## What does a second machine buy? {#three-witnesses}
+
+A contractor returns 42 for a ten-row sum. Decide which proposition you are buying before asking for stronger evidence.
+
+| Evidence | Question it can settle | Counterexample left open |
+|:--|:--|:--|
+| Attestation appraised against a reference | Did a recognized environment report the expected measurement? | The approved binary reads the wrong ten rows |
+| Checked proof about the summation function | Does the modeled code add its supplied integers under stated assumptions? | The caller supplies a truncated list |
+| Repetition from an independently obtained source | Does a second computation also give 42? | Both sources inherit an omission |
+
+[RFC 9334, roles](https://www.rfc-editor.org/rfc/rfc9334.html#section-4) separates the attester, verifier and relying party. The relying party still needs a rule for acting on a result. [Run a certificate check](spinoza-verification-and-proof-carrying-claims.qmd#route-certificate) to see how changing one input changes what can be accepted.
+
+<details><summary>What is the cheapest next check if row eleven is disputed?</summary>
+
+Count and reconcile the original entries first. A faster proof of the same ten-row sum would leave the decision unchanged. No cross-platform timing comparison is assumed.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

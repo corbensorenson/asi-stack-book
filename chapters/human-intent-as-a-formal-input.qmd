@@ -37,6 +37,18 @@ An index could solve that problem while preserving the only record of a
 failed run. Keep the [original request](#worked-intent-contract-clean-up-the-repo) beside your interpretation
 so the researcher can correct it before any files change.
 
+## When is a second question worth the interruption? {#ask-before-cutting}
+
+Try answering both ways before editing. The same words can lead to two honest actions.
+
+| Request | One clarification | First truthful reply → action | Second truthful reply → action |
+|:--|:--|:--|:--|
+| Shorten the lesson | Must the example survive? | Yes → trim the preamble | No → replace it with a reference |
+| Make it public | What may leave the team? | Abstract → prepare an excerpt | Whole draft → check release approval |
+| Correct the date | Event or upload? | Event → consult the record | Upload → consult release history |
+
+Ask when the answer changes an expensive or irreversible action. Offer a reversible preview if both interpretations share a useful first step. [DiscoBench v2](https://arxiv.org/html/2606.27669v2) counts 463 ambiguities in 211 samples across eleven domains and uses simulated replies. Those units differ. Dividing by 211 gives about 2.19 ambiguities per sample, not the probability that a real editor will need clarification.
+
 ## Chapter status
 
 | Field | Value |

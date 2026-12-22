@@ -41,6 +41,18 @@ and the records needed to use it raised the average to 714 bytes.
 A recipient who already shares a dictionary might pay less on the next
 message. Charge for the first delivery before estimating that saving.
 
+## How much is one exception worth? {#lose-a-bit}
+
+Take four equally likely two-bit labels. An exact fixed-length code needs two bits each. Send just the first bit and set the second to zero on reconstruction. Rate drops to one bit per label. Two labels change, so whole-label error is $1/2$, or $1/4$ wrong per bit. Which distortion measure matters if the second bit means “requires review”?
+
+With a source that really contains only 00 and 10, the same code is lossless. Budget for how the decoder learns this restriction. A 20-bit description plus one bit per item ties the original two-bit representation at twenty items. A future 01 breaks the restriction.
+
+<details><summary>Does a smaller archive guarantee lower distortion?</summary>
+
+Check the reconstruction. A short code with an omitted exception can be unacceptable at any rate. [Compare two ordinary compressors](rankfold-neuralfold-and-artifact-compression.qmd#codec-index) on exactly recoverable bytes and charge separately for retrieval.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

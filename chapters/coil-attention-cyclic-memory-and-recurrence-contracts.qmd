@@ -47,6 +47,18 @@ The ULP project compared a scan of its last 64 admitted records with a generatio
 
 Across five paired M1 worker runs, the median of the full-store read p95s fell from 18.209 to 4.708 microseconds. The median paired write p95 increase was 21.8%, under the project's 25% ceiling. The index added 1,760 deployed project bytes. At three records, the median read p95s differed by only 0.708 microseconds. The frozen decision favors the index for the full-store workload. A fresh check after 257 admissions compared current, previous, missing and two-hop answers after each write. Both implementations agreed with the last-64 reference on all 1,028 questions and their ordered source spans. These are two projects by the same author. The new check measured correctness, with timing confined to the earlier workload. [Design, recorded workers, code and replay](https://github.com/corbensorenson/asi-stack-book/tree/main/experiments/tiny_model_transfer)
 
+## Which past values can be overwritten? {#keep-five}
+
+Keep five samples in a ring. After recording 1 through 5 the next write replaces 1 with 6. Physical slots read 6, 2, 3, 4, 5. Starting at the new oldest slot restores time order 2, 3, 4, 5, 6. A five-step moving mean now equals four. A question about the first sample can no longer be answered.
+
+A full attention layer can still use that first sample. Its [key and value cache](../inference/attention-and-state.qmd#kv-bytes) stores derived vectors for each retained position. A circular allocation alone does not justify a five-position attention window.
+
+<details><summary>The oldest retained token changed. Keep the later keys?</summary>
+
+For a causal stack the later hidden states may depend on the changed prefix. Recompute affected entries and [compare with a fresh pass](../inference/attention-and-state.qmd#cache-equivalence). A ring suffices when the contract really needs only the last five raw samples.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

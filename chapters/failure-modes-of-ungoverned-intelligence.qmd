@@ -34,6 +34,21 @@ open_evidence_gaps:
 
 Find when the data were collected. In this [incident](#worked-trace-from-boundary-event-to-learning-path), a successful request can deliver information that is already too old for the decision.
 
+## How did yesterday’s draft replace today’s? {#late-save}
+
+Start with one loss, readers receiving an obsolete draft. One branch of the fault tree is **old bytes served AND no correction before the read**. Old bytes could come from a late save OR a stale cache. A late overwrite in this example needs both a delayed request and a writer that ignores the expected revision. Removing either breaks that branch. It leaves the cache branch intact.
+
+Now try [STPA's unsafe control actions](https://www.mit.stamp-institute.com/get_file.php?name=STPA_handbook.pdf#page=38). Put the publisher in charge of the release switch.
+
+| Failure | Hazardous context | Constraint to test |
+|:--|:--|:--|
+| Release omitted | Correction prepared, old copy still live | Escalate when correction misses its deadline |
+| Release issued | Wrong revision staged | Compare with approved revision |
+| Release too late | Newer update already served | Compare at commit |
+| Release held too long | Emergency override survives recovery | Expire it and read the served page |
+
+Did one intervention stop all downstream effects? [GitHub, October 2018](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) reports much longer degradation than the connectivity loss. [AWS, June 2023](https://aws.amazon.com/ru/message/061323/) describes disabling a scaling activity during a Lambda disruption that also affected other services. Those accounts distinguish a trigger from recovery. Checking a served revision independently is our proposed test. Neither account attributes its incident to this draft example.
+
 ## Chapter status
 
 | Field | Value |

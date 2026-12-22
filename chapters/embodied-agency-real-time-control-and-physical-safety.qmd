@@ -28,6 +28,18 @@ open_evidence_gaps:
 
 At admission the age is one. At tick 7 the age is three. The [finite example](#worked-control-period-miss-the-deadline-enter-the-safe-state) passes the first check and leaves freshness at the effect unresolved.
 
+## How much delay uses up the margin? {#late-sample}
+
+Suppose a simulated loop crosses unit gain at 2 radians per second with phase −120°. That leaves 60° to −180°. A transport delay $d$ adds $-2d$ radians at that frequency. Approximate a zero-order hold with sample period $T$ by another $T/2$ delay at low frequency.
+
+At $T=.10$ seconds and $d=.20$ seconds, subtract $2(.20+.05)×180/\pi=28.65$°. About 31° remains. Increase transport delay to .50 seconds and the subtraction is 63°. The estimated margin has crossed zero.
+
+<details><summary>Would sampling twice as fast save the second case?</summary>
+
+The effective delay falls to .525 seconds. The loss is still about 60.16°. Recompute the actual sampled plant and crossover before changing the controller. Fixed crossover and the hold approximation make this an illustrative calculation only.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |
