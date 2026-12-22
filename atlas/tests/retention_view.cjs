@@ -17,6 +17,11 @@ assert.equal(new URL(base).hostname, '127.0.0.1');
     assert.equal(await calculation.evaluate(el => el.open), false);
     await page.goto(url+'#calculation');
     await page.waitForFunction(() => document.querySelector('#calculation').open);
+    const explanation = await calculation.innerText();
+    for (const phrase of ['five local blocks and one global block', '8,192-token sequence',
+                          '8 KV heads × 256', '1 KV head × 512', '512 to 128 MiB', '600 MiB budget']) {
+      assert.ok(explanation.includes(phrase), phrase);
+    }
     const bill = page.locator('#bill');
     assert.match(await bill.innerText(), /832 and 448 MiB .*only Gemma 4 fits/);
     await page.locator('#all-tokens').check();
