@@ -1268,7 +1268,9 @@ class Reader:
             return dict(citation=self.get('explore/citations/'+k.split('#')[0]+'.json')['records'][k.split('#')[1]] if PIN['library'] else None,heading=obj['heading'],excerpt=obj['text'][:2000],truncated=len(obj['text'])>2000,
                         tables=len(obj.get('tables',[])),continuation='/'+file)
         if kind in ('Study','Claim','Forecast'):
-            data=self.get('explore/'+('claims' if kind=='Claim' else 'frontier')+'.json')
+            reviewed=url.startswith('/products/evidence-registry/claim-citations.html#')
+            table='reviews' if reviewed else 'claims' if kind=='Claim' else 'frontier'
+            data=self.get('explore/'+table+'.json')
             for r in data['records']:
                 if r['id']==re.sub('^(study|claim):','',k):return r
         if kind=='Source' and PIN['library']:

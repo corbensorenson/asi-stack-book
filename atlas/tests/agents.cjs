@@ -26,6 +26,14 @@ async function follow(query){
    assert.equal(result.bytes,bytes);assert.equal(result.requests,files.size);
  }
  const rows=load('explore/directory.json').rows;
+ const decisions=load('products/evidence-registry/support-review.json');
+ for(const [key,expected] of Object.entries(decisions)){
+   const actual=await follow('claim:'+key);
+   assert.equal(actual.limit,expected.scope);
+   assert.equal(actual.finding,expected.reason);
+   assert.equal(actual.state,expected.effective);
+   assert.equal(actual.original_sha256,expected.sha256);
+ }
  for(const type of ['Claim','Proof','Case','Study','Run','Source','Evidence passage','Paper']){
    const r=rows.find(x=>type==='Evidence passage'?x[0].startsWith('evidence_passage:'):x[3]===type);
    await follow(r[0]);

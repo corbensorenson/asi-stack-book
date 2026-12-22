@@ -24,6 +24,8 @@ def install(out,save,book):
         if not key or len(key)>320:return
         group=buckets[shard(key,2048)][fold(key)]
         if item not in group:group.append(item)
+    import reviews
+    reviewed=reviews.install(out,save,book,put,data)
     byTerm={url:i for i,_,url,k,_ in data if k=='Term' and i.startswith('concept:')}
     seek=read('seek.json')
     additions.extend(seek.get('activitiesIndex',[]))
@@ -35,6 +37,9 @@ def install(out,save,book):
     for group in ('guides','architecture'):
         additions.extend(r for _,_,r in seek.get(group,[]))
     for ident,title,url,kind,hint,*extra in data+quick+additions:
+        # One claim may also have a directory node. The reviewed record
+        # carries that graph link and retains its title as a lookup alias.
+        if ident in reviewed:continue
         stable=byTerm.get(url,full.get(url,ident))
         if kind=='Passage' and stable.startswith('evidence_passage:'):kind='Evidence passage'
         action='inspect_claim' if kind in ('Study','Claim','Forecast') else 'passage'
@@ -122,7 +127,7 @@ def bind(out,save,book):
     # The path used to read and shard a resource stays unchanged.
     folders=['explore','explore/terms','explore/addresses','explore/landing','explore/senses',
              'explore/sources','explore/records','explore/guides','explore/citations']
-    for path in ['senses/*.json','guides/*.json','terms/*.json','landing/*.json','topics.json','citations/*.json','citation-index.json','seek.json','addresses/*.json','records/*.json','frontier.json','claims.json',
+    for path in ['senses/*.json','guides/*.json','terms/*.json','landing/*.json','topics.json','citations/*.json','citation-index.json','seek.json','addresses/*.json','records/*.json','frontier.json','claims.json','reviews.json',
                  'sources.json','sources/*.json','calculator.json','downloads.json','paths.json','history.json','history-v6.json']:
         for f in out.glob(path):
             name=f.relative_to(out.parent).as_posix()

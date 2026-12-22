@@ -68,7 +68,8 @@ async function research(name,args,book,read){
     }
     if(['Study','Forecast','Claim'].includes(kind)){
       const key=id.replace(/^(study|claim):/,'');
-      const doc=await local(kind==='Claim'?'claims.json':'frontier.json');
+      const reviewed=url.startsWith('/products/evidence-registry/claim-citations.html#');
+      const doc=await local(reviewed?'reviews.json':kind==='Claim'?'claims.json':'frontier.json');
       const record=doc.records.find(d=>d.id===key);
       if(record)return answer(record.source,{...info,...record,id},record.limit,record.next);
     }
