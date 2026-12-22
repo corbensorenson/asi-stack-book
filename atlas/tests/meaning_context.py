@@ -45,6 +45,11 @@ def test(site, output):
             note = record(frame.format(term))
             assert '?' in note and all(w in note.lower() for w in words), (term, note)
     for q, pair in [
+        ('What if an answer doesn’t match a label?', ('training', 'maze')),
+        ('Which timestamps do I record?', ('acceptance', 'recorded')),
+        ('Why have the ranks flipped?', ('tokenizers', 'context')),
+        ('What should I reserve?', ('device', 'review')),
+        ('What is the target?', ('reference', 'training')),
         ('How many heads are there?', ('query', 'value')),
         ('Our branch diverged. What now?', ('git', 'alternative plan', 'join')),
         ('Which reference should I compare against?', ('policy', 'answer')),

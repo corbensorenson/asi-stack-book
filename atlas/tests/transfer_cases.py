@@ -24,6 +24,14 @@ def test(site, out):
         return link
 
     for query, anchor in [
+        ('Can I practise undoing a fare change in the workshop and preserve an audit trail?', 'scoped-writer'),
+        ('How can I inspect a chapter’s claim sources with jq?', 'inspect-a-claim'),
+        ('Which command prints both a refusal and an external compensation from a repair report?', 'diagnose-a-blocked-or-failed-transition'),
+        ('What options does a disconnected worker have if it cannot check a lease?', 'effect-leases-bound-action-in-time'),
+        ('How should I qualify a theorem about the controller in a report?', 'proof-carrying-claims-bind-interpretation'),
+        ('Does the E4B need to budget memory for per-layer token tables?', 'which-gemma-4-would-you-qualify'),
+        ('Which loops reuse a block across depth instead of adding new operators?', '5-when-is-a-layer-actually-looped'),
+        ('Does DeepSeek V2 need one full KV cache per attention head?', 'four-questions-about-memory'),
         ('Changing another passenger alters my ticket. Which label goes with each start?', 'broken-batch'),
         ('Which graph dependency demands capacity before work can start?', 'dependencies-have-types'),
         ('Can the optimizer extend the budget ceiling when training loss improves?', 'training-authority-expires'),

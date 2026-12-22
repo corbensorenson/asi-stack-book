@@ -305,8 +305,10 @@ function comparisonReading(rows,d,raw,terms,posts,alphabet,ok){
  const essays=pair.filter(r=>r[3]==='Essay');
  const charts=pair.filter(r=>r[3]==='Activity'&&r[2].includes('/architecture/'));
  const summaries=pair.filter(r=>/#parameter-history(?:-reader)?$/.test(r[2]));
- if(!charts.length&&!summaries.length&&!essays.length)return rows;
+ const overview=charts.length||summaries.length||essays.length;
+ if(!overview&&pair.some(r=>!['Guide','Passage'].includes(r[3])))return rows;
  const q=key(raw),reading=id=>d.architecture.find(r=>r[2][0]==='architecture:'+id)?.[2];
+ if(!overview&&/\b(plot|chart|graph|sliders?|source|sources|data|citation|citations|provenance)\b/.test(q))return rows;
  if(/\b(plot|chart|graph|sliders?|adjust|vary|interactively|filter|toggle|drag|axes|horizontal|vertical)\b/.test(q)){
    const name=d.prior.charts.find(([pattern])=>new RegExp(pattern).test(q))?.[1];
    const control=d.activitiesIndex.find(r=>r[0]==='activity:'+name);
@@ -317,13 +319,13 @@ function comparisonReading(rows,d,raw,terms,posts,alphabet,ok){
    const source=reading('reading-and-reusing-the-evidence');
    if(source&&ok(source)&&!offered(source))return [first,source,...rows];
  }
- if(!d.modelFamilies?.some(t=>terms.has(t)))return rows;
  const matches=(d.prior.comparisons||[]).filter(rule=>rule.slice(0,-1).every(pattern=>new RegExp('\\b(?:'+pattern+')\\b').test(q)));
- if(matches.length===1){
+ if(matches.length&&matches.every(rule=>rule[3]===matches[0][3])){
    const passage=reading(matches[0][3]);
    if(passage&&ok(passage)&&!offered(passage))return [first,passage,...rows];
    return rows;
  }
+ if(!overview||!d.modelFamilies?.some(t=>terms.has(t)))return rows;
  if(!essays.length&&!charts.length&&summaries.length<2)return rows;
  if(charts.length===1&&charts[0][2].endsWith('#catalog'))return rows;
  if(charts[0]?.[2].endsWith('#memory')&&summaries[0]?.[2].endsWith('#parameter-history-reader')){
@@ -854,7 +856,9 @@ async function rank(q,d,get,ok,lead,raw=q,relatedOnly=false){
      }
    }
    const choice=taskChoice(exercises,true,8);
-   if(choice&&!result.slice(0,2).some(r=>['Study','Evidence passage'].includes(r[3]))){
+   const instructions=/\b(jq|cli|shell|terminal|command)\b/.test(q);
+   if(choice&&(!result.slice(0,2).some(r=>['Study','Evidence passage'].includes(r[3]))||
+               (instructions&&result[1]?.[3]==='Guide'))){
      const [k]=choice;
      if((!result[1]||(['Guide','Passage','Activity'].includes(result[1][3])&&!result[1][2].startsWith('/architecture/')))&&
          result.slice(0,2).every(r=>visibleSource(r,d,located)!==k)){
@@ -892,7 +896,7 @@ async function rank(q,d,get,ok,lead,raw=q,relatedOnly=false){
      }
    }
    const related=taskChoice(relations,true)||
-     (result[1]&&result[1][0]!=='parameter-history'&&profileChoice(profiles));
+     (result[1]&&result[1][0]!=='parameter-history'&&result[1][3]!=='Essay'&&profileChoice(profiles));
    if(related){
      const [k]=related;
      const source=row=>visibleSource(row,d,located);
@@ -1027,6 +1031,16 @@ function evidencePrediction(query,model){
 function measurementRequest(text,last,roles){
  if(last.startsWith('please '))last=text;
  const has=(role,s=text)=>new RegExp('(?:^| )('+roles[role]+')(?= |$)').test(s);
+ if(!has('requestOutside')&&!has('invariant')&&!has('deliveryRate')){
+   if(has('lessonObject')&&has('lessonAction'))return 'method';
+   if(has('scopeWording')&&has('claimObject'))return 'method';
+   if(has('operationalChoice')&&has('resourceGrant'))return 'method';
+ }
+ if(!has('procedure',last)&&!has('designRequirement',last)){
+   if(has('reviewQueue')&&has('reviewDelay')&&has('past'))return 'participant';
+   if(has('generalErasure')&&has('erasureAction')&&has('certainty'))return 'dominance';
+   if(has('operationalTime')&&has('fieldIncident')&&has('fieldIntervention')&&has('deliveryRate'))return 'runtime';
+ }
  if(has('localInquiry')&&!has('invariant')&&!has('retrieve')&&!/\b(?:actual|live|real|measured|participants?|deployed|replication|production)\b/.test(text))return 'method';
  if(has('dominance')&&!has('restricted')&&!has('explanation')&&!has('procedure',last))return 'dominance';
  if(has('humanWork')&&has('timeRecord')&&!has('procedure',last))return 'participant';
@@ -1208,6 +1222,14 @@ async function resolveQuery(query,d,get,collection=''){
    if(!rows.length&&(suggestion==='reading'||['participant','runtime','universal'].includes(limits[0]))){
      const mode=suggestion==='reading'?'reading':'exercise';
      rows=workedReadings(await rank(scope,d,get,ok,[],scope,mode),scope,d,ok);
+   }
+   if(!rows.length&&i?.roles&&!requested&&!observed&&
+       evidenceMatch(i.roles.exampleContext,i.roles.exampleQuestion)&&!evidenceMatch(i.roles.requestOutside,'.')){
+     const passages=new Map();
+     for(const row of await rank(norm,d,get,ok,[],query)){
+       if(['Passage','Guide'].includes(row[3])&&ok(row))passages.set(row[2],row);
+     }
+     rows=workedReadings([...passages.values()].slice(0,2),norm,d,ok);
    }
    const gap=(reason||[intro,...details].join(' '))+(rows.length?' Related reading only.':'');
    return {gap,rows,why:limits[0]};

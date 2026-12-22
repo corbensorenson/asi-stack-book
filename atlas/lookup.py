@@ -81,6 +81,16 @@ def measurement_request(text,last,roles):
     # people or deadlines without asking about measured performance.
     # Ask which quantity and which population the comparison concerns.
     # Absolute dominance can be requested without using "guarantee".
+    # Retrieving an exercise or wording a claim is different from
+    # asking how people performed on it or generalizing its result.
+    if not has('requestOutside') and not has('invariant') and not has('deliveryRate'):
+        if has('lessonObject') and has('lessonAction'):return 'method'
+        if has('scopeWording') and has('claimObject'):return 'method'
+        if has('operationalChoice') and has('resourceGrant'):return 'method'
+    if not has('procedure',last) and not has('designRequirement',last):
+        if has('reviewQueue') and has('reviewDelay') and has('past'):return 'participant'
+        if has('generalErasure') and has('erasureAction') and has('certainty'):return 'dominance'
+        if has('operationalTime') and has('fieldIncident') and has('fieldIntervention') and has('deliveryRate'):return 'runtime'
     if (has('localInquiry') and not has('invariant') and not has('retrieve')
             and not re.search(r'\b(?:actual|live|real|measured|participants?|deployed|replication|production)\b',text)):return 'method'
     if has('dominance') and not has('restricted') and not has('explanation') and not has('procedure',last):return 'dominance'
@@ -726,8 +736,10 @@ def comparison_reading(rows,d,raw,terms,postings,alphabet):
     essays=[r for r in pair if r[3]=='Essay']
     charts=[r for r in pair if r[3]=='Activity' and '/architecture/' in r[2]]
     summaries=[r for r in pair if r[2].endswith(('#parameter-history','#parameter-history-reader'))]
-    if not (charts or summaries or essays):return rows
+    overview=bool(charts or summaries or essays)
+    if not overview and any(r[3] not in ('Guide','Passage') for r in pair):return rows
     q=words(raw)
+    if not overview and re.search(r'\b(plot|chart|graph|sliders?|source|sources|data|citation|citations|provenance)\b',q):return rows
     # Choosing a plot or tracing the source data is a different task from
     # interpreting the plotted value. These routes already exist in the index.
     if re.search(r'\b(plot|chart|graph|sliders?|adjust|vary|interactively|filter|toggle|drag|axes|horizontal|vertical)\b',q):
@@ -738,15 +750,16 @@ def comparison_reading(rows,d,raw,terms,postings,alphabet):
     if re.search(r'\b(source|sources|data|citation|citations|provenance)\b',q) and re.search(r'\b(reuse|cite|trace|origin|timeline|diagram|diagrams)\b',q):
         evidence=next(r for _,_,r in d['architecture'] if r[0]=='architecture:reading-and-reusing-the-evidence')
         if evidence[2] not in destinations:return [pair[0],evidence]+rows
-    if not terms.intersection(d.get('modelFamilies',[])) or not postings:return rows
+    # A model code or a repeated-layer diagram can be specific even without a family name.
     # A named family, a component and an operation together can identify a
     # worked example more precisely than a chart or a family overview.
     matches=[name for *patterns,name in d['prior'].get('comparisons',[])
              if all(re.search(r'\b(?:'+pattern+r')\b',q) for pattern in patterns)]
-    if len(matches)==1:
+    if matches and len(set(matches))==1:
         passage=next(r for _,_,r in d['architecture'] if r[0]=='architecture:'+matches[0])
         if passage[2] in destinations:return rows
         return [pair[0],passage]+rows
+    if not overview or not terms.intersection(d.get('modelFamilies',[])) or not postings:return rows
     if not essays and not charts and len(summaries)<2:return rows
     if len(charts)==1 and charts[0][2].endswith('#catalog'):return rows
     # The cache slider exercises only the two 27B checkpoints. The 12B
@@ -1162,7 +1175,11 @@ class Reader:
             # supply an activity alongside a general explanation. Protect
             # the registry run, named downloads and interactive charts.
             choice=task_choice(exercises,require_all=True,variants=8)
-            if choice and not any(r[3] in ('Study','Evidence passage') for r in result[:2]):
+            # A command request can pair instructions with a named study.
+            # Keep both study results if the second is also evidence.
+            instructions=re.search(r'\b(jq|cli|shell|terminal|command)\b',q)
+            if choice and (not any(r[3] in ('Study','Evidence passage') for r in result[:2])
+                           or instructions and len(result)>1 and result[1][3]=='Guide'):
                 k,_=choice
                 if (len(result)<2 or (result[1][3] in ('Guide','Passage','Activity')
                         and not result[1][2].startswith('/architecture/'))):
@@ -1205,7 +1222,9 @@ class Reader:
             # Keep tools in place. For a tool paired with a passage, swap
             # readings only if the next ranked passage also matches all facets.
             related=task_choice(relations,require_all=True)
-            if not related and len(result)>=2 and result[1][0]!='parameter-history':
+            # Keep a model-specific explanation alongside the general
+            # passage when the weaker profile suggests a neighboring task.
+            if not related and len(result)>=2 and result[1][0]!='parameter-history' and result[1][3]!='Essay':
                 related=profile_choice(profiles)
             if related:
                 k,_=related
@@ -1489,6 +1508,14 @@ class Reader:
             if not rows and (suggestion=='reading' or label in ('participant','runtime','universal')):
                 mode='reading' if suggestion=='reading' else 'exercise'
                 rows=worked_readings(self.rank(scope,d,[],scope,related_only=mode),scope,d)
+            # A local example can have a useful explanation while
+            # providing no evidence of an effect beyond its own scope.
+            if (not rows and roles and not requested and not observed
+                    and evidence_match(roles['exampleContext'],roles['exampleQuestion'])
+                    and not evidence_match(roles['requestOutside'],'.')):
+                leads=self.rank(t,d,[],q)
+                passages={row[2]:row for row in leads if row[3] in ('Passage','Guide')}
+                rows=worked_readings(list(passages.values())[:2],t,d)
             return rows,reason+(' Related reading only.' if rows else '')
         quotation=fold(q.strip('“”"'))
         if quotation.endswith('?') and len(quotation.split())>=5:

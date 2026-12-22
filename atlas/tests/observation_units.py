@@ -6,6 +6,16 @@ import sys
 
 
 def probes():
+    yield 'How many customers were rerouted during the live disruption?', 'runtime', 'arrival'
+    yield 'How many stale approvals did the deployed system prevent during outages?', 'runtime', 'prevented'
+    yield 'What was the waiting time human reviewers experienced in the simulated queue?', 'participant', 'waiting'
+    yield 'Does the migration ensure every offline copy was erased?', 'universal', 'erasure'
+    yield 'Do positional rotation theorems guarantee recall for every model?', 'universal', 'retrieval'
+    yield 'Is imitation always better than preference training for new tasks?', 'universal', 'imitation'
+    yield 'Did an independent team reproduce the results with fresh citations?', 'replication', 'fresh'
+    yield 'What fraction of students passed the exercise on their first try?', 'participant', 'first-attempt'
+    yield 'How many workshop participants succeeded?', 'participant', 'participant'
+
     yield 'How many client devices received the patch?', 'runtime', 'installation'
     yield 'What share of deployed jobs made unauthorized edits?', 'runtime', 'violation'
     yield 'Were actual staff hours reduced per shift?', 'runtime', 'staffing'
