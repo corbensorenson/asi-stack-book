@@ -6,6 +6,9 @@ import sys
 
 
 def probes():
+    yield 'How many editors noticed a fault during the reviewer exercise?', 'participant', 'detection rate'
+    yield 'Did any human reviewer reverse a publication decision after a referral?', 'participant', 'changed a publication decision'
+
     yield 'What percentage of human reviewers noticed the incorrect date?', 'participant', 'all reviewers shown'
     yield 'What fraction of defects did the human reviewer actually detect?', 'participant', 'all confirmed faults shown'
     yield 'Does any audit identify every possible shortcut?', 'universal', 'detection'
