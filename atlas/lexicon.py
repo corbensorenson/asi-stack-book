@@ -195,6 +195,23 @@ def profiles(keys):
     return table
 
 
+def measurement_weights(weights):
+    """Keep one copy of each public word across all five score vectors."""
+    labels=sorted(weights)
+    words=sorted({t for _,v in weights.values() for t in v})
+    if len(labels)>8:raise ValueError('Too many outcomes')
+    codes=[]
+    for word in words:
+        vector=''
+        for j,name in enumerate(labels):
+            w=weights[name][1].get(word)
+            if w is not None:
+                if not -256<=w<256:raise ValueError('Invalid evidence weight')
+                vector+=encode(j*512+w+256)
+        codes.append(word+':'+vector)
+    return dict(labels=labels,bias=[weights[k][0] for k in labels],terms=' '.join(codes))
+
+
 def task_index(keys,filename='tasks.psv'):
     """Assign each stem a single role per passage and reuse existing term reads."""
     postings=collections.defaultdict(dict)

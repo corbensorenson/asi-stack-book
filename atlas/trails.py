@@ -273,6 +273,7 @@ def install(src,out,volumes,book,page,read,save):
     # for the selected class, keeping the other notices out of ordinary search.
     policy=index['intents']
     policy['roles']=read(HERE/'measurement.json')
+    policy['boundary']=lexicon.measurement_weights(read(HERE/'measurement-weights.json'))
     language=collections.defaultdict(list)
     for rule in policy['limits']:
         group=language[rule[0]]

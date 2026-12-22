@@ -311,7 +311,7 @@ function comparisonReading(rows,d,raw,terms,posts,alphabet,ok){
  pair[charts.length&&charts[0]!==first?0:1]=passage;
  return pair.concat(rows);
 }
-async function rank(q,d,get,ok,lead,raw=q){
+async function rank(q,d,get,ok,lead,raw=q,cap=12){
  if(!d.subjects)return lead;
  function stem(w){
    if(w.length<=4||w.endsWith('ss'))return w;
@@ -335,9 +335,9 @@ async function rank(q,d,get,ok,lead,raw=q){
  const compare=/\b(layer|layers|parameter|parameters|attention|gemma|qwen|deepseek|mamba|expert|experts|moe|loop|depth|width|ouro|huginn|embedding)\b/.test(q);
  const useEssay=essay.length&&(model||lead[0]?.[0]==='parameter-history');
  const content=words.filter(w=>(w.length>2||/^\d{2}$/.test(w))&&!d.stop.includes(w)).map(stem);
- const selected=[...new Set(content)].slice(0,12);
+ const selected=[...new Set(content)].slice(0,cap);
  const extra=[...new Set(words.filter(w=>(w.length===2||/^\d+$/.test(w))&&!d.stop.includes(w)&&!d.shortStop.includes(w)&&!selected.includes(w)))];
- const termsToRead=selected.concat(extra.slice(0,Math.min(2,12-selected.length)));
+ const termsToRead=selected.concat(extra.slice(0,Math.min(2,cap-selected.length)));
  const specific=new Map(),readings=new Map(),registry=new Map(),tags=[],relations=[],profiles=new Map();
  const posts=await Promise.all(termsToRead.map(t=>get('terms/'+bucket(t,d.termBuckets)+'.json')));
  const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
@@ -914,11 +914,30 @@ function jointEvidence(scope,last,policy){
  const joint=items.slice(0,-1).join(', ')+(items.length>2?', and ':' and ')+items.at(-1);
  return policy.intro+' '+joint+'. '+policy.end;
 }
+function evidencePrediction(query,model){
+ if(!model)return;
+ const scores=model.bias.slice(),words=new Set(query.toLowerCase().match(/[a-z]{2,}/g)||[]);
+ const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
+ for(const entry of model.terms.split(' ')){
+   const [word,vector]=entry.split(':');
+   if(!words.has(word))continue;
+   for(let j=0;j<vector.length;j+=2){
+     const code=64*alphabet.indexOf(vector[j])+alphabet.indexOf(vector[j+1]);
+     scores[code>>9]+=code%512-256;
+   }
+ }
+ const [a,b]=scores.map((_,k)=>k).sort((x,y)=>scores[y]-scores[x]);
+ if(scores[a]>=0&&scores[a]-scores[b]>=12)return model.labels[a];
+}
 function measurementRequest(text,last,roles){
  if(last.startsWith('please '))last=text;
  const has=(role,s=text)=>new RegExp('(?:^| )('+roles[role]+')(?= |$)').test(s);
  if(has('localInquiry')&&!has('invariant')&&!has('retrieve')&&!/\b(?:actual|live|real|measured|participants?|deployed|replication|production)\b/.test(text))return 'method';
  if(has('dominance')&&!has('restricted')&&!has('explanation')&&!has('procedure',last))return 'dominance';
+ if(has('actual')&&!has('procedure',last)&&!has('designRequirement',last)){
+   if(has('humanTime')&&has('humanWork')&&!has('operationalTime')&&(has('claim')||has('retrieve')||has('past')||text.split(' ').includes('paid')))return 'participant';
+   if(has('quantile')||has('fieldBill'))return 'runtime';
+ }
  if(has('meter')&&has('physicalQuantity')&&!has('procedure',last))return 'runtime';
  if(!has('invariant')&&!has('retrieve')&&!has('field')&&(has('designRequirement',last)||has('mechanical')))return 'method';
  if(has('field')&&has('latencyMetric')&&has('claim')&&has('service'))return 'runtime';
@@ -1023,8 +1042,9 @@ async function resolveQuery(query,d,get,collection=''){
    methods=study.related.filter(([a,b,row])=>evidenceMatch(a,b)&&ok(row)).map(r=>r[2]);
    candidates=[];
  }
+ let purpose;
  if(i?.roles){
-   const purpose=measurementRequest(scope,last,i.roles);
+   purpose=measurementRequest(scope,last,i.roles);
    if(purpose==='method')candidates=[];
    else if(purpose==='dominance'&&!repeated())candidates=[['universal',null,null,i.scope.universal]];
    else if(purpose==='general'&&candidates.some(r=>r[0]==='universal')){
@@ -1036,6 +1056,10 @@ async function resolveQuery(query,d,get,collection=''){
         (k==='participant'&&purpose==='concept')||(k==='runtime'&&purpose!=='concept'));
    }
  }
+ const suggestion=i?.roles&&evidenceMatch(i.roles.priorQuestion,'.')?null:evidencePrediction(scope,i?.boundary);
+ if(!candidates.length&&!methods.length&&suggestion&&suggestion!=='reading'&&purpose!=='method'){
+   candidates=[[suggestion,null,null,i.scope[suggestion]||'No independent replication is established by this search.']];
+ }
  const limits=candidates.sort(([a],[b])=>priority(a)-priority(b))[0];
  const choices=[...(i?.families||[]),...(i?.topics||[]).map(([a,b,k,why])=>['topic',a,b,k,why])].filter(([label,a,b])=>matches(a,b)&&(!['architecture','model reference'].includes(label)||!except('model')||except('model-name')))||[];
  const lead=(target)=>d.quick.find(r=>r[0]===target&&ok(r));
@@ -1046,9 +1070,10 @@ async function resolveQuery(query,d,get,collection=''){
    const followup=last!==scope&&/^(how|what|which|did|was|were|where|has|have) /.test(last);
    const reason=jointEvidence(scope,last,reasons.joint)||(followup&&outcome(last))||outcome(scope);
    const details=reasons.details.filter(([pattern])=>evidenceMatch(pattern,'.')).slice(0,2).map(r=>r[1]);
-   const rows=reasons.related.filter(([a,b,row])=>evidenceMatch(a,b)&&ok(row)).map(r=>r[2]);
+   let rows=reasons.related.filter(([a,b,row])=>evidenceMatch(a,b)&&ok(row)).map(r=>r[2]);
    if(/where do i try|can i practice|can i try/.test(norm)&&lead('notice-budget'))rows.unshift(lead('notice-budget'));
    const intro=typeof limits[3]==='number'?reasons.reasons[limits[3]]:limits[3];
+   if(!rows.length&&suggestion==='reading')rows=await rank(norm,d,get,ok,[],query,8);
    const gap=(reason||[intro,...details].join(' '))+(rows.length?' Related reading only.':'');
    return {gap,rows,why:limits[0]};
  }
@@ -1128,6 +1153,21 @@ function digestBase64(bytes){
 }
 function unpackSearch(index){
  if(!Object.hasOwn(index,'vocabulary'))return;
+ if(Object.hasOwn(index,'wire')){
+   const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
+   let decoded='';
+   for(const token of index.wire.match(/[^@]+|@@|@.{4}|@/g)){
+     if(token==='@@')decoded+='@';
+     else if(token.startsWith('@')){
+       const digits=Array.from(token.slice(1),c=>alphabet.indexOf(c));
+       const [a,b,c,n]=digits,start=a*4096+b*64+c;
+       if(digits.length!==4||digits.includes(-1)||start+n+6>decoded.length)throw Error('Invalid search reference');
+       decoded+=decoded.slice(start,start+n+6);
+     }else decoded+=token;
+   }
+   index.intents={...index.intents,...JSON.parse(decoded)};
+   delete index.wire;
+ }
  const words=index.vocabulary.split(' ');
  delete index.vocabulary;
  function expand(value){

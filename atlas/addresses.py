@@ -125,6 +125,28 @@ def install(out,save,book):
     for key,entries in docs.items():
         save(out/'records'/(key+'.json'),dict(book=book,entries=entries))
 
+def pack_rules(s):
+    # Short copies from earlier positions. No overlapping references.
+    alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
+    prefix=collections.defaultdict(lambda:collections.deque(maxlen=24))
+    out=[];i=0
+    while i<len(s):
+        start=0;length=0
+        for j in reversed(prefix[s[i:i+6]]):
+            n=6
+            while n<69 and j+n<i and i+n<len(s) and s[j+n]==s[i+n]:n+=1
+            if n>length:start,length=j,n
+        if length>=6:
+            out.append('@'+alphabet[start>>12]+alphabet[start>>6&63]+alphabet[start&63]+alphabet[length-6])
+        else:
+            length=1
+            out.append('@@' if s[i]=='@' else s[i])
+        for j in range(i,i+length):
+            if j+6<=len(s):prefix[s[j:j+6]].append(j)
+        i+=length
+    return ''.join(out)
+
+
 def pack_search(index):
     """Share repeated words in routing rules and guides. Keys, URLs and IDs stay literal."""
     if 'vocabulary' in index:return
@@ -151,6 +173,15 @@ def pack_search(index):
     refs={t:'~'+alphabet[i//36]+alphabet[i%36] for i,t in enumerate(words)}
     fields(lambda s:re.sub('[A-Za-z]{5,}',lambda m:refs.get(m[0],m[0]),s.replace('~','~~')))
     index['vocabulary']=' '.join(words)
+    # Regex fragments and punctuation repeat even after word substitution.
+    # ASCII offsets agree in Python and JS. Leave the sense directory visible.
+    rules={k:v for k,v in index['intents'].items() if k not in ('clarify','boundary')}
+    raw=json.dumps(rules,ensure_ascii=True,sort_keys=True,separators=(',',':'))
+    if 256<len(raw)<=64**3:
+        packed=pack_rules(raw)
+        if len(json.dumps(packed))+12<len(raw):
+            index['wire']=packed
+            for k in rules:del index['intents'][k]
 
 
 def bind(out,save,book):

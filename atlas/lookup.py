@@ -54,6 +54,24 @@ def joint_evidence(scope,last,policy):
     return policy['intro']+' '+joint+'. '+policy['end']
 
 
+def evidence_prediction(query,model):
+    """A prior can suggest a caution or a related reading. It cannot grant support."""
+    if not model:return None
+    labels=model['labels']
+    scores=model['bias'].copy()
+    alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
+    words=set(re.findall('[a-z]{2,}',query.lower()))
+    for entry in model['terms'].split():
+        word,vector=entry.split(':')
+        if word not in words:continue
+        for i in range(0,len(vector),2):
+            code=64*alphabet.index(vector[i])+alphabet.index(vector[i+1])
+            scores[code//512]+=code%512-256
+    a,b=sorted(range(len(scores)),key=lambda k:-scores[k])[:2]
+    if scores[a]>=0 and scores[a]-scores[b]>=12:return labels[a]
+    return None
+
+
 def measurement_request(text,last,roles):
     """Distinguish the outcome being requested from a person or service in an example."""
     def has(role,clause=text):
@@ -66,6 +84,9 @@ def measurement_request(text,last,roles):
     if (has('localInquiry') and not has('invariant') and not has('retrieve')
             and not re.search(r'\b(?:actual|live|real|measured|participants?|deployed|replication|production)\b',text)):return 'method'
     if has('dominance') and not has('restricted') and not has('explanation') and not has('procedure',last):return 'dominance'
+    if has('actual') and not has('procedure',last) and not has('designRequirement',last):
+        if has('humanTime') and has('humanWork') and not has('operationalTime') and (has('claim') or has('retrieve') or has('past') or 'paid' in text.split()):return 'participant'
+        if has('quantile') or has('fieldBill'):return 'runtime'
     if has('meter') and has('physicalQuantity') and not has('procedure',last):return 'runtime'
     if not has('invariant') and not has('retrieve') and not has('field'):
         if has('designRequirement',last) or has('mechanical'):return 'method'
@@ -665,6 +686,19 @@ def comparison_reading(rows,d,raw,terms,postings,alphabet):
 
 def unpack_search(index):
     if 'vocabulary' not in index:return
+    if 'wire' in index:
+        alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
+        decoded=''
+        for part in re.finditer(r'[^@]+|@@|@.{4}|@',index.pop('wire')):
+            token=part[0]
+            if token=='@@':decoded+='@'
+            elif token.startswith('@'):
+                a,b,c,n=map(alphabet.index,token[1:])
+                start=a*4096+b*64+c
+                if start+n+6>len(decoded):raise ValueError('Invalid search reference')
+                decoded+=decoded[start:start+n+6]
+            else:decoded+=token
+        index['intents'].update(json.loads(decoded))
     words=index.pop('vocabulary').split()
     def expand(value):
         if isinstance(value,str):
@@ -714,7 +748,7 @@ class Reader:
         if digest and not path.startswith('agent/sections/') and PIN.get('searchDigest')=='base64':
             digest=base64.b64decode(digest,validate=True).hex()
         return self.read(path,digest)
-    def rank(self,q,d,lead,raw=None):
+    def rank(self,q,d,lead,raw=None,cap=12):
         """Combine cue pairs with capped BM25 postings. Reserve a second angle."""
         def stem(w):
             if len(w)<=4 or w.endswith('ss'):return w
@@ -737,7 +771,7 @@ class Reader:
         use_essay=essay and (model or (lead and lead[0][0]=='parameter-history'))
         compare=bool(re.search(r'\b(layer|layers|parameter|parameters|attention|gemma|qwen|deepseek|mamba|expert|experts|moe|loop|depth|width|ouro|huginn|embedding)\b',q))
         content=[stem(w) for w in q.split() if (len(w)>2 or (len(w)==2 and w.isdigit())) and w not in d['stop']]
-        ts=list(dict.fromkeys(content))[:12]
+        ts=list(dict.fromkeys(content))[:cap]
         # Reuse the ordinary term shards. Up to two spare positions can
         # carry a short technical name or quantity that BM25 filtered out.
         extra=list(dict.fromkeys(w for w in q.split() if (len(w)==2 or w.isdigit()) and w not in d['stop'] and w not in d['shortStop'] and w not in ts))
@@ -753,7 +787,7 @@ class Reader:
         features=d['functionWords'].copy()
         alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
         scores={};matches={};sections={};blocks={}
-        for t in ts+extra[:min(2,12-len(ts))]:
+        for t in ts+extra[:min(2,cap-len(ts))]:
             data=self.get('explore/terms/'+shard(t,d['termBuckets'])+'.json')
             comparisons.update(data.get('comparison',{}))
             entries=data.get('registry',{}).get(t,'')
@@ -1233,6 +1267,7 @@ class Reader:
             study=self.get('explore/senses/evidence-methods.json')
             methods=[row for a,b,row in study['related'] if evidence_match(a,b)]
             limits=[]
+        purpose=None
         roles=i.get('roles')
         if roles:
             purpose=measurement_request(scope,last,roles)
@@ -1249,6 +1284,10 @@ class Reader:
                         if k=='replication' or (k=='universal' and purpose!='condition')
                         or (k=='participant' and purpose=='concept')
                         or (k=='runtime' and purpose!='concept')]
+        suggestion=evidence_prediction(scope,i.get('boundary'))
+        if roles and evidence_match(roles['priorQuestion'],'.'):suggestion=None
+        if not limits and not methods and suggestion and suggestion!='reading' and purpose!='method':
+            limits=[(suggestion,i['scope'].get(suggestion,'No independent replication is established by this search.'))]
         if limits:
             def priority(label):
                 if label==observed:return -1
@@ -1274,6 +1313,8 @@ class Reader:
             rows=[row for a,b,row in evidence['related'] if evidence_match(a,b)]
             if re.search('where do i try|can i practice|can i try',t):
                 rows.insert(0,quick['notice-budget'])
+            if not rows and suggestion=='reading':
+                rows=self.rank(t,d,[],q,cap=8)
             return rows,reason+(' Related reading only.' if rows else '')
         quotation=fold(q.strip('“”"'))
         if quotation.endswith('?') and len(quotation.split())>=5:

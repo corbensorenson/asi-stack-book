@@ -32,6 +32,8 @@ def check(source):
 
 if __name__=='__main__':
     check(dict(intents={'~':[['~aa~00~~ñ','training '*12],True,None,2]},guides=[]))
+    repeated={'rules':['@@~00@8@ñ🌱\n [ab]*|rc']*120,'clarify':{'claim':3}}
+    assert 'wire' in json.loads(check(dict(intents=repeated,guides=[])))
     site=Path(sys.argv[1])
     index=runpy.run_path(str(site/'explore/lookup.py'))['Reader'](str(site)).get('explore/seek.json')
     encoded=check(index)

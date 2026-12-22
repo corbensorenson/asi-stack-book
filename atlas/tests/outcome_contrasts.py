@@ -8,6 +8,11 @@ import sys
 def controls():
     # Quantifier order, intervention and controls vary independently.
     for q,expected in [
+        ('How many minutes of paid human effort did a reviewer actually spend on each case?', 'participant'),
+        ('What was the median time each person actually spent on the exercise?', 'participant'),
+        ('How much did the operator actually spend per server?', 'runtime billing'),
+        ('What was the measured p99 latency for each request?', 'runtime latency'),
+        ('How should we measure reviewer time in a study?', ''),
         ('Do all model families see the same throughput gain from sparse experts?', 'universal throughput'),
         ('Is a mixture of experts always faster on every device?', 'universal speedup'),
         ('What step size is best on every dataset?', 'universal learning'),
@@ -103,7 +108,7 @@ def verify(site,output):
         if kind=='choice':ok=ok and '?' in note and len({r[2] for r in rows})>=2
         if not ok:failures.append((q,note))
         records.append(dict(q=q,note=note,scope=scope,links=[r[2]for r in rows[:2]]))
-    assert len(records)==len({item['q']for item in records})==80
+    assert len(records)==len({item['q']for item in records})==85
     print(len(records),'probes,',len(failures),'failures')
     for q,note in failures:print(q,'=>',note[:110])
     if failures:raise AssertionError('Outcome or action mismatch')
