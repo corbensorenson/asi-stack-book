@@ -82,5 +82,43 @@
         "capacity"
       ]
     ]
-  }
+  },
+  "comparisons": [
+    [
+      "qwen",
+      "vocabulary|word|embedding|embeddings",
+      "table|tables|twice|output|tied|tie|untied",
+      "from-a-matrix-count-to-a-machine"
+    ],
+    [
+      "qwen",
+      "35|mtp|gram",
+      "total|count|adding|add|sum|active|label|store|stored|discrepancy",
+      "what-exactly-is-a-35b-model"
+    ],
+    [
+      "qwen",
+      "original|2\\.5",
+      "cache|state|kv|bytes|mib|gib",
+      "2-how-qwen-changed-from-qwen-7b-to-qwen4"
+    ],
+    [
+      "^(?!.*\\b3 n\\b).*\\bgemma",
+      "e 2 b|e 4 b",
+      "sharing|shares|share|shared|kv|layers|effective",
+      "which-gemma-4-would-you-qualify"
+    ],
+    [
+      "deepseek",
+      "v 2|mla|latent",
+      "heads|rank|compression|positional",
+      "four-questions-about-memory"
+    ],
+    [
+      "mamba|rwkv",
+      "attention|state|recurrent|cache",
+      "detail|retrieval|recover|recovery|recall|identifiers|test|forget|remember",
+      "can-we-remove-attention-entirely"
+    ]
+  ]
 }

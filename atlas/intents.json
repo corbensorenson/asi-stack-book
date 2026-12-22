@@ -253,7 +253,7 @@
     "cost": "By “cost”, do you mean the price of an observation, training compute, serving memory, reviewer time or the harm from a wrong decision?",
     "model": "By “model”, do you mean a predictor generating an answer, a planner’s world model, checkpoint weights and architecture, accuracy on a task or withdrawal from service?",
     "revision": "Are you comparing book editions, correcting a fact in memory, revising a plan or checking an amended bulletin?",
-    "recovery": "By “recovery”, do you mean resuming training from a checkpoint, reconciling an interrupted external write, repairing a wrong answer, recovering saved notes, restoring service state after rollback or measuring unaided human skill when the assistant is removed?",
+    "recovery": "By “recovery”, do you mean restoring a service, resuming training from a checkpoint, reconciling a write, fixing an answer, recovering saved notes or old solutions in a search, or testing unaided human skill?",
     "proof": "By “proof”, do you mean a formal proof in Lean, a certificate for an answer, a runtime receipt for delivery or experimental evidence for a claim?",
     "bulletin": "Which bulletin problem interests you, a revised notice or paying for feedback?",
     "claim": "Do you need sources for a research claim, a formal proof, a correction to a decision or evidence of someone’s authority to act?",
@@ -283,7 +283,7 @@
     "budget": "By “budget”, do you mean authority to spend money, a cap on search, training or serving compute, paid observations or the number of reviewer slots?",
     "architecture": "Do you mean the layers and parameters of a checkpoint, the system architecture of cooperating components or the interactive model comparison?",
     "training": "By “training”, do you mean a reader course, practice for a human operator, curriculum and example order, fitting model weights with a learning rate schedule or post-training with feedback?",
-    "routing": "By “routing”, do you mean sending individual tokens to experts, choosing a whole model or specialist for a request, assigning institutional authority or planning a journey?",
+    "routing": "By “routing”, do you mean sending individual tokens to experts inside a model, dispatching a whole request to a separate model or specialist service, assigning institutional authority or planning a journey?",
     "score": "By “score”, do you mean a benchmark grade for a delivered answer, a training reward, an attention score or a selector’s estimate of candidate quality?",
     "learning": "By “learning”, do you mean training a model, storing a reusable procedure, transfer to a new task or how well people learn from a lesson?",
     "practice": "By “practice”, do you mean a hands-on exercise, operator rehearsal for model withdrawal or examples for a learner?",
@@ -1106,6 +1106,11 @@
     "universal": "No universal guarantee follows from a particular example, benchmark or conditional proof."
   },
   "senseForms": {
+    "router": "routing",
+    "routers": "routing",
+    "revise": "revision",
+    "revising": "revision",
+    "revisions": "revision",
     "resuming": "recovery",
     "approve": "approval",
     "approves": "approval",
@@ -1143,7 +1148,16 @@
     "independent": "independence"
   },
   "ambiguity": {
+    "framing": {
+      "mention": "term terms meaning means meant mean denote denotes refer refers referring idea concept phrase expression sense definition define explain clarify unpack interpret interpreting confused puzzled misunderstanding terminology jargon talking understand discussing discuss",
+      "connectors": "a an the this that these those by for is are was do does can could would should will i we you me us my our am m re ve getting get find lost here there about s to of in on it kind type what which why how where when people someone they say says saying use using used book text chapter exactly just still quite really please bit little again briefly unsure uncertain haven t sure sorry struggling trying help different way ways and actually with called as think thinking plain language words simple"
+    },
     "actions": [
+      ["revision", "revise revised revision revisions revising", "survive survives keep kept retain retained preserve remains original"],
+      ["routing", "router routers routing", "pick picks select selects choose chooses specialist specialists experts models dispatch assign"],
+      ["cost", "answer result solution prediction", "worth worthwhile expensive cheaper cheap price pay paying priced buy buying value"],
+      ["deployment", "deploy deployment rollout", "approve authorize allow permit sign qualify"],
+      ["train", "train", "railway route station journey timetable"],
       ["retry", "request requests operation operations call calls submission", "again repeat replay resend retry resubmit"],
       ["recovery", "recover recovery resume restart resuming restoring restore", "interruption interrupted crash outage failure disruption restartable"],
       ["control", "control controls", "cause isolate distinguish reveal detect expose catch diagnose"],

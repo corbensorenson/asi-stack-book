@@ -8,6 +8,28 @@ HERE = Path(__file__).resolve().parent
 BOOK = '9dc787ac7689b98563782e649a5ab4a42f7c58e8'
 PUBLIC = 'https://corbensorenson.github.io/asi-stack-book/'
 esc = html.escape
+
+def essay_sections(doc):
+    """Give each linked explanation its own region, apart from interactive labs."""
+    start=doc.index('<article>')
+    end=doc.index('</article>',start)
+    # Preserve the article's existing typography and full-width scrolling tables.
+    def styles(match):
+        css=match[0].replace('article>*:not(section,.scroll)',
+            'article>*:not(section,.scroll),.essay-passage>*:not(.scroll)')
+        css=css.replace('article>.scroll table','article>.scroll table,.essay-passage>.scroll table')
+        return re.sub(r'(?<![\w.-])section(?=[ {])','section:where([id])',css)
+    head=re.sub(r'<style\b[^>]*>.*?</style>',styles,doc[:start],flags=re.S)
+    article=doc[start:end].replace('<article>', '<article role="main">',1)
+    # Only top-level essay headings have IDs. End before the next heading
+    # or lab so a neighboring exercise never becomes part of this reading.
+    def section(m):
+        return f'<section class="essay-passage" aria-labelledby="{m[1]}">{m[0]}</section>\n'
+    article=re.sub(r'^<h[23] id="([\w-]+)">.*?(?=^<(?:h[23] id=|section\b)|\Z)',
+                   section,article,flags=re.M|re.S)
+    return head+article+doc[end:]
+
+
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -163,7 +185,7 @@ def enhance(p,doc,ui,src,nodes):
     if 'rel="canonical"' not in doc: head+=f'<link rel="canonical" href="{PUBLIC+p}">'
     head+='<meta name="atlas-path" content="'+esc(p)+'">'
     if p=='architecture/index.html':
-        doc=doc.replace('<article>', '<article role="main">',1)
+        doc=essay_sections(doc)
         v1=(HERE/'v1/app.js').read_text()
         doc=doc.replace('</html>', '<script>'+v1[v1.index('function plain('):v1.index('const murl')]+'</script></html>')
         head+='<script defer src="/explore/experiment.js"></script>'

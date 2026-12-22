@@ -338,6 +338,28 @@ def question_subject(query,intent,full):
     return core[0] if len(core)==1 else full
 
 
+def meaning_subject(text,intent):
+    """Find one complete glossary expression inside a request for its meaning.
+
+    Remove only the conversational frame. A second object, a measurement
+    or an extra qualifier belongs to the question and rules out this shortcut.
+    """
+    frame=intent['ambiguity'].get('framing')
+    if not frame:return None
+    parts=text.split()
+    if len(parts)>22:return None
+    markers=set(frame['mention'].split())
+    if not markers.intersection(parts):return None
+    light=markers.union(frame['connectors'].split())
+    core=[j for j,t in enumerate(parts) if t not in light]
+    if not core:return None
+    span=' '.join(parts[core[0]:core[-1]+1])
+    term=intent['senseForms'].get(span,span)
+    if term in intent['clarify']:return term
+    if term.endswith('s') and term[:-1] in intent['clarify']:return term[:-1]
+    return None
+
+
 def decision_sense(text,intent):
     """An action can qualify an overloaded object. Leave competing pairs unresolved."""
     words=set(text.split())
@@ -676,6 +698,14 @@ def comparison_reading(rows,d,raw,terms,postings,alphabet):
         evidence=next(r for _,_,r in d['architecture'] if r[0]=='architecture:reading-and-reusing-the-evidence')
         if evidence[2] not in destinations:return [pair[0],evidence]+rows
     if not terms.intersection(d.get('modelFamilies',[])) or not postings:return rows
+    # A named family, a component and an operation together can identify a
+    # worked example more precisely than a chart or a family overview.
+    matches=[name for *patterns,name in d['prior'].get('comparisons',[])
+             if all(re.search(r'\b(?:'+pattern+r')\b',q) for pattern in patterns)]
+    if len(matches)==1:
+        passage=next(r for _,_,r in d['architecture'] if r[0]=='architecture:'+matches[0])
+        if passage[2] in destinations:return rows
+        return [pair[0],passage]+rows
     if not essays and not charts and len(summaries)<2:return rows
     if len(charts)==1 and charts[0][2].endswith('#catalog'):return rows
     # The cache slider exercises only the two 27B checkpoints. The 12B
@@ -1249,6 +1279,8 @@ class Reader:
         t=" ".join(i.get("variants",{}).get(w,w) for w in words(q).split())
         token=re.sub(r'^(tell me about|what about|explain|help with|show me|how about|what is|which|i need help with) (the )?','',t)
         if token in i['clarify']:return clarify(token)
+        named=meaning_subject(t,i)
+        if named:return clarify(named)
         broad=set(i['broad'].split())
         # Preserve a named phrase and an explicitly indexed plural. A
         # neighboring verb must not split the two nouns into different topics.

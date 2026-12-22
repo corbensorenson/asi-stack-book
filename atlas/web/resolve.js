@@ -99,6 +99,21 @@ function questionSubject(query,i,full){
  }
  return core.length===1?core[0]:full;
 }
+function meaningSubject(text,i){
+ const frame=i.ambiguity?.framing;
+ if(!frame)return;
+ const parts=text.split(' ');
+ if(parts.length>22)return;
+ const markers=new Set(frame.mention.split(' '));
+ if(!parts.some(t=>markers.has(t)))return;
+ const light=new Set([...markers,...frame.connectors.split(' ')]);
+ const core=parts.map((t,j)=>light.has(t)?-1:j).filter(j=>j>=0);
+ if(!core.length)return;
+ const span=parts.slice(core[0],core.at(-1)+1).join(' ');
+ const term=Object.hasOwn(i.senseForms,span)?i.senseForms[span]:span;
+ if(Object.hasOwn(i.clarify,term))return term;
+ if(term.endsWith('s')&&Object.hasOwn(i.clarify,term.slice(0,-1)))return term.slice(0,-1);
+}
 function decisionSense(text,i){
  const words=new Set(text.split(' '));
  if(words.size>16||/\d/.test(text))return;
@@ -291,6 +306,12 @@ function comparisonReading(rows,d,raw,terms,posts,alphabet,ok){
    if(source&&ok(source)&&!offered(source))return [first,source,...rows];
  }
  if(!d.modelFamilies?.some(t=>terms.has(t)))return rows;
+ const matches=(d.prior.comparisons||[]).filter(rule=>rule.slice(0,-1).every(pattern=>new RegExp('\\b(?:'+pattern+')\\b').test(q)));
+ if(matches.length===1){
+   const passage=reading(matches[0][3]);
+   if(passage&&ok(passage)&&!offered(passage))return [first,passage,...rows];
+   return rows;
+ }
  if(!essays.length&&!charts.length&&summaries.length<2)return rows;
  if(charts.length===1&&charts[0][2].endsWith('#catalog'))return rows;
  if(charts[0]?.[2].endsWith('#memory')&&summaries[0]?.[2].endsWith('#parameter-history-reader')){
@@ -1055,6 +1076,8 @@ async function resolveQuery(query,d,get,collection=''){
  const matches=(a,b)=>[a,b].every(source=>new RegExp('(?:^| )('+source+')').test(norm));
  const question=norm.replace(/^(tell me about|what about|explain|help with|show me|how about|what is|which|i need help with) (the )?/,'');
  if(i&&Object.hasOwn(i.clarify,question))return sense(question);
+ const namedTerm=i&&meaningSubject(norm,i);
+ if(namedTerm)return sense(namedTerm);
  const subject=i&&questionSubject(query,i,norm);
  const decision=i&&decisionSense(subject,i);
  const topic=i&&subject===norm&&clarify(norm,i);
