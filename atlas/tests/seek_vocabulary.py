@@ -8,8 +8,8 @@ import copy
 
 HERE=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(HERE))
-from addresses import pack_search
-from lookup import unpack_search
+from addresses import pack_search, pack_rules
+from lookup import unpack_search, decode_rules
 
 
 def check(source):
@@ -31,6 +31,13 @@ def check(source):
 
 
 if __name__=='__main__':
+    # A greedy seven-byte copy strands five literals. Taking six bytes
+    # leaves another complete six-byte copy and saves two bytes overall.
+    sample = '2345678/89abcd#23456789abcd'
+    encoded = pack_rules(json.dumps(sample))
+    assert len(encoded) == 27 and decode_rules(encoded) == sample
+    for text in ['a' * 160, '@' * 75, 'é"@🌱\\' * 20]:
+        assert decode_rules(pack_rules(json.dumps(text))) == text
     check(dict(intents={'~':[['~aa~00~~ñ','training '*12],True,None,2]},guides=[]))
     check(dict(intents={'runs':['a'*40,'x'*80,'(a?)'*29]*4},guides=[]))
     repeated={'rules':['@@~00@8@ñ🌱\n [ab]*|rc']*120,'clarify':{'claim':3}}
