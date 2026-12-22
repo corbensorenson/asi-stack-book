@@ -19,6 +19,7 @@ QUESTIONS = {
     'valid response': 'Which outputs count as acceptable?',
     'checkpoint recovery': 'Can I go back to an earlier checkpoint?',
     'cost of verification': 'Can we afford another check?',
+    'verification capacity': 'How much checking can we afford?',
     'proof utility': 'How useful is a proof?',
     'handoff evidence': 'How do I confirm a handoff?',
     'verification failure': 'Why did this verifier fail?',
