@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from p4_m7_update_unlearning_common import reviewed_code
+
 import copy
 from collections import Counter
 from pathlib import Path
@@ -41,7 +43,7 @@ def errors(prereg: dict, corpus: dict) -> list[str]:
     if prereg.get("model", {}).get("file_sha256") != model_file_identities(): out.append("model byte drift")
     for name, expected in prereg.get("code_sha256", {}).items():
         path = ROOT / "scripts" / name
-        if not path.is_file() or file_sha(path) != expected: out.append(f"frozen code drift: {name}")
+        if not reviewed_code(path, expected): out.append(f"frozen code drift: {name}")
     if prereg.get("outcome_aware_retry_allowed") is not False or prereg.get("further_repair_after_v2_allowed") is not False: out.append("retry ceiling drift")
     if prereg.get("primary_gates", {}).get("minimum_confirmatory_deletion_retrain_true_accuracy") != 0.60: out.append("target adequacy gate drift")
     return out

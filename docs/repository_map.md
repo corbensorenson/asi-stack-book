@@ -55,6 +55,12 @@ editable kit and Appendix N.
 
 Tracked files above 40 MiB require an explicit validator allowlist and evidence rationale. 60 MiB is the project hard ceiling for new tracked files.
 
+The P4/M7 evaluators share the restricted reader in
+`scripts/p4_m7_update_unlearning_common.py`. Retain its regression tests
+in `tests/test_feature_packets.py` as implementation code while the
+closed packet readers exist. The PR runtime checks provenance, shape,
+type and finiteness without reopening a training run.
+
 ## Write discipline
 
 Every new tracked file must have:

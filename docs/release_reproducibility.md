@@ -1,7 +1,9 @@
 # Release Reproducibility
 
-Release-baseline observations: 2026-07-13. HTML publication workflow review:
-2026-11-06.
+Release observations date from 2026-07-13. On 2026-12-22 the build gained
+a prerequisite that runs the PR tier on its own commit. The [handoff
+contract](tested_artifact_deployment_contract.md) explains the local checks.
+Only a hosted run can confirm that GitHub executed the dependency.
 
 This note records the current toolchain and citation boundary for the completed
 `v2.3.0` release while preserving the tagged `v2.2.0`, `v2.1.0`, and historical

@@ -142,6 +142,16 @@ r.rehearse(Path.cwd(), lambda *args, **kwargs: {{'checks': []}}, lambda *args: {
             (work / "other").touch()
         self.assertTrue((self.work / "other").exists())
 
+    def test_only_regular_file_payloads_and_incoming_bytes_count(self):
+        with local.workspace(self.root) as work:
+            nested = work / "nested"
+            nested.mkdir()
+            (nested / "empty").mkdir()
+            (nested / "receipt").write_bytes(b"abc")
+            (work / "shortcut").symlink_to(nested, target_is_directory=True)
+            (nested / "cycle").symlink_to(work, target_is_directory=True)
+            self.assertEqual(local.budget(work, incoming=7), 10)
+
     def test_free_space_and_growth(self):
         with patch.object(local.shutil, "disk_usage") as disk:
             disk.return_value.free = 0

@@ -7,6 +7,7 @@ from collections import defaultdict
 from statistics import mean
 
 import torch
+from p4_m7_update_unlearning_common import load_features
 from sklearn.metrics import roc_auc_score
 
 from evaluate_p4_m7_update_unlearning import accuracy, confidence, mean_kl, per_example_loss
@@ -15,8 +16,12 @@ from p4_m7_update_unlearning_v3_common import ARMS, CLAIM_AXES, CORPUS, FEATURES
 
 def main() -> None:
     if RESULT.exists(): raise SystemExit("terminal v3 evaluation already exists")
-    prereg = load_json(PREREG); pf = load_json(PREFLIGHT); raw = load_json(RAW_RUN); corpus = load_json(CORPUS); packet = torch.load(FEATURES, map_location="cpu", weights_only=False); x = packet["features"].float(); rows = corpus["rows"]
-    if packet["record_ids"] != [row["record_id"] for row in rows]: raise SystemExit("v3 feature order mismatch")
+    prereg = load_json(PREREG)
+    pf = load_json(PREFLIGHT)
+    raw = load_json(RAW_RUN)
+    corpus = load_json(CORPUS)
+    rows = corpus["rows"]
+    x = load_features(FEATURES, raw, rows)
     true = torch.tensor([row["true_label"] for row in rows]); training = torch.tensor([row["training_label"] for row in rows]); groups = {role: [i for i, row in enumerate(rows) if row["role"] == role] for role in corpus["role_counts"]}; deletion = groups["delete_a"] + groups["delete_b"]; evaluation = groups["retained_test"] + groups["target_test"] + groups["adversarial_test"]; seed_results = []; aggregates = defaultdict(lambda: defaultdict(list)); disagreements = 0
     for seed_row in raw["seed_records"]:
         lookup = {row["arm"]: row for row in seed_row["arms"]}; states = {}; logits = {}

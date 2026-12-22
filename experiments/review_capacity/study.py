@@ -3,7 +3,7 @@ from collections import Counter
 import gzip
 from itertools import combinations
 import json
-from math import sqrt
+from math import fsum, sqrt
 from pathlib import Path
 import sys
 
@@ -24,8 +24,10 @@ def ratio(n, d):
 
 def interval(values):
     n = len(values)
-    mean = sum(values) / n
-    width = 2 * sqrt(sum((x - mean)**2 for x in values) / (n * (n - 1)))
+    # Pair differences include prices represented as floats. Keep the rounded
+    # bounds independent of the interpreter's built-in sum implementation.
+    mean = fsum(values) / n
+    width = 2 * sqrt(fsum((x - mean)**2 for x in values) / (n * (n - 1)))
     return [round(v, 6) for v in (mean-width, mean, mean+width)]
 
 

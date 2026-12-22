@@ -27,6 +27,29 @@ class PublicationObservation(unittest.TestCase):
     revision = "a" * 40
     chapter = "chapters/one.html"
 
+    def test_checked_revision_must_come_from_complete_current_run(self):
+        source = workflow.BUILD.with_name("validate-pr.yml").read_text()
+        args = workflow.BUILD.read_text(), workflow.DEPLOY.read_text()
+        self.assertFalse(workflow.validation_gate_errors(*args, source))
+        for needle, substitute in [
+            ("runs-on:", "if: cancelled()\\n    runs-on:"),
+            ("--tier pr", "--tier release"),
+            ("id: checked", "id: checked\\n        if: always()"),
+            ("steps.checked.outputs.revision", "github.sha"),
+            ("--ci-runtime", "--ci-runtime || true"),
+        ]:
+            with self.subTest(mutation=substitute):
+                self.assertTrue(workflow.validation_gate_errors(*args, source.replace(needle, substitute)))
+        steps = yaml.load(source, Loader=yaml.BaseLoader)["jobs"]["validation"]["steps"]
+        command = next(step["run"] for step in steps if step.get("id") == "checked")
+        actual = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        for claimed, passes in [("0" * 40, False), (actual, True)]:
+            env = dict(os.environ, GITHUB_SHA=claimed, GITHUB_OUTPUT=str(self.output))
+            result = subprocess.run(["bash", "-e", "-c", command], cwd=ROOT, env=env)
+            self.assertEqual(result.returncode == 0, passes)
+            self.assertEqual(self.output.exists(), passes)
+        self.assertEqual(self.output.read_text().strip(), f"revision={actual}")
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory(prefix="pages-observation-")
         self.addCleanup(tmp.cleanup)

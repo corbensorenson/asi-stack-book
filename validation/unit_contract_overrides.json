@@ -223,6 +223,8 @@
       "input_artifacts": [
         ".github/workflows/build-pages-artifact.yml",
         ".github/workflows/publish.yml",
+        ".github/workflows/validate-pr.yml",
+        "scripts/validate_release_reproducibility.py",
         "docs/tested_artifact_deployment_contract.md",
         "scripts/select_tested_site_deployment.py",
         "ci/browser/package.json",
@@ -234,7 +236,7 @@
       ],
       "output_contract": "Reject deploy-time rebuilding, wrong-run artifact authority, absent commit binding, or verification after Pages upload.",
       "output_assertions": [
-        "build performs deep gates",
+        "build requires the same SHA to pass the PR tier",
         "deploy consumes triggering successful run",
         "bundle verified before upload",
         "deploy contains no rebuild command",
@@ -246,6 +248,12 @@
       "claim_scope": "Static workflow authority and handoff structure.",
       "negative_controls": "validator_owned",
       "negative_control_cases": [
+        "skipped tier",
+        "wrong SHA",
+        "cancelled tier",
+        "manual bypass",
+        "foreign source",
+        "PR deployment",
         "deploy rebuild",
         "missing paper-library render",
         "missing rendered paper validation",

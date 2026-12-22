@@ -593,7 +593,9 @@ class ClaimProjectionTests(unittest.TestCase):
              patch.object(editorial, "PREVIEW", Path(temp).resolve() / "preview.json"), \
              patch.object(editorial, "initialize_metadata", side_effect=AssertionError("rewrote source")), \
              patch.object(sys, "argv", [editorial.__file__]), redirect_stdout(StringIO()):
-            editorial.PREVIEW.write_text("{}\n")
+            damaged = json.loads(expected)
+            damaged["reference_owner_count"] -= 1
+            editorial.PREVIEW.write_text(json.dumps(damaged))
             with self.assertRaisesRegex(SystemExit, "preview is stale"):
                 editorial.main()
             with patch.object(sys, "argv", [editorial.__file__, "--write"]):

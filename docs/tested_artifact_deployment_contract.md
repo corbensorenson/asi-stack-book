@@ -1,12 +1,20 @@
 # Tested-Artifact Deployment Contract
 
-Last updated: 2026-10-03
+Updated 2026-12-22.
 
-The Pages release path has two authorities. `Build tested Pages artifact`
-checks out one commit, runs the deep validation registry, builds Lean, renders
-into an empty `_site`, creates canonical status, validates the rendered graph,
-and uploads a commit-named tested bundle. The deployment workflow starts only
-after that exact workflow run succeeds on `main`.
+A pull request runs the validation tier with read-only access. The Pages
+build calls that same workflow for its own revision. Only after the complete
+tier succeeds does it compare the checked-out commit with `GITHUB_SHA`
+and return that revision. A skipped, cancelled or failed job cannot supply
+a successful handoff. The two runs keep separate diagnostic artifacts.
+
+Both a push and a manual invocation must target `refs/heads/main` to
+produce a tested bundle. The build requires the returned revision to equal
+its own SHA. It starts with another clean checkout, renders with the
+publication profile and verifies the tested bundle before upload. The
+scheduled deep tier remains separate. The deployment job accepts only a
+successful push or manual build of main from this repository. Neither a PR
+artifact nor a success from a different commit can stand in for that run.
 
 The handoff bundle contains the rendered site and
 `tested-site-bundle.json`. Its manifest binds the full source commit, canonical

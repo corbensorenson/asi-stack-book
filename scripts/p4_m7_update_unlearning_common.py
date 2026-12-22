@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import math
 from pathlib import Path
@@ -78,6 +79,50 @@ STATE_SURFACES = (
 )
 
 
+# These are closed runs. V2 stopped at preflight and has no approved packet.
+# A training report supplied next to arbitrary bytes is not an integrity root.
+FEATURE_DIGESTS = {
+    "experiments/p4_update_unlearning/raw/features.pt":
+        "6e86539bc7f7148837126a596ae0ab7ada4fde91415e6e05703cc3114d9a3e97",
+    "experiments/p4_update_unlearning_v3/raw/features.pt":
+        "35c3dee78a0e55782bbb2c3744a1b4a1cbe825d7a8c6d3d07d8956b02ced42cf",
+}
+FEATURE_LIMIT = 8 * 1024 * 1024
+
+
+def load_features(path: Path, raw: dict, rows: list[dict]) -> torch.Tensor:
+    """Read the exact bounded bytes once. Never fall back to unrestricted loading."""
+    name = path.relative_to(ROOT).as_posix()
+    digest = FEATURE_DIGESTS.get(name)
+    if not digest or raw.get("feature_artifact") != {"path": name, "sha256": digest}:
+        raise ValueError("unrecognized feature packet provenance")
+    if path.resolve(strict=True) != path or not path.is_file():
+        raise ValueError("feature input must be a regular file at the recorded path")
+    with path.open("rb") as stream:
+        data = stream.read(FEATURE_LIMIT + 1)
+    if len(data) > FEATURE_LIMIT or hashlib.sha256(data).hexdigest() != digest:
+        raise ValueError("feature packet size or digest mismatch")
+    packet = torch.load(io.BytesIO(data), map_location="cpu", weights_only=True)
+    fused = name == "experiments/p4_update_unlearning_v3/raw/features.pt"
+    widths = {"features": 912, "qwen_features": 896, "structured_features": 16} if fused else {"features": 896}
+    if type(packet) is not dict or set(packet) != {"record_ids", "model", *widths}:
+        raise ValueError("invalid feature packet fields")
+    model = packet["model"]
+    if (type(model) is not dict or model.get("repository") != MODEL_REPOSITORY
+            or model.get("snapshot_commit") != MODEL_SNAPSHOT
+            or model.get("file_sha256") != EXPECTED_MODEL_FILE_SHA256
+            or model.get("row_count") != len(rows)
+            or packet["record_ids"] != [row["record_id"] for row in rows]):
+        raise ValueError("feature model or record order mismatch")
+    for key, width in widths.items():
+        tensor = packet[key]
+        if (type(tensor) is not torch.Tensor or tensor.dtype != torch.float32
+                or tensor.device.type != "cpu" or tensor.layout != torch.strided
+                or tuple(tensor.shape) != (len(rows), width) or not torch.isfinite(tensor).all().item()):
+            raise ValueError(f"invalid feature tensor {key}")
+    return packet["features"]
+
+
 class ProbeHead(nn.Module):
     """Small auditable head over a frozen open-weight Transformer representation."""
 
@@ -145,3 +190,34 @@ def model_file_identities() -> dict[str, str]:
         # machines holding the snapshot rehash every byte below.
         return dict(EXPECTED_MODEL_FILE_SHA256)
     return {name: file_sha(MODEL_CACHE / name) for name in names}
+
+
+# The frozen design includes its own validator. Bind each replacement to
+# the original digest so that the change in reader cannot hide other drift.
+REVIEWED_READERS = {
+    "validate_p4_m7_update_unlearning_v2_design.py": (
+        "2d76d108bb0144bf308cf5f75fcdd50dc712f533fc36c3124b0458bb49cd193c",
+        "4f032f62df36303c51471286f4783783d06e268276944b020e0d7e189fc10d3b",
+    ),
+    "evaluate_p4_m7_update_unlearning_v2.py": (
+        "24060fb9188812b3bb92f332ae960a7befaaf68685eb999f8b616470101d6ba0",
+        "d2ab7417c9be0d5949317bacb1e1d62882653d4c3eb0bcfe7c8ed38bca97fd9e",
+    ),
+    "validate_p4_m7_update_unlearning_v3_design.py": (
+        "36f24a8ec24dd96b83f4073703d92f3afc394894885dba3f0857153964f72502",
+        "01902d83680f35fb34a8303da6f42d8442975d4fe51c1b436937350013d65018",
+    ),
+    "evaluate_p4_m7_update_unlearning_v3.py": (
+        "c89b5dacce6ae174c726330d3e7ad480db94f981b802345a20d2b514ef289618",
+        "a5a47e3d83516f7e7902a27afd1b7a76e6ad60761e946d51b26bd78aaf307d85",
+    ),
+}
+
+
+def reviewed_code(path: Path, expected: str) -> bool:
+    if not path.is_file():
+        return False
+    actual = file_sha(path)
+    if path.name in REVIEWED_READERS:
+        return REVIEWED_READERS[path.name] == (expected, actual)
+    return actual == expected

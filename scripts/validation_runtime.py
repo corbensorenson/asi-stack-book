@@ -87,11 +87,14 @@ def budget(work: Path, *extra: Path, incoming: int = 0) -> int:
                             info = entry.stat(follow_symlinks=False)
                         except FileNotFoundError:
                             continue  # Temporary renderer file already gone.
-                        size += info.st_size
-                        if size > 2 * GIB:
-                            raise ValueError("local rehearsal exceeded 2 GiB of working files")
                         if stat.S_ISDIR(info.st_mode):
                             pending.append(Path(entry.path))
+                        elif stat.S_ISREG(info.st_mode):
+                            # Logical file bytes per path, independent of directory
+                            # metadata and link lengths on the host filesystem.
+                            size += info.st_size
+                            if size > 2 * GIB:
+                                raise ValueError("local rehearsal exceeded 2 GiB of working files")
             except FileNotFoundError:
                 if directory == root:
                     raise

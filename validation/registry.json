@@ -4160,6 +4160,8 @@
       "input_artifacts": [
         ".github/workflows/build-pages-artifact.yml",
         ".github/workflows/publish.yml",
+        ".github/workflows/validate-pr.yml",
+        "scripts/validate_release_reproducibility.py",
         "docs/tested_artifact_deployment_contract.md",
         "scripts/select_tested_site_deployment.py",
         "ci/browser/package.json",
@@ -4170,7 +4172,7 @@
         "scripts/validate_tested_artifact_deployment.py"
       ],
       "output_assertions": [
-        "build performs deep gates",
+        "build requires the same SHA to pass the PR tier",
         "deploy consumes triggering successful run",
         "bundle verified before upload",
         "deploy contains no rebuild command",
@@ -4180,6 +4182,12 @@
         "browser report consumer follows producer before bundling/upload; neither conditional nor ignored"
       ],
       "negative_control_cases": [
+        "skipped tier",
+        "wrong SHA",
+        "cancelled tier",
+        "manual bypass",
+        "foreign source",
+        "PR deployment",
         "deploy rebuild",
         "missing paper-library render",
         "missing rendered paper validation",

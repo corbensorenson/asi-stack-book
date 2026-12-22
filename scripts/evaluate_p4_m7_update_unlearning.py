@@ -13,6 +13,7 @@ from typing import Any
 
 import numpy as np
 import torch
+from p4_m7_update_unlearning_common import load_features
 from sklearn.metrics import roc_auc_score
 
 from p4_m7_update_unlearning_common import (
@@ -81,11 +82,8 @@ def main() -> None:
     preflight = load_json(PREFLIGHT)
     raw = load_json(RAW_RUN)
     corpus = load_json(CORPUS)
-    feature_packet = torch.load(FEATURES, map_location="cpu", weights_only=False)
     rows = corpus["rows"]
-    features = feature_packet["features"].float()
-    if feature_packet["record_ids"] != [row["record_id"] for row in rows]:
-        raise SystemExit("feature/corpus record order mismatch")
+    features = load_features(FEATURES, raw, rows)
     true_labels = torch.tensor([row["true_label"] for row in rows], dtype=torch.long)
     training_labels = torch.tensor([row["training_label"] for row in rows], dtype=torch.long)
     groups = {role: row_indices(rows, role) for role in corpus["role_counts"]}

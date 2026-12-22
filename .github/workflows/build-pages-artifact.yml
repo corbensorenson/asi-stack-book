@@ -9,7 +9,15 @@ permissions:
   contents: read
 
 jobs:
+  validation:
+    uses: ./.github/workflows/validate-pr.yml
+
   build:
+    needs: validation
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      needs.validation.result == 'success' &&
+      needs.validation.outputs.revision == github.sha
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository

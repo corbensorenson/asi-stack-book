@@ -62,6 +62,58 @@ DEPLOY_FORBIDDEN = (
 )
 
 
+def validation_gate_errors(build: str, deploy: str, validation: str) -> list[str]:
+    """A PR artifact or a skipped job can never substitute for this invocation."""
+    from validate_release_reproducibility import check_tier
+
+    def load(source):
+        return yaml.load(source, Loader=yaml.BaseLoader)
+
+    def mandatory(step):
+        return not {"if", "continue-on-error"}.intersection(step)
+
+    try:
+        caller, publisher, reusable = map(load, (build, deploy, validation))
+        jobs = caller["jobs"]
+        producer = jobs["build"]
+        job = reusable["jobs"]["validation"]
+        steps = job["steps"]
+        runs = [s for s in steps if "scripts/run_validation_registry.py" in s.get("run", "")]
+        checked = [s for s in steps if s.get("id") == "checked"]
+        events = caller["on"]
+        checkout, = (s for s in producer["steps"] if s.get("uses", "").startswith("actions/checkout@"))
+        valid = (
+            events == {"push": {"branches": ["main"]}, "workflow_dispatch": ""}
+            and caller["permissions"] == reusable["permissions"] == {"contents": "read"}
+            and set(jobs) == {"validation", "build"}
+            and jobs["validation"] == {"uses": "./.github/workflows/validate-pr.yml"}
+            and producer["needs"] == "validation" and "continue-on-error" not in producer
+            and producer["if"].strip() == (
+                "github.ref == 'refs/heads/main' && needs.validation.result == 'success' && "
+                "needs.validation.outputs.revision == github.sha")
+            and mandatory(checkout) and checkout["with"] == {"fetch-depth": "0"}
+            and set(reusable["on"]) == {"pull_request", "workflow_call"}
+            and reusable["on"]["workflow_call"]["outputs"]["revision"]["value"] ==
+                "${{ jobs.validation.outputs.revision }}"
+            and job["outputs"]["revision"] == "${{ steps.checked.outputs.revision }}"
+            and len(checked) == len(runs) == 1 and steps.index(checked[0]) > steps.index(runs[0])
+            and mandatory(checked[0]) and mandatory(job) and mandatory(runs[0])
+            and checked[0]["run"].strip().splitlines() == [
+                'test "$(git rev-parse HEAD)" = "$GITHUB_SHA"',
+                'echo "revision=$GITHUB_SHA" >> "$GITHUB_OUTPUT"']
+            and publisher["jobs"]["deploy"]["if"].strip() == (
+                "github.event.workflow_run.conclusion == 'success' && "
+                "github.event.workflow_run.head_branch == 'main' && "
+                "github.event.workflow_run.head_repository.full_name == github.repository && "
+                "(github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')")
+        )
+        if valid:
+            return check_tier("pr", reusable)
+    except (yaml.YAMLError, KeyError, TypeError, ValueError, AttributeError) as error:
+        return [f"invalid PR-to-build handoff: {error}"]
+    return ["require the full PR tier for this main SHA and trusted deployment source"]
+
+
 def validate_text(build: str, deploy: str) -> list[str]:
     errors: list[str] = []
     for fragment in BUILD_REQUIRED:
@@ -76,6 +128,7 @@ def validate_text(build: str, deploy: str) -> list[str]:
     if deploy.find("validate_tested_site_bundle.py") > deploy.find("upload-pages-artifact@"):
         errors.append("deployment must verify the downloaded bundle before Pages upload")
     errors.extend(workflow_selection_errors(build, deploy))
+    errors.extend(validation_gate_errors(build, deploy, BUILD.with_name("validate-pr.yml").read_text()))
     return errors
 
 
@@ -208,6 +261,12 @@ def handoff_errors(jobs: dict, steps: list, by_id: dict) -> list[str]:
 def negative_controls(build: str, deploy: str) -> list[str]:
     failures: list[str] = []
     controls = {
+        "skipped tier": (build.replace("needs: validation", "needs: []"), deploy),
+        "wrong SHA": (build.replace("revision == github.sha", "revision != github.sha"), deploy),
+        "cancelled tier": (build.replace("result == 'success'", "result == 'cancelled'"), deploy),
+        "manual bypass": (build.replace("github.ref ==", "github.event_name == 'workflow_dispatch' || github.ref =="), deploy),
+        "foreign source": (build, deploy.replace("head_repository.full_name == github.repository", "head_repository.full_name != github.repository")),
+        "PR deployment": (build, deploy.replace("event == 'push'", "event == 'pull_request'")),
         "missing source check": (build.replace("          python3 scripts/validate_book.py\n", "", 1), deploy),
         "decorative source check": (build.replace("          python3 scripts/validate_book.py", "          echo python3 scripts/validate_book.py", 1), deploy),
         "conditional source checks": (build.replace("      - name: Validate book publication sources\n", "      - name: Validate book publication sources\n        if: 'false'\n", 1), deploy),
@@ -261,7 +320,7 @@ def main() -> None:
     resources = yaml.safe_load((ROOT / "_quarto.yml").read_bytes())["project"]["resources"]
     errors.extend(experiment_copy_errors(resources, PUBLIC_COPIES))
     fail(errors)
-    print("Tested-artifact deployment validation passed: mandatory publication source checks, successful-run handoff, exact-main selection, guarded renders, strict browser/report gates, commit binding, no deploy rebuild, and 20 rejecting negative controls.")
+    print("Tested-artifact deployment validation passed: mandatory publication source checks, successful-run handoff, exact-main selection, guarded renders, strict browser/report gates, commit binding, no deploy rebuild, and 26 rejecting negative controls.")
 
 
 def fail(errors: list[str]) -> None:

@@ -1348,6 +1348,17 @@
       "result_summary": "At two proposals per shift, 90% correctness and shared status, changing the convincing fraction from 10% to 80% raised harmful releases from {low} to {high} in {n:,} proposals. Independent readback reduced the higher count to {checked}.",
       "limit": "The extra record has no independent information by construction. The assumed alternative observer can reject correct proposals. More review can reduce throughput. Intervals describe simulation variability. No field, model scaling or ASI forecast follows.",
       "disposition": "Check independent status when its expected benefit covers missed useful work. The additional receipt alone tied on decisions and added cost.",
+      "replay_review": {
+        "id": "review-streams",
+        "source_commit": "a18730e98d58a9b7682897822af7b134a16d1ff8",
+        "command": "cd experiments/review_capacity && python3 -ISB study.py && python3 -ISB figures.py",
+        "result_sha256": "b03bb181e894aa66df577b8337bb7f7e9ecbf27b3cf4956fc1763f0a3115ee5e",
+        "protocol_sha256": "3c9d8e7553f00dabf0d1e75e756705b6facd448141f044e0f934f42af1dd3487",
+        "path": "experiments/review_capacity/study.py",
+        "before_blob": "46dd81420cdc276e72c1f138d728d435a8234b44",
+        "after_blob": "c5460f1863ae521219bbc1c65aa0e138491c6b0a",
+        "scope": "The replay now uses accurate floating point summation for paired bounds. Python 3.11 and 3.12 both reproduced every archived value for constant and burst arrivals. This changes no saved result or decision."
+      },
       "command": "cd experiments/review_capacity && python3 -ISB study.py && python3 -ISB figures.py"
     }
   ],

@@ -41,7 +41,9 @@ the legacy list, dispatcher, child-suppression environment, or dual authority.
 
 The workflows are separated accordingly:
 
-- `.github/workflows/validate-pr.yml` handles pull requests;
+- `.github/workflows/validate-pr.yml` handles pull requests and supplies
+  the required validation job for each tested Pages build. The build
+  consumes its checked revision before starting the publication job.
 - `.github/workflows/deep-validation.yml` handles scheduled/manual deep checks;
 - `.github/workflows/major-release-validation.yml` handles manual major-edition
   preparation; and

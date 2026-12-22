@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from p4_m7_update_unlearning_common import reviewed_code
+
 import copy
 
 from p4_m7_update_unlearning_v3_common import ARMS, CLAIM_AXES, CORPUS, FUSED_SIZE, PREFLIGHT, PREREG, ROOT, SEEDS, STATE_SURFACES, STRUCTURED_SIZE, V1_DIAGNOSIS, V2_DIAGNOSIS, file_sha, load_json, model_file_identities
@@ -24,7 +26,7 @@ def errors(prereg: dict) -> list[str]:
     if model.get("file_sha256") != model_file_identities(): out.append("v3 model byte drift")
     for name, expected in prereg.get("code_sha256", {}).items():
         path = ROOT / "scripts" / name
-        if not path.is_file() or file_sha(path) != expected: out.append(f"v3 code drift: {name}")
+        if not reviewed_code(path, expected): out.append(f"v3 code drift: {name}")
     if prereg.get("preflight_ablation") != ["transformer_only_linear", "structured_only_nonlinear", "fused_nonlinear"]: out.append("v3 ablation drift")
     if prereg.get("primary_gates", {}).get("minimum_preflight_fused_general_accuracy") != 0.8 or prereg.get("primary_gates", {}).get("minimum_confirmatory_deletion_retrain_true_accuracy") != 0.8: out.append("v3 adequacy floor drift")
     if prereg.get("outcome_aware_retry_allowed") is not False or prereg.get("further_instrument_repair_allowed") is not False: out.append("v3 retry ceiling drift")
