@@ -49,6 +49,7 @@ def check(site, output):
         ('What share of hidden manipulation did the monitor catch?', ('detection', 'false alarms')),
         ('How much of the improvement came from the encoder alone?', ('isolates', 'matched cost')),
         ('Does a formal proof make the objective morally right?', ('morally', 'encoded')),
+        ('Which benchmark was fastest on my laptop?', ('runtime', 'hardware')),
         ('Which physical fault caused this interruption?', ('diagnosis', 'inspection')),
         ('How much did the failure rate decrease in production?', ('error rate', 'eligible')),
         ('What did employees say in the survey about changes?', ('participant',)),
