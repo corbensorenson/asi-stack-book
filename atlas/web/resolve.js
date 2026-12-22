@@ -256,8 +256,10 @@ async function resolveQuery(query,d,get,collection=''){
  if(i&&Object.hasOwn(i.clarify,question))return sense(question);
  const clarifyText=i&&clarify(norm,i);
  if(clarifyText)return sense(clarifyText);
- const except=label=>i?.exceptions?.[label]&&new RegExp('(?:^| )(?:'+i.exceptions[label]+')').test(norm);
- const priority=label=>label==='replication'||matches(i.prefer[label],'.')?i.ordering.indexOf(label):10;
+ const observed=Object.entries(i?.observations||{}).find(([,pattern])=>
+   matches(pattern,'how (many|much|long|often)|observed|measured|did |what (fraction|share|percentage|rate|was|were)'))?.[0];
+ const except=label=>label!==observed&&i?.exceptions?.[label]&&new RegExp('(?:^| )(?:'+i.exceptions[label]+')').test(norm);
+ const priority=label=>label===observed?-1:label==='replication'||matches(i.prefer[label],'.')?i.ordering.indexOf(label):10;
  const limits=i?.limits.filter(([label,a,b])=>matches(a,b)&&!except(label)).sort(([a],[b])=>priority(a)-priority(b))[0];
  const choices=[...(i?.families||[]),...(i?.topics||[]).map(([a,b,k,why])=>['topic',a,b,k,why])].filter(([label,a,b])=>matches(a,b)&&(!['architecture','model reference'].includes(label)||!except('model')||except('model-name')))||[];
  const lead=(target)=>d.quick.find(r=>r[0]===target&&ok(r));

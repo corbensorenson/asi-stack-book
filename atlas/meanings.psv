@@ -1,7 +1,7 @@
 words|candidate destinations
 memory storage|activity:memory guide:revision guide:retrieval guide:takeover
 cache context|activity:memory guide:retrieval guide:authorization
-key|activity:booking guide:effects activity:memory guide:grading
+key|activity:booking guide:authorization activity:memory guide:grading guide:retrieval
 attention|activity:memory guide:capacity
 train|activity:newcomer guide:gradient guide:takeover
 training learning|guide:training guide:alignment guide:learning guide:takeover
@@ -9,7 +9,7 @@ transfer|guide:access unseen-journeys guide:effects guide:takeover
 booking reservation|guide:booking activity:reply activity:dispatch
 withdraw withdrawal|guide:takeover guide:authorization guide:recall
 release|guide:recall guide:authorization guide:review
-review|guide:publication activity:review guide:grading guide:authorization
+review|guide:publication activity:review guide:grading guide:authorization guide:remedy
 proof verification|guide:proof guide:effects guide:grading guide:capacity
 authority permission approval|guide:authorization guide:notice guide:recall
 query|guide:retrieval guide:measurement activity:memory
@@ -23,7 +23,7 @@ replay repeat replication|guide:replay guide:evidence guide:effects
 evaluation score accuracy|guide:grading guide:alignment selector-menu guide:estimates
 test trial|guide:replay guide:estimates guide:workshop
 model checkpoint|activity:compare guide:training guide:plan guide:takeover
-feedback teacher reward|guide:alignment guide:labels guide:takeover
+feedback teacher reward|guide:alignment guide:labels guide:revision-plan guide:takeover
 oversight control|guide:review guide:authorization guide:evidence
 branch plan|guide:plan guide:revision-plan guide:evidence guide:training
 run|guide:training guide:plan guide:replay
@@ -49,3 +49,5 @@ failure|guide:grading guide:continuity guide:evidence guide:remedy
 report|guide:measurement guide:evidence guide:review
 search|guide:retrieval guide:plan
 alignment|guide:alignment guide:training
+dispatch|guide:authorization activity:dispatch guide:plan
+gate|selector-menu guide:authorization guide:evidence

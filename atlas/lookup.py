@@ -277,13 +277,20 @@ class Reader:
         if target and not set(terms)-{target}-broad:return clarify(target)
         matches=lambda a,b:all(re.search('(?:^| )('+s+')',t) for s in (a,b))
         quick={r[0]:r for r in d['quick']}
+        # The source may be a simulation while the requested result is an
+        # observed service metric. Identify the measurement before excluding
+        # conceptual or hypothetical questions.
+        observed=next((k for k,pattern in i['observations'].items()
+                       if matches(pattern,'how (many|much|long|often)|observed|measured|did |what (fraction|share|percentage|rate|was|were)')),None)
         def exception(label):
+            if label==observed:return False
             pattern=i.get('exceptions',{}).get(label)
             return pattern and re.search('(?:^| )(?:'+pattern+')',t)
         nonmodel=exception('model') and not exception('model-name')
         limits=[(label,why) for label,a,b,why in i['limits'] if matches(a,b) and not exception(label)]
         if limits:
             def priority(label):
+                if label==observed:return -1
                 return i['ordering'].index(label) if label=='replication' or matches(i['prefer'][label],'.') else 10
             label,why=min(limits,key=lambda pair:priority(pair[0]))
             details=[s for pattern,s in i['details'][label] if matches(pattern,'.')]
