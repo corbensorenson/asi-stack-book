@@ -33,6 +33,7 @@ def install(src,out,page,save,book):
     here=Path(__file__).parent
     curriculum=here.parent/'docs/builder_curriculum/chapters.csv'
     cases={r['id']:r for r in csv.DictReader(curriculum.read_text().splitlines())}
+    rivals={r['chapter']:r for r in csv.DictReader((here/'rivals.psv').read_text().splitlines(),delimiter='|')}
     claims=[]
     for u in load(src/'reader/conclusion-claim-crosswalk.json')['units']:
         for owner in u['owners']:
@@ -40,18 +41,21 @@ def install(src,out,page,save,book):
             c=cases.pop(k)
             if c['status']!='reviewed':raise ValueError(k)
             fields=dict(question='question',comparator='baseline',test='proposed_challenge',assumption='limitation',
-                        reverse='reversal',outcome='decisive_observation',intervention='learner_action',rival='plausible_wrong_answer')
+                        reverse='reversal',outcome='decisive_observation',intervention='learner_action',misconception='plausible_wrong_answer')
             card={name:c[field] for name,field in fields.items()}
             provenance={name:'Builder curriculum, chapter '+str(c['number'])+' / '+field for name,field in fields.items()}
             provenance.update({name:'/reader/conclusion-claim-crosswalk.json#'+u['unit_id'] for name in ('claim','state','limit','next')})
-            claims.append(dict(id=owner['core_claim_id'],claim=owner['core_claim'],source='/'+owner['live_technical_path'],
-                state=owner['support_state'],limit=owner['claim_label']+' · '+owner['support_state']+' support',
+            alternative=rivals.pop(k)
+            provenance.update(rival='Editorial alternative · '+k,unit='Proposed observation unit · '+k,
+                              claim_class=provenance['claim'],support=provenance['state'],limit=provenance['assumption'])
+            claims.append(dict(unit=alternative['unit'],rival=alternative['rival'],claim_class=owner['claim_label'],support=owner['support_state'],id=owner['core_claim_id'],claim=owner['core_claim'],source='/'+owner['live_technical_path'],
+                state=owner['support_state'],limit=c['limitation'],
                 next=u['conclusion_change'],exercise='/'+(owner['live_technical_path'].split('#')[0]+c['checked_anchor'] if c['checked_anchor'].startswith('#') else c['checked_anchor'].replace('.qmd#','.html#')),
                 population='Chapter '+c['number']+' exercise only. No sampled population inferred.',
-                method='Worked decision. The proposed comparison is separate.',measurement=c['proposed_challenge'],
-                provenance=dict(provenance,measurement=provenance['test'],method='Editorial scope',population='Editorial scope'),
+                method='Worked decision. The proposed comparison is separate.',measurement='Unmeasured by this exercise. Inspect the study record for observed outcomes.',
+                provenance=dict(provenance,measurement='Exercise scope',method='Editorial scope',population='Editorial scope'),
                 reviewed='2026-12-21',**card))
-    if cases:raise ValueError('Missing exercise')
+    if cases or rivals:raise ValueError('Missing exercise')
     save(out/'claims.json',dict(book=book,records=claims))
     records=load(src/REG/'citation-current.json')['passages']
     atlas,method,old=records[:3]
