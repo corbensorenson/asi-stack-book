@@ -1067,11 +1067,12 @@ def current_study_decision(study: dict) -> str:
     run = research_anchor(study["featured_run"])
     choice = study["decision"]
     return (
-        '<section id="current-decision"><h2>Current decision</h2>'
+        '<section id="what-to-do"><h2>What to do now</h2>'
         f'<p><a href="#{research_anchor(choice["run"])}">{escape(choice["question"])}</a> '
         f'{escape(choice["observation"])}</p><p><strong>What to do now.</strong> '
         f'{escape(choice["advice"])}</p><p>{escape(choice["scope"])}</p>'
-        f'<p>Unpriced here. {escape(choice["unpriced"])}</p><h3>Featured run</h3>'
+        f'<p>Unpriced here. {escape(choice["unpriced"])}</p></section>'
+        '<section id="current-decision"><h2>Current decision</h2>'
         f'<p class="status"><strong>{escape(study["disposition"])}</strong></p>'
         f'<p>{escape(study["summary"])}</p>'
         f'<p><strong>Scope and limits.</strong> {escape(study["limit"])}</p>'
@@ -1577,7 +1578,7 @@ def build_research(product_dir: Path, status: dict, inputs: ProductInputs | None
     cards = "".join(
         f'<article class="card"><h3><a href="{research.study_page(row["id"])}">{escape(row["title"])}</a></h3>'
         f'<p>{escape(row["disposition"])}</p><p>{escape(row["summary"])}</p>'
-        f'<p><a href="{research.study_page(row["id"])}#current-decision">Read the decision and its limits</a></p></article>'
+        f'<p><a href="{research.study_page(row["id"])}#what-to-do">Read the decision and its limits</a></p></article>'
         for row in studies
     )
     return studies, cards

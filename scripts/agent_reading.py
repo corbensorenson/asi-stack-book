@@ -281,7 +281,7 @@ def describe_section(volume, position, text):
         kind = "exercise"
     return dict(id=section_identity(volume, anchor), scope=volume["scope"], volume=volume["id"],
                 kind=kind, anchor=anchor, normalized_heading=normalized_heading(heading),
-                aliases=aliases, synopsis=textwrap.shorten(" ".join(text.split()), width=180, placeholder="…"),
+                aliases=aliases, words=len(text.split()), synopsis=textwrap.shorten(" ".join(text.split()), width=180, placeholder="…"),
                 neighbors={side: section_identity(volume, headings[index][0])
                            for side, index in (("previous", position-1), ("next", position+1))
                            if 0 <= index < len(headings)})
@@ -629,7 +629,6 @@ def section_exports(site, files, commit):
             elif volume["scope"] == "technical" and anchor == "minimum-viable-implementation":
                 passage["exercise_id"] = "appendix:appendix-implementation-horizons#check-" + volume["id"]
             record["section"] = describe_section(volume, position, passage["text"])
-            record["section"]["words"] = len(passage["text"].split())
             files.write(site / route, serialize(passage))
             sections.append(dict(anchor=anchor, heading=heading, file=route))
             routes[path, anchor] = route
@@ -716,7 +715,9 @@ def attach_sections(site, files, commit, records, routes):
     return evidence_paths
 
 
-EVIDENCE_FIELDS = ("decision", "id", "kind", "title", "measurement", "summary", "disposition", "method", "limit",
+# The full advice appears in lookup, discovery and the graph. Avoid
+# duplicating that record in the bounded passage with the run directory.
+EVIDENCE_FIELDS = ("id", "kind", "title", "measurement", "summary", "disposition", "method", "limit",
                    "source_section", "outside_question", "unmeasured", "case_id", "case_sources",
                    "result_sha256", "protocol_sha256", "featured_run", "record_version", "superseded_by", "certification_failures", "comparison")
 
