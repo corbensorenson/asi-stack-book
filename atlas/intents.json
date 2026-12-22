@@ -1,6 +1,7 @@
 {
   "schema": "reader-intent/1",
   "referral": {
+    "framing": "^(?:(?:(?:(?:i|we) (?:(?:need|have|want|plan) to|will|must) (?:present|explain|teach|show|describe|summarize) (?:this|it) (?:to|for)|(?:this|it) is for) (?:my|our|a|the) (?:class|students|colleagues|team|study group|reading group|seminar|workshop|peers|classmates))|(?:(?:could|can|would) you (?:please )?help (?:me|us) with (?:this|the following)(?: question| request)?))$",
     "advice": "^(?:(?:i|we) (?:was|were|have been) (?:told|advised|asked|encouraged) to |(?:i|we) (?:was|were) (?:sent|pointed|referred) to |(?:(?:my|our|the|a) (?:[a-z]+ ){1,3}|someone |they |you )(?:suggested|suggests|recommended|recommends|mentioned|pointed (?:me|us) to|sent (?:me|us) to|told (?:me|us) to) )",
     "reading": "^(?:(?:start(?:ing)? (?:with|at|in)|look(?:ing)? (?:at|in)|check(?:ing)?(?: out)?|read(?:ing)?|consult(?:ing)?|try(?:ing)?|visit(?:ing)?|open(?:ing)?|review(?:ing)?) )?(?:(?:a|the|your|this) )?(?:(?:[a-z]+ ){0,4}(?:chapter|section|lesson|appendix|course|guide|page|unit|introduction|overview)|(?:chapter|section|lesson|appendix|course|guide|page|unit|introduction|overview) (?:about|on|to) [a-z]+(?: [a-z]+){0,3})$",
     "keep": "\\b(?:if|unless|because|after|before|without|except|never|only|avoid|not|instead|compare|versus|use|using|must|require|measured|actual|observed|proved|found|contains|shows|reports|said|says|to prove|that|but|and then)\\b",

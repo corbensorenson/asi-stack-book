@@ -162,6 +162,14 @@ def phrase_matches(tokens,entries):
 def reading_request(query,rules):
     """Set aside a reading recommendation, never an event or a scope constraint."""
     if not rules:return query
+    # A standalone audience or courtesy sentence is separate from the
+    # subject. Anchor the complete sentence so an outcome or condition stays.
+    if rules.get('framing'):
+        pattern=rules['framing']
+        lead=re.fullmatch(r'([A-Za-z ]+)[.!?]\s+([\s\S]+)',query)
+        if lead and re.fullmatch(pattern,words(lead[1])):return lead[2]
+        tail=re.fullmatch(r'([\s\S]+[?!\.])\s+([A-Za-z ]+)[.!]?',query)
+        if tail and re.fullmatch(pattern,words(tail[2])):return tail[1]
     pair=re.split(r'(?<=[.!])\s+',query,maxsplit=1)
     if len(pair)!=2:return query
     first,request=pair

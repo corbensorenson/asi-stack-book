@@ -70,6 +70,13 @@ function clarify(norm,i,offer=false){
 }
 function readingRequest(query,rules){
  if(!rules)return query;
+ if(rules.framing){
+   const pattern=new RegExp(rules.framing);
+   const intro=query.match(/^([A-Za-z ]+)[.!?]\s+([\s\S]+)$/);
+   if(intro&&pattern.test(key(intro[1])))return intro[2];
+   const tail=query.match(/^([\s\S]+[?!.])\s+([A-Za-z ]+)[.!]?$/);
+   if(tail&&pattern.test(key(tail[2])))return tail[1];
+ }
  const pair=query.match(/^([A-Za-z '’]+[.!])\s+([\s\S]+)$/);
  if(!pair)return query;
  const lead=key(pair[1]),advice=lead.match(new RegExp(rules.advice));
