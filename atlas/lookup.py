@@ -742,6 +742,25 @@ def comparison_reading(rows,d,raw,terms,postings,alphabet):
 
 def unpack_search(index):
     if 'vocabulary' not in index:return
+    if 'postings80' in index:
+        groups,keys,names=index.pop('postings80')
+        digits='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_!#$%&()*+,./:;=?'
+        def number(pair):
+            return 80*digits.index(pair[0])+digits.index(pair[1])
+        if len(keys)%3 or any(len(g)%2 for g in groups):
+            raise ValueError('Truncated section index')
+        index['members']=[[number(g[i:i+2]) for i in range(0,len(g),2)] for g in groups]
+        index['subjects']=[]
+        used=0
+        for i in range(0,len(keys),3):
+            pair=keys[i:i+2]
+            if pair=='~~':
+                if used>=len(names):raise ValueError('Missing subject name')
+                k=names[used]
+                used+=1
+            else:k=number(pair)
+            index['subjects'].append([k,digits.index(keys[i+2])])
+        if used!=len(names):raise ValueError('Unused subject name')
     if 'wire' in index:
         alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
         decoded=''

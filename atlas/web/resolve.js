@@ -1228,6 +1228,25 @@ function digestBase64(bytes){
 }
 function unpackSearch(index){
  if(!Object.hasOwn(index,'vocabulary'))return;
+ if(Object.hasOwn(index,'postings80')){
+   const [groups,keys,names]=index.postings80,alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_!#$%&()*+,./:;=?';
+   const digit=c=>{
+     const v=alphabet.indexOf(c);
+     if(v<0)throw Error('Invalid section digit');
+     return v;
+   };
+   const number=(s,i)=>80*digit(s[i])+digit(s[i+1]);
+   if(keys.length%3||groups.some(g=>g.length%2))throw Error('Truncated section index');
+   index.members=groups.map(g=>Array.from({length:g.length/2},(_,i)=>number(g,i*2)));
+   index.subjects=[];
+   let used=0;
+   for(let i=0;i<keys.length;i+=3){
+     const key=keys.startsWith('~~',i)?names[used++]:number(keys,i);
+     index.subjects.push([key,digit(keys[i+2])]);
+   }
+   if(used!==names.length)throw Error('Subject name count mismatch');
+   delete index.postings80;
+ }
  if(Object.hasOwn(index,'wire')){
    const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
    let decoded='';

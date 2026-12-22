@@ -35,6 +35,12 @@ if __name__=='__main__':
     check(dict(intents={'runs':['a'*40,'x'*80,'(a?)'*29]*4},guides=[]))
     repeated={'rules':['@@~00@8@ñ🌱\n [ab]*|rc']*120,'clarify':{'claim':3}}
     assert 'wire' in json.loads(check(dict(intents=repeated,guides=[])))
+    # Preserve order, empty groups, repeated entries and named destinations.
+    example=dict(intents={},guides=[],members=[[],[0,79,80,4096,6399]*10],
+                 subjects=[[0,0],['activity:~~',7],[6399,79],['activity:~~',5]]*5)
+    assert 'postings80' in json.loads(check(example))
+    for field,beyond in [('subjects',[[1,80]]),('members',[[6400]])]:
+        assert 'postings80' not in json.loads(check({**example, field:beyond}))
     site=Path(sys.argv[1])
     index=runpy.run_path(str(site/'explore/lookup.py'))['Reader'](str(site)).get('explore/seek.json')
     encoded=check(index)

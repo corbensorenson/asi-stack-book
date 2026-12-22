@@ -148,9 +148,31 @@ def pack_rules(s):
     return ''.join(out)
 
 
+def pack_postings(index):
+    """Two base-80 digits per section. Retain JSON lists if a future book outgrows them."""
+    if 'members' not in index or 'subjects' not in index:return
+    digits='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_!#$%&()*+,./:;=?'
+    def pair(n):
+        return digits[n//80]+digits[n%80]
+    def valid(n):
+        return type(n) is int and 0<=n<6400
+    groups=index['members']
+    subjects=index['subjects']
+    if not all(valid(n) for group in groups for n in group):return
+    if not all((valid(k) or isinstance(k,str)) and valid(n) and n<80 for k,n in subjects):return
+    # A named activity has no ordinal. Keep its literal ID in encounter order.
+    names=[k for k,n in subjects if isinstance(k,str)]
+    keys=''.join(('~~' if isinstance(k,str) else pair(k))+digits[n] for k,n in subjects)
+    compact=[[''.join(map(pair,group)) for group in groups],keys,names]
+    if len(json.dumps(compact))<len(json.dumps([groups,subjects])):
+        index['postings80']=compact
+        del index['members'],index['subjects']
+
+
 def pack_search(index):
     """Share repeated words in routing rules and guides. Keys, URLs and IDs stay literal."""
     if 'vocabulary' in index:return
+    pack_postings(index)
     counts=collections.Counter()
     def visit(value,apply):
         if isinstance(value,str):return apply(value)
