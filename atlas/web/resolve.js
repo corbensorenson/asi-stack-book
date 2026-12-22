@@ -247,6 +247,7 @@ function neighborChoice(rows,index,state){
  const score=Math.max(...values.map(v=>v[0]));
  const best=values.findIndex(v=>v[0]===score);
  if(best<2||!['Passage','Activity','Essay'].includes(rows[best][3]))return rows;
+ if(rows[1][0]==='guide:start'||rows[1][3]===rows[best][3])return rows;
  if(values[best][1]<2||values.filter(v=>v[0]===score).length>1)return rows;
  if(100*(score-values[1][0])**2<81*64*state.norm)return rows;
  return [rows[0],rows[best],...rows.slice(1,best),...rows.slice(best+1)];

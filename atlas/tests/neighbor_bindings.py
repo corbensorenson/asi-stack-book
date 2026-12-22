@@ -29,6 +29,7 @@ def verify(root):
     assert terms == model['norms'] and weights == model['weights']
     choose = get['neighbor_choice']
     rows = [[x,x,'/'+x,'Passage'] for x in 'abc']
+    rows[1][3]='Guide'
     state = dict(norm=100, locations={'/a':0,'/b':1,'/c':2}, scores={1:(20,2),2:(92,2)})
     assert choose(rows,d,state) == [rows[0],rows[2],rows[1]]
     for value,count in [(91,2),(180,1)]:
@@ -39,6 +40,11 @@ def verify(root):
         rows[1][3]=kind
         assert choose(rows,d,state)==rows
     rows[1][3]='Passage'
+    assert choose(rows,d,state)==rows
+    rows[1][0],rows[1][3]='guide:start','Guide'
+    assert choose(rows,d,state)==rows
+    rows[1][0]='b'
+    assert choose(rows,d,state)==[rows[0],rows[2],rows[1]]
     state['scores'][0]=(200,3)
     assert choose(rows,d,state)==rows
     print(len(terms),'public word forms and',len(weights),'destinations verified')

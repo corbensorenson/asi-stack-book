@@ -481,6 +481,8 @@ def neighbor_choice(rows,index,state):
         values.append(state['scores'].get(k,(0,0)))
     best=max(range(len(values)),key=lambda j:values[j][0])
     if best<2 or rows[best][3] not in ('Passage','Activity','Essay'):return rows
+    # Preserve onboarding and avoid swapping one direct reading for another.
+    if rows[1][0]=='guide:start' or rows[1][3]==rows[best][3]:return rows
     score,count=values[best]
     # Query length is the sum of squared IDF weights scaled by 8. Votes
     # are scaled by 64. Require a unique winner and a 0.9 cosine-sum lead
