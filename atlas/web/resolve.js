@@ -42,12 +42,11 @@ function reference(q){
  return m?[m[1],m[2]?.toLowerCase()]:[q.replace(/^(https?:\/\/(dx\.)?doi\.org\/|doi:\s*)/i,'')];
 }
 function clarify(norm,i){
- const words=norm.split(' ');
+ const broad=new Set(i.broad.split(' '));
+ const words=norm.split(' ').map(w=>w.endsWith('s')&&Object.hasOwn(i.clarify,w.slice(0,-1))?w.slice(0,-1):w);
  const topics=words.filter(x=>Object.hasOwn(i.clarify,x));
- if(topics.includes('context')&&topics.includes('agent'))topics.splice(topics.indexOf('agent'),1);
- const specific=topics.filter(x=>!i.broad.split(' ').includes(x));
- const k=specific.length===1?specific[0]:topics.find(x=>!['test','change','cost'].includes(x))||topics.at(-1);
- if(k&&words.every(w=>w===k||i.broad.split(' ').includes(w)||['test','change','cost','good','cheaper','trial','proof','it','travel','gets','which','should','who','a','do'].includes(w)))return i.clarify[k];
+ const k=topics.find(w=>!broad.has(w))||topics.find(w=>i.specific.split(' ').includes(w))||topics[0];
+ if(k&&words.every(w=>w===k||broad.has(w)))return i.clarify[k];
 }
 async function rank(q,d,get,ok,lead){
  if(!d.subjects)return lead;
@@ -62,38 +61,50 @@ async function rank(q,d,get,ok,lead){
    for(const [a,b,row] of d[group]||[]){
      const x=a.filter(w=>terms.has(w)),y=b.filter(w=>terms.has(w));
      const n=new Set([...x,...y]).size;
-     if(!ok(row)||!x.length||group==='subjects'&&(!y.length||n<2))continue;
+     if(group!=='subjects'&&!ok(row)||!x.length||group==='subjects'&&(!y.length||n<2))continue;
      scores.push([n+x.length*.35+2/(a.length+b.length),row]);
    }
    return scores.sort((a,b)=>b[0]-a[0]);
  }
  const subjects=cues('subjects'),guides=cues('guides'),essay=cues('architecture');
  const model=/\b(qwen|gemma|deepseek|ouro|huginn|mamba|rwkv|mla|deltanet)\b/.test(q);
- if(essay.length&&(model||lead[0]?.[0]==='parameter-history'||essay[0][0]>=4.4&&!lead.length&&essay[0][0]>(guides[0]?.[0]||0))){
-   const focus=subjects.filter(x=>/lookup-memory|carry-live/.test(x[1][0])&&x[0]>essay[0][0]);
-   return [focus[0]?.[1]||essay[0][1],...lead.slice(0,1),...essay.slice(1,3).map(x=>x[1]),...lead.slice(1)];
- }
- const selected=[...new Set(words.filter(w=>w.length>2&&!d.stop.includes(w)).map(stem))].slice(0,9);
+ const useEssay=essay.length&&(model||lead[0]?.[0]==='parameter-history');
+ const selected=[...new Set(words.filter(w=>w.length>2&&!d.stop.includes(w)).map(stem))].slice(0,12);
  const posts=await Promise.all(selected.map(t=>get('terms/'+bucket(t,2048)+'.json')));
+ const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
  const scores=new Map();
  posts.forEach(({entries},j)=>{
-   const t=selected[j];
-   if(Object.hasOwn(entries,t))for(const [k,w] of entries[t]){
-     const [sum,n]=scores.get(k)||[0,0];scores.set(k,[sum+w,n+1]);
+   const t=selected[j],code=Object.hasOwn(entries,t)?entries[t]:'';
+   for(let pos=0;pos<code.length;pos+=3){
+     const c=alphabet.indexOf(code[pos+2]);
+     const k=alphabet.indexOf(code[pos])*128+alphabet.indexOf(code[pos+1])*2+(c>>5);
+     const [s,n]=scores.get(k)||[0,0];
+     scores.set(k,[s+c%32,n+1]);
    }
  });
- const top=[...scores].map(([k,[s,n]])=>[k,s,s+65*n]).sort((a,b)=>b[2]-a[2]||a[0]-b[0]).slice(0,3).filter(x=>x[1]>=120);
- const candidates=(await Promise.all(top.map(async([k,_,s])=>[s/140,(await get('landing/'+(k%256).toString(16).padStart(2,'0')+'.json')).rows[Math.floor(k/256)]]))).filter(x=>ok(x[1]));
- for(const [score,row] of subjects.slice(0,4)){
-   const bonus=Math.min((candidates.find(x=>x[1][2]===row[2])?.[0]||0)*.42,2.5);
-   candidates.push([score+bonus,row]);
+ const matched=new Map([...scores].filter(([,v])=>v[0]>=14).map(([k,[s,n]])=>[k,s*n**.65]));
+ const ranked=new Map([...matched].map(([k,s])=>[k,s/25]));
+ for(const [score,k] of subjects){
+   const boosted=score+Math.min((matched.get(k)||0)/55,3);
+   ranked.set(k,Math.max(ranked.get(k)||0,boosted));
+ }
+ const top=[...ranked].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,4);
+ const candidates=(await Promise.all(top.map(async([k,s])=>[s,(await get('landing/'+(k%512).toString(16).padStart(2,'0')+'.json')).rows[Math.floor(k/512)]]))).filter(x=>ok(x[1]));
+ if(useEssay){
+   const compare=/\b(layer|layers|parameter|parameters|attention|gemma|qwen|deepseek|mamba|expert|experts|moe|loop|depth|width|ouro|huginn|embedding)\b/.test(q);
+   const contextual=/\b(rolling|sliding|window|latent|mla|grouped|head|heads|ring|slot|cyclic|token|tokens|cache|lookup|formula)\b/.test(q);
+   candidates.push([essay[0][0]+(model?3.4:compare&&!contextual?1.8:0),essay[0][1]]);
  }
  candidates.sort((a,b)=>b[0]-a[0]);
  const guide=guides.filter(x=>x[0]>=2.35).slice(0,2).map(x=>x[1]),hits=candidates.map(x=>x[1]);
  const preferred=lead.filter((r,i)=>i===0&&(!['Reader','Chapter'].includes(r[3])||['unit-01','open-research-agenda-and-bibliography-plan'].includes(r[0])));
+ if(model&&preferred.length&&preferred[0][0]!=='parameter-history')preferred.pop();
+ if(preferred.length&&candidates[1]?.[0]>=4.2&&!['editor-test','parameter-history','notice-skill','notice-budget','last-shift-kit','withdrawal-drill','five-paths'].includes(preferred[0][0]))preferred.pop();
  if(preferred.length&&hits[0]?.[2]===preferred[0][2])hits.shift();
- if(preferred.length&&guide.length&&(!candidates.length||guides[0][0]+.75>=candidates[0][0]))
+ if(guide.length&&guides[0][0]>(candidates[0]?.[0]||0)+1.5)
    return [...preferred,guide[0],...hits,...guide.slice(1),...lead];
+ if(hits.length>=2&&candidates[1][0]>=2.3)
+   return [...preferred,...hits.slice(0,2),...guide.slice(0,1),...hits.slice(2),...lead,...guide.slice(1)];
  return [...preferred,...hits.slice(0,1),...guide.slice(0,1),...hits.slice(1),...lead,...guide.slice(1)];
 }
 async function lexical(query,get,ok){
@@ -128,7 +139,8 @@ async function resolveQuery(query,d,get,collection=''){
  const clarifyText=i&&clarify(norm,i);
  if(clarifyText)return {rows:[],gap:clarifyText,why:'Clarify'};
  const except=label=>i?.exceptions?.[label]&&new RegExp('(?:^| )'+i.exceptions[label]).test(norm);
- const limits=i?.limits.find(([label,a,b])=>matches(a,b)&&!except(label));
+ const priority=label=>label==='replication'||matches(i.prefer[label],'.')?i.ordering.indexOf(label):10;
+ const limits=i?.limits.filter(([label,a,b])=>matches(a,b)&&!except(label)).sort(([a],[b])=>priority(a)-priority(b))[0];
  const choices=[...(i?.families||[]),...(i?.topics||[]).map(([a,b,k,why])=>['topic',a,b,k,why])].filter(([label,a,b])=>matches(a,b)&&(!['architecture','model reference'].includes(label)||!except('model')||except('model-name')))||[];
  const lead=(target)=>d.quick.find(r=>r[0]===target&&ok(r));
  if(limits)return {gap:limits[3],rows:/where do i try|can i practice|can i try/.test(norm)?[lead('notice-budget')].filter(Boolean):[],why:limits[0]};

@@ -26,6 +26,7 @@ def install(out,save,book):
         if item not in group:group.append(item)
     byTerm={url:i for i,_,url,k,_ in data if k=='Term' and i.startswith('concept:')}
     seek=read('seek.json')
+    additions.extend(seek.get('activitiesIndex',[]))
     for group in ('guides','architecture'):
         additions.extend(r for _,_,r in seek.get(group,[]))
     for ident,title,url,kind,hint,*extra in data+quick+additions:

@@ -60,30 +60,43 @@ class Reader:
         guides=cues('guides')
         essay=cues('architecture')
         model=bool(re.search(r'\b(qwen|gemma|deepseek|ouro|huginn|mamba|rwkv|mla|deltanet)\b',q))
-        if essay and (model or (lead and lead[0][0]=='parameter-history') or (essay[0][0]>=4.4 and not lead and (not guides or essay[0][0]>guides[0][0]))):
-            focus=[r for s,r in subjects if re.search('lookup-memory|carry-live',r[0]) and s>essay[0][0]]
-            return [(focus or [essay[0][1]])[0],*(lead[:1] or [r for _,r in essay[1:2]]),*[r for _,r in essay[1:3]],*lead[1:]]
-        ts=list(dict.fromkeys(stem(w) for w in q.split() if len(w)>2 and w not in d['stop']))[:9]
+        use_essay=essay and (model or (lead and lead[0][0]=='parameter-history'))
+        compare=bool(re.search(r'\b(layer|layers|parameter|parameters|attention|gemma|qwen|deepseek|mamba|expert|experts|moe|loop|depth|width|ouro|huginn|embedding)\b',q))
+        ts=list(dict.fromkeys(stem(w) for w in q.split() if len(w)>2 and w not in d['stop']))[:12]
+        alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
         scores={};matches={}
         for t in ts:
-            for k,w in self.get('explore/terms/'+shard(t,2048)+'.json')['entries'].get(t,[]):
-                scores[k]=scores.get(k,0)+w
+            code=self.get('explore/terms/'+shard(t,2048)+'.json')['entries'].get(t,'')
+            for j in range(0,len(code),3):
+                a,b,c=map(alphabet.index,code[j:j+3])
+                k=a*128+b*2+c//32
+                scores[k]=scores.get(k,0)+c%32
                 matches[k]=matches.get(k,0)+1
+        matched={k:s*matches[k]**.65 for k,s in scores.items() if s>=14}
+        ranked={k:s/25 for k,s in matched.items()}
+        for score,k in subjects:
+            boosted=score+min(matched.get(k,0)/55,3)
+            ranked[k]=max(ranked.get(k,0),boosted)
         candidates=[]
-        for k in sorted(scores,key=lambda k:(-scores[k]-65*matches[k],k))[:3]:
-            if scores[k]<120:continue
-            r=self.get('explore/landing/%02x.json'%(k%256))['rows'][k//256]
-            candidates.append(((scores[k]+65*matches[k])/140,r))
-        for score,r in subjects[:4]:
-            bonus=next((min(s*.42,2.5) for s,v in candidates if v[2]==r[2]),0)
-            candidates.append((score+bonus,r))
-        candidates.sort(key=lambda x:-x[0])
+        for k in sorted(ranked,key=lambda k:(-ranked[k],k))[:4]:
+            r=self.get('explore/landing/%02x.json'%(k%512))['rows'][k//512]
+            candidates.append((ranked[k],r))
+        if use_essay:
+            contextual=bool(re.search(r'\b(rolling|sliding|window|latent|mla|grouped|head|heads|ring|slot|cyclic|token|tokens|cache|lookup|formula)\b',q))
+            weight=(3.4 if model else (1.8 if compare and not contextual else 0))
+            candidates.append((essay[0][0]+weight,essay[0][1]))
+            candidates.sort(key=lambda x:-x[0])
         guide=[r for s,r in guides if s>=2.35][:2]
         hits=[r for _,r in candidates]
         preferred=lead[:1] if lead and (lead[0][3] not in ('Reader','Chapter') or lead[0][0] in ('unit-01','open-research-agenda-and-bibliography-plan')) else []
+        if model and preferred and preferred[0][0]!='parameter-history':preferred=[]
+        if preferred and len(candidates)>1 and candidates[1][0]>=4.2 and preferred[0][0] not in ('editor-test','parameter-history','notice-skill','notice-budget','last-shift-kit','withdrawal-drill','five-paths'):
+            preferred=[]
         if preferred and hits and hits[0][2]==preferred[0][2]:hits=hits[1:]
-        if preferred and guide and (not candidates or guides[0][0]+.75>=candidates[0][0]):
+        if guide and guides[0][0]>(candidates[0][0] if candidates else 0)+1.5:
             return preferred+guide[:1]+hits+guide[1:]+lead
+        if len(hits)>=2 and candidates[1][0]>=2.3:
+            return preferred+hits[:2]+guide[:1]+hits[2:]+lead+guide[1:]
         return preferred+hits[:1]+guide[:1]+hits[1:]+lead+guide[1:]
     def search(self,q):
         q=q.strip()
@@ -115,19 +128,24 @@ class Reader:
         t=" ".join(i.get("variants",{}).get(w,w) for w in words(q).split())
         token=re.sub(r'^(tell me about|what about|explain|help with|show me|how about|what is|which|i need help with) (the )?','',t)
         if token in i['clarify']:return [],i['clarify'][token]
-        topics=[x for x in t.split() if x in i['clarify']]
-        if 'context' in topics and 'agent' in topics:topics.remove('agent')
-        specific=[x for x in topics if x not in i['broad'].split()]
-        target=specific[0] if len(specific)==1 else next((w for w in topics if w not in ('test','change','cost')),topics[-1] if topics else None)
-        if target and not set(t.split())-{target}-set(i['broad'].split())-set('test change cost good cheaper trial proof it travel gets which should who a do'.split()):return [],i['clarify'][target]
+        broad=set(i['broad'].split())
+        terms=[w[:-1] if w.endswith('s') and w[:-1] in i['clarify'] else w for w in t.split()]
+        topics=[w for w in terms if w in i['clarify']]
+        focus=[w for w in topics if w not in broad]
+        target=next(iter(focus or [w for w in topics if w in i['specific'].split()] or topics),None)
+        if target and not set(terms)-{target}-broad:return [],i['clarify'][target]
         matches=lambda a,b:all(re.search('(?:^| )('+s+')',t) for s in (a,b))
         quick={r[0]:r for r in d['quick']}
         def exception(label):
             pattern=i.get('exceptions',{}).get(label)
             return pattern and re.search('(?:^| )'+pattern,t)
         nonmodel=exception('model') and not exception('model-name')
-        for label,a,b,why in i['limits']:
-            if matches(a,b) and not exception(label):return ([quick['notice-budget']] if re.search('where do i try|can i practice|can i try',t) else []),why
+        limits=[(label,why) for label,a,b,why in i['limits'] if matches(a,b) and not exception(label)]
+        if limits:
+            def priority(label):
+                return i['ordering'].index(label) if label=='replication' or matches(i['prefer'][label],'.') else 10
+            _,why=min(limits,key=lambda pair:priority(pair[0]))
+            return ([quick['notice-budget']] if re.search('where do i try|can i practice|can i try',t) else []),why
         found=[(quick[k],why) for label,a,b,k,why in i['families'] if matches(a,b) and k in quick and not (nonmodel and label in ('architecture','model reference'))]
         found.extend((quick[k],why) for a,b,k,why in i['topics'] if matches(a,b))
         compact=t.replace(' ','')
@@ -184,7 +202,7 @@ class Reader:
             for r in self.get('explore/sources/'+shard(k[7:])+'.json')['entries'].values():
                 if 'source:'+r['id']==k:return r
         if kind=='Guide':return self.get('explore/guides/'+k[6:]+'.json')
-        if kind=='Essay':return {'open':url,'limit':row[4]}
+        if kind in ('Essay','Activity'):return {'open':url,'limit':row[4]}
         if ':' in k:
             return self.get('explore/records/'+shard(k)+'.json')['entries'].get(k,{'open':url})
         return {'open':url,'limit':'Consult the linked resource for the full record.'}

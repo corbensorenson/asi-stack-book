@@ -65,5 +65,28 @@ def install(src,out,volumes,book,page,read,save):
         key,primary,context=line.split('|')
         row=['architecture:'+key,headings[key],'/architecture/index.html#'+key,'Essay','Architecture comparison · check the stated assumptions','passage']
         index['architecture'].append([unique(primary),unique(context),row])
+    extra=list(lexicon.supplement(src,out,book,read))
+    for _,_,row in index['architecture']:
+        anchor=row[2].split('#')[1]
+        block=essay.split('id="'+anchor+'"',1)[1]
+        prose=re.split(r'<h[234] ',block,1)[0]
+        extra.append((row,unescape(re.sub('<[^>]*>',' ',prose)),row[1]))
+    index['activitiesIndex']=[r for r,_,_ in extra if r[3]=='Activity']
+    lexicon.build(src,out,save,book,volumes,extra)
+    # Resolve cue addresses once. Use small ordinals on the wire and load the
+    # same landing as lexical matches. Do not duplicate titles in the shell.
+    keys={}
+    for v in volumes:
+        for s in v['sections']:
+            key=v['id']+'#'+s['anchor']
+            keys[key]=len(keys)
+    for r,_,_ in extra:keys[r[0]]=len(keys)
+    for name,ordinal in list(keys.items()):keys.setdefault(name.split('#')[-1],ordinal)
+    subjects=[]
+    for file in ('topics.psv','cues.psv'):
+        for line in (HERE/file).read_text().splitlines()[1:]:
+            key,a,b=line.split('|')
+            subjects.append([unique(a),unique(b),keys[key]])
+    index['subjects']=subjects
     index['guides']=routes
     save(out/'seek.json',index)

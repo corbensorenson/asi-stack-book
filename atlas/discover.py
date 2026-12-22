@@ -40,16 +40,10 @@ def records(src,out,volumes,models,read,save,book):
     for topic in intents['topics']:
         topic[2]=next(r[0] for r in quick if r[0].startswith(topic[2]))
     import lexicon
-    lexicon.install(src,out,save,book,volumes)
-    subjects=[]
-    for line in Path(__file__).with_name('topics.psv').read_text().splitlines()[1:]:
-        k,left,right=line.split('|')
-        row=next(r for r in allrows if r[0].endswith('#'+k))
-        subjects.append([list(dict.fromkeys(map(lexicon.stem,left.split()))),list(dict.fromkeys(map(lexicon.stem,right.split()))),row])
     quick.append(['architecture-reference','Compare model structures','/architecture/','Chapter','Model geometry, assumptions and layers'])
     canonical={row[2]:row[0] for row in allrows if row[3]=='Passage'}
     for row in quick:
         if row[3]=='Passage' and '#' not in row[0]:
             row.extend(['passage',canonical[row[2]]])
-    save(out/'seek.json',dict(book=book,subjects=subjects,stop=sorted(lexicon.STOP),intents=intents,lessons=lib['lessons'],groups=groups,rules=special,symptoms=contract['symptoms'],activities=contract['activities'],quick=quick))
+    save(out/'seek.json',dict(book=book,stop=sorted(lexicon.STOP),intents=intents,lessons=lib['lessons'],groups=groups,rules=special,symptoms=contract['symptoms'],activities=contract['activities'],quick=quick))
     return allrows
