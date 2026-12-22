@@ -245,6 +245,7 @@ We <a href="/products/evidence-registry/claim-citations.html#governed-usefulness
 <form id="ask"><label for="question">Question, title or exact identifier</label><input type="search" maxlength="320" id="question" autocomplete="off" disabled class="field" required placeholder="Why do two Gemma 12B models need different caches?"><div class="row"><select name="collection" aria-label="Collection"><option value="">All collections</option>'''+''.join(f'<option>{c}</option>' for c in ['Model','Reader','Chapter','Passage','Paper','Proof','Case','Term','Claim','Study','Run','Source','Guide','Essay','Activity'])+'''</select><button class="btn primary" disabled>Search</button></div></form>
 <noscript><p>Search requires JavaScript. Use the chapter directory below to browse the book.</p></noscript>
 <p role="status" id="search-status"></p><ol id="hits"></ol>
+<p>Checking an older result? <a href="/products/evidence-registry/claim-citations.html#reviews">Find the current decision</a>, then paste the exact claim or transition ID above. Check the study and the population before comparing counts.</p>
 <p><a href="/explore/gemma/">Compare two 12B models</a> · <a href="/products/architecture-reference/">Chapter directory</a> · <a href="/products/evidence-registry/">Evidence</a> · <a href="/explore/agents/">Agent access</a> · <a href="/agent-index.json">Agent index</a></p></div><script defer src="/explore/resolve.js"></script><script defer src="/explore/search.js"></script>''')
     import trails
     trails.install(src,out,volumes,BOOK,page,read,save)
