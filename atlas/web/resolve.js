@@ -1080,7 +1080,7 @@ async function resolveQuery(query,d,get,collection=''){
    let rows=reasons.related.filter(([a,b,row])=>evidenceMatch(a,b)&&ok(row)).map(r=>r[2]);
    if(/where do i try|can i practice|can i try/.test(norm)&&lead('notice-budget'))rows.unshift(lead('notice-budget'));
    const intro=typeof limits[3]==='number'?reasons.reasons[limits[3]]:limits[3];
-   if(!rows.length&&suggestion==='reading')rows=await rank(norm,d,get,ok,[],query,true);
+   if(!rows.length&&suggestion==='reading')rows=await rank(scope,d,get,ok,[],scope,true);
    const gap=(reason||[intro,...details].join(' '))+(rows.length?' Related reading only.':'');
    return {gap,rows,why:limits[0]};
  }

@@ -21,7 +21,7 @@ def evidence_request(query,intent,full):
     """Separate an introductory assertion from a self-contained request.
 
     Do not strip a condition, a previous question, or the antecedent of
-    a follow-up. This narrows evidence classification only, never ranking.
+    a follow-up. Use this scope for evidence notices and their related reading.
     """
     parts=re.split(r'(?<=[.!?])\s+',query)
     if len(parts)!=2 or parts[0].endswith('?'):return full
@@ -1321,7 +1321,7 @@ class Reader:
             if re.search('where do i try|can i practice|can i try',t):
                 rows.insert(0,quick['notice-budget'])
             if not rows and suggestion=='reading':
-                rows=self.rank(t,d,[],q,related_only=True)
+                rows=self.rank(scope,d,[],scope,related_only=True)
             return rows,reason+(' Related reading only.' if rows else '')
         quotation=fold(q.strip('“”"'))
         if quotation.endswith('?') and len(quotation.split())>=5:
