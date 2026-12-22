@@ -1,15 +1,15 @@
 """Small versioned buckets. A query string is never sent to a search server."""
-import unicodedata,collections,json,gzip
+import re,unicodedata,collections,json,gzip
 from pathlib import Path
 from urllib.parse import unquote,parse_qs,urlsplit
 
 def fold(s):
     return ' '.join(unicodedata.normalize('NFKC',s).lower().split())
 
-def shard(s):
+def shard(s,mod=256):
     n=0
     for ch in fold(s):
-        n=(n*31+ord(ch))%256
+        n=(n*31+ord(ch))%mod
     return f'{n:02x}'
 
 def install(out,save,book):
@@ -22,7 +22,7 @@ def install(out,save,book):
     buckets=collections.defaultdict(lambda:collections.defaultdict(list))
     def put(key,item):
         if not key or len(key)>320:return
-        group=buckets[shard(key)][fold(key)]
+        group=buckets[shard(key,1024)][fold(key)]
         if item not in group:group.append(item)
     byTerm={url:i for i,_,url,k,_ in data if k=='Term' and i.startswith('concept:')}
     for ident,title,url,kind,hint in data+quick+additions:
@@ -36,18 +36,38 @@ def install(out,save,book):
         if kind in ('Reader','Chapter','Model','Paper','Forecast','Passage'):
             prefix={'Model':'checkpoint'}.get(kind,kind.lower())
             put(prefix+':'+ident,row)
+    def simple(x):
+        return ' '.join(re.findall(r'[^\W_]+', ''.join(c for c in unicodedata.normalize('NFKD',x.lower()) if not unicodedata.combining(c))))
+    def term(name,row):
+        if name:put(simple(name),row)
+    core=[]
+    for c in read('claims.json')['records']:
+        if not c.get('question'):continue
+        row=['claim:'+c['id'],c['question'],c.get('exercise',c['source']),'Claim',c['limit'],'inspect_claim']
+        put(c['question'],row);term(c['question'],row)
+        core.append([*row,simple(c['question']+' '+c['id'].replace('.core',''))])
+    save(out/'topics.json',dict(book=book,rows=core))
+    for unit in json.loads((out.parent/'reader/conclusion-claim-crosswalk.json').read_bytes())['units']:
+        row=next(r for r in quick if r[0]==unit['unit_id'])
+        put(unit['central_question'],row+['passage'])
     if (out/'sources.json').is_file():
         for s in read('sources.json')['records']:
-            row=['source:'+s['id'],s['title'],s['path'],'Source',s['status'],'passage']
-            for k in s['aliases']:
-                if k!='source:'+s['id']:
-                    group=buckets[shard(k)][fold(k)]
+            row=['source:'+s['id'],s['title'],s['path'],'Source',s['year']+' · '+s['credit'][:80]+' · '+s['version'],'passage']
+            for k in sorted(set(s['aliases']+[s['title']])):
+                if k=='source:'+s['id']:continue
+                for name in sorted({k,simple(k)}):
+                    group=buckets[shard(name,1024)][fold(name)]
                     group[:]=[x for x in group if x[0]!=row[0]]
-                    put(k,row)
-    for i in range(256):
+                    put(name,row)
+            title=s['title'].split()
+            if len(title)>5:term(' '.join(title[:5]),row)
+            # Index contiguous fragments by their first meaningful word.
+            for token in sorted(set(simple(s['title']).split())):
+                if len(token)>3:put('~'+token,row)
+    for i in range(1024):
         key=f'{i:02x}'
         save(out/'addresses'/(key+'.json'),dict(book=book,schema='addresses/1',entries=buckets[key]))
-    save(out/'address-index.json',dict(book=book,schema='addresses/1',buckets=256,rows=len(data),quick=len(quick)))
+    save(out/'address-index.json',dict(book=book,schema='addresses/1',buckets=1024,rows=len(data),quick=len(quick)))
     graph=json.load(gzip.open(out.parent/'products/evidence-registry/knowledge-graph/graph.json.gz'))
     relations=collections.defaultdict(list)
     for edge in graph['edges']:
@@ -66,8 +86,8 @@ def bind(out,save,book):
     from hashlib import sha256
     here=Path(__file__).parent
     table=collections.defaultdict(dict)
-    for path in ['citations/*.json','citation-index.json','seek.json','addresses/*.json','records/*.json','frontier.json','claims.json',
-                 'sources.json','sources/*.json','calculator.json','downloads.json','paths.json','history.json']:
+    for path in ['topics.json','citations/*.json','citation-index.json','seek.json','addresses/*.json','records/*.json','frontier.json','claims.json',
+                 'sources.json','sources/*.json','calculator.json','downloads.json','paths.json','history.json','history-v6.json']:
         for f in out.glob(path):
             name=f.relative_to(out.parent).as_posix()
             table[shard(name)][name]=sha256(f.read_bytes()).hexdigest()

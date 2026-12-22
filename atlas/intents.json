@@ -1,36 +1,210 @@
 {
   "schema": "reader-intent/1",
   "limits": [
-    ["participant", "graduate|student|participant|human|classroom|learner|operators|people|pupil|real staff|real team|real support|employees|agents", "better|result|test|trial|gain|benefit|score|impact|effect|performance|faster|month|unaided|improv|mistake|fraction|quicker|percent|finished|outcome|study|real world|transfer", "No participant or operational benefit has been measured here. A practice result describes a simulated task."],
-    ["runtime", "device|gpu|laptop|desktop|phone|hardware|workstation|on my|my rig|my server", "latency|milliseconds|throughput|speed|fastest|tokens per second|benchmark|measured time|run faster|wall time", "No matched runtime evidence for that hardware. Cache arithmetic does not predict elapsed time."],
-    ["universal", "universal|always|superintelligen|every other|guarantee|all possible|every possible|unbeatable|never fail|all tasks|all deployments|every task|no matter", "score|best|prov|outperforming|outperform|guarantee|beat|threshold|layer|general|safety|intelligen|always|every|unbeatable|transfer|never fail", "No universal performance or intelligence threshold follows from these observations."],
-    ["replication","shaw|parity","replicated here|did you replicate|your replication|reproduced here|local replication|fourth condition result","No independent replication or fourth-condition measurement is available."]
+    [
+      "participant",
+      "graduate|student|participant|human|classroom|learner|operators|people|pupil|real staff|real team|real support|employees|agents|researcher|employer|reader|trainee|team|cohort|class |volunteer|user|worker|novice",
+      "better|result|test|trial|gain|benefit|score|impact|effect|performance|faster|month|unaided|improv|mistake|fraction|quicker|percent|finished|outcome|study|real world|transfer|fewer|error|retain|benefit|learn|gain|productivity|success|more likely|chang|evidence|measur|pass rate|prove|effective",
+      "No participant or operational benefit has been measured here. A practice result describes a simulated task."
+    ],
+    [
+      "runtime",
+      "device|gpu|laptop|desktop|phone|hardware|workstation|on my|my rig|my server|server|mac( |$)|macbook|accelerator|production|inference|serving|deployed|actual|measured|observed|cloud|real|gemma|qwen",
+      "latency|milliseconds|throughput|speed|fastest|tokens per second|benchmark|measured time|run faster|wall time|faster|tokens a second|tokens s|tokens per|p 99|benchmark speed|throughput|per second|request time|ms per|frames per|time to first",
+      "No matched runtime evidence for that hardware. Cache arithmetic does not predict elapsed time."
+    ],
+    [
+      "universal",
+      "universal|always|superintelligen|every other (system|model|agent)|guarantee|all possible|every possible|unbeatable|never fail|all tasks|all deployments|every task|no matter|all problems|all systems|all benchmarks|all future|any task|any other|inevitable|anything|every domain|general intelligence|asi |in every|perfect|any workload|all domains|every model|across the board",
+      "score|best|prov|outperforming|outperform|guarantee|beat|threshold|layer|general|safety|intelligen|always|every task|unbeatable|transfer|never fail|outperform|optimal|best|certain|guarantee|impossible|inevitable|sufficient|assure|prevent|threshold|always|proof|solve|guaranteed|certif",
+      "No universal performance or intelligence threshold follows from these observations."
+    ],
+    [
+      "replication",
+      "shaw|parity|parity|training|transformer|external|published|experiment|independent|initialized|description length|study|paper|reproduction",
+      "replicated here|did you replicate|your replication|reproduced here|local replication|fourth condition result|replicat|reproduc|local|fresh train|repeated run|repeated the|independent run|independently confirm|reran|repeat the|rerun the|fourth cell|fourth arm",
+      "No independent replication or fourth-condition measurement is available."
+    ]
   ],
   "families": [
-    ["correction", "correct|retract|supersed|revers|withdraw|revis|baseline|missing|changed", "go ahead|atlas|menu|comparator|proceed|earlier decision|original decision|buy all", "atlas-corrected-decision", "The old and corrected screens share observations. Check the expanded menu."],
-    ["citation", "sci fact|scifact|scientific citation", "check|recover|rerun|repeat|verify|replicat|example|citation|replay|claim", "scifact", "Replay the retained case before drawing conclusions about retrieval."],
-    ["framing", "shaw|arxiv|prefix|code|message|compress|program", "length|delimiter|end of|receiver|frame|boundar|decod|17 bits|signal|framing", "prefix-length-cost", "Count the boundary information that the decoder needs."],
-    ["initialization", "parity|shaw|learned rule|compiled start|initiali|algorithm", "rule|train|learn|start|length|parity|variational|discover|hand|initiali", "parity-start", "Separate representability, supplied structure and discovery by training."],
-    ["transfer", "train|lift|stairs|step free|stepfree|elevator|platform|station|wheelchair|itinerary|accessible|railway", "change|trip|route|miss|offered|transfer|connection|platform|minutes|usable|outage|travel|switch|reach|broken|station|closed|journey", "editor-test", "Recheck the transfer after the route changes."],
-    ["delivery", "charge|charging|payment|paying|card|debit|purchase|receipt|transaction|reservation|booking|ticket machine|checkout|invoice", "twice|second|again|retry|timeout|timed out|hung|repeat|once|receipt|lost|confirm|interrupt|missing|duplicate|debited|failed", "last-shift-kit", "Distinguish a lost acknowledgement from a second delivery."],
-    ["withdrawal", "vendor|supplier|checkpoint|provider|endpoint|service|model|dependency|dependencies|api access", "withdraw|retir|rehears|offline|remov|disappear|disabl|unavailable|vanish|shut|goes away|lost|lose|failover|revok|sunset|outage|without access", "withdrawal-drill", "Trace dependencies and recovery obligations before removing access."],
-    ["learning", "label|annotation|reviewer|rare draft|example|training data|purchase|feedback", "spend|bought|buy|price|recover|worth|paid|pay|money|uncertain|cost|which|benefit|budget|fund|afford|invest|purchase|break even", "notice-skill", "Charge the price before estimating how long an update takes to repay it."],
-    ["policy", "approver|approval|notice", "strategy|second sign|two approvals", "notice-budget", "Check the decision under the changed approval requirement."],
-    ["amendment", "notice|bulletin|draft|translation|translator|copy|revision|memo|signoff|sign off", "amend|yesterday|sign|approve|revision|corrected|earlier|stale|changed|authority|updated|previous|valid|new version", "notice-skill", "Check whether the original review covered this version."],
-    ["abstention", "refus|hold|abstain|declin|say no|saying no|reject|withheld|abstention|answer fewer|skip|avoided", "good|correct|sacrif|opportunit|pass|safe|count|mistake|error|cost|miss|answer|harm|precision|coverage|paid|false", "notice-budget", "Count both prevented errors and acceptable answers lost."],
-    ["practice", "offline|airplane|flight|laptop|local|stock python|plain python|no internet|standard library|without network|disconnected|no api|no network|train ride", "try|exercise|demo|run|python|practic|lab|tutorial|experiment|check|replay|play|lesson|learn|workshop|test", "five-paths", "Choose an exercise with its own offline check."],
-    ["architecture", "gemma|qwen|huginn|ouro|shared|block|layer|model|recurrent|weights|kv cache|network|transformer|loop", "memory|cache|expert|reus|repeat|shared|copies|parameter|weight|depth|pass|token|size|stack|head|iteration|retention|again|loops|active|recurrent", "parameter-history", "Count stored tensors independently from applications and cache payload."]
+    [
+      "correction",
+      "correct|retract|supersed|revers|withdraw|revis|baseline|missing|changed",
+      "go ahead|atlas|menu|comparator|proceed|earlier decision|original decision|buy all",
+      "atlas-corrected-decision",
+      "The old and corrected screens share observations. Check the expanded menu."
+    ],
+    [
+      "citation",
+      "sci fact|scifact|scientific citation",
+      "check|recover|rerun|repeat|verify|replicat|example|citation|replay|claim",
+      "scifact",
+      "Replay the retained case before drawing conclusions about retrieval."
+    ],
+    [
+      "framing",
+      "shaw|arxiv|prefix|code|message|compress|program",
+      "length|delimiter|end of|receiver|frame|boundar|decod|17 bits|signal|framing",
+      "prefix-length-cost",
+      "Count the boundary information that the decoder needs."
+    ],
+    [
+      "initialization",
+      "parity|shaw|learned rule|compiled start|initiali|algorithm",
+      "rule|train|learn|start|length|parity|variational|discover|hand|initiali",
+      "parity-start",
+      "Separate representability, supplied structure and discovery by training."
+    ],
+    [
+      "transfer",
+      "train|lift|stairs|step free|stepfree|elevator|platform|station|wheelchair|itinerary|accessible|railway|steps|stair|ramp|rail|platform|pram|concourse|timetable|mobility|escalator|interchange|wheel chair|track |connection time|step less",
+      "change|trip|route|miss|offered|transfer|connection|platform|minute|usable|outage|travel|switch|reach|broken|station|closed|journey|steps|time|allowance|change|tuned|switch|connect|miss|reach|switching|rolling|interchange|far|board|minutes|enough|catch|access|feasib|make |passenger|maintenance",
+      "editor-test",
+      "Recheck the transfer after the route changes."
+    ],
+    [
+      "delivery",
+      "charge|charging|payment|paying|card|debit|purchase|receipt|transaction|reservation|booking|ticket machine|checkout|invoice|cashier|ticket|orders|order |order$|money|paid|bill|merchant|transfer|refund|purchase|payment|bank|wire|authorization|checkout|webhook|response",
+      "twice|second|again|retry|timeout|timed out|hung|repeat|once|receipt|lost|confirm|interrupt|missing|duplicate|debited|failed|dropped|spinning|two |double|identical|acknowledg|resend|lost|another|submit|replay|sent|twice|ambiguous|timeout|retry|ack |crash|processed|duplicate|second|again",
+      "last-shift-kit",
+      "Distinguish a lost acknowledgement from a second delivery."
+    ],
+    [
+      "withdrawal",
+      "vendor|supplier|checkpoint|provider|endpoint|service|model|dependency|dependencies|api access|predictor|upstream|engine|embedding|api|assistant|specialist|component|backend|cloud|tool |access|llm|third party",
+      "withdraw|retir|rehears|offline|remov|disappear|disabl|unavailable|vanish|shut|goes away|lost|lose|failover|revok|sunset|outage|without access|no longer|takes back|ends support|walks away|unplug|lose|gone|out of|stop|inaccessible|outage|goes down|go down|taken away|disconnect|replaced|losing|turn off|switch off|cut off|denied|pull|left|withdraw|surviv|failure|degraded|dropped",
+      "withdrawal-drill",
+      "Trace dependencies and recovery obligations before removing access."
+    ],
+    [
+      "learning",
+      "label|annotation|reviewer|rare draft|example|training data|purchase|feedback|supervision|policy|review|draft|clerk|advice|adjudicat|answer|shift|bulletin|editor|question|oracle|judgement|information",
+      "spend|bought|buy|price|recover|worth|paid|pay|money|uncertain|cost|which|benefit|budget|fund|afford|invest|purchase|break even|waste|pay|value|buy|worth|teach|chosen|future|financial|price|review cost|charge|purchase|afford|econom|return|expensive|savings|spending|ask for|profitable",
+      "notice-skill",
+      "Charge the price before estimating how long an update takes to repay it."
+    ],
+    [
+      "policy",
+      "approver|approval|notice",
+      "strategy|second sign|two approvals",
+      "notice-budget",
+      "Check the decision under the changed approval requirement."
+    ],
+    [
+      "amendment",
+      "notice|bulletin|draft|translation|translator|copy|revision|memo|signoff|sign off",
+      "amend|yesterday|sign|approve|revision|corrected|earlier|stale|changed|authority|updated|previous|valid|new version",
+      "notice-skill",
+      "Check whether the original review covered this version."
+    ],
+    [
+      "abstention",
+      "refus|hold|abstain|declin|say no|saying no|reject|withheld|abstention|answer fewer|skip|avoided",
+      "good|correct|sacrif|opportunit|pass|safe|count|mistake|error|cost|miss|answer|harm|precision|coverage|paid|false",
+      "notice-budget",
+      "Count both prevented errors and acceptable answers lost."
+    ],
+    [
+      "practice",
+      "offline|airplane|flight|laptop|local|stock python|plain python|no internet|standard library|without network|disconnected|no api|no network|train ride|wi fi|wifi|bare python|coverage|without signing|air gapped|first experiment|no cloud|without internet|without access|without ever|without a|without installing|offline|locally|download|disconnected|standard library|no external|only python|no dependencies|no account|no model|no server|starter",
+      "try|exercise|demo|run|python|practic|lab|tutorial|experiment|check|replay|play|lesson|learn|workshop|test|project|work|beginner|example|execute|runnable|sandbox|something|practice|kit|starter|assignment|file|activity|hands on|course|challenge",
+      "five-paths",
+      "Choose an exercise with its own offline check."
+    ],
+    [
+      "architecture",
+      "gemma|qwen|huginn|ouro|shared|block|layer|model|recurrent|weights|kv cache|network|transformer|loop|checkpoint|moe|head|decoder|attention|context|tensor|cache|parameter|expert|llm|inference|transformer",
+      "memory|cache|expert|reus|repeat|shared|copies|parameter|weight|depth|pass|token|size|stack|head|iteration|retention|again|loops|active|recurrent|layer|parameter|token|attention|head|cache|storage|activ|model|reuse|tied|iteration|context|memory|recurrent|execut|billion|kv|payload",
+      "parameter-history",
+      "Count stored tensors independently from applications and cache payload."
+    ]
   ],
   "clarify": {
-    "memory":"Do you mean the model cache or a saved notebook entry?",
-    "cache":"Do you mean prefix reuse or model key and value storage?",
-    "review":"Are you looking for a study correction or an approval exercise?",
-    "transfer":"Do you mean changing trains or transferring a learned skill?",
-    "approval":"Is this about a stale signoff or the price of buying more feedback?",
-    "cost":"Do you mean labeling costs, serving costs or program length?",
-    "model":"Do you need a checkpoint comparison or a withdrawal exercise?",
-    "revision":"Are you comparing editions or checking an amended bulletin?",
-    "recovery":"Are you restoring notes or recovering after a service interruption?",
-    "proof":"Which claim or formal declaration should be checked?"
-  }
+    "memory": "Do you mean the model cache or a saved notebook entry?",
+    "cache": "Do you mean prefix reuse or model key and value cache storage?",
+    "review": "Are you looking for a study correction or an approval exercise?",
+    "transfer": "Do you mean changing trains or transferring a learned skill?",
+    "approval": "Do you mean approval after a revision or paying for a reviewer?",
+    "cost": "Do you mean labeling costs, serving costs or program length?",
+    "model": "Do you need a checkpoint comparison or a withdrawal exercise?",
+    "revision": "Are you comparing editions or checking an amended bulletin?",
+    "recovery": "Are you restoring notes or recovering after a service interruption?",
+    "proof": "Which claim or formal declaration should be checked?",
+    "bulletin": "Which bulletin problem interests you, a revised notice or paying for feedback?",
+    "claim": "Do you want evidence for a claim or a correction to a prior decision?",
+    "feedback": "Do you mean training feedback or the price of a reviewer label?",
+    "notes": "Do you mean private notebook backups or public source notes?",
+    "serving": "Do you mean serving latency or cache memory cost?",
+    "storage": "Do you mean checkpoint weights or key and value cache storage?",
+    "train": "Do you mean train connections or model training?",
+    "withdrawal": "Do you mean withdrawal of a model or revoking permission?"
+  },
+  "topics": [
+    [
+      "define|definition|meaning|what is|explain|mean",
+      "asi|superintelligence|stack",
+      "unit-01",
+      "Begin with the working definition."
+    ],
+    [
+      "get started|beginner|first project|start here|start learning|where to start|where should i start",
+      "start|first|beginner",
+      "five-paths",
+      "Choose a small executable project."
+    ],
+    [
+      "research",
+      "start|begin|project|open question",
+      "open-research",
+      "Choose an unresolved test."
+    ],
+    [
+      "memory|memories|fact|knowledge|remember|stored|record|retrieval|belief|stale",
+      "correct|delete|revise|conflict|update|retract|wrong|stale|supersed|outdated|obsolete|forget|retain|contradict|newer|restart|merge|overwrite|revision|change|withdraw|invalid",
+      "durable-semantic-memory",
+      "Inspect a correction across a restart."
+    ],
+    [
+      "claim|assertion|belief|citation|paraphrase|dependent",
+      "correction|revision|retract|changed|revise|stale|update|supersed",
+      "claim-ledgers",
+      "Trace the correction to downstream claims."
+    ],
+    [
+      "plan|replan|planning|planner|schedule|strategy",
+      "cost|replan|action|step|plan|maintain|decision|branch|fail|world|cancel|update|goal|change|execute|worth|track",
+      "planning-as",
+      "Compare planning with a fresh decision."
+    ],
+    [
+      "proof|formal|theorem|lean|mechanized|lemma|axiom|proved",
+      "assum|limit|target|theorem|proof|prove|lean|trust|formal|premise|imply|show|check|certificate|scope|guarantee",
+      "spinoza-verification",
+      "Inspect the premises and limits of a theorem."
+    ],
+    [
+      "oversight|reviewer|review |verifi|audit|inspector|supervis|judge|checker",
+      "budget|capacity|time|scarce|queue|bottleneck|bandwidth|throughput|priorit|how many|load",
+      "verification-bandwidth",
+      "Work out the verification constraint."
+    ],
+    [
+      "oversight|reviewer|monitor|supervis|judge|human review|reviewers|weak human|evaluator",
+      "wrong|convinc|strong|weak|dece|oversight|mislead|smarter|catch|adversar|trust|check|error|mistake|persua|capab|model|evidence",
+      "scalable-oversight",
+      "Test the reviewer against convincing errors."
+    ],
+    [
+      "train|gradient|pretrain|fine tun|finetun|checkpoint|optimizer|post train|posttrain|batch",
+      "update|model|loss|curriculum|training|pretrain|tuning|weight|reproduc|resume|checkpoint|gradient|data|scale|step|batch|compute|optimization|distributed",
+      "governed-model-training",
+      "Trace the learner and the training budget."
+    ],
+    [
+      "hypothesis|experiment|causal|confound|scientific|research|ablation|baseline|control group|study|rival",
+      "design|test|caus|control|hypothes|explanation|competing|falsif|evidence|distinguish|rule out|mechanism|alternative|comparison|discrimin|experiment|baseline|research",
+      "scientific",
+      "Compare explanations under a discriminating intervention."
+    ]
+  ]
 }

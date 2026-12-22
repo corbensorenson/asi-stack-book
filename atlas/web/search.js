@@ -34,7 +34,25 @@
        const b=document.createElement('button');b.textContent='Search all collections';
        b.onclick=()=>{kind.value='';form.requestSubmit()};state.append(' ',b);
      }
-     for(const r of selected.slice(0,20))show(r,why,d.lessons[r[0]]);
+     if(selected.length){
+       const pageSize=20;
+       let start=0;
+       function display(){
+         results.replaceChildren();
+         const end=Math.min(start+pageSize,selected.length);
+         state.textContent=(gap||why+'. Check the evidence label before citing.')+' · '+(start+1)+'–'+end+' of '+selected.length;
+         for(const r of selected.slice(start,end))show(r,why,d.lessons[r[0]]);
+         for(const [label,delta] of [['Previous matches',-pageSize],['Next matches',pageSize]]){
+           if(start+delta<0||start+delta>=selected.length)continue;
+           const btn=document.createElement('button');btn.textContent=label;btn.type='button';
+           btn.onclick=()=>{start+=delta;display();results.querySelector('a')?.focus()};state.append(' ',btn);
+         }
+         if(selected.some(r=>r[3]==='Source'))state.append(' ',link('Filter by author, chapter or year','/explore/library/'));
+       }
+       display();
+     }
+     state.tabIndex=-1;
+     if(document.activeElement===q||form.contains(document.activeElement))state.focus({preventScroll:true});
    }catch{state.textContent='Search data unavailable or out of date. Retry or use the book directory below.'}
  }
  function restore(){

@@ -9,9 +9,9 @@ PIN = {}
 def fold(s):
     return ' '.join(unicodedata.normalize('NFKC',s).lower().split())
 
-def shard(s):
+def shard(s,mod=256):
     n=0
-    for c in fold(s):n=(n*31+ord(c))%256
+    for c in fold(s):n=(n*31+ord(c))%mod
     return '%02x'%n
 
 def words(s):
@@ -42,20 +42,39 @@ class Reader:
     def search(self,q):
         q=q.strip()
         if not 0<len(q)<=320:raise ValueError('Expected 1–320 characters')
-        idx=self.get('explore/addresses/'+shard(q)+'.json')
-        rows=idx['entries'].get(fold(q),[])
-        if rows:return [r for r in rows if r[0]==q] or rows,'Exact address or alias. Follow the indicated record.'
+        def simple(x):
+            return ' '.join(re.findall(r'[^\W_]+',''.join(c for c in unicodedata.normalize('NFKD',x.lower()) if not unicodedata.combining(c))))
+        def address(name):
+            items=self.get('explore/addresses/'+shard(name,1024)+'.json')['entries'].get(fold(name),[])
+            return [r for r in items if r[0]==name] or items
+        m=re.fullmatch(r'(?:arxiv:\s*|https?://(?:www\.)?arxiv\.org/(?:abs|pdf)/)?(\d{4}\.\d{4,5})(v\d+)?(?:\.pdf)?(?:[#?].*)?',q,re.I)
+        work,version=m.groups() if m else (re.sub(r'^(https?://(dx\.)?doi\.org/|doi:\s*)','',q,flags=re.I),None)
+        rows=address(work)
+        phrase=simple(q)
+        if not rows and not re.fullmatch(r'\S*[:/#]\S*',q):
+            rows=address(phrase)
+            word=next((w for w in phrase.split() if len(w)>3),None)
+            if not rows and word and 1<len(phrase.split())<=15:
+                rows=[r for r in address('~'+word) if ' '+phrase+' ' in ' '+simple(r[1])+' ']
+        if rows:
+            if version and not all(version.lower() in re.split('[, ]',r[4]) for r in rows):
+                return rows,'Edition mismatch. '+version+' is not documented as reviewed. Related work only.'
+            return rows,'Exact address or alias. Follow the indicated record.'
         if re.fullmatch(r'\S*[:/#]\S*',q):return [],'No such identifier in this edition.'
         d=self.get('explore/seek.json')
         i=d['intents']
         t=words(q)
         token=re.sub(r'^(tell me about|what about|explain|help with|show me|how about|what is|which|i need help with) (the )?','',t)
         if token in i['clarify']:return [],i['clarify'][token]
+        topics=[x for x in t.split() if x in i['clarify']]
+        if len(topics)==1 and not set(t.split())-set(topics)-set('can please i we you us me here how what do does should would will about more the a an my this that our is it with to help explain tell mean much many need revisit require handle work get cost costs of for give on in'.split()):
+            return [],i['clarify'][topics[0]]
         matches=lambda a,b:all(re.search('(?:^| )('+s+')',t) for s in (a,b))
         quick={r[0]:r for r in d['quick']}
         for _,a,b,why in i['limits']:
             if matches(a,b):return ([quick['notice-budget']] if re.search('where do i try|can i practice|can i try',t) else []),why
         found=[(quick[k],why) for _,a,b,k,why in i['families'] if matches(a,b) and k in quick]
+        found.extend((quick[k],why) for a,b,k,why in i['topics'] if matches(a,b))
         if found:return [r for r,_ in found],found[0][1]
         if t in ('gemma','qwen','deepseek','huginn','ouro'):
             return [r for r in quick.values() if r[3]=='Model' and words(r[1]).startswith(t)],'Checkpoint family'
@@ -70,6 +89,12 @@ class Reader:
         stem=lambda w:re.sub('(ing|ed|es|s)$','',w) if len(w)>5 else w
         ids=list(pairs(d['symptoms'],literal)) or list(pairs(d['activities'],set(map(stem,literal)),stem))
         ids.extend(pairs(d['rules'],terms))
+        if not ids:
+            terms={x for x in simple(q).split() if len(x)>3}-set('that this what when where which from have does with would about should could there then will their into show need they than your some more make were book'.split())
+            if terms:
+                hits=[(len(terms.intersection(row[6].split())),row[:6]) for row in self.get('explore/topics.json')['rows']]
+                choices=[row for count,row in sorted(hits,key=lambda x:-x[0]) if count>=min(2,len(terms))][:5]
+                if choices:return choices,'Shared terms in the chapter question or title'
         return [quick[k] for k in dict.fromkeys(ids)],'Practice or analysis' if ids else 'No matching record.'
     def open(self,row):
         k,_,url,kind=row[:4]
@@ -77,7 +102,7 @@ class Reader:
             file='agent/sections/'+k.replace('#','/')+'.json'
             obj=self.get(file)
             if not obj['url'].endswith(url):raise ValueError('Wrong anchor')
-            return dict(heading=obj['heading'],excerpt=obj['text'][:2000],truncated=len(obj['text'])>2000,
+            return dict(citation=self.get('explore/citations/'+k.split('#')[0]+'.json')['records'][k.split('#')[1]] if PIN['library'] else None,heading=obj['heading'],excerpt=obj['text'][:2000],truncated=len(obj['text'])>2000,
                         tables=len(obj.get('tables',[])),continuation='/'+file)
         if kind in ('Study','Claim','Forecast'):
             data=self.get('explore/'+('claims' if kind=='Claim' else 'frontier')+'.json')
@@ -93,11 +118,12 @@ class Reader:
         start=(self.requests,self.bytes)
         rows,reason=self.search(q)
         matches=[]
-        for k,title,url,kind,hint,*op in rows[:20]:
+        for k,title,url,kind,hint,*op in rows:
             matches.append(dict(id=k,title=title,url=url,kind=kind,edition=PIN['book'],scope=hint,
                 evidence='Reading lead. Check underlying support.',provenance='Edition directory',
                 follow=dict(name=op[0] if op else 'passage',arguments=dict(id=k,revision=PIN['book']))))
         result=dict(revision=PIN['book'],reason=reason,matches=matches)
+        result['total']=len(rows)
         if follow:
             if len(rows)!=1:raise ValueError('Use a single precise ID from the directory')
             result['record']=self.open(rows[0])

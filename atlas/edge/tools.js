@@ -11,7 +11,8 @@ const operations={
 const descriptions=Object.entries(operations).map(([name,[description,fields]])=>{
   const properties={revision:{type:'string',description:'Full book commit from search'}};
   for(const [k,type]of Object.entries(fields))properties[k]={type};
-  return {name,description,inputSchema:{type:'object',properties,additionalProperties:false,required:Object.keys(properties).filter(k=>k!=='revision'||name!=='search')},annotations:{readOnlyHint:true,destructiveHint:false}};
+  if(name==='search')properties.offset={type:'integer',minimum:0};
+  return {name,description,inputSchema:{type:'object',properties,additionalProperties:false,required:Object.keys(properties).filter(k=>!['revision','offset'].includes(k)||name!=='search')},annotations:{readOnlyHint:true,destructiveHint:false}};
 });
 async function research(name,args,book,read){
   const spec=descriptions.find(x=>x.name===name)?.inputSchema;
@@ -36,8 +37,10 @@ async function research(name,args,book,read){
   if(name==='search'){
     const d=await local('seek.json'),q=args.query.trim();
     const {gap,rows,why}=await resolveQuery(q,d,local);
-    const matches=rows.slice(0,20).map(r=>({...metadata(r),signal:why,lesson:d.lessons[r[0]]}));
-    return answer(matches[0]?.url||'/agent-index.json',matches,gap||(matches.length?'Leads only. Read the source before citing.':'No matching record.'),'Follow a result with the indicated revision.');
+    const start=args.offset??0;
+    if(start<0||start&&start>=rows.length)throw Error('Invalid arguments');
+    const matches=rows.slice(start,start+20).map(r=>({...metadata(r),signal:why,lesson:d.lessons[r[0]]}));
+    return {...answer(matches[0]?.url||'/agent-index.json',matches,gap||(matches.length?'Leads only. Read the source before citing.':'No matching record.'),'Follow a result with the indicated revision.'),total:rows.length,nextOffset:rows.length>start+20?start+20:null};
   }
   if(name==='passage'||name==='inspect_claim'){
     const rows=await addresses(args.id,local);
@@ -50,7 +53,8 @@ async function research(name,args,book,read){
       const file='agent/sections/'+id.replace('#','/')+'.json';
       const d=await get(file);
       if(!d.url.endsWith(url))throw Error('Changed input');
-      return answer(url,{...info,heading:d.heading,excerpt:d.text.slice(0,2000),truncated:d.text.length>2000,
+      const citation=trustedEdition.library?(await local('citations/'+id.split('#')[0]+'.json')).records[id.split('#')[1]]:undefined;
+      return answer(url,{...info,citation,heading:d.heading,excerpt:d.text.slice(0,2000),truncated:d.text.length>2000,
         continuation:'/'+file,tables:d.tables?.length||0},'Excerpt. Check the complete packet for tables and conditions.','Read the linked heading before citing.');
     }
     if(['Study','Forecast','Claim'].includes(kind)){
