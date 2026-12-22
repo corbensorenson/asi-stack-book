@@ -269,7 +269,7 @@
     "test": "By “test”, do you mean an exercise you can replay, a fresh holdout for transfer or a check before an action is allowed?",
     "plan": "By “plan”, do you mean a sequence of actions, a reusable procedure, an experiment design or a training schedule?",
     "checkpoint": "By “checkpoint”, do you mean model parameters and architecture, the training step and optimizer state, a service rollback version or a release gate?",
-    "loss": "By “loss”, do you mean the training objective, the cost of a wrong decision, a regression after a rewrite or damage left after a failed service?",
+    "loss": "Is this a training objective, a regression after rewriting, the cost of a wrong decision or measured harm that might omit people who never got service?",
     "change": "By “change”, do you mean a weight update, a correction in memory, a version rollback or compensation for an external effect?",
     "pass": "By “pass”, do you mean credit for a correct answer, a forward pass through a network or an extra application of a shared block?",
     "context": "By “context”, do you mean a model’s token window, information mounted for a task, the history of a decision or the situation in which evidence applies?",
@@ -292,13 +292,13 @@
     "accuracy": "By “accuracy”, do you mean a model’s answer score, the reliability of an observation or factual correctness of a source?",
     "safety": "Do you mean permission and oversight for an action, safety training for a model or evidence that a system remains safe under change?",
     "scaling": "By “scaling”, do you mean training larger models, inference capacity or growing the review team?",
-    "selection": "Do you mean choosing training data, picking a candidate answer, sampling a study cohort or allocating review slots to people or cases?",
+    "selection": "Are you selecting a specialist’s answer for delivery, choosing a checkpoint or training data, sampling a study cohort or allocating review slots?",
     "authority": "By “authority”, do you mean permission for a particular action, the institution with jurisdiction, a human veto or the source of truth for a claim?",
     "attention": "Do you mean a transformer mechanism and its heads, KV memory costs or the limited attention of a human reviewer?",
     "release": "By “release”, do you mean deploying or rolling back a package, authorizing an action, publishing a result or withdrawing public model weights?",
     "replay": "Do you want to reproduce an artifact byte for byte, rerun a lab experiment, audit a recorded incident, reissue an external operation or resume training from past experience?",
-    "capacity": "By “capacity”, do you mean memory for serving a model, the size of a network or the number of checks a reviewer can make?",
-    "correction": "Do you mean a memory update, a claim amendment, a change in a judge’s estimate, a remedy for service harm or resampling after a speculative token is rejected?",
+    "capacity": "How much compute time or memory is available, how large is the network, or how much time do qualified human reviewers have left?",
+    "correction": "Should a revised claim reach downstream readers, should recipients of a withdrawn release be notified, or are you changing memory, a judge’s estimate or a speculative token?",
     "receiver": "By “receiver”, do you mean the server that commits a request, the person meant to receive the service or the destination of a message?",
     "state": "By “state”, do you mean the training checkpoint including the optimizer, cached attention, a receiver’s transaction record of completed writes or a planner’s model of the environment?",
     "precision": "By “precision”, do you mean how many positive results were true versus recall, how many bits represent weights or how precise a statistical estimate is?",
@@ -336,7 +336,7 @@
     "audit": "By “audit”, do you mean reviewing a research result, checking an external effect or allocating scarce reviewer time?",
     "effect": "Do you mean a measured treatment effect in a study or an external change such as a payment?",
     "risk": "By “risk”, do you mean an expected loss for a decision, residual harm after recovery or uncertainty in a statistical estimate?",
-    "schedule": "By “schedule”, do you mean a learning rate, a railway timetable, an action plan or scheduling human review capacity?",
+    "schedule": "Do you mean a learning rate, the order of training examples, a railway timetable, human review slots or the order of dependent jobs under resource and permission limits?",
     "history": "By “history”, do you mean prior book editions, the evolution of model architectures or a corrected memory’s past versions?",
     "booking": "By “booking”, do you mean the train puzzle about learning a rule or retrying a reservation after a lost reply?",
     "evidence": "By “evidence”, do you mean a source behind a claim, a new observation for a decision, a proof or an experimental measurement?",
@@ -353,7 +353,7 @@
     "planning": "By “planning”, do you mean a model choosing actions, designing a research experiment or organizing your reading?",
     "thresholds": "By “thresholds”, do you mean an evaluation cutoff, an approval gate or a proposed intelligence threshold?",
     "receipt": "Do you mean a payment or delivery record, a receiver’s commitment to an effect, a build record or a proof receipt that a formal checker can verify?",
-    "rollback": "By “rollback”, do you mean restoring model weights or a memory snapshot, reversing a software release or repairing downstream effects in a live service?",
+    "rollback": "Do you need to resume training with the original optimizer and data position, restore a memory snapshot, reverse a software release or repair external effects that survive the rollback?",
     "permission": "By “permission”, do you mean access to read a context, authority to dispatch a write or the right to redistribute weights?",
     "authorization": "By “authorization”, do you mean permission to read private data, to execute a plan or to approve a release?",
     "simulation": "By “simulation”, do you mean a planning model, an exercise with invented cases or evidence about real service performance?",
@@ -383,7 +383,7 @@
     "reward": "By “reward”, do you mean a training objective, feedback from the environment or the benefit to the person receiving the service?",
     "reset": "By “reset”, do you mean restarting an optimizer, erasing a stored fact or recovering after a service failure?",
     "loop": "By “loop”, do you mean repeating a neural layer with shared weights, a repair and rewrite cycle, a control loop or recursive improvement?",
-    "depth": "Do you mean stored transformer layers, effective depth after repeated passes, search depth or the number of linked reasoning steps?",
+    "depth": "Do you mean stored layers, repeated passes through a shared block, additional reasoning steps at test time or branches explored in a search?",
     "deep": "By “deep”, do you mean layer count and repeated weight loops, the depth of a planning search or how much of the book to read?",
     "report": "By “report”, do you mean a research paper, a paid report from a fallible source, a status receipt or an incident report?",
     "teacher": "Does the teacher supply targets for distilling a model, label examples for training or teach a human reviewer how to perform a task?",
@@ -400,7 +400,7 @@
     "measure": "Do you want to measure training loss, service latency, evaluation accuracy or the effects of human oversight?",
     "error": "Is this a wrong answer, a mistaken reference label, statistical uncertainty or a failed external request?",
     "simulator": "By “simulator”, do you mean a learned world model, a practice exercise or the evidence limit of a simulation?",
-    "branch": "Do you mean a fork in a plan, a learner following a different training trajectory from a checkpoint, or a separate version of code in Git?",
+    "branch": "Do you mean an alternative plan, isolated edits to shared context, a training path from a checkpoint or a version of code in Git?",
     "signature": "Do you mean human sign-off on a decision, a tool’s input contract or a software release signature?",
     "deadline": "By “deadline”, do you mean a service response time, time for human intervention or a limit on planning and search?",
     "reader": "By “reader”, do you mean the short book edition, a participant in a study or the retrieval model that reads a memory?",
@@ -465,7 +465,19 @@
     "coverage": "Do you mean the fraction of requests answered, the fraction inspected by a reviewer or the cases a proof covers?",
     "grounding": "Do you mean tying a claim to its sources, tying a symbol to an observation or checking an action against the world?",
     "temperature": "Do you mean randomness during token sampling, a calibration parameter or a physical measurement on hardware?",
-    "rollout": "Do you mean simulating a possible future in a world model or deploying a software or model update to users?"
+    "rollout": "Do you mean simulating a possible future in a world model or deploying a software or model update to users?",
+    "overlap": "Do two checks rely on the same source, did training and evaluation share examples, or do two methods solve the same cases?",
+    "freshness": "Do you need a current status observation, a new solution absent from a prior inventory, or a test case the learner has never seen?",
+    "validity": "Did the formal statement capture the intended claim, or does the deployed implementation or physical system depart from the model whose proof passed?",
+    "availability": "Did permission to read the record expire, was the stored content evicted or overwritten, or did the service go offline?",
+    "stopping": "Do you mean ending a search for another answer, stopping a trial early or halting a physical process before it is too late?",
+    "handover": "Are you transferring authority to a new operator, passing a task between agents or moving a running service to a replacement model?",
+    "delay": "Is this time waiting for a free reviewer, the delay before the first token, or a late report about an action that already happened?",
+    "consumption": "Do you want the number of active parameters, the memory allocated for a request or the energy drawn by a running device?",
+    "persistence": "Should a corrected fact survive a restart, should the optimizer resume at the next example, or should an attempted write still be visible to a retry?",
+    "independence": "Do you mean separate sources of evidence, a test sample kept apart from training, or replication by another team?",
+    "competition": "Are several answers competing for selection, several jobs for a tool, or several requests for one human review slot?",
+    "exposure": "Do you mean examples seen during training, information revealed to another actor, or people affected by a service decision?"
   },
   "topics": [
     [
@@ -967,9 +979,34 @@
     "universal": "regardless of|under all conditions|in every case|on every machine"
   },
   "measurement": {
-    "design": "would you|how (can|should|would|could|do)|what (would|should|could)|plan (a )|design (a|an)|suppose|before (testing|deploying|collecting)|protocol for|test whether|^how to ",
+    "design": "why (?:doesn t|don t|can t|didn t|does not|do not)|would you|how (can|should|would|could|do)|what (would|should|could)|plan (a )|design (a|an)|suppose|before (testing|deploying|collecting)|protocol for|test whether|^how to ",
     "ask": "what|when|where|which|who|how (many|long|often|much|hot|fast|frequently|far|well)|did|has|have|was|were|show|supply|find|provide|give|see|report|observed|measured|actual|can|is |does|are ",
     "fields": [
+      [
+        "universal",
+        "reviewers?|committees?|vot(?:e|ing)|judges?|ensemble|panel",
+        "(?:catch|detect|reject|prevent|spot|identify|find) (?:every |all )"
+      ],
+      [
+        "runtime",
+        "brak|stop command|emergency stop|shutdown signal|physical stop",
+        "how far|travelled|traveled|distance|accelerometer|telemetry|decelerat|time to (?:stop|rest)"
+      ],
+      [
+        "universal",
+        "always|every |never |arbitrary|regardless|all possible|any number|no .* ever|without exception",
+        "certif|proof|establish|prov|guarantee|promise|ensure|bound|cap (?:the )?(?:cost|saving|price)|infer|preclude|eliminate|prevent"
+      ],
+      [
+        "participant",
+        "customers?|users?|readers?|volunteers?|passengers?|buyers?|respondents?|participants?|patients?|anyone|librarians?|teachers?|operators?|reviewers?|students?|staff|workers?|people",
+        "notic(?:ed|e(?: |$))|realiz|realised|became aware|understood|trusted|trusting|satisfaction|satisfi|happy|frustrat|prefer(?:red|ence| |$)|liked|enjoyed|said|say why|felt|felt about|find .* (?:easy|hard|helpful|useful)|interview"
+      ],
+      [
+        "runtime",
+        "actual|real |physical|measured|production|observed|live |deployed|on (?:my|our) |in service",
+        "(?:peak|maximum|resident) (?:gpu |device )?(?:vram|ram|memory)|power bill|stopping distance|(?:brought|bring).* to rest|stop time|braking distance|miss(?:ed)? (?:the |their )?(?:trains?|connections?|flights?)"
+      ],
       [
         "universal",
         "always|every (possible|future)|under all|regardless|never|no .* (will|can) ever|any (physical|possible|future|new|real)",
@@ -1020,6 +1057,28 @@
         "meter (was |is )?(offline|broken|missing|off|unavailable)|unmetered|no (meter|sensor|telemetry)|without (a |the )?(meter|sensor|telemetry)",
         "actual|measured|recorded|observed"
       ]
+    ],
+    "study": [
+      [
+        "(?:can|could) (?:an|another|a|our|my|someone|anyone|others?) ",
+        "from (?:the |my |these |those )?(?:posted |provided |published |available )?(?:instructions?|code|files?|package|archive)"
+      ],
+      [
+        "instructions?|how (?:do|can|would|could|should)|steps? to|recipe|what (?:else |more )?would",
+        "install|download|configure|run(?: |ning)|rerun|test |specify|setup|set up|design|build"
+      ],
+      [
+        "interpret|counterexample|which assumption|explain|what does|what would",
+        "proof|theorem|positive control|obvious|planted|canary|ratings?|survey"
+      ],
+      [
+        "concurrent|at once|parallel|race|simultaneous",
+        "writes?|writer|process|thread|lock|commit"
+      ],
+      [
+        "how many (?:distinct|different)|were |represent|count as|denominator",
+        "rat(?:ing|ers?)|respondents?|judgments?|participants?"
+      ]
     ]
   },
   "bounded": "(paired|matched|same) (case|item|row|record|example|task|pair)|in (the|this) (paired|worked|invented|reported|published|saved|table|toy|sample)|top (one|1)|\\b[0-9]+ (of|out of|instead of) [0-9]+|shared (case|item)|fixed (panel|sample|checkpoint)|reported (comparison|run|result)|compression (result|test|example)|tested (config|run|case)|every (member|completion|answer|candidate|item|sample) (in|of) |is (that|this|one .*?) enough (to|for)|would .* (let|allow|permit) |does .* (accuracy|score|result) (prove|show|mean|establish)|what does .* (need|require|mean)|in (?:a |the |this )?(?:[a-z]+ )?simulation (?:which|what|who|how does|why)|synthetic (?:test|question|multiple choice|reply|response)|(?:misses|false alarms|false positives) per (?:hundred|thousand)|(?:divide|ratio of) .* (?:estimate|infer|calculate)",
@@ -1040,6 +1099,73 @@
     "verify": "verification",
     "verifys": "verification",
     "replicate": "replication",
-    "replicates": "replication"
+    "replicates": "replication",
+    "selector": "selection",
+    "selectors": "selection",
+    "halts": "stopping",
+    "halt": "stopping",
+    "stopped": "stopping",
+    "interrupt": "stopping",
+    "undoing": "rollback",
+    "revert": "rollback",
+    "reverting": "rollback",
+    "reversed": "rollback",
+    "reversal": "rollback",
+    "staleness": "freshness",
+    "novelty": "freshness",
+    "overlapping": "overlap",
+    "overlaps": "overlap",
+    "persist": "persistence",
+    "persistent": "persistence",
+    "delays": "delay",
+    "latency": "delay",
+    "handoff": "handover",
+    "interruption": "stopping",
+    "consumed": "consumption",
+    "independent": "independence"
+  },
+  "ambiguity": {
+    "phrases": [
+      [
+        "rollback",
+        "roll(?:ed|ing|s)? (?:it |this |that )?back|back(?:ed|ing)? out|revert(?:ing)? to"
+      ],
+      [
+        "handover",
+        "hand(?:ing|ed)? (?:it )?(?:off|over)|take(?:s|n)? over"
+      ],
+      [
+        "stopping",
+        "shut(?:ting)? down|cut(?:ting)? (?:it )?off"
+      ]
+    ],
+    "pairs": [
+      [
+        "availability",
+        "read open retrieve fetch see load reach find",
+        "denied access allowed gone inaccessible missing unavailable blocked cannot anymore permission lost"
+      ],
+      [
+        "validity",
+        "proof theorem specification verified formal lean",
+        "wrong fail failed failing false incorrect disagreement disagree contradict mismatch unrealistic bug broken invalid unexpected"
+      ],
+      [
+        "freshness",
+        "fresh stale reused recycled cached original repeated novel",
+        "result results answer answers solution observation evidence information record report copy discovery reading data status"
+      ],
+      [
+        "independence",
+        "independent independently unrelated separate distinct",
+        "data tests test sources source evidence replication runs samples observations review checks reviewers"
+      ],
+      [
+        "stopping",
+        "stop stopping halt abort interrupt pause",
+        "when time timing early late deadline wait decision safe safety"
+      ]
+    ],
+    "light": "am both two few also yet else closer further still left far remaining late early inconsistent soon beyond worse better smaller larger double half twice job jobs bought buying made picks pick worked outcome outcomes result results pass leave alter altered varies differ depends compared whether instead but lose keep spent spending hear anymore nobody somebody possible clean standard cost useful bad right really t ve re s"
   }
 }

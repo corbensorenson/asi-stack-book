@@ -83,6 +83,37 @@ def phrase_matches(tokens,entries):
     return scores
 
 
+def competing_reading(text, intent, fallback):
+    """Offer a distinction without replacing the ranked answer or its evidence limit."""
+    raw=text.split()
+    if len(raw)>18 or any(re.search(r'\d',w) for w in raw):return fallback
+    cues=intent['ambiguity']
+    words=set(raw)
+    light=set((intent['broad']+' '+cues['light']).split())
+    # Compound terms can mean something quite different from their parts.
+    for key,a,b in cues['pairs']:
+        if (words.intersection(a.split()) and words.intersection(b.split()) and
+                len(words-light-set(a.split())-set(b.split()))<=1):return key
+    for key,pattern in cues['phrases']:
+        stripped=re.sub(r'(?:^| )(?:'+pattern+r')(?= |$)',' ',text)
+        if stripped!=text and len(set(stripped.split())-light)<=1:return key
+    if fallback:return fallback
+    # Prefer the one surviving subject of a conversational question.
+    # Independent qualifiers make a question more specific. Leave them alone.
+    nouns=set()
+    other=set()
+    for word in raw:
+        if word in light:continue
+        term=intent['senseForms'].get(word,word)
+        if term not in intent['clarify']:
+            term=next((stem for stem in (word.removesuffix('s'),word.removesuffix('es'))
+                       if stem in intent['clarify']),term)
+        if term in intent['clarify']:nouns.add(term)
+        else:other.add(word)
+    if len(nouns)==1 and len(other)<=1 and not nouns.intersection(intent['broad'].split()):return next(iter(nouns))
+    return None
+
+
 def match_sources(rows,index,lookup,values,preferred,activity,landing):
     """Open a relevant reading or surface a stronger section beside the route.
 
@@ -613,6 +644,13 @@ class Reader:
             limits=[(requested,i['scope'][requested])]
         elif not requested and not observed and matches(i['bounded'],'.'):
             limits=[pair for pair in limits if pair[0]=='replication']
+        # A method, an implementation detail and an observed effect can
+        # share a vocabulary. Prefer the procedure only without a measurement.
+        methods=[]
+        if limits and not requested and not observed and any(matches(a,b) for a,b in m['study']):
+            study=self.get('explore/senses/evidence-methods.json')
+            methods=[row for a,b,row in study['related'] if matches(a,b)]
+            limits=[]
         if limits:
             def priority(label):
                 if label==observed:return -1
@@ -664,6 +702,10 @@ class Reader:
         lead=[r for r,_ in found] or [quick[k] for k in dict.fromkeys(ids) if k in quick]
         if nonmodel:lead=[r for r in lead if r[0]!='parameter-history']
         results=self.rank(t,d,lead)
+        if methods:
+            combined=methods+results
+            return [r for j,r in enumerate(combined) if r[2] not in [p[2] for p in combined[:j]]],'Inspect the method and its limits. A procedure alone supplies no independent outcome.'
+        offer=competing_reading(t,i,offer)
         if offer:
             choices,reason=clarify(offer)
             combined=results+choices

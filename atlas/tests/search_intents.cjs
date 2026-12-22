@@ -24,6 +24,12 @@ assert.equal(new URL(base).hostname,'127.0.0.1');
     ['Can we approve this?',/action.*editorial/,true],
     ['Which ticket?',/train.*token/,true],
     ['Is the additive rule guaranteed on every possible route?',/^No universal.*order/,false],
+    ['How far did the machine travel after a stop command was issued?',/^No runtime.*position trace/,false],
+    ['Can someone else reproduce it from the instructions?',/Inspect the method/,true],
+    ['Did users notice a change in quality?',/^No participant.*noticed/,false],
+    ['Is this fresh information?',/status observation.*inventory/,true],
+    ['Could we keep the branches open a little longer?',/alternative plan.*context/,true],
+    ['Would it be safe to interrupt the run?',/search.*physical/,true],
     ['Which rollout?',/simulat.*deploy/,true],
     ['Does gradient clipping fix overflows?',/^[^?]+$/,true]
    ];

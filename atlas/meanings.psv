@@ -15,7 +15,7 @@ authority permission approval|guide:authorization guide:notice guide:recall guid
 query|guide:retrieval guide:measurement activity:memory
 revision update|guide:revision guide:gradient guide:review guide:revision-plan
 weight|guide:gradient guide:estimates guide:remedy guide:evidence
-loss|guide:gradient guide:remedy guide:grading
+loss|guide:gradient guide:missing guide:remedy guide:grading
 cost budget capacity|guide:measurement guide:training activity:memory guide:capacity
 recovery rollback|guide:restart guide:revision guide:continuity guide:remedy guide:revision-cost
 receiver|guide:effects guide:remedy guide:replay
@@ -25,7 +25,7 @@ test trial|guide:replay guide:estimates guide:workshop
 model checkpoint|activity:compare guide:training guide:plan guide:takeover guide:replacement
 feedback teacher reward|guide:alignment guide:labels guide:revision-plan guide:takeover guide:agency
 oversight control|guide:review guide:authorization guide:evidence
-branch plan|guide:plan guide:revision-plan guide:evidence guide:training
+branch plan|guide:plan guide:branches guide:revision-plan guide:evidence guide:training
 run|guide:training guide:plan guide:replay
 architecture parameter|activity:compare activity:depth parameter-history
 layer depth|activity:depth activity:loop
@@ -86,3 +86,15 @@ unit|guide:start guide:measurement guide:estimates
 grounding|guide:evidence guide:measurement guide:effects
 temperature|guide:training guide:estimates guide:measurement
 order|guide:plan guide:training guide:effects
+overlap|guide:witness guide:experiments guide:estimates
+freshness|guide:receiver guide:learning guide:experiments
+validity|guide:proof guide:witness
+availability|guide:authorization guide:cache-state guide:continuity
+stopping|guide:estimates guide:experiments guide:authorization
+handover|guide:handoff guide:plan guide:replacement
+delay|guide:capacity guide:measurement guide:effects
+consumption|activity:depth activity:memory guide:measurement
+persistence|guide:revision guide:restart guide:effects
+independence|guide:witness guide:experiments guide:evidence
+competition|selector-menu guide:plan guide:capacity
+exposure|guide:training guide:authorization guide:missing

@@ -217,7 +217,10 @@ def install(src,out,volumes,book,page,read,save):
     # Only a request for missing evidence needs the detailed explanations.
     outcomes=read(HERE/'outcomes.json')
     related=read(HERE/'related.json')
-    for label,details in index['intents'].pop('details').items():
+    explanations=index['intents'].pop('details')
+    explanations['methods']=[]
+    outcomes['methods']=[]
+    for label,details in explanations.items():
         # Related material may establish a different quantity. Bind each
         # suggestion to a unique source, separate from the missing outcome.
         links=[]

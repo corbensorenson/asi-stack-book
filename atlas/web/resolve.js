@@ -60,6 +60,32 @@ function clarify(norm,i,offer=false){
  if(subject&&words.length<=11&&remaining.size<=(noun?2:1)&&!/\d/.test(norm)&&
     (noun||new Set(topics.filter(w=>!broad.has(w))).size<=1))return subject;
 }
+function competingReading(norm,i,fallback){
+ const raw=norm.split(' ');
+ if(raw.length>18||/\d/.test(norm))return fallback;
+ const cues=i.ambiguity,words=new Set(raw);
+ const light=new Set((i.broad+' '+cues.light).split(' '));
+ for(const [k,a,b] of cues.pairs){
+   const known=new Set((a+' '+b).split(' '));
+   if(hit(words,a)&&hit(words,b)&&[...words].filter(w=>!light.has(w)&&!known.has(w)).length<=1)return k;
+ }
+ for(const [k,pattern] of cues.phrases){
+   const stripped=norm.replace(new RegExp('(?:^| )(?:'+pattern+')(?= |$)','g'),' ');
+   if(stripped!==norm&&new Set(stripped.split(' ').filter(w=>w&&!light.has(w))).size<=1)return k;
+ }
+ if(fallback)return fallback;
+ const nouns=new Set(),other=new Set();
+ for(const word of raw){
+   if(light.has(word))continue;
+   let term=Object.hasOwn(i.senseForms,word)?i.senseForms[word]:word;
+   if(!Object.hasOwn(i.clarify,term)){
+     term=[word.replace(/s$/,''),word.replace(/es$/,'')].find(w=>Object.hasOwn(i.clarify,w))||term;
+   }
+   if(Object.hasOwn(i.clarify,term))nouns.add(term);
+   else other.add(word);
+ }
+ if(nouns.size===1&&other.size<=1&&!i.broad.split(' ').includes([...nouns][0]))return [...nouns][0];
+}
 function companion(q,d,stem,vectors){
  const p=d.prior;
  if(!p)return;
@@ -536,6 +562,12 @@ async function resolveQuery(query,d,get,collection=''){
  const requested=m&&matches(m.ask,'.')&&!matches(m.design,'.')&&m.fields.find(([,subject,metric])=>matches(subject,metric))?.[0];
  if(requested&&limits?.[0]!=='replication')limits=[requested,null,null,i.scope[requested]];
  else if(!requested&&!observed&&i?.bounded&&matches(i.bounded,'.')&&limits?.[0]!=='replication')limits=undefined;
+ let methods=[];
+ if(limits&&!requested&&!observed&&m?.study.some(([a,b])=>matches(a,b))){
+   const study=await get('senses/evidence-methods.json');
+   methods=study.related.filter(([a,b,row])=>matches(a,b)&&ok(row)).map(r=>r[2]);
+   limits=undefined;
+ }
  const choices=[...(i?.families||[]),...(i?.topics||[]).map(([a,b,k,why])=>['topic',a,b,k,why])].filter(([label,a,b])=>matches(a,b)&&(!['architecture','model reference'].includes(label)||!except('model')||except('model-name')))||[];
  const lead=(target)=>d.quick.find(r=>r[0]===target&&ok(r));
  if(limits){
@@ -562,7 +594,12 @@ async function resolveQuery(query,d,get,collection=''){
  const ids=choices.length?choices.map(r=>r[3]):targets;
  const leads=ids.filter(k=>k!=='parameter-history'||!except('model')||except('model-name')).map(lead).filter(Boolean);
  const rows=(await rank(norm,d,get,ok,leads)).filter((r,j,a)=>a.findIndex(t=>t[2]===r[2])===j);
- const offer=i&&clarify(norm,i,true);
+ if(methods.length){
+   const combined=[...methods,...rows];
+   return {rows:combined.filter((r,j)=>combined.findIndex(t=>t[2]===r[2])===j),
+           why:'Inspect the method and its limits. A procedure alone supplies no independent outcome.'};
+ }
+ const offer=i&&competingReading(norm,i,clarify(norm,i,true));
  if(offer){
    const suggestion=await sense(offer);
    return {...suggestion,rows:[...rows,...suggestion.rows.filter(r=>!rows.some(t=>t[2]===r[2]))]};
