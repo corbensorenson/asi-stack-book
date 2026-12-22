@@ -25,7 +25,7 @@ def install(out,save,book):
         group=buckets[shard(key,1024)][fold(key)]
         if item not in group:group.append(item)
     byTerm={url:i for i,_,url,k,_ in data if k=='Term' and i.startswith('concept:')}
-    for ident,title,url,kind,hint in data+quick+additions:
+    for ident,title,url,kind,hint,*extra in data+quick+additions:
         stable=byTerm.get(url,full.get(url,ident))
         if kind=='Passage' and stable.startswith('evidence_passage:'):kind='Evidence passage'
         action='inspect_claim' if kind in ('Study','Claim','Forecast') else 'passage'
