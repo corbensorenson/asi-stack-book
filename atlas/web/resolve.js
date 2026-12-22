@@ -142,11 +142,18 @@ async function rank(q,d,get,ok,lead){
  const useEssay=essay.length&&(model||lead[0]?.[0]==='parameter-history');
  const content=words.filter(w=>(w.length>2||/^\d{2}$/.test(w))&&!d.stop.includes(w)).map(stem);
  const selected=[...new Set(content)].slice(0,12);
- const posts=await Promise.all(selected.map(t=>get('terms/'+bucket(t,2048)+'.json')));
+ const posts=await Promise.all(selected.map(t=>get('terms/'+bucket(t,d.termBuckets)+'.json')));
  const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
- const scores=new Map();
- posts.forEach(({entries},j)=>{
+ const scores=new Map(),sections=new Map();
+ posts.forEach(({entries,sections:source},j)=>{
    const t=selected[j],code=Object.hasOwn(entries,t)?entries[t]:'';
+   const original=Object.hasOwn(source,t)?source[t]:'';
+   for(let pos=0;pos<original.length;pos+=3){
+     const c=alphabet.indexOf(original[pos+2]);
+     const k=alphabet.indexOf(original[pos])*128+alphabet.indexOf(original[pos+1])*2+(c>>5);
+     const [value,count]=sections.get(k)||[0,0];
+     sections.set(k,[value+c%32,count+1]);
+   }
    for(let pos=0;pos<code.length;pos+=3){
      const c=alphabet.indexOf(code[pos+2]);
      const k=alphabet.indexOf(code[pos])*128+alphabet.indexOf(code[pos+1])*2+(c>>5);
@@ -176,7 +183,12 @@ async function rank(q,d,get,ok,lead){
  const best=[...tasks].sort((a,b)=>b[1]-a[1])[0];
  if(best)ranked.set(best[0],Math.max(ranked.get(best[0])||0,best[1]+1));
  const top=[...ranked].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,4);
- const candidates=(await Promise.all(top.map(async([k,s])=>[s,(await get('landing/'+(k%512).toString(16).padStart(2,'0')+'.json')).rows[Math.floor(k/512)]]))).filter(x=>ok(x[1]));
+ const passageIds=new Map();
+ const candidates=(await Promise.all(top.map(async([k,s])=>{
+   const row=(await get('landing/'+(k%512).toString(16).padStart(2,'0')+'.json')).rows[Math.floor(k/512)];
+   passageIds.set(row[2],k);
+   return [s,row];
+ }))).filter(x=>ok(x[1]));
  if(useEssay){
    const contextual=/\b(rolling|sliding|window|latent|mla|grouped|head|heads|ring|slot|cyclic|token|tokens|cache|lookup|formula)\b/.test(q);
    candidates.push([essay[0][0]+(model?3.4:compare&&!contextual?1.8:0),essay[0][1]]);
@@ -222,7 +234,31 @@ async function rank(q,d,get,ok,lead){
      return [...preferred,...hits.slice(0,2),...guide.slice(0,1),...hits.slice(2),...lead,...guide.slice(1)];
    return [...preferred,...hits.slice(0,1),...guide.slice(0,1),...hits.slice(1),...lead,...guide.slice(1)];
  }
- function focus(rows){
+ // Keep the strongest section match independent of editorial topic boosts.
+ async function original(rows){
+   if(!rows.length||!sections.size)return rows;
+   const relevance=([k,[s,n]])=>s*n**.15;
+   const [top,[total,n]]=[...sections].sort((a,b)=>relevance(b)-relevance(a)||a[0]-b[0])[0];
+   if(n<3||total<26)return rows;
+   const second=rows.find(r=>r[2]!==rows[0][2]);
+   const pair=second?[rows[0],second]:[rows[0]];
+   if(pair.some(r=>['Kit','Activity','Essay'].includes(r[3])||r[0]==='parameter-history'))return rows;
+   if(d.guides.some(([,,g],j)=>pair.includes(g)&&d.members[j].includes(top)))return rows;
+   const source=(await get('landing/'+(top%512).toString(16).padStart(2,'0')+'.json')).rows[Math.floor(top/512)];
+   if(!ok(source)||pair.some(r=>r[2]===source[2]))return rows;
+   if(rows[0][3]!=='Passage'||preferred.some(r=>r[2]===rows[0][2])){
+     if(n<4||total<33)return rows;
+     return [rows[0],source,...rows];
+   }
+   const first=passageIds.get(rows[0][2]);
+   const i=d.guides.findIndex(([,,g])=>pair.includes(g));
+   if(i<0)return [source,...rows];
+   const members=d.members[i];
+   if(members.includes(first)&&ranked.get(first)>=Math.max(...members.map(k=>ranked.get(k)||0)))
+     return [rows[0],source,...rows];
+   return [source,d.guides[i][2],...rows];
+ }
+ async function focus(rows){
    if(alternatives.length&&rows.length){
      const [value,route]=alternatives[0];
      const alternative=d.activitiesIndex.concat([...d.architecture,...d.guides].map(r=>r[2])).find(r=>r[0]===route);
@@ -234,7 +270,7 @@ async function rank(q,d,get,ok,lead){
      if(value>=3&&!guarded&&rows[0][3]!=='Kit'&&ok(alternative)&&alternative[2]!==rows[0][2])
        rows=[rows[0],alternative,...rows.slice(1)];
    }
-   return rows.map(r=>{
+   return (await original(rows)).map(r=>{
      if(r[3]!=='Guide'||['guide:effects','guide:receiver'].includes(r[0]))return r;
      const i=d.guides.findIndex(([,,v])=>v[0]===r[0]);
      const scores=d.members[i].map(k=>ranked.get(k)||0),best=Math.max(...scores);

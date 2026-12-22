@@ -132,13 +132,19 @@ class Reader:
         vectors=d['prior']['common'].copy()
         features=d['functionWords'].copy()
         alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
-        scores={};matches={}
+        scores={};matches={};sections={}
         for t in ts:
-            data=self.get('explore/terms/'+shard(t,2048)+'.json')
+            data=self.get('explore/terms/'+shard(t,d['termBuckets'])+'.json')
             features.update(data['features'])
             if t in data['topics']:vectors[t]=data['topics'][t]
             code=data['entries'].get(t,'')
             neighbours[t]=data['pairs'].get(t,'')
+            body=data['sections'].get(t,'')
+            for j in range(0,len(body),3):
+                a,b,c=map(alphabet.index,body[j:j+3])
+                k=a*128+b*2+c//32
+                value,count=sections.get(k,(0,0))
+                sections[k]=(value+c%32,count+1)
             for j in range(0,len(code),3):
                 a,b,c=map(alphabet.index,code[j:j+3])
                 k=a*128+b*2+c//32
@@ -166,9 +172,11 @@ class Reader:
             best=max(tasks,key=tasks.get)
             ranked[best]=max(ranked.get(best,0),tasks[best]+1)
         candidates=[]
+        passage_ids={}
         for k in sorted(ranked,key=lambda k:(-ranked[k],k))[:4]:
             r=self.get('explore/landing/%02x.json'%(k%512))['rows'][k//512]
             candidates.append((ranked[k],r))
+            passage_ids[r[2]]=k
         if tasks:
             action=self.get('explore/landing/%02x.json'%(best%512))['rows'][best//512]
         if use_essay:
@@ -216,6 +224,33 @@ class Reader:
                 return preferred+hits[:2]+guide[:1]+hits[2:]+lead+guide[1:]
             return preferred+hits[:1]+guide[:1]+hits[1:]+lead+guide[1:]
 
+        # Preserve one independent source hit when the topic machinery
+        # routes both choices away from a specific passage.
+        def original(rows):
+            if not rows or not sections:return rows
+            ordered=sorted(sections,key=lambda k:(-sections[k][0]*sections[k][1]**.15,k))
+            top=ordered[0]
+            total,n=sections[top]
+            if n<3 or total<26:return rows
+            second=next((r for r in rows if r[2]!=rows[0][2]),None)
+            pair=rows[:1]+([second] if second else [])
+            if any(r[3] in ('Kit','Activity','Essay') or r[0]=='parameter-history' for r in pair):return rows
+            if any(top in members for (_,_,g),members in zip(d['guides'],d['members']) if g in pair):return rows
+            source=self.get('explore/landing/%02x.json'%(top%512))['rows'][top//512]
+            if source[2] in [r[2] for r in pair]:return rows
+            if rows[0][3]!='Passage' or any(rows[0][2]==r[2] for r in preferred):
+                if n<4 or total<33:return rows
+                return [rows[0],source]+rows
+            # Avoid duplicating a passage when it is also the focus of
+            # the guide. Keep the direct link and the alternative instead.
+            first=passage_ids.get(rows[0][2])
+            for (_,_,guide),members in zip(d['guides'],d['members']):
+                if guide not in pair:continue
+                if first in members and ranked[first]>=max(ranked.get(k,0) for k in members):
+                    return [rows[0],source]+rows
+                return [source,guide]+rows
+            return [source]+rows
+
         # Offer a guided comparison only when several signals agree. Leave
         # strong phrase matches, tools, and the primary exercise reachable.
         # Attach a section locator after ranking, without mutating the
@@ -236,7 +271,7 @@ class Reader:
                 if value>=3 and not guarded and rows[0][3]!='Kit' and alternative[2]!=rows[0][2]:
                     rows=rows[:1]+[alternative]+rows[1:]
             result=[]
-            for r in rows:
+            for r in original(rows):
                 if r[3]=='Guide':
                     i=next(i for i,(_,_,v) in enumerate(d['guides']) if v[0]==r[0])
                     scores=[ranked.get(k,0) for k in d['members'][i]]

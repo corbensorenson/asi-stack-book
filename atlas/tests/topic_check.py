@@ -23,7 +23,7 @@ def compare(site, paths):
     reader = runpy.run_path(str(site/'explore/lookup.py'))['Reader'](str(site))
     index = reader.get('explore/seek.json')
     vectors=dict(index['prior']['common'])
-    for i in range(2048):
+    for i in range(index['termBuckets']):
         for term, values in reader.get(f'explore/terms/{i:02x}.json')['topics'].items():
             if term in vectors:raise ValueError('Duplicate word vector')
             vectors[term]=values

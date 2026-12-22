@@ -14,7 +14,7 @@ from addresses import shard
 
 STOP=set("""able about above across actual actually after again all almost also always and another answer any anyone anything are around ask asked asking back before being best better between big book both build can case check come could did does doing don each either else end enough even example explain few find first for from full get give go goes going good got had half handle happen happens has have heard help here how idea into just keep know let like likely look make makes many matter may mean means might more most much must my need new next not now once one only other ought our out over part people question read really right run same say says second see seen several she should show shows some someone something start still such supposed take task tell text than that the their them then there these they thing think this those time try trying two until us use used very want was way went were what when where whether which while who whole why will with without work worth would wrong yet you your""".split())
 DIGITS='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
-GROUPS=2048
+GROUPS=3584
 
 def stem(word):
     if len(word)<=4 or word.endswith('ss'):return word
@@ -106,6 +106,7 @@ def supplement(src,out,book,read):
 
 def build(src,out,save,book,volumes,extras,kit_rows,features,weights):
     postings=collections.defaultdict(list)
+    sections=collections.defaultdict(list)
     pairs=collections.defaultdict(list)
     chunks=collections.defaultdict(list)
     def corpus():
@@ -123,6 +124,14 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights):
             pairs[pair].append(idx)
         counts=collections.Counter(words)
         title=set(terms(heading))
+        # Keep a second, length-normalized reading of the book alone.
+        # A worked example can share words with many broad topic guides.
+        # The direct score must survive their boosts and phrase rules.
+        if row[3]=='Passage':
+            section=counts.copy()
+            section.update(set(terms(row[1])))
+            for word,n in section.items():
+                sections[word].append((n*2.25/(n+1.25*(.25+.75*len(words)/150)),idx))
         for word in title:counts[word]+=2
         n=len(words)
         for t,k in counts.items():
@@ -139,6 +148,12 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights):
         encoded=''.join(encode(idx//2)+DIGITS[32*(idx%2)+min(31,round(2.5*idf*tf))]
                         for tf,idx in sorted(group,reverse=True)[:96])
         groups[shard(term,GROUPS)][term]=encoded
+    sources=collections.defaultdict(dict)
+    for term,group in sections.items():
+        idf=math.log(1+size/len(group))
+        sources[shard(term,GROUPS)][term]=''.join(
+            encode(idx//2)+DIGITS[32*(idx%2)+min(31,round(2*idf*tf))]
+            for tf,idx in sorted(group,reverse=True)[:192])
     phrases=neighbours(pairs,postings)
     cues=collections.defaultdict(dict)
     for term,flags in features.items():
@@ -148,5 +163,5 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights):
         topics[shard(term,GROUPS)][term]=vector
     for i in range(GROUPS):
         k=f'{i:02x}'
-        save(out/'terms'/(k+'.json'),dict(book=book,entries=groups[k],pairs=phrases[k],features=cues[k],topics=topics[k]))
+        save(out/'terms'/(k+'.json'),dict(book=book,entries=groups[k],sections=sources[k],pairs=phrases[k],features=cues[k],topics=topics[k]))
         if i<512:save(out/'landing'/(k+'.json'),dict(book=book,rows=chunks[i]))

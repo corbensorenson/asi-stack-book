@@ -165,6 +165,7 @@ def install(src,out,volumes,book,page,read,save):
     # Use the same word shards as the lexical index. Short and stop words
     # never issue their own requests and stay in the small shared table.
     prior['common']={t:weights.pop(t) for t in list(weights) if len(t)<=2 or t in skip}
+    index['termBuckets']=lexicon.GROUPS
     lexicon.build(src,out,save,book,volumes,extra,kit_rows,features,weights)
 
     offset=len(extra)+sum(len(v['sections']) for v in volumes)
