@@ -297,8 +297,12 @@ async function rank(q,d,get,ok,lead){
      if(r[3]!=='Guide'||['guide:effects','guide:receiver'].includes(r[0]))return r;
      const i=d.guides.findIndex(([,,v])=>v[0]===r[0]);
      const scores=d.members[i].map(k=>ranked.get(k)||0),best=Math.max(...scores);
-     if(best<3||scores.indexOf(best)!==scores.lastIndexOf(best))return r;
-     const next=r.slice(),n=1+scores.indexOf(best);
+     let n=best>=3&&scores.indexOf(best)===scores.lastIndexOf(best)?1+scores.indexOf(best):0;
+     const text=d.members[i].map(k=>sections.get(k)?.[0]||0);
+     const [first,second]=[...text,0].sort((a,b)=>b-a);
+     if(first>=14&&first-second>=(n?5:1))n=1+text.indexOf(first);
+     if(!n)return r;
+     const next=r.slice();
      next[2]+='#reading-'+n;
      next[4]='Start with passage '+n+'. '+next[4];
      return next;

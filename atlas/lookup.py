@@ -301,8 +301,15 @@ class Reader:
                     i=next(i for i,(_,_,v) in enumerate(d['guides']) if v[0]==r[0])
                     scores=[ranked.get(k,0) for k in d['members'][i]]
                     best=max(scores)
-                    if best>=3 and scores.count(best)==1 and r[0] not in ('guide:effects','guide:receiver'):
-                        n=scores.index(best)+1
+                    n=scores.index(best)+1 if best>=3 and scores.count(best)==1 else 0
+                    # A topic can identify a guide but a different example
+                    # inside it. Use the unboosted text to choose the reading.
+                    text=[sections.get(k,(0,0))[0] for k in d['members'][i]]
+                    first,second=sorted(text+[0],reverse=True)[:2]
+                    if first>=14 and first-second>=(5 if n else 1):
+                        n=text.index(first)+1
+                    # The receiver comparisons belong to the guide introduction.
+                    if n and r[0] not in ('guide:effects','guide:receiver'):
                         r=r.copy()
                         r[2]+=f'#reading-{n}'
                         r[4]=f'Start with passage {n}. '+r[4]
