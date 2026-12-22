@@ -1,5 +1,5 @@
 """Edition-pinned, read-only ASI Stack discovery. Python 3.9+, no dependencies."""
-import argparse, hashlib, json, re, sys, unicodedata
+import argparse, hashlib, math, json, re, sys, unicodedata
 from pathlib import Path
 from urllib.parse import quote
 from urllib.request import urlopen
@@ -343,6 +343,93 @@ def best_edit(policy, proposals):
     return choice
 
 
+def passage_scores(policy, alphabet, observations):
+    """Decode once per question. Internal triples store a feature and split,
+    leaf triples a signed change in log odds with 512 units per logit.
+    """
+    stream=iter(policy['nodes'])
+    def read(first):
+        field=alphabet.index(first)
+        cut=64*alphabet.index(next(stream))+alphabet.index(next(stream))
+        if field==63:return cut-2048
+        return field,cut,read(next(stream)),read(next(stream))
+    trees=[read(first) for first in stream]
+    for k,features in observations:
+        total=policy['offset']
+        for tree in trees:
+            while isinstance(tree,tuple):
+                field,cut,left,right=tree
+                tree=left if features[field]<=cut else right
+            total+=tree
+        yield k,1/(1+math.exp(-total/512))
+
+
+def passage_features(index, front, signals):
+    """Compare independent types of support without using a destination ID as a feature."""
+    sections,ranked,scores,matches,specific,local,prox,tasks,subjects,tags,context,guides,ts,q=signals
+    roots={r[0]:s for s,r in guides}
+    groups={}
+    for j,(_,_,r) in enumerate(index['guides']):
+        strength=int(10*roots.get(r[0],0)+.5)
+        for k in index['members'][j]:
+            count,prior,weight=groups.get(k,(0,0,0))
+            groups[k]=count+1,int(prior or r==context),max(strength,weight)
+    counts={}
+    for tag in tags:
+        k,role=divmod(tag,3)
+        counts.setdefault(k,[0,0,0])[role]+=1
+    fields=[ranked,{k:s*n**.15 for k,(s,n) in sections.items()},
+            {k:s*n**.15 for k,(s,n) in specific.items()},local,
+            {k:h*w for k,(h,w) in prox.items()},tasks,{k:v for v,k in subjects},
+            {k:sum(c) for k,c in counts.items() if c[0] and c[1]}]
+    sources=set(front)
+    orders=[]
+    for field in fields:
+        best=sorted(field,key=lambda k:(-field[k],k))[:10]
+        sources.update(best)
+        orders.append(({k:i+1 for i,k in enumerate(best)},field[best[0]] if best else 0))
+    action=int(bool(set(q.split()).intersection(index['selection']['activity'].split())))
+    for k in sorted(sources):
+        if k>=index['passageCount']:continue
+        pos,guide,lead=front.get(k,(-1,0,0))
+        x=[int(pos==0),int(pos==1),guide,lead,len(ts),action,*groups.get(k,(0,0,0)),
+           scores.get(k,0),matches.get(k,0),sections.get(k,(0,0))[1],specific.get(k,(0,0))[1],
+           prox.get(k,(0,0))[0],*counts.get(k,(0,0,0))]
+        for field,(order,top) in zip(fields,orders):
+            value=field.get(k,0)
+            x.extend([int(10*value+.5),order.get(k,11),int(100*value/top+.5) if top else 0])
+        yield k,x
+
+
+def compare_passages(rows,index,lookup,landing,signals,alphabet,preferred):
+    """Consider one alternative to an ordinary pair of readings. Keep both originals available."""
+    if not rows or 'passageRank' not in index:return rows
+    second=next((r for r in rows if r[2]!=rows[0][2]),None)
+    if second is None:return rows
+    pair=[rows[0],second]
+    if any(r[3] not in ('Guide','Passage') or r[2].endswith('/') for r in pair):return rows
+    front={}
+    for slot,r in enumerate(pair):
+        k=visible_source(r,index,lookup)
+        if k is None or k>=index['passageCount'] or k in front:return rows
+        front[k]=(slot,int(r[3]=='Guide'),int(bool(preferred and r[2]==preferred[0][2])))
+    # Editorial shortcuts include the reader's first exercise and its partner.
+    if any(k in front for k in index['shortcuts'].values()):return rows
+    features=dict(passage_features(index,front,signals))
+    estimates=dict(passage_scores(index['passageRank'],alphabet,features.items()))
+    rival=max((k for k in estimates if k not in front),key=estimates.get,default=None)
+    if rival is None:return rows
+    old=min(front,key=lambda k:(estimates[k],-front[k][0]))
+    if estimates[rival]-estimates[old]<=.10:return rows
+    # Preserve a reading supported by the topic prior or by a matching
+    # guide and decision when the rival has none of those signals.
+    current,other=features[old],features[rival]
+    if (current[7] or current[8] and current[15]) and not (other[7] or other[8] or other[15]):return rows
+    source=landing(rival)
+    pair[front[old][0]]=source
+    return pair+rows
+
+
 def comparison_reading(rows,d,raw,terms,postings,alphabet):
     """Offer a relevant explanation without dropping an explicitly requested tool."""
     if not rows:return rows
@@ -657,7 +744,10 @@ class Reader:
 
         def focus(rows):
             result=resolve_sources(rows)
-            return comparison_reading(result,d,raw or q,terms,comparisons,alphabet)
+            result=comparison_reading(result,d,raw or q,terms,comparisons,alphabet)
+            signals=(sections,ranked,scores,matches,specific,local,prox,tasks,subjects,tags,
+                     context,guides,ts,q)
+            return compare_passages(result,d,lookup,landing,signals,alphabet,preferred)
 
         def resolve_sources(rows):
             if alternatives and rows:

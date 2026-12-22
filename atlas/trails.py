@@ -320,4 +320,6 @@ def install(src,out,volumes,book,page,read,save):
           for v in volumes for s in v['sections']}
     index['shortcuts']={r[0]:urls[r[2]] for r in index['quick'] if r[2] in urls}
     index['selection']=read(HERE/'selection.json')
+    index['passageCount']=sum(len(v['sections']) for v in volumes)
+    index['passageRank']=read(HERE/'passage-rank.json')
     save(out/'seek.json',index)

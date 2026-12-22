@@ -577,8 +577,89 @@ async function rank(q,d,get,ok,lead,raw=q){
    pair[slot]=sources.shift();
    return [...pair,previous,...sources,...rest];
  }
+ // Decode the same pre-order trees as passage_scores in the file client.
+ function passageScorer(){
+   const {nodes,offset}=d.passageRank;
+   let at=0;
+   function decode(){
+     const field=alphabet.indexOf(nodes[at++]);
+     const cut=64*alphabet.indexOf(nodes[at++])+alphabet.indexOf(nodes[at++]);
+     return field===63?cut-2048:[field,cut,decode(),decode()];
+   }
+   const trees=[];
+   while(at<nodes.length)trees.push(decode());
+   return x=>{
+     let value=offset;
+     for(let tree of trees){
+       while(Array.isArray(tree))tree=x[tree[0]]<=tree[1]?tree[2]:tree[3];
+       value+=tree;
+     }
+     return 1/(1+Math.exp(-value/512));
+   };
+ }
+ async function comparePassages(rows){
+   if(!rows.length||!d.passageRank)return rows;
+   const pair=[rows[0],rows.find(r=>r[2]!==rows[0][2])];
+   if(!pair[1]||pair.some(r=>!['Guide','Passage'].includes(r[3])||r[2].endsWith('/')))return rows;
+   const front=new Map();
+   for(const [slot,r] of pair.entries()){
+     const k=visibleSource(r,d,located);
+     if(k===undefined||k>=d.passageCount||front.has(k))return rows;
+     front.set(k,[slot,Number(r[3]==='Guide'),Number(preferred[0]?.[2]===r[2])]);
+   }
+   if(Object.values(d.shortcuts).some(k=>front.has(k)))return rows;
+   const roots=new Map(guides.map(([s,r])=>[r[0],s])),groups=new Map();
+   d.guides.forEach(([,,r],j)=>{
+     const strength=Math.round(10*(roots.get(r[0])||0));
+     for(const k of d.members[j]){
+       const [count,prior,weight]=groups.get(k)||[0,0,0];
+       groups.set(k,[count+1,Number(prior||r===context),Math.max(strength,weight)]);
+     }
+   });
+   const counts=new Map();
+   for(const tag of tags){
+     const k=Math.floor(tag/3);
+     if(!counts.has(k))counts.set(k,[0,0,0]);
+     counts.get(k)[tag%3]++;
+   }
+   const normalized=table=>new Map([...table].map(([k,[s,n]])=>[k,s*n**.15]));
+   const fields=[ranked,normalized(sections),normalized(specific),local,
+      new Map([...prox].map(([k,[h,w]])=>[k,h*w])),tasks,new Map(subjects.map(([s,k])=>[k,s])),
+      new Map([...counts].filter(([,c])=>c[0]&&c[1]).map(([k,[a,b,c]])=>[k,a+b+c]))];
+   const sources=new Set(front.keys());
+   const orders=fields.map(field=>{
+     const best=[...field].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,10);
+     for(const [k]of best)sources.add(k);
+     return [new Map(best.map(([k],i)=>[k,i+1])),best[0]?.[1]||0];
+   });
+   const action=Number(d.selection.activity.split(' ').some(w=>words.includes(w)));
+   const score=passageScorer(),prob=new Map(),support=new Map();
+   let rival;
+   for(const k of [...sources].sort((a,b)=>a-b)){
+     if(k>=d.passageCount)continue;
+     const [pos,guide,lead]=front.get(k)||[-1,0,0];
+     const x=[Number(pos===0),Number(pos===1),guide,lead,selected.length,action,...(groups.get(k)||[0,0,0]),
+        ...(scores.get(k)||[0,0]),sections.get(k)?.[1]||0,specific.get(k)?.[1]||0,
+        prox.get(k)?.[0]||0,...(counts.get(k)||[0,0,0])];
+     fields.forEach((field,j)=>{
+       const [order,top]=orders[j],value=field.get(k)||0;
+       x.push(Math.round(value*10),order.get(k)||11,top?Math.round(100*value/top):0);
+     });
+     support.set(k,[x[7],x[8],x[15]]);
+     prob.set(k,score(x));
+     if(!front.has(k)&&(rival===undefined||prob.get(k)>prob.get(rival)))rival=k;
+   }
+   const [a,b]=front.keys(),old=prob.get(a)<prob.get(b)?a:b;
+   if(rival===undefined||prob.get(rival)-prob.get(old)<=.10)return rows;
+   const [prior,guide,decision]=support.get(old);
+   if((prior||guide&&decision)&&!support.get(rival).some(Boolean))return rows;
+   const row=await landing(rival);
+   if(!ok(row))return rows;
+   pair[front.get(old)[0]]=row;
+   return [...pair,...rows];
+ }
  async function focus(rows){
-   return comparisonReading(await resolveSources(rows),d,raw,terms,posts,alphabet,ok);
+   return comparePassages(comparisonReading(await resolveSources(rows),d,raw,terms,posts,alphabet,ok));
  }
  async function resolveSources(rows){
    if(alternatives.length&&rows.length){
