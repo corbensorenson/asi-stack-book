@@ -1570,3 +1570,7 @@ header nav a{height:auto}
 .lab-step .because{padding-inline-start:1rem;border-inline-start:3px solid currentColor}
 .lab-step button{margin:.35em .25em .35em 0;white-space:normal}
 @media print{.lab-step,article details summary{display:none}article details>*:not(summary){display:block!important}details::details-content{content-visibility:visible!important}}
+.story .reading{border-top:1px solid currentColor;padding:.9rem 0;overflow-wrap:anywhere}
+.story .reading summary{cursor:pointer;font-weight:650;line-height:1.5}
+.story .reading p{white-space:pre-line}
+.story code{overflow-wrap:anywhere;white-space:pre-wrap}

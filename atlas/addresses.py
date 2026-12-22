@@ -25,6 +25,9 @@ def install(out,save,book):
         group=buckets[shard(key,1024)][fold(key)]
         if item not in group:group.append(item)
     byTerm={url:i for i,_,url,k,_ in data if k=='Term' and i.startswith('concept:')}
+    seek=read('seek.json')
+    for group in ('guides','architecture'):
+        additions.extend(r for _,_,r in seek.get(group,[]))
     for ident,title,url,kind,hint,*extra in data+quick+additions:
         stable=byTerm.get(url,full.get(url,ident))
         if kind=='Passage' and stable.startswith('evidence_passage:'):kind='Evidence passage'
@@ -88,20 +91,20 @@ def bind(out,save,book):
     from hashlib import sha256
     here=Path(__file__).parent
     table=collections.defaultdict(dict)
-    for path in ['terms/*.json','landing/*.json','topics.json','citations/*.json','citation-index.json','seek.json','addresses/*.json','records/*.json','frontier.json','claims.json',
+    for path in ['guides/*.json','terms/*.json','landing/*.json','topics.json','citations/*.json','citation-index.json','seek.json','addresses/*.json','records/*.json','frontier.json','claims.json',
                  'sources.json','sources/*.json','calculator.json','downloads.json','paths.json','history.json','history-v6.json']:
         for f in out.glob(path):
             name=f.relative_to(out.parent).as_posix()
-            table[shard(name)][name]=sha256(f.read_bytes()).hexdigest()
+            table[shard(name,512)][name]=sha256(f.read_bytes()).hexdigest()
     for f in (out.parent/'agent/sections').glob('*/*.json'):
         name=f.relative_to(out.parent).as_posix()
-        table[shard(name)][name]=sha256(f.read_bytes()).hexdigest()
+        table[shard(name,512)][name]=sha256(f.read_bytes()).hexdigest()
     pins={}
     for k,row in table.items():
         f=out/'integrity'/(k+'.json')
         save(f,dict(book=book,entries=row))
         pins[k]=sha256(f.read_bytes()).hexdigest()
-    binding=json.dumps(dict(book=book,pins=pins,library=int((out/'sources.json').exists())),sort_keys=True,separators=(',',':'))
+    binding=json.dumps(dict(book=book,pins=pins,buckets=512,library=int((out/'sources.json').exists())),sort_keys=True,separators=(',',':'))
     js='const trustedEdition='+binding+';\n'+(here/'web/resolve.js').read_text()
     (out/'resolve.js').write_text(js)
     (out/'citations.js').write_text(js+(here/'web/citations.js').read_text())

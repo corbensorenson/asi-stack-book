@@ -68,6 +68,11 @@ async function research(name,args,book,read){
       if(!source)throw Error('Missing record');
       return answer(url,{...info,source},source.status,'Read the listed uses and check their limits.');
     }
+    if(kind==='Guide'){
+      const record=await local('guides/'+id.slice(6)+'.json');
+      return answer(url,{...info,...record},record.limit,'Use passage on a source ID for its text.');
+    }
+    if(kind==='Essay')return answer(url,info,info.scope,'Open the named section.');
     if(id.includes(':')){
       const graph=await local('records/'+bucket(id)+'.json'),entry=graph.entries[id];
       if(!entry)return answer(url,info,'Directory record only. No graph payload for this alias.','Follow the indicated location.');

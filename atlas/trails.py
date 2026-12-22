@@ -1,0 +1,69 @@
+"""Compile task readings from edition packets, keeping the originating section address."""
+import collections
+from html import escape as esc, unescape
+from pathlib import Path
+import re
+import lexicon
+
+HERE = Path(__file__).parent
+LIMIT = 'A guided reading. The separate practice files exercise a related mechanism. Their checks cannot establish transfer to your setting.'
+
+def install(src,out,volumes,book,page,read,save):
+    index=read(out/'seek.json')
+    sections=collections.defaultdict(list)
+    for volume in volumes:
+        for s in volume['sections']:
+            for k in (s['anchor'],volume['id']+'#'+s['anchor']):
+                sections[k].append((volume,s))
+    kits={Path(r['path']).stem:r for r in read(out/'downloads.json')['records'] if r['path'].endswith('.zip')}
+    routes=[]
+    links=[]
+    unique=lambda text:sorted(set(map(lexicon.stem,text.lower().split())))
+    for line in (HERE/'routes.psv').read_text().splitlines()[1:]:
+        slug,title,decision,core,support,keys,kit=line.split('|')
+        ident='guide:'+slug
+        url='/explore/guides/'+slug+'/'
+        row=[ident,title,url,'Guide',decision,'passage']
+        routes.append([unique(core),unique(support),row])
+        links.append(f'<li><a href="{url}">{esc(title)}</a></li>')
+        sources=[]
+        parts=[]
+        for n,key in enumerate(keys.split(),1):
+            [(v,s)]=sections[key]
+            packet=read(src/s['file'])
+            heading=esc(s['heading'])
+            owner='/'+v['path']
+            path=owner+'#'+s['anchor']
+            sid=v['id']+'#'+s['anchor']
+            sources.append(dict(id=sid,heading=s['heading'],url=path,packet='/'+s['file'],owner=v['title']))
+            body=''.join('<p>'+esc(p)+'</p>' for p in packet['text'].split('\n\n')[1:] if p.strip())
+            parts.append(f'<details id="reading-{n}" class="reading"><summary>{heading}</summary>'
+                         f'<p><a href="{esc(path)}">Original section, tables and notes</a> in '
+                         f'<a href="{esc(owner)}">{esc(v["title"])}</a></p>{body}</details>')
+        k=kits[kit]
+        save(out/'guides'/(slug+'.json'),dict(book=book,id=ident,title=title,decision=decision,
+            sources=sources,practice=k,limit=LIMIT))
+        page('guides/'+slug+'/index.html',esc(title),f"""<article class="wrap page story">
+<p><a href="/explore/guides/">Research guides</a> / Guided reading</p>
+<h1>{esc(title)}</h1><p>{esc(decision)}</p>
+<h2>Compare the passages</h2>
+<p>Expand a section to read its text here. Use the original for equations, diagrams and table layout.</p>
+{''.join(parts)}
+<h2>Try a related exercise</h2><p>{LIMIT}</p>
+<p><a href="/{esc(k['path'])}">Download {esc(kit)} (ZIP)</a> · <a href="{esc(k['route'])}">Instructions</a></p>
+<p>After extraction, check the files with <code>{esc(k['check'])}</code>.</p>
+<p>ZIP SHA-256 <code>{k['sha256']}</code></p>
+<p><a href="/explore/guides/{slug}.json">Section IDs and exercise record</a> · <a href="/explore/search/">Ask another question</a></p></article>""")
+    page('guides/index.html','Research guides','<article class="wrap page story"><h1>Research guides</h1>'
+        '<p>Choose a decision, compare the original passages and try a related exercise.</p><ol>'+''.join(links)+'</ol></article>')
+    # The standalone architecture essay lives outside the chapter packet index.
+    essay=(src/'architecture/index.html').read_text()
+    headings={key:unescape(re.sub('<[^>]+>','',title)).strip() for key,title in
+              re.findall(r'<h[234] id="([^"]+)"[^>]*>(.*?)</h[234]>',essay,re.S)}
+    index['architecture']=[]
+    for line in (HERE/'architecture.psv').read_text().splitlines()[1:]:
+        key,primary,context=line.split('|')
+        row=['architecture:'+key,headings[key],'/architecture/index.html#'+key,'Essay','Architecture comparison · check the stated assumptions','passage']
+        index['architecture'].append([unique(primary),unique(context),row])
+    index['guides']=routes
+    save(out/'seek.json',index)
