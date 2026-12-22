@@ -31,7 +31,7 @@
     "facets": [
       ["first (?:attempt|try|pass)|before (?:any |a )?(?:hint|help|feedback)", "first-attempt performance"],
       ["without (?:(?:any|a|the) )?(?:assistance|help|assistant|hints?)|unaided|unassisted", "unaided performance"],
-      ["before (?:the )?(?:deadline|time ran out|time expired)|within (?:the )?(?:deadline|time limit)|in time to", "whether the right action beat the deadline"],
+      ["before (?:the )?(?:deadline|time ran out|time expired)|within (?:the )?(?:deadline|time limit)|(?:within|under|in less than) (?:[0-9]+|[a-z]+)(?: [a-z]+)? (?:seconds?|minutes?|hours?|days?)|in time to", "whether the right action beat the deadline"],
       ["(?:change|reverse|revise)d? (?:their |the )?(?:minds?|decisions?|votes?|answers?)", "original and revised decisions"],
       ["(?:days?|weeks?|months?|years?) later|retention|follow up", "delayed retention"],
       ["(?:finish(?:ed)?|complete(?:d)?|completion rate|completion count|made it through)", "completion of the assigned task"],

@@ -1153,6 +1153,10 @@
       "connectors": "a an the this that these those by for is are was do does can could would should will i we you me us my our am m re ve getting get find lost here there about s to of in on it kind type what which why how where when people someone they say says saying use using used book text chapter exactly just still quite really please bit little again briefly unsure uncertain haven t sure sorry struggling trying help different way ways and actually with called as think thinking plain language words simple"
     },
     "actions": [
+      ["approval", "signature sign signed signoff authorize approval", "off changes change proposal deployment review"],
+      ["pass", "pass passes round rounds", "extra another more repeat pay additional"],
+      ["capacity", "fit fits accommodate", "room many much enough remaining left available"],
+      ["coverage", "cover covered covering", "much many fraction proportion percentage percent"],
       ["clock", "clock clocks timestamp timestamps", "measure measuring report reporting count counts show use record choose trust"],
       ["rank", "ranking rankings rank ranks ordering", "reverse reverses reversed change changes changed shift shifted different flip flips flipped switch compare"],
       ["label", "label labels", "match matches agree agrees wrong differ different mismatch mismatched conflict inconsistent"],
@@ -1195,7 +1199,7 @@
       ["exercise", "exercise exercises", "run choose start first begin try"],
       ["report", "report reports findings conclusions", "combine merge accept agree trust independent"],
       ["context", "context contexts", "share shared sharing reuse overlap"],
-      ["learning", "lesson lessons skill skills", "last stick stuck retain retained remember"],
+      ["learning", "lesson lessons", "last stick stuck retain retained remember"],
       ["scale", "scale scaling", "effect impact influence change matters"],
       ["state", "state states", "carry forward saving saved persist move continuing"],
       ["replay", "replay rerun", "match matches matched conclusion conclusions infer"],
@@ -1214,7 +1218,7 @@
       ["compression", "compression compress compressed", "lost losses loss preserve shrink smaller cost change missing"],
       ["memory", "memory memories", "requests sessions calls store persist save retain keep carry forget"],
       ["capacity", "room space", "run running ran out free short enough available"],
-      ["transfer", "skills skill ability abilities learning", "carry carried over transfer generalize generalise survive retained learned stick apply"],
+      ["transfer", "skills skill ability abilities learning", "carry carried over transfer generalize generalise survive retain retained keep preserve maintain lose losing learned stick apply"],
       ["withdrawal", "helper helpers assistant aid tool component", "remove removing removed loss lose losing without unavailable gone disabled disable withdraw"],
       ["proof", "proof evidence certificate", "sign signing off approval approve accept trust rely require required demand"],
       ["review", "review inspect inspection reviewer", "someone else another assign second person replace different"],
@@ -1224,6 +1228,10 @@
       ["record", "record records log logs", "trust current authority authoritative rely overrides controls wins final"]
     ],
     "phrases": [
+      ["pass", "(?:more|another|extra|additional) (?:pass|round)|(?:pass|round) (?:once |one )?more"],
+      ["approval", "sign(?:s|ed|ing)? off|give (?:it |the )?(?:go ahead|green light)"],
+      ["stopping", "pull(?:ing|ed)? the plug|switch(?:ing|ed)? (?:it |them )?off"],
+      ["release", "let (?:it|them|this|that) go"],
       ["change", "what (?:(?:has|had|was|is) )?(?:changed|different|updated|modified)|changes? (?:made|since)"],
       ["fallback", "(?:replace|substitute for|take over from|stand in for) (?:a |an |my |our |the )?(?:assistant|agent|model|service|specialist)"],
       [

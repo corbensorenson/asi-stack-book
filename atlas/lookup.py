@@ -89,6 +89,9 @@ def measurement_request(text,last,roles):
         if has('operationalChoice') and has('resourceGrant'):return 'method'
     if not has('procedure',last) and not has('designRequirement',last):
         if has('reviewQueue') and has('reviewDelay') and has('past'):return 'participant'
+        if has('past') and has('billingPeriod') and has('serviceCharge'):return 'runtime'
+        if has('past') and has('beneficiary') and has('settled'):return 'participant'
+        if has('unbounded') and has('dependable') and not has('restricted'):return 'dominance'
         if has('generalErasure') and has('erasureAction') and has('certainty'):return 'dominance'
         if has('operationalTime') and has('fieldIncident') and has('fieldIntervention') and has('deliveryRate'):return 'runtime'
     if (has('localInquiry') and not has('invariant') and not has('retrieve')
@@ -726,6 +729,13 @@ def focus_guides(rows,index,lookup,signals):
     return pair+[r for r in rows if all(r[0]!=item[0] for item in pair)]
 
 
+def explicit_comparison(q,d):
+    """Only one destination may satisfy the family, component and action."""
+    matches={name for *patterns,name in d['prior'].get('comparisons',[])
+             if all(re.search(r'\b(?:'+pattern+r')\b',q) for pattern in patterns)}
+    return next(iter(matches)) if len(matches)==1 else None
+
+
 def comparison_reading(rows,d,raw,terms,postings,alphabet):
     """Offer a relevant explanation without dropping an explicitly requested tool."""
     if not rows:return rows
@@ -739,7 +749,7 @@ def comparison_reading(rows,d,raw,terms,postings,alphabet):
     overview=bool(charts or summaries or essays)
     if not overview and any(r[3] not in ('Guide','Passage') for r in pair):return rows
     q=words(raw)
-    if not overview and re.search(r'\b(plot|chart|graph|sliders?|source|sources|data|citation|citations|provenance)\b',q):return rows
+    if not overview and re.search(r'\b(plot|chart|graph|sliders?|adjust|vary|interactively|filter|toggle|drag|axes|horizontal|vertical|source|sources|data|citation|citations|provenance)\b',q):return rows
     # Choosing a plot or tracing the source data is a different task from
     # interpreting the plotted value. These routes already exist in the index.
     if re.search(r'\b(plot|chart|graph|sliders?|adjust|vary|interactively|filter|toggle|drag|axes|horizontal|vertical)\b',q):
@@ -753,10 +763,9 @@ def comparison_reading(rows,d,raw,terms,postings,alphabet):
     # A model code or a repeated-layer diagram can be specific even without a family name.
     # A named family, a component and an operation together can identify a
     # worked example more precisely than a chart or a family overview.
-    matches=[name for *patterns,name in d['prior'].get('comparisons',[])
-             if all(re.search(r'\b(?:'+pattern+r')\b',q) for pattern in patterns)]
-    if matches and len(set(matches))==1:
-        passage=next(r for _,_,r in d['architecture'] if r[0]=='architecture:'+matches[0])
+    matched=explicit_comparison(q,d)
+    if matched:
+        passage=next(r for _,_,r in d['architecture'] if r[0]=='architecture:'+matched)
         if passage[2] in destinations:return rows
         return [pair[0],passage]+rows
     if not overview or not terms.intersection(d.get('modelFamilies',[])) or not postings:return rows
@@ -1224,7 +1233,9 @@ class Reader:
             related=task_choice(relations,require_all=True)
             # Keep a model-specific explanation alongside the general
             # passage when the weaker profile suggests a neighboring task.
-            if not related and len(result)>=2 and result[1][0]!='parameter-history' and result[1][3]!='Essay':
+            specific_essay=(len(result)>1 and result[1][3]=='Essay'
+                            and result[1][0].partition(':')[2]==explicit_comparison(words(raw or q),d))
+            if not related and not specific_essay and len(result)>=2 and result[1][0]!='parameter-history':
                 related=profile_choice(profiles)
             if related:
                 k,_=related

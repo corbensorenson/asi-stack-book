@@ -61,7 +61,13 @@ def test(site, output):
         ('What might a checker overlook?', ('machine judge', 'verifiers')),
         ('Which order matters here?', ('notices', 'revocation')),
         ('How can we test what it remembers?', ('records', 'weights')),
-        ('Which correction?', ('downstream', 'release notes')),
+        ('Which correction?', ('downstream', 'release notes', 'cached answers')),
+        ('Can we retain skills?', ('model skills', 'human retention')),
+        ('What if we switch it off?', ('interrupt', 'service')),
+        ('Should I buy an extra round?', ('human review', 'shared block')),
+        ('How many will fit here?', ('tokens', 'reviewers')),
+        ('What percent did they cover?', ('requests', 'passages')),
+        ('Explain approval.', ('permission', 'endorsement', 'publish')),
         ('What about selection?', ('specialist', 'rewrite')),
         ('Explain the grant.', ('write', 'source'))
     ]:
@@ -72,10 +78,21 @@ def test(site, output):
         ('How is the 35B Qwen parameter total affected by MTP?', 'what-exactly'),
         ('Compare KV sharing for Gemma 4 E2B and E4B.', 'which-gemma'),
         ('How does DeepSeek V2 compress the cache for all those heads?', 'four-questions'),
+        ('Do signatures still help after weights are copied if the server filter is gone?', 'what-control-survives-release'),
+        ('Can I vary the width of the learner while keeping the teacher unchanged?', 'recipe-cross--worked'),
         ('How could we test Mamba state for exact recall?', 'can-we-remove')
     ]:
         record(q)
         assert any('#'+anchor in s for s in observed[-1]['links']), observed[-1]
+    for q, details in [
+        ('What was the monthly cloud cost across all customers?', ('total spend', 'invoices')),
+        ('How many customers actually received insurance reimbursements?', ('claimants', 'payments')),
+        ('Do formal proofs always match real world conditions?', ('representation', 'time of use')),
+        ('How many trainees completed it within ten minutes unaided?', ('unaided', 'deadline', 'completion')),
+        ('Is exact recall reliable at unlimited context lengths?', ('exact recall', 'lengths'))
+    ]:
+        note = record(q)
+        assert note.startswith('No ') and all(t in note.lower() for t in details), (q, note)
     output.write_text(json.dumps(observed, ensure_ascii=False))
     print(len(intent['clarify']), 'glossary terms in three frames, six exclusions,',
           len(observed), 'client probes')

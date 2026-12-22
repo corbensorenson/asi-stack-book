@@ -295,6 +295,11 @@ function phraseMatches(content,entries,digits){
  }
  return scores;
 }
+function explicitComparison(q,d){
+ const matches=(d.prior.comparisons||[]).filter(rule=>rule.slice(0,-1).every(pattern=>new RegExp('\\b(?:'+pattern+')\\b').test(q)));
+ return matches.length&&matches.every(rule=>rule[3]===matches[0][3])?matches[0][3]:undefined;
+}
+
 function comparisonReading(rows,d,raw,terms,posts,alphabet,ok){
  const first=rows[0],second=rows.find(r=>r[2]!==first[2]);
  if(!second)return rows;
@@ -308,7 +313,7 @@ function comparisonReading(rows,d,raw,terms,posts,alphabet,ok){
  const overview=charts.length||summaries.length||essays.length;
  if(!overview&&pair.some(r=>!['Guide','Passage'].includes(r[3])))return rows;
  const q=key(raw),reading=id=>d.architecture.find(r=>r[2][0]==='architecture:'+id)?.[2];
- if(!overview&&/\b(plot|chart|graph|sliders?|source|sources|data|citation|citations|provenance)\b/.test(q))return rows;
+ if(!overview&&/\b(plot|chart|graph|sliders?|adjust|vary|interactively|filter|toggle|drag|axes|horizontal|vertical|source|sources|data|citation|citations|provenance)\b/.test(q))return rows;
  if(/\b(plot|chart|graph|sliders?|adjust|vary|interactively|filter|toggle|drag|axes|horizontal|vertical)\b/.test(q)){
    const name=d.prior.charts.find(([pattern])=>new RegExp(pattern).test(q))?.[1];
    const control=d.activitiesIndex.find(r=>r[0]==='activity:'+name);
@@ -319,9 +324,9 @@ function comparisonReading(rows,d,raw,terms,posts,alphabet,ok){
    const source=reading('reading-and-reusing-the-evidence');
    if(source&&ok(source)&&!offered(source))return [first,source,...rows];
  }
- const matches=(d.prior.comparisons||[]).filter(rule=>rule.slice(0,-1).every(pattern=>new RegExp('\\b(?:'+pattern+')\\b').test(q)));
- if(matches.length&&matches.every(rule=>rule[3]===matches[0][3])){
-   const passage=reading(matches[0][3]);
+ const matched=explicitComparison(q,d);
+ if(matched){
+   const passage=reading(matched);
    if(passage&&ok(passage)&&!offered(passage))return [first,passage,...rows];
    return rows;
  }
@@ -895,8 +900,9 @@ async function rank(q,d,get,ok,lead,raw=q,relatedOnly=false){
        if(ok(reading))result.splice(slot,0,reading);
      }
    }
+   const specificEssay=result[1]?.[3]==='Essay'&&result[1][0]==='architecture:'+explicitComparison(key(raw||q),d);
    const related=taskChoice(relations,true)||
-     (result[1]&&result[1][0]!=='parameter-history'&&result[1][3]!=='Essay'&&profileChoice(profiles));
+     (result[1]&&result[1][0]!=='parameter-history'&&!specificEssay&&profileChoice(profiles));
    if(related){
      const [k]=related;
      const source=row=>visibleSource(row,d,located);
@@ -1038,6 +1044,9 @@ function measurementRequest(text,last,roles){
  }
  if(!has('procedure',last)&&!has('designRequirement',last)){
    if(has('reviewQueue')&&has('reviewDelay')&&has('past'))return 'participant';
+   if(has('past')&&has('billingPeriod')&&has('serviceCharge'))return 'runtime';
+   if(has('past')&&has('beneficiary')&&has('settled'))return 'participant';
+   if(has('unbounded')&&has('dependable')&&!has('restricted'))return 'dominance';
    if(has('generalErasure')&&has('erasureAction')&&has('certainty'))return 'dominance';
    if(has('operationalTime')&&has('fieldIncident')&&has('fieldIntervention')&&has('deliveryRate'))return 'runtime';
  }
