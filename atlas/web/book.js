@@ -2,9 +2,25 @@
   "use strict";
   const revision = document.querySelector('meta[name="book-revision"]')?.content;
   // Fixed reading and disclosure IDs only. The search text never enters the address.
+  const revealed=new Set();
   function revealReading(){
-    if(!/^#[a-z0-9-]+$/.test(location.hash))return;
+    // Undo only the opening we did, leaving other notes and the reader's
+    // own open controls alone when moving back to an exercise.
+    for(const note of revealed)note.open=false;
+    revealed.clear();
+    if(!/^#[a-z0-9_.-]+$/i.test(location.hash))return;
     const el=document.getElementById(location.hash.slice(1));
+    if(el?.hasAttribute('data-worked')){
+      const section=el.closest('section[id]');
+      if(!section||el.id!==section.id+'--worked')return;
+      for(const note of section.querySelectorAll('details[id^=note-]')){
+        if(note.open||note.closest('section')!==section)continue;
+        revealed.add(note);
+        note.open=true;
+      }
+      el.scrollIntoView({block:'start'});
+      return;
+    }
     if(!el?.matches('details.reading,details[id^=note-],details.branches[id]'))return;
     el.open=true;
     el.scrollIntoView({block:'start'});

@@ -239,7 +239,17 @@ def install(src,out,volumes,book,page,read,save):
             aliases[keys[key]].extend((topic,action))
     index['modelFamilies']=lexicon.FAMILIES
     index['essays']={r[0]:keys[r[0]] for _,_,r in index['architecture']}
-    lexicon.build(src,out,save,book,volumes,extra,kit_rows,features,weights,aliases)
+    worked=lexicon.build(src,out,save,book,volumes,extra,kit_rows,features,weights,aliases)
+    from disclosures import Disclosures
+    worked.update('/reader/quickstart.html#'+k
+                  for k in Disclosures((src/'reader/quickstart.html').read_text()).worked)
+    # Shortcuts bypass the ordinary landing records. Only carry the IDs of
+    # shortcuts whose own section has a verified second entry point.
+    index['worked']={
+        'shortcuts':sorted(r[0] for r in index['quick']+index['activitiesIndex'] if r[2] in worked),
+        'explain':r'why|how|what|when|which|who|does|did|do|would|will|can|could|should|is|are|answer|solution|explain|worked|calculate|compare|result|outcome',
+        'practice':r'practice|practise|quiz|exercise for|exercise to|try|attempt|by myself|on my own|no (?:answers?|solutions?|spoilers?)|without (?:the |an? )?(?:answers?|solutions?|spoilers?|help)|hint|download|where (?:can|do) i|find|locate'
+    }
 
     offset=len(extra)+sum(len(v['sections']) for v in volumes)
     index['files']=[]

@@ -113,6 +113,23 @@ def feature_matches(index,terms,features):
     return [sorted(group,key=lambda x:-x[0]) for group in groups]
 
 
+def worked_readings(rows,query,index):
+    """Only explanation requests use the alternate heading. Identity is unchanged."""
+    rules=index.get('worked')
+    if not rules:return rows
+    def asks(field):
+        return re.search(r'(?:^| )('+rules[field]+r')(?= |$)',query)
+    if not asks('explain') or asks('practice'):return rows
+    result=[]
+    for row in rows:
+        if (row[3] in ('Passage','Activity') and '#' in row[2] and
+                ((len(row)>8 and row[8] is True) or row[0] in rules['shortcuts'])):
+            row=row.copy()
+            row[2]+='--worked'
+        result.append(row)
+    return result
+
+
 def task_choice(tags):
     """A subject and decision need independent support. Abstain on a tie."""
     counts={}
@@ -1061,7 +1078,8 @@ class Reader:
             combined=results+choices
             return [r for j,r in enumerate(combined) if r[2] not in [p[2] for p in combined[:j]]],reason
         if results:
-            return [r for j,r in enumerate(results) if r[2] not in [p[2] for p in results[:j]]],found[0][1] if found and results[0][2]==found[0][0][2] else 'Related passage · topic or text match'
+            selected=worked_readings(results,t,d)
+            return [r for j,r in enumerate(selected) if r[2] not in [p[2] for p in selected[:j]]],found[0][1] if found and results[0][2]==found[0][0][2] else 'Related passage · topic or text match'
         if not ids:
             terms={x for x in simple(q).split() if len(x)>3}-set('that this what when where which from have does with would about should could there then will their into show need they than your some more make were book'.split())
             if terms:
@@ -1084,6 +1102,7 @@ class Reader:
     def open(self,row):
         k,_,url,kind=row[:4]
         if kind=='Passage' and len(row)>6:k=row[6]
+        if kind in ('Passage','Activity'):url=url.removesuffix('--worked')
         if kind=='Passage' and '#' in k:
             file='agent/sections/'+k.replace('#','/')+'.json'
             obj=self.get(file)
@@ -1114,6 +1133,8 @@ class Reader:
             matches.append(dict(id=k,title=title,url=url,kind=kind,edition=PIN['book'],scope=hint,
                 evidence='Reading lead. Check underlying support.',provenance='Edition directory',
                 follow=dict(name=op[0] if op else 'passage',arguments=dict(id=k,revision=PIN['book']))))
+            if kind in ('Passage','Activity') and url.endswith('--worked'):
+                matches[-1]['section_url']=url.removesuffix('--worked')
             if kind in ('Passage','Essay') and len(op)>2:
                 matches[-1]['disclosures']=[dict(title=label,url=url.partition('#')[0]+'#'+target)
                                              for label,target in op[2]]

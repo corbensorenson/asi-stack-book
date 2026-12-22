@@ -161,6 +161,17 @@ function featureMatches(index,terms,posts){
  return groups.map(group=>group.sort((a,b)=>b[0]-a[0]));
 }
 // Keep each stem in one role per passage. A topic alone is insufficient.
+function workedReadings(rows,query,index){
+ const rules=index.worked;
+ if(!rules)return rows;
+ const asks=field=>new RegExp('(?:^| )('+rules[field]+')(?= |$)').test(query);
+ if(!asks('explain')||asks('practice'))return rows;
+ return rows.map(row=>{
+   if(!['Passage','Activity'].includes(row[3])||!row[2].includes('#')||
+      !(row[8]===true||rules.shortcuts.includes(row[0])))return row;
+   const item=row.slice();item[2]+='--worked';return item;
+ });
+}
 function taskChoice(tags){
  const counts=new Map();
  for(const tag of tags){
@@ -900,7 +911,7 @@ async function resolveQuery(query,d,get,collection=''){
    const suggestion=await sense(offer);
    return {...suggestion,rows:[...rows,...suggestion.rows.filter(r=>!rows.some(t=>t[2]===r[2]))]};
  }
- if(rows.length)return {rows,why:choices.length&&lead(choices[0][3])?.[2]===rows[0][2]?choices[0][4]:'Related passage · topic or text match'};
+ if(rows.length)return {rows:workedReadings(rows,norm,d),why:choices.length&&lead(choices[0][3])?.[2]===rows[0][2]?choices[0][4]:'Related passage · topic or text match'};
  const fallback=await lexical(query,get,ok);
  // Keep exact results and quoted or structured requests outside spelling help.
  if(!fallback.length&&i&&question!==norm&&/^[a-z]{4,24}$/.test(question)&&/^[a-zA-Z ]+[?]?$/.test(query)){

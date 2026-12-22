@@ -12,7 +12,9 @@
  function show(row,why,lesson){
    const [id,title,url,type,hint]=row,li=document.createElement('li'),h=document.createElement('h2'),meta=document.createElement('small'),info=document.createElement('p');
    meta.textContent=type+' · '+why+' · '+rev.slice(0,9);
-   h.append(link(title,url));li.append(meta,h);
+   const worked=['Passage','Activity'].includes(type)&&url.endsWith('--worked');
+   h.append(link(worked?title+' · Worked explanation':title,url));li.append(meta,h);
+   if(worked)li.append(link('Try it first',url.slice(0,-8)));
    info.textContent=lesson?lesson[1]+'. Compare with '+lesson[2]+'. '+lesson[3]+' '+lesson[4]+'.':hint;
    li.append(info);
    if((type==='Passage'||type==='Essay')&&row[7]){

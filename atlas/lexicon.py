@@ -208,6 +208,7 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
     pairs=collections.defaultdict(list)
     blocks=collections.defaultdict(list)
     chunks=collections.defaultdict(list)
+    worked=set()
     def corpus():
         from disclosures import Disclosures
         for v in volumes:
@@ -218,6 +219,9 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
                 row=[key,s['heading'],'/'+v['path']+'#'+s['anchor'],'Passage',v['title'],'passage']
                 links=notes.links(s['anchor'])
                 if links:row.extend([key,links])
+                if s['anchor'] in notes.worked:
+                    worked.add(row[2])
+                    row.append(True)
                 yield row,packet['text'],s['heading']+' '+s['anchor']
         yield from extras
     evidence=[]
@@ -294,3 +298,4 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
         k=f'{i:02x}'
         save(out/'terms'/(k+'.json'),dict(book=book,entries=groups[k],sections=sources[k],specific=specific[k],blocks=local[k],pairs=phrases[k],features=cues[k],topics=topics[k],tasks=tasks[k],comparison=comparisons[k]))
         if i<LANDINGS:save(out/'landing'/(k+'.json'),dict(book=book,rows=chunks[i]))
+    return worked

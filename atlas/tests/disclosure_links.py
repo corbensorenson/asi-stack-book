@@ -22,6 +22,17 @@ def unit():
     assert parent.links('parent')==d.targets['offer']
     assert d.links('offer')==d.targets['offer']
     assert not d.links('unrelated')
+    heading='<section id="trip"><h3 data-anchor-id="trip">Trip</h3>'
+    single='<details><summary>Compare the routes</summary>3</details>'
+    worked=heading+single+'</section>'
+    assert Disclosures(worked).worked=={'trip'}
+    linked=Disclosures(worked).bind(worked)
+    assert '<h3 id="trip--worked" data-worked="" data-anchor-id="trip">' in linked
+    assert Disclosures(linked).bind(linked)==linked and ' open' not in linked
+    for blocked in (heading+single+single+'</section>', heading+worked.replace('trip','next')+'</section>',
+                    worked.replace('Compare the routes','Full lifecycle reference'),
+                    worked.replace('<h3 ','<h3 id="alternate" '), worked+'<p id="trip--worked"></p>'):
+        assert 'trip' not in Disclosures(blocked).worked
     assert Disclosures(bound).bind(bound)==bound
     assert Disclosures('\n'+source).targets==d.targets
 
@@ -33,7 +44,7 @@ def check(site):
     for path in (site/'explore/landing').glob('*.json'):
         for row in json.loads(path.read_bytes())['rows']:
             if row[3] not in ('Passage','Essay') or len(row)<8:continue
-            key,title,url,kind,owner,op,canonical,links=row
+            key,title,url,kind,owner,op,canonical,links=row[:8]
             assert canonical==key and len({label for label,anchor in links})==len(links)
             sections.add(url)
             page=url.split('#')[0][1:]

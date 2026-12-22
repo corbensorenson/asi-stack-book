@@ -1,6 +1,7 @@
 """Give named disclosures in a passage a stable, optional entry point."""
 from collections import Counter, defaultdict
 from hashlib import sha256
+from html import escape
 from html.parser import HTMLParser
 
 
@@ -14,6 +15,8 @@ class Disclosures(HTMLParser):
         self.label=None
         self.targets=defaultdict(list)
         self.patches=[]
+        self.headings={}
+        self.worked=set()
         self.used=set()
         if '<details>' in doc:
             self.feed(doc)
@@ -22,8 +25,17 @@ class Disclosures(HTMLParser):
             for anchor,notes in list(self.targets.items()):
                 counts=Counter(label for label,key in notes)
                 unique=[entry for entry in notes if counts[entry[0]]==1]
+                if len(unique)!=len(notes):self.headings.pop(anchor,None)
                 if unique:self.targets[anchor]=unique
                 else:del self.targets[anchor]
+
+            # A worked view belongs to this exact heading. Never infer one
+            # from child exercises or open generic reference material.
+            for anchor,notes in self.targets.items():
+                if anchor not in self.headings or anchor+'--worked' in self.used:continue
+                if len(notes)>3 or any(label.lower() in
+                    ('full lifecycle reference','open the field-level contract','hint') for label,_ in notes):continue
+                self.worked.add(anchor)
 
     def links(self,anchor):
         # An introductory section can own a short worked subsection.
@@ -36,6 +48,12 @@ class Disclosures(HTMLParser):
         return notes if len({label for label,_ in notes})==len(notes)<=3 else []
 
     def handle_starttag(self, tag, attrs):
+        attributes=dict(attrs)
+        if 'id' in attributes:self.used.add(attributes['id'])
+        if tag in ('h1','h2','h3','h4','h5','h6') and self.sections and not self.depth:
+            anchor=self.sections[-1]
+            if anchor and attributes.get('data-anchor-id')==anchor and 'id' not in attributes:
+                self.headings[anchor]=self.getpos()
         if tag=='section':
             section=dict(attrs).get('id')
             if section and self.sections:self.children[self.sections[-1]].append(section)
@@ -77,8 +95,14 @@ class Disclosures(HTMLParser):
     def bind(self,doc):
         if not self.patches:return doc
         lines=doc.split('\n')
-        for line,col,key in reversed(self.patches):
+        patches=list(self.patches)
+        patches.extend((*self.headings[anchor],anchor+'--worked') for anchor in self.worked)
+        for line,col,key in sorted(patches,reverse=True):
             s=lines[line-1]
+            if key.endswith('--worked'):
+                if not s.startswith('<h',col):raise ValueError('Unbound heading '+key)
+                lines[line-1]=s[:col+3]+' id="'+escape(key)+'" data-worked=""'+s[col+3:]
+                continue
             if not s.startswith('<details>',col) or 'id="'+key+'"' in doc:
                 raise ValueError('Ambiguous disclosure target '+key)
             lines[line-1]=s[:col]+'<details id="'+key+'">'+s[col+9:]
