@@ -14,7 +14,7 @@ def test(site, output):
     def record(q):
         rows, note = reader.search(q)
         observed.append(dict(q=q, links=[r[2] for r in rows[:2]], note=note,
-                             scope='question' if note.startswith('No ') else 'comparison'))
+                             scope='question' if note.startswith('No ') or '?' in note else 'comparison'))
         return note
 
     for term in intent['clarify']:
