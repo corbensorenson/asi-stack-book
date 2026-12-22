@@ -60,7 +60,9 @@ def install(out,save,book):
                     group[:]=[x for x in group if x[0]!=row[0]]
                     put(name,row)
             title=s['title'].split()
-            if len(title)>5:term(' '.join(title[:5]),row)
+            if len(title)>5:
+                put(' '.join(title[:5]),row)
+                term(' '.join(title[:5]),row)
             # Index contiguous fragments by their first meaningful word.
             for token in sorted(set(simple(s['title']).split())):
                 if len(token)>3:put('~'+token,row)
@@ -86,7 +88,7 @@ def bind(out,save,book):
     from hashlib import sha256
     here=Path(__file__).parent
     table=collections.defaultdict(dict)
-    for path in ['topics.json','citations/*.json','citation-index.json','seek.json','addresses/*.json','records/*.json','frontier.json','claims.json',
+    for path in ['terms/*.json','landing/*.json','topics.json','citations/*.json','citation-index.json','seek.json','addresses/*.json','records/*.json','frontier.json','claims.json',
                  'sources.json','sources/*.json','calculator.json','downloads.json','paths.json','history.json','history-v6.json']:
         for f in out.glob(path):
             name=f.relative_to(out.parent).as_posix()

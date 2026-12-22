@@ -39,6 +39,22 @@ class Reader:
         k=shard(path)
         index=self.read('explore/integrity/'+k+'.json',PIN['pins'][k])
         return self.read(path,index['entries'].get(path))
+    def rank(self,q,d):
+        def normalized(t):return re.sub('(ied|ing|ed|es|s)$','',t) if len(t)>5 else t
+        terms=set(map(normalized,q.split()))
+        hints=[]
+        for a,b,row in d['subjects']:
+            left,right=terms.intersection(a),terms.intersection(b)
+            n=len(left|right)
+            if left and right and n>=2:hints.append((n+1/(len(a)+len(b)),row))
+        if hints:return [r for _,r in sorted(hints,key=lambda v:-v[0])[:3]]
+        ts=list(dict.fromkeys(normalized(w) for w in q.split() if len(w)>2 and w not in d['stop']))[:6]
+        scores={}
+        for t in ts:
+            for key,w in self.get('explore/terms/'+shard(t)+'.json')['entries'].get(t,[]):
+                scores[key]=scores.get(key,0)+w
+        return [self.get('explore/landing/%02x.json'%(k%256))['rows'][k//256] for k in
+               sorted(scores,key=lambda k:(-scores[k],k))[:2] if scores[k]>=130]
     def search(self,q):
         q=q.strip()
         if not 0<len(q)<=320:raise ValueError('Expected 1–320 characters')
@@ -51,7 +67,7 @@ class Reader:
         work,version=m.groups() if m else (re.sub(r'^(https?://(dx\.)?doi\.org/|doi:\s*)','',q,flags=re.I),None)
         rows=address(work)
         phrase=simple(q)
-        if not rows and not re.fullmatch(r'\S*[:/#]\S*',q):
+        if not rows and len(phrase.split())<=9 and not re.fullmatch(r'\S*[:/#]\S*',q):
             rows=address(phrase)
             word=next((w for w in phrase.split() if len(w)>3),None)
             if not rows and word and 1<len(phrase.split())<=15:
@@ -67,15 +83,20 @@ class Reader:
         token=re.sub(r'^(tell me about|what about|explain|help with|show me|how about|what is|which|i need help with) (the )?','',t)
         if token in i['clarify']:return [],i['clarify'][token]
         topics=[x for x in t.split() if x in i['clarify']]
-        if len(topics)==1 and not set(t.split())-set(topics)-set('can please i we you us me here how what do does should would will about more the a an my this that our is it with to help explain tell mean much many need revisit require handle work get cost costs of for give on in'.split()):
-            return [],i['clarify'][topics[0]]
+        specific=[x for x in topics if x not in i['broad'].split()]
+        target=specific[0] if len(specific)==1 else next((w for w in topics if w not in ('test','change','cost')),topics[-1] if topics else None)
+        if target and not set(t.split())-{target}-set(i['broad'].split())-set('test change cost good cheaper trial proof it travel gets which should who a do'.split()):return [],i['clarify'][target]
         matches=lambda a,b:all(re.search('(?:^| )('+s+')',t) for s in (a,b))
         quick={r[0]:r for r in d['quick']}
         for _,a,b,why in i['limits']:
             if matches(a,b):return ([quick['notice-budget']] if re.search('where do i try|can i practice|can i try',t) else []),why
         found=[(quick[k],why) for _,a,b,k,why in i['families'] if matches(a,b) and k in quick]
         found.extend((quick[k],why) for a,b,k,why in i['topics'] if matches(a,b))
-        if found:return [r for r,_ in found],found[0][1]
+        ranked=self.rank(t,d)
+        if found:
+            if found[0][1]==next(x[-1] for x in i['families'] if x[0]=='model reference') and found[0][0][0]=='parameter-history':ranked.insert(0,quick['architecture-reference'])
+            results=[found[0][0],*ranked,*(r for r,_ in found[1:])]
+            return [r for j,r in enumerate(results) if r[2] not in [p[2] for p in results[:j]]],found[0][1]
         if t in ('gemma','qwen','deepseek','huginn','ouro'):
             return [r for r in quick.values() if r[3]=='Model' and words(r[1]).startswith(t)],'Checkpoint family'
         literal=set(t.split())
@@ -89,6 +110,9 @@ class Reader:
         stem=lambda w:re.sub('(ing|ed|es|s)$','',w) if len(w)>5 else w
         ids=list(pairs(d['symptoms'],literal)) or list(pairs(d['activities'],set(map(stem,literal)),stem))
         ids.extend(pairs(d['rules'],terms))
+        if ranked:
+            lead=[quick[k] for k in dict.fromkeys(ids)]
+            return lead[:1]+ranked+lead[1:],'Related passage · topic or text match'
         if not ids:
             terms={x for x in simple(q).split() if len(x)>3}-set('that this what when where which from have does with would about should could there then will their into show need they than your some more make were book'.split())
             if terms:

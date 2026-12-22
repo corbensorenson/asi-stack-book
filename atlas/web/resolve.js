@@ -42,10 +42,32 @@ function reference(q){
  return m?[m[1],m[2]?.toLowerCase()]:[q.replace(/^(https?:\/\/(dx\.)?doi\.org\/|doi:\s*)/i,'')];
 }
 function clarify(norm,i){
- const topics=norm.split(' ').filter(x=>Object.hasOwn(i.clarify,x));
- if(topics.length!==1)return;
- const k=topics[0],rest=norm.split(' ').filter(w=>w!==k&&!/^(can|please|i|we|you|us|me|here|how|what|do|does|should|would|will|about|more|the|a|an|my|this|that|our|is|it|with|to|help|explain|tell|mean|much|many|need|revisit|require|handle|work|get|costs|of|for|give|on|in)$/.test(w));
- if(!rest.length)return i.clarify[k];
+ const words=norm.split(' ');
+ const topics=words.filter(x=>Object.hasOwn(i.clarify,x));
+ const specific=topics.filter(x=>!i.broad.split(' ').includes(x));
+ const k=specific.length===1?specific[0]:topics.find(x=>!['test','change','cost'].includes(x))||topics.at(-1);
+ if(k&&words.every(w=>w===k||i.broad.split(' ').includes(w)||['test','change','cost','good','cheaper','trial','proof','it','travel','gets','which','should','who','a','do'].includes(w)))return i.clarify[k];
+}
+async function rank(q,d,get,ok){
+ if(!d.subjects)return [];
+ const words=q.split(' '),stem=w=>w.length>5?w.replace(/(ied|ing|ed|es|s)$/,''):w;
+ const terms=new Set(words.map(stem)),hints=[];
+ for(const [a,b,row] of d.subjects){
+   const x=a.filter(w=>terms.has(w)),y=b.filter(w=>terms.has(w));
+   const n=new Set([...x,...y]).size;
+   if(x.length&&y.length&&n>=2&&ok(row))hints.push([n+1/(a.length+b.length),row]);
+ }
+ hints.sort((a,b)=>b[0]-a[0]);
+ if(hints.length)return hints.slice(0,3).map(x=>x[1]);
+ const scores=new Map();
+ const selected=[...new Set(words.filter(w=>w.length>2&&!d.stop.includes(w)).map(stem))].slice(0,6);
+ const posts=await Promise.all(selected.map(t=>get('terms/'+bucket(t)+'.json')));
+ posts.forEach(({entries},j)=>{
+   const t=selected[j];
+   if(Object.hasOwn(entries,t))for(const [i,w] of entries[t])scores.set(i,(scores.get(i)||0)+w);
+ });
+ const top=[...scores].filter(x=>x[1]>=130).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,2);
+ return (await Promise.all(top.map(async([i])=>(await get('landing/'+(i%256).toString(16).padStart(2,'0')+'.json')).rows[Math.floor(i/256)]))).filter(ok);
 }
 async function lexical(query,get,ok){
  const terms=new Set(simple(query).split(' ').filter(x=>x.length>3&&!/^(that|this|what|when|where|which|from|have|does|with|would|about|should|could|there|then|will|their|into|show|need|they|than|your|some|more|make|were|book)$/.test(x)));
@@ -59,8 +81,8 @@ async function resolveQuery(query,d,get,collection=''){
  const [work,version]=reference(query);
  let all=await addresses(work,get);
  const phrase=simple(query);
- if(!all.length&&!explicit&&foldId(query)!==phrase)all=await addresses(phrase,get);
- if(!all.length&&!explicit&&phrase.includes(' ')&&phrase.split(' ').length<=15){
+ if(!all.length&&!explicit&&phrase.split(' ').length<=9&&foldId(query)!==phrase)all=await addresses(phrase,get);
+ if(!all.length&&!explicit&&phrase.includes(' ')&&phrase.split(' ').length<=9){
    const word=phrase.split(' ').find(x=>x.length>3);
    if(word)all=(await addresses('~'+word,get)).filter(r=>(' '+simple(r[1])+' ').includes(' '+phrase+' '));
  }
@@ -82,9 +104,14 @@ async function resolveQuery(query,d,get,collection=''){
  const choices=[...(i?.families||[]),...(i?.topics||[]).map(([a,b,k,why])=>['topic',a,b,k,why])].filter(([label,a,b])=>matches(a,b))||[];
  const lead=(target)=>d.quick.find(r=>r[0]===target&&ok(r));
  if(limits)return {gap:limits[3],rows:/where do i try|can i practice|can i try/.test(norm)?[lead('notice-budget')].filter(Boolean):[],why:limits[0]};
+ const ranked=await rank(norm,d,get,ok);
  if(choices.length){
    const selected=choices.map(row=>lead(row[3])).filter(Boolean);
-   if(selected.length)return {rows:selected,why:choices[0][4]};
+   if(selected.length){
+     if(choices[0][0]==='model reference'&&lead('architecture-reference'))ranked.unshift(lead('architecture-reference'));
+     const answers=[selected[0],...ranked,...selected.slice(1)].filter((r,i,a)=>a.findIndex(t=>t[2]===r[2])===i);
+     return {rows:answers,why:choices[0][4]};
+   }
  }
  const v=key(query),compact=v.replaceAll(' ','');
  const models=d.quick.filter(r=>r[3]==='Model'&&ok(r)&&(['gemma','qwen','deepseek','huginn','ouro'].includes(compact)&&key(r[1]).startsWith(compact)||[r[1],r[0],r[1].replace(/-(pt|it|instruct|base)$/i,'')].some(t=>key(t).replaceAll(' ','')===compact)||
@@ -92,6 +119,7 @@ async function resolveQuery(query,d,get,collection=''){
  if(models.length)return {rows:models,why:'Checkpoint family'};
  const {gap,targets=[]}=investigate(query,d);
  let rows=targets.map(k=>d.quick.find(x=>x[0]===k&&ok(x))).filter(Boolean);
+ if(ranked.length&&!gap)return {rows:rows.length?[rows[0],...ranked,...rows.slice(1)]:ranked,why:'Related passage · topic or text match'};
  if(!rows.length&&!gap){
    rows=await lexical(query,get,ok);
    if(rows.length)return {rows,why:'Shared terms in the chapter question or title'};
