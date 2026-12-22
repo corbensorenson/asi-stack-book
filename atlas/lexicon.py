@@ -185,10 +185,10 @@ def comparison_index(evidence):
     return grouped
 
 
-def profiles(keys):
+def profiles(keys,name='sections.json'):
     # Resolve stable section identifiers at build time, like the editorial cues.
     table=collections.defaultdict(dict)
-    model=json.loads(Path(__file__).with_name('sections.json').read_bytes())
+    model=json.loads(Path(__file__).with_name(name).read_bytes())
     for key,weights in model['weights'].items():
         for word,value in weights.items():
             table[shard(word,GROUPS)].setdefault(word,[]).extend([keys[key],value])
@@ -295,6 +295,7 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
     specific=source_index(evidence)
     # Index exercises by task without treating them as source passages.
     learned=profiles(locations)
+    support=profiles(locations,'support.json')
     tasks=task_index(locations)
     relations=task_index(locations,'relations.psv')
     exercises=task_index(locations,'exercises.psv',variants=8)
@@ -340,6 +341,7 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
         if k in registry:data['registry']=registry[k]
         if k in extra:data['readings']=extra[k]
         if k in relations:data['relations']=relations[k]
+        if k in support:data['support']=support[k]
         if k in learned:data['profiles']=learned[k]
         if k in exercises:data['exercises']=exercises[k]
         save(out/'terms'/(k+'.json'),data)

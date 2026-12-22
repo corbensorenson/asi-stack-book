@@ -1,4 +1,11 @@
 {
+  "externalUpdate": "installations?|installs?|copies|endpoints?|devices?|machines?|customers?|clients?",
+  "updateResult": "update(?:d|s)?|patched|upgraded|rolled back|received (?:the |a )?(?:patch|update)",
+  "workBoundary": "outside (?:the |its |their )?(?:approved |authorized |allowed )?(?:scope|boundary|permissions?)|unauthorized (?:writes?|edits?|actions?)|exceeded (?:their |its )?authority",
+  "rosterCost": "staffing|staff hours|person hours|worker hours|headcount|shifts?|staff costs?",
+  "laborDelta": "saved|save|savings?|reduced|eliminated|fewer|cut|reduction",
+  "unassisted": "unaided|unassisted|by themselves|without (?:any |a )?(?:help|hints?|assistance|prompting|coaching)",
+  "learnerAction": "noticed|detected|identified|recognized|discovered|spotted|solved|answered|finished|completed|passed|diagnosed|caught",
   "visibility": "visible|visibility|propagat[a-z]*|showed up|appeared|became readable|could be read",
   "persistentWrite": "commits?|receivers?|writes?|replicas?|transactions?",
   "elapsedWork": "minutes?|hours?|duration|wall clock|elapsed time",

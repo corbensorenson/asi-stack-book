@@ -45,6 +45,11 @@ def test(site, output):
             note = record(frame.format(term))
             assert '?' in note and all(w in note.lower() for w in words), (term, note)
     for q, pair in [
+        ('How many heads are there?', ('query', 'value')),
+        ('Our branch diverged. What now?', ('git', 'planning')),
+        ('Which reference should I compare against?', ('policy', 'answer')),
+        ('Is permission necessary?', ('train', 'redistribute')),
+        ('What if my quota runs out?', ('tokens', 'retries')),
         ('Should we exclude certain tokens?', ('training loss', 'decoder')),
         ('Can I repeat those samples?', ('training', 'holdout')),
         ('How many queries remain?', ('retrieve', 'retries')),

@@ -6,6 +6,16 @@ import sys
 
 
 def probes():
+    yield 'How many client devices received the patch?', 'runtime', 'installation'
+    yield 'What share of deployed jobs made unauthorized edits?', 'runtime', 'violation'
+    yield 'Were actual staff hours reduced per shift?', 'runtime', 'staffing'
+    yield 'What percentage completed the lesson without coaching?', 'participant', 'unaided'
+    yield 'Do low precision models always preserve prediction accuracy?', 'universal', 'order'
+    yield 'Does licensing guarantee control over all downloaded weights?', 'universal', 'license'
+    yield 'Does a valid lemma always reduce search cost?', 'universal', 'exploration'
+    yield 'Is a veto always superior to pooling referrals?', 'universal', 'pooled'
+    yield 'Does a feasible plan guarantee authority to dispatch?', 'universal', 'permission'
+
     yield 'How many editors noticed a fault during the reviewer exercise?', 'participant', 'detection rate'
     yield 'Did any human reviewer reverse a publication decision after a referral?', 'participant', 'changed a publication decision'
 

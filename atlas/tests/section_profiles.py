@@ -6,6 +6,10 @@ import sys
 
 def verify(site):
     code=runpy.run_path(str(site/'explore/lookup.py'))
+    promote=code['supported_choice']
+    assert promote({4:(160,2,2),5:(110,2,3)})==4
+    assert promote({4:(160,2,2),5:(111,2,3)}) is None
+    assert promote({4:(159,2,3),5:(800,1,4),6:(800,4,1)}) is None
     choose=code['profile_choice']
     assert not choose({})
     assert not choose({2:(900,2)})

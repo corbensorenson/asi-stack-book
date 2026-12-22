@@ -90,6 +90,11 @@ def measurement_request(text,last,roles):
     if not has('procedure',last) and not has('designRequirement',last):
         if has('capacityRule') and has('capacityUse') and not has('explanation'):return 'dominance'
         if not has('invariant'):
+            if has('deliveryRate'):
+                if has('unassisted') and has('learnerAction'):return 'participant'
+                if has('externalUpdate') and has('updateResult'):return 'runtime'
+                if has('actual') and has('workBoundary'):return 'runtime'
+            if has('actual') and has('rosterCost') and has('laborDelta'):return 'runtime'
             if has('memoryGauge') and has('memoryScreen') and has('meter'):return 'runtime'
             if has('actual') and has('visibility') and has('persistentWrite') and has('deliveryRate'):return 'runtime'
             if has('elapsedWork') and has('computeStep') and has('runScope') and has('claim'):return 'runtime'
@@ -251,6 +256,15 @@ def task_choice(tags,require_all=False,variants=1):
     top=max(offers)
     if any(score==top[0] and k//variants!=top[1]//variants for score,k,_ in offers):return None
     return top[1]//variants,top[2]
+
+
+def supported_choice(support):
+    """Require separate evidence from reader vocabulary and the source index."""
+    scores=sorted(((score,k) for k,(score,n,hits) in support.items() if n>=2 and hits>=2),
+                  reverse=True)
+    if not scores or scores[0][0]<160:return None
+    if len(scores)>1 and scores[0][0]-scores[1][0]<50:return None
+    return scores[0][1]
 
 
 def visible_source(row,index,lookup):
@@ -877,6 +891,7 @@ class Reader:
         relations=[]
         exercises=[]
         profiles={}
+        support={}
         neighbours={}
         vectors=d['prior']['common'].copy()
         features=d['functionWords'].copy()
@@ -897,12 +912,20 @@ class Reader:
                 k=a*128+b*2+c//32
                 total,n,named=readings.get(k,(0,0,0))
                 readings[k]=(total+c%16+6*bool(c&16),n+1,named+bool(c&16))
+            votes=data.get('support',{}).get(t,()) if t in ts else ()
+            weights=dict(zip(votes[::2],votes[1::2]))
+            for k,weight in weights.items():
+                total,n,hits=support.get(k,(0,0,0))
+                support[k]=(total+10+weight,n+1,hits)
             field=data['specific'].get(t,'')
             for j in range(0,len(field),3):
                 a,b,c=map(alphabet.index,field[j:j+3])
                 k=a*128+b*2+c//32
                 score,count=specific.get(k,(0,0))
                 specific[k]=(score+c%32,count+1)
+                if t in ts:
+                    total,n,hits=support.get(k,(0,0,0))
+                    support[k]=(total+2*(c%32)+10*(k in weights),n,hits+1)
             if t not in ts:continue
             vector=data.get('profiles',{}).get(t,())
             for k,weight in zip(vector[::2],vector[1::2]):
@@ -1135,6 +1158,20 @@ class Reader:
                     if all(visible_source(r,d,lookup)!=k for r in result[:2]):
                         row=landing(k)
                         if all(r[2]!=row[2] for r in result[:2]):result.insert(1,row)
+            # Only move a nearby reading. Preserve the lead, activities,
+            # worked answers, comparison tools and all dedicated routes.
+            k=supported_choice(support)
+            if k is not None:
+                unique={r[2]:j for j,r in reversed(list(enumerate(result)))}
+                slots=sorted(unique.values())[:4]
+                visible=[visible_source(result[j],d,lookup) for j in slots]
+                if k in visible[2:] and k not in visible[:2]:
+                    second=result[slots[1]]
+                    j=slots[visible.index(k)]
+                    if (second[3] in ('Guide','Passage') and second[8:9]!=[True]
+                            and (second[3]!='Guide' or '#reading-' in second[2])
+                            and result[j][3] in ('Guide','Passage')):
+                        result.insert(slots[1],result.pop(j))
             return result
 
         def focus_book(rows):

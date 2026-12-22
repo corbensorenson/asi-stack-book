@@ -241,6 +241,12 @@ function taskChoice(tags,requireAll=false,variants=1){
  if(offers.some(([s,j])=>s===score&&Math.floor(j/variants)!==k))return;
  return [k,n];
 }
+function supportedChoice(support){
+ const scores=[...support].filter(([,v])=>v[1]>=2&&v[2]>=2).sort((a,b)=>b[1][0]-a[1][0]);
+ if(!scores.length||scores[0][1][0]<160)return;
+ if(scores[1]&&scores[0][1][0]-scores[1][1][0]<50)return;
+ return scores[0][0];
+}
 function visibleSource(row,index,located){
  if(row[3]==='Guide'&&row[2].includes('#reading-')){
    const pos=Number(row[2].split('#reading-')[1]);
@@ -371,7 +377,7 @@ async function rank(q,d,get,ok,lead,raw=q,relatedOnly=false){
  const selected=[...new Set(content)].slice(0,cap);
  const extra=[...new Set(words.filter(w=>(w.length===2||/^\d+$/.test(w))&&!d.stop.includes(w)&&!d.shortStop.includes(w)&&!selected.includes(w)))];
  const termsToRead=selected.concat(extra.slice(0,Math.min(2,cap-selected.length)));
- const specific=new Map(),readings=new Map(),registry=new Map(),tags=[],relations=[],exercises=[],profiles=new Map();
+ const specific=new Map(),readings=new Map(),registry=new Map(),tags=[],relations=[],exercises=[],profiles=new Map(),support=new Map();
  const posts=await Promise.all(termsToRead.map(t=>get('terms/'+bucket(t,d.termBuckets)+'.json')));
  const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
  const scores=new Map(),sections=new Map(),blocks=new Map(),local=new Map();
@@ -393,12 +399,25 @@ async function rank(q,d,get,ok,lead,raw=q,relatedOnly=false){
      const [s,n,named]=readings.get(k)||[0,0,0];
      readings.set(k,[s+c%16+(c&16?6:0),n+1,named+(c&16?1:0)]);
    }
+   const votes=posts[j].support,weights=new Map();
+   if(j<selected.length&&votes&&Object.hasOwn(votes,t)){
+     const v=votes[t];
+     for(let i=0;i<v.length;i+=2){
+       const k=v[i],[score,n,hits]=support.get(k)||[0,0,0];
+       weights.set(k,v[i+1]);
+       support.set(k,[score+10+v[i+1],n+1,hits]);
+     }
+   }
    const keyed=Object.hasOwn(field,t)?field[t]:'';
    for(let pos=0;pos<keyed.length;pos+=3){
      const c=alphabet.indexOf(keyed[pos+2]);
      const k=alphabet.indexOf(keyed[pos])*128+alphabet.indexOf(keyed[pos+1])*2+(c>>5);
      const [value,count]=specific.get(k)||[0,0];
      specific.set(k,[value+c%32,count+1]);
+     if(j<selected.length){
+       const [total,n,hits]=support.get(k)||[0,0,0];
+       support.set(k,[total+2*(c%32)+10*Number(weights.has(k)),n,hits+1]);
+     }
    }
    if(j>=selected.length)return;
    const profile=posts[j].profiles;
@@ -837,6 +856,20 @@ async function rank(q,d,get,ok,lead,raw=q,relatedOnly=false){
        if(ok(row)&&result.slice(0,2).every(r=>r[2]!==row[2]))result.splice(1,0,row);
      }
    }
+   const winner=supportedChoice(support);
+   if(winner!==undefined){
+     const slots=[];
+     for(let j=0;j<result.length&&slots.length<4;j++){
+       if(slots.every(n=>result[n][2]!==result[j][2]))slots.push(j);
+     }
+     const position=slots.map(j=>visibleSource(result[j],d,located)).indexOf(winner);
+     if(position>=2){
+       const second=result[slots[1]],j=slots[position];
+       if(['Passage','Guide'].includes(second[3])&&second[8]!==true&&
+          (second[3]!=='Guide'||second[2].includes('#reading-'))&&['Passage','Guide'].includes(result[j][3]))
+         result.splice(slots[1],0,result.splice(j,1)[0]);
+     }
+   }
    return result;
  }
  async function focusBook(rows){
@@ -994,6 +1027,12 @@ function measurementRequest(text,last,roles){
  if(!has('procedure',last)&&!has('designRequirement',last)){
    if(has('capacityRule')&&has('capacityUse')&&!has('explanation'))return 'dominance';
    if(!has('invariant')){
+     if(has('deliveryRate')){
+      if(has('unassisted')&&has('learnerAction'))return 'participant';
+      if(has('externalUpdate')&&has('updateResult'))return 'runtime';
+      if(has('actual')&&has('workBoundary'))return 'runtime';
+     }
+     if(has('actual')&&has('rosterCost')&&has('laborDelta'))return 'runtime';
      if(has('memoryGauge')&&has('memoryScreen')&&has('meter'))return 'runtime';
      if(has('actual')&&has('visibility')&&has('persistentWrite')&&has('deliveryRate'))return 'runtime';
      if(has('elapsedWork')&&has('computeStep')&&has('runScope')&&has('claim'))return 'runtime';
