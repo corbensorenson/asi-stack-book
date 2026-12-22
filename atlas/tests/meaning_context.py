@@ -46,7 +46,7 @@ def test(site, output):
             assert '?' in note and all(w in note.lower() for w in words), (term, note)
     for q, pair in [
         ('How many heads are there?', ('query', 'value')),
-        ('Our branch diverged. What now?', ('git', 'planning')),
+        ('Our branch diverged. What now?', ('git', 'alternative plan', 'join')),
         ('Which reference should I compare against?', ('policy', 'answer')),
         ('Is permission necessary?', ('train', 'redistribute')),
         ('What if my quota runs out?', ('tokens', 'retries')),
