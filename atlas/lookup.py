@@ -903,13 +903,18 @@ class Reader:
                 if n>=3 and named>=2 and score>=35 and margin>=8:
                     slot=2 if len(result)>1 and result[1][3] not in ('Guide','Passage') else 1
                     result.insert(slot,landing(k))
-            # Require a subject, operation and distinguishing condition. Keep
-            # the lead and requested tools, and skip already opened readings.
+            # Keep tools in place. For a tool paired with a passage, swap
+            # readings only if the next ranked passage also matches all facets.
             related=task_choice(relations,require_all=True)
-            if related and (len(result)<2 or result[1][3] in ('Guide','Passage')):
+            if related:
                 k,_=related
-                if all(visible_source(row,d,lookup)!=k for row in result[:2]):
-                    result.insert(1,landing(k))
+                source=lambda row:visible_source(row,d,lookup)
+                if all(source(row)!=k for row in result[:2]):
+                    if len(result)<2 or result[1][3] in ('Guide','Passage','Essay'):
+                        result.insert(1,landing(k))
+                    elif (len(result)>2 and result[1][3] in ('Kit','Activity')
+                          and result[0][3]==result[2][3]=='Passage' and source(result[2])==k):
+                        result[0],result[2]=result[2],result[0]
             return result
 
         def resolve_sources(rows):

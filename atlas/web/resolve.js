@@ -743,11 +743,17 @@ async function rank(q,d,get,ok,lead,raw=q){
      }
    }
    const related=taskChoice(relations,true);
-   if(related&&(!result[1]||['Guide','Passage'].includes(result[1][3]))){
+   if(related){
      const [k]=related;
-     if(result.slice(0,2).every(row=>visibleSource(row,d,located)!==k)){
-       const source=await landing(k);
-       if(ok(source))result.splice(1,0,source);
+     const source=row=>visibleSource(row,d,located);
+     if(result.slice(0,2).every(row=>source(row)!==k)){
+       if(!result[1]||['Guide','Passage','Essay'].includes(result[1][3])){
+         const reading=await landing(k);
+         if(ok(reading))result.splice(1,0,reading);
+       }else if(result[2]&&['Kit','Activity'].includes(result[1][3])&&
+                result[0][3]==='Passage'&&result[2][3]==='Passage'&&source(result[2])===k){
+         [result[0],result[2]]=[result[2],result[0]];
+       }
      }
    }
    return result;

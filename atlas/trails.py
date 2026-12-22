@@ -167,7 +167,7 @@ def install(src,out,volumes,book,page,read,save):
     index['architecture']=[]
     for line in (HERE/'architecture.psv').read_text().splitlines()[1:]:
         key,primary,context=line.split('|')
-        row=['architecture:'+key,headings[key],'/architecture/index.html#'+key,'Essay','Architecture comparison · check the stated assumptions','passage']
+        row=['architecture:'+key,headings[key],'/architecture/index.html#'+key,'Essay','Check the design assumptions.','passage']
         index['architecture'].append([unique(primary),unique(context),row])
     extra=list(lexicon.supplement(src,out,book,read))
     for _,_,row in index['architecture']:
@@ -249,7 +249,7 @@ def install(src,out,volumes,book,page,read,save):
     # shortcuts whose own section has a verified second entry point.
     index['worked']={
         'shortcuts':sorted(r[0] for r in index['quick']+index['activitiesIndex'] if r[2] in worked),
-        'explain':r'why|how|what|when|which|who|does|did|do|would|will|can|could|should|is|are|answer|solution|explain|worked|calculate|compare|result|outcome',
+        'explain':r'why|how|what|when|which|who|does|did|do|would|will|can|could|should|is|are|answer|solution|explain|worked|calculate|compare|result|outcome|resend|retry|(?:send|submit|apply|issue|run)(?: [a-z]+){0,2} again',
         'practice':r'practice|practise|quiz|worksheet|exercise for|exercise to|(?:which|what) (?:[a-z]+ )?exercise|(?:do|run|edit|start|repeat|try) (?:a |an |the )?(?:[a-z]+ )?exercise|starter (?:code|file|kit)|command|try|attempt|by myself|on my own|no (?:answers?|solutions?|spoilers?)|without (?:the |an? )?(?:answers?|solutions?|spoilers?|help)|hint|download|where (?:can|do) i|find|locate'
     }
 

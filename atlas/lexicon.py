@@ -95,11 +95,11 @@ def supplement(src,out,book,read):
         key='activity:'+(path.split('#')[-1] if '#' in path else (path.split('/')[-2] if path.endswith('index.html') else Path(path).stem))
         if path.startswith('reader/quickstart.html#'):
             terms+=' '+' '.join(quick.pop(path.partition('#')[2]))
-        yield [key,heading,'/'+path,'Activity','Check the linked instructions and assumptions.','passage'],terms,heading
+        yield [key,heading,'/'+path,'Activity','Check the assumptions.','passage'],terms,heading
     for anchor,parts in quick.items():
         heading=parts[0]
         yield ['quickstart:'+anchor,heading,'/reader/quickstart.html#'+anchor,'Activity',
-               'Read the example and its scope in the quickstart.','passage'],' '.join(parts),heading
+               'Check the example’s scope.','passage'],' '.join(parts),heading
     for r in read(out/'frontier.json')['records']:
         if '/study-' not in r['source']:continue
         row=[r['id'],r['claim'],r['source'],'Study',r['limit'][:160],'inspect_claim']
