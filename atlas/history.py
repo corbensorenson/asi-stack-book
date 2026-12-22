@@ -22,7 +22,7 @@ def transition(path,anchor,new,moves):
     key=path+'#'+anchor
     if key in new:return 'present',[key]
     choices=moves.get(key,[])
-    check(set(choices)<=new,'unknown successor')
+    check(set(choices).issubset(new),'unknown successor')
     if len(choices)==1 and sum(choices[0] in dest for dest in moves.values())>1:return 'merged',choices
     if len(choices)>1:return 'split',choices
     if not choices:return 'removed',[]

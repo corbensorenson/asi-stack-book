@@ -122,6 +122,7 @@ class Reader:
         return [quick[k] for k in dict.fromkeys(ids)],'Practice or analysis' if ids else 'No matching record.'
     def open(self,row):
         k,_,url,kind=row[:4]
+        if kind=='Passage' and len(row)>6:k=row[6]
         if kind=='Passage' and '#' in k:
             file='agent/sections/'+k.replace('#','/')+'.json'
             obj=self.get(file)
@@ -143,6 +144,7 @@ class Reader:
         rows,reason=self.search(q)
         matches=[]
         for k,title,url,kind,hint,*op in rows:
+            if kind=='Passage' and len(op)>1:k=op[1]
             matches.append(dict(id=k,title=title,url=url,kind=kind,edition=PIN['book'],scope=hint,
                 evidence='Reading lead. Check underlying support.',provenance='Edition directory',
                 follow=dict(name=op[0] if op else 'passage',arguments=dict(id=k,revision=PIN['book']))))
