@@ -19,7 +19,7 @@ def audit(root,src,auditdir,output):
     global BOOK
     BOOK=release['release']['source_commit']
     actual={p for p,_ in files(src) if not p.startswith('latest/')}
-    aliases=edition.styles(actual)
+    aliases=edition.compatibility(actual)
     require(set(baseline)<=actual|set(aliases),'lost audit paths')
     for missing,target in aliases.items():
         baseline.setdefault(target,baseline.get(missing,{}))
@@ -40,7 +40,7 @@ def audit(root,src,auditdir,output):
         if key in baseline:
             require(data['latest/'+key][0]==data[key][0],p)
             original=(src/aliases.get(key,key)).read_bytes()
-            if not key.endswith('.html'):require(b==original,p)
+            if not key.endswith('.html'):require(b==edition.compatibility_bytes(key,original,BOOK),p)
         if key==p and p.endswith('.html'):
             anchors[p],links=parse(b.decode())
             targets.extend((p,h) for h in links)

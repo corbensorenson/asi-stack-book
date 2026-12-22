@@ -20,3 +20,20 @@ for folder in ['web','edge']:
 for script in HERE.glob('*.py'):
     compile(script.read_bytes(),str(script),'exec')
 print('Current contracts, scripts and both CSS directions verified')
+
+from edition import compatibility, compatibility_bytes
+book='f'*40
+leaf='agent/sections/unit-19/architecture-tournaments-need-full-costs.json'
+compact=leaf.replace('/sections/','/compact/')
+sample={'source_commit':book,'url':'/reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#architecture-tournaments-need-full-costs'}
+assert compatibility({*aliases,leaf})[compact]==leaf
+assert compact not in compatibility({*aliases,compact,leaf})
+assert json.loads(compatibility_bytes(compact,json.dumps(sample),book))==dict(sample,subsections=[])
+for mutation in [dict(source_commit='0'*40),dict(url=sample['url']+'-other'),dict(subsections=['obsolete'])]:
+    try:compatibility_bytes(compact,json.dumps({**sample,**mutation}),book)
+    except ValueError:pass
+    else:raise AssertionError(mutation)
+try:compatibility(set(aliases))
+except ValueError:pass
+else:raise AssertionError('absent leaf')
+print('Existing compact export respected. Missing section, wrong revision, wrong anchor and stale children rejected.')

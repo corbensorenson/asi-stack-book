@@ -21,6 +21,11 @@ for k,(h,n,*_) in old['files'].items():
     assert k in m['files'],k
 for k,v in read(Path('atlas/aliases.json')).items():
     for root in ['','latest/']:assert identity(S/(root+k))==identity(S/(root+v))
+leaf='agent/sections/unit-19/architecture-tournaments-need-full-costs.json'
+old_route=leaf.replace('/sections/','/compact/')
+for prefix in ('','latest/'):
+    if m['files'][prefix+old_route][3].startswith('atlas/'):
+        assert read(S/(prefix+old_route))==dict(read(S/(prefix+leaf)),subsections=[])
 for k,v in m['files'].items():
     if k.startswith('latest/'):assert v[0]==m['files'][k[7:]][0]
 assert read(S/'explore/data/legacy.json')['models']==read(v4/'explore/data/legacy.json')['models']

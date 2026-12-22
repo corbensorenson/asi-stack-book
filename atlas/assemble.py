@@ -117,9 +117,11 @@ def build(src, dest, manifest, history=None, baseline=None):
             target.parent.mkdir(parents=True,exist_ok=True)
             target.write_bytes(data)
     augment.tabsets(src,dest)
-    for old,new in edition.styles(originals).items():
+    for old,new in edition.compatibility(originals).items():
         for prefix in ['','latest/']:
-            shutil.copyfile(dest/(prefix+new),dest/(prefix+old))
+            target=dest/(prefix+old)
+            target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes(edition.compatibility_bytes(old,(dest/(prefix+new)).read_bytes(),BOOK))
     save(out/'routes.json' ,dict(source_commit=BOOK,anchors=routes,volumes=volumes,crosswalk=read(src/'reader/route-map.json')['routes']))
     pages(src,out,nodes,ui,models,volumes)
     import citation

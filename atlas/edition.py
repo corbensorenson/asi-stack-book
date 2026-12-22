@@ -9,17 +9,52 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def check(ok,reason):
     if not ok:raise ValueError(reason)
 
+def _stylesheet(existing,folder):
+    targets=[k for k in existing if re.fullmatch(re.escape(folder)+'/bootstrap-[a-f0-9]+[.]min[.]css',k)]
+    check(len(targets)==1,('ambiguous stylesheet',folder))
+    return targets[0]
+
 def styles(paths):
     existing=set(paths)
     aliases={}
     for a,b in read(HERE/'aliases.json').items():
         folder=a.rsplit('/',1)[0]
-        targets=sorted(k for k in existing if re.fullmatch(re.escape(folder)+'/bootstrap-[a-f0-9]+[.]min[.]css',k))
         missing={a,b}-existing
         if missing:
-            check(len(targets)==1,('ambiguous stylesheet',folder))
-            for old in missing:aliases[old]=targets[0]
+            target=_stylesheet(existing,folder)
+            for old in missing:aliases[old]=target
     return aliases
+
+# The v6 stylesheet names are additional bookmarks, independent of the v4 pairs.
+_V6_STYLES = (
+    'site_libs/bootstrap/bootstrap-c4a7cd4694e15ffd9d5e20c56b21cf08.min.css',
+    'reader/site_libs/bootstrap/bootstrap-25d41b4dafbbcd7b6fc2ea3a1d1d7457.min.css',
+    'papers/site_libs/bootstrap/bootstrap-2fcca83e8ddcdc6daa376ea923afaa8f.min.css',
+)
+_TOURNAMENT = 'agent/compact/unit-19/architecture-tournaments-need-full-costs.json'
+
+def compatibility(paths):
+    existing=set(paths)
+    aliases=styles(existing)
+    for key in _V6_STYLES:
+        if key in existing:continue
+        folder=key.rsplit('/',1)[0]
+        aliases[key]=_stylesheet(existing,folder)
+    if _TOURNAMENT not in existing:
+        # A former child became a sibling. Preserve the compact interface using
+        # the current leaf, without attributing the old child to it.
+        source=_TOURNAMENT.replace('/compact/','/sections/')
+        check(source in existing,'missing tournament passage')
+        aliases[_TOURNAMENT]=source
+    return aliases
+
+def compatibility_bytes(key,content,book):
+    if key!=_TOURNAMENT:return content
+    packet=json.loads(content)
+    check(packet['source_commit']==book and packet['url'].endswith(
+        '/reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#architecture-tournaments-need-full-costs')
+        and 'subsections' not in packet,'invalid tournament revision or identity')
+    return json.dumps(dict(packet,subsections=[]),ensure_ascii=False,separators=(',',':')).encode()
 
 def inventory(src,old,book):
     policy=read(HERE/'change.json')
