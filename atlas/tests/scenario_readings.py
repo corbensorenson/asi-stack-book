@@ -22,5 +22,24 @@ def verify(source):
 
 if __name__=='__main__':
     verify(Path(__file__).parents[1]/'lookup.py')
-    if len(sys.argv)>1:verify(Path(sys.argv[1])/'explore/lookup.py')
+    if len(sys.argv)>1:
+        site=Path(sys.argv[1])
+        lookup=site/'explore/lookup.py'
+        verify(lookup)
+        reader=runpy.run_path(str(lookup))['Reader'](str(site))
+        for question,anchor in [
+            ('Compare the actual carry state of a recurrent replacement','theseus-recurrent-replacement'),
+            ('Does a decimal adder carry state across columns or revisit a block at each step?', 'where-does-the-carry-live'),
+            ('Which first batch checks reveal a failed restart after the weights loaded?', 'recover-next-update'),
+            ('Can a checkpoint missing sampler and optimizer state support serving but invalidate a training comparison?', 'two-honest-ways-to-continue-after-the-same-failure')
+        ]:
+            first=reader.search(question)[0][:2]
+            def destination(row):
+                path,sep,n=row[2].partition('#reading-')
+                if sep:
+                    slug=path.rstrip('/').split('/')[-1]
+                    return reader.get('explore/guides/'+slug+'.json')['sources'][int(n)-1]['url']
+                return row[2]
+            links=[destination(row).removesuffix('--worked') for row in first]
+            assert any(u.endswith('#'+anchor) for u in links),(question,links)
     print('Role coverage, minimum strength and ties checked.')
