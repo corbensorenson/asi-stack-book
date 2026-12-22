@@ -38,7 +38,9 @@ put()
 put('| Version | Client | Answer URL /120 | Limit /30 | Senses /20 | Cold bytes p50, p95 | Repeat bytes p50, p95 | Cold ms p50, p95 | Repeat ms p50, p95 | Max bytes (row) |')
 put('|---|---|---:|---:|---:|---|---|---|---|---|')
 def pair(v):return ', '.join(str(round(k,1)) for k in v)
-for tag in ['v6','current','latest']:
+previous=(p/'prior.json').is_file()
+for tag in ['v6','current','prior','latest']:
+ if tag=='prior' and not previous:continue
  grades=get(tag+'.grade.json');data=get(tag+'.json')
  assert [r['q'] for r in data['rows']]==[r['q'] for r in panel]
  for h in heads:
@@ -48,7 +50,7 @@ for tag in ['v6','current','latest']:
  nav=data['stats']['browser']['percentiles']['navigation']
  put(f"| {tag} | Navigation | | | | {pair(nav['bytes'])} | | {pair(nav['ms'])} | | |")
 put()
-put('v6 is the prior private build. Current is the incoming local adapter 6894a65fd. Latest is the frozen candidate named above. Chromium navigation is separate. Browser search counts decoded fetch bodies, the file client counts response bodies and the tool counts logical reads. Repeats reuse the browser page and start fresh Python and Node processes. Tests ran on localhost alongside other checks. Timing includes harness effects.')
+put('v6 is the prior private build. Current is the incoming local adapter 6894a65fd.'+(' Prior is c5095ec43.' if previous else '')+' Latest is the frozen candidate named above. Chromium navigation is separate. Browser search counts decoded fetch bodies, the file client counts response bodies and the tool counts logical reads. Repeats reuse the browser page and start fresh Python and Node processes. Tests ran on localhost alongside other checks. Timing includes harness effects.')
 put()
 put('## Known questions and records')
 put()
