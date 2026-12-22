@@ -195,6 +195,18 @@ def profiles(keys,name='sections.json'):
     return table
 
 
+def neighbor_terms(keys):
+    """Keep exact public word forms in the existing stem buckets."""
+    model=json.loads(Path(__file__).with_name('neighbors.json').read_bytes())
+    terms=collections.defaultdict(dict)
+    for word,norm in model['norms'].items():
+        terms[shard(stem(word),GROUPS)][word]=[norm]
+    for key,weights in model['weights'].items():
+        for word,value in weights.items():
+            terms[shard(stem(word),GROUPS)][word].extend([keys[key],value])
+    return terms
+
+
 def measurement_weights(weights):
     """Keep one copy of each public word across all five score vectors."""
     labels=sorted(weights)
@@ -332,6 +344,7 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
     specific=source_index(evidence)
     # Index exercises by task without treating them as source passages.
     learned=profiles(locations)
+    neighbors=neighbor_terms(locations)
     support=profiles(locations,'support.json')
     tasks=task_index(locations)
     relations=task_index(locations,'relations.psv')
@@ -380,6 +393,7 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
         if k in relations:data['relations']=relations[k]
         if k in support:data['support']=support[k]
         if k in learned:data['profiles']=learned[k]
+        if k in neighbors:data['neighbors']=neighbors[k]
         if k in exercises:data['exercises']=exercises[k]
         save(out/'terms'/(k+'.json'),data)
         if i<LANDINGS:

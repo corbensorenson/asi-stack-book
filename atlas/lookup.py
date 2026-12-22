@@ -471,6 +471,25 @@ def worked_readings(rows,query,index):
     return result
 
 
+def neighbor_choice(rows,index,state):
+    """Keep the lead and all links. Compare only the first ten distinct results."""
+    if (not state or not state['norm'] or len(rows)<3 or
+        rows[1][3] not in ('Guide','Passage')):return rows
+    values=[]
+    for row in rows[:10]:
+        k=visible_source(row,index,state['locations'])
+        values.append(state['scores'].get(k,(0,0)))
+    best=max(range(len(values)),key=lambda j:values[j][0])
+    if best<2 or rows[best][3] not in ('Passage','Activity','Essay'):return rows
+    score,count=values[best]
+    # Query length is the sum of squared IDF weights scaled by 8. Votes
+    # are scaled by 64. Require a unique winner and a 0.9 cosine-sum lead
+    # over the displaced reading, using identical integer arithmetic.
+    if count<2 or sum(v==score for v,_ in values)>1:return rows
+    if 100*(score-values[1][0])**2<81*64*state['norm']:return rows
+    return [rows[0],rows[best],*rows[1:best],*rows[best+1:]]
+
+
 def profile_choice(scores):
     """Require independent cues and a clear margin before offering a second passage."""
     if not scores:return None
@@ -1130,7 +1149,7 @@ class Reader:
         if digest and not path.startswith('agent/sections/') and PIN.get('searchDigest')=='base64':
             digest=base64.b64decode(digest,validate=True).hex()
         return self.read(path,digest)
-    def rank(self,q,d,lead,raw=None,related_only=False,basis=None):
+    def rank(self,q,d,lead,raw=None,related_only=False,basis=None,neighbors=None):
         """Combine cue pairs with capped BM25 postings. Reserve a second angle."""
         def stem(w):
             if len(w)<=4 or w.endswith('ss'):return w
@@ -1165,6 +1184,9 @@ class Reader:
         tags=[]
         relations=[]
         exercises=[]
+        if neighbors is not None:
+            forms=set(re.findall('[a-z0-9]{2,}',fold(raw or q)))
+            neighbors.update(norm=0,scores={},locations={})
         profiles={}
         support={}
         neighbours={}
@@ -1202,6 +1224,13 @@ class Reader:
                     total,n,hits=support.get(k,(0,0,0))
                     support[k]=(total+2*(c%32)+10*(k in weights),n,hits+1)
             if t not in ts:continue
+            if neighbors is not None:
+                for word,vector in data.get('neighbors',{}).items():
+                    if word not in forms or stem(word)!=t:continue
+                    neighbors['norm']+=vector[0]**2
+                    for k,weight in zip(vector[1::2],vector[2::2]):
+                        total,n=neighbors['scores'].get(k,(0,0))
+                        neighbors['scores'][k]=(total+weight,n+1)
             vector=data.get('profiles',{}).get(t,())
             for k,weight in zip(vector[::2],vector[1::2]):
                 score,count=profiles.get(k,(0,0))
@@ -1256,7 +1285,7 @@ class Reader:
             ranked[best]=max(ranked.get(best,0),tasks[best]+1)
         candidates=[]
         passage_ids={}
-        lookup={}
+        lookup={} if neighbors is None else neighbors['locations']
         def landing(k):
             width=d['landingBuckets']
             packet=self.get('explore/landing/%02x.json'%(k%width))
@@ -1852,7 +1881,8 @@ class Reader:
         lead=[r for r,_ in found] or [quick[k] for k in dict.fromkeys(ids) if k in quick]
         if nonmodel:lead=[r for r in lead if r[0]!='parameter-history']
         basis={}
-        results=self.rank(t,d,lead,q,basis=basis)
+        neighbors={}
+        results=self.rank(t,d,lead,q,basis=basis,neighbors=neighbors)
         # Repeated work and stored weights are different quantities. Keep
         # the explanation and put the parameter chart beside it.
         if (re.search(r'\b(loop|loops|repeated|recurrence|recurrent|shared|tied)\b',t)
@@ -1874,6 +1904,10 @@ class Reader:
             gap=passage_limit(last,distinct,basis,i.get('passageAsks',()),
                               lambda n:self.get(f'explore/senses/evidence-passages-{n}.json')['rules'])
             if gap:return distinct,gap
+            reranked=neighbor_choice(distinct,d,neighbors)
+            if reranked is not distinct and not passage_limit(last,reranked,basis,i.get('passageAsks',()),
+                               lambda n:self.get(f'explore/senses/evidence-passages-{n}.json')['rules']):
+                distinct=reranked
             return distinct,found[0][1] if found and results[0][2]==found[0][0][2] else 'Related passage · topic or text match'
         if not ids:
             terms={x for x in simple(q).split() if len(x)>3}-set('that this what when where which from have does with would about should could there then will their into show need they than your some more make were book'.split())

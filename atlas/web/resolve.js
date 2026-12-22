@@ -241,6 +241,16 @@ function workedReadings(rows,query,index,allowed=()=>true){
    const item=row.slice();item[2]+='--worked';return item;
  });
 }
+function neighborChoice(rows,index,state){
+ if(!state?.norm||rows.length<3||!['Guide','Passage'].includes(rows[1][3]))return rows;
+ const values=rows.slice(0,10).map(row=>state.scores.get(visibleSource(row,index,state.locations))||[0,0]);
+ const score=Math.max(...values.map(v=>v[0]));
+ const best=values.findIndex(v=>v[0]===score);
+ if(best<2||!['Passage','Activity','Essay'].includes(rows[best][3]))return rows;
+ if(values[best][1]<2||values.filter(v=>v[0]===score).length>1)return rows;
+ if(100*(score-values[1][0])**2<81*64*state.norm)return rows;
+ return [rows[0],rows[best],...rows.slice(1,best),...rows.slice(best+1)];
+}
 function profileChoice(scores){
  let top=0,runner=0,best,count;
  for(const [k,[value,n]] of scores){
@@ -384,7 +394,7 @@ function comparisonReading(rows,d,raw,terms,posts,alphabet,ok){
  pair[charts.length&&charts[0]!==first?0:1]=passage;
  return pair.concat(rows);
 }
-async function rank(q,d,get,ok,lead,raw=q,relatedOnly=false,basis=null){
+async function rank(q,d,get,ok,lead,raw=q,relatedOnly=false,basis=null,neighbors=null){
  const cap=relatedOnly?8:12;
  if(!d.subjects)return lead;
  function stem(w){
@@ -412,6 +422,8 @@ async function rank(q,d,get,ok,lead,raw=q,relatedOnly=false,basis=null){
  const selected=[...new Set(content)].slice(0,cap);
  const extra=[...new Set(words.filter(w=>(w.length===2||/^\d+$/.test(w))&&!d.stop.includes(w)&&!d.shortStop.includes(w)&&!selected.includes(w)))];
  const termsToRead=selected.concat(extra.slice(0,Math.min(2,cap-selected.length)));
+ const forms=neighbors&&new Set(raw.normalize('NFKC').toLowerCase().match(/[a-z0-9]{2,}/g)||[]);
+ if(neighbors)Object.assign(neighbors,{norm:0,scores:new Map(),locations:new Map()});
  const specific=new Map(),readings=new Map(),registry=new Map(),tags=[],relations=[],exercises=[],profiles=new Map(),support=new Map();
  const posts=await Promise.all(termsToRead.map(t=>get('terms/'+bucket(t,d.termBuckets)+'.json')));
  const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
@@ -455,6 +467,16 @@ async function rank(q,d,get,ok,lead,raw=q,relatedOnly=false,basis=null){
      }
    }
    if(j>=selected.length)return;
+   if(neighbors&&posts[j].neighbors){
+     for(const [word,vector] of Object.entries(posts[j].neighbors)){
+       if(!forms.has(word)||stem(word)!==t)continue;
+       neighbors.norm+=vector[0]**2;
+       for(let n=1;n<vector.length;n+=2){
+         const k=vector[n],[sum,count]=neighbors.scores.get(k)||[0,0];
+         neighbors.scores.set(k,[sum+vector[n+1],count+1]);
+       }
+     }
+   }
    const profile=posts[j].profiles;
    if(profile&&Object.hasOwn(profile,t)){
      const vector=profile[t];
@@ -515,7 +537,7 @@ async function rank(q,d,get,ok,lead,raw=q,relatedOnly=false,basis=null){
  const best=[...tasks].sort((a,b)=>b[1]-a[1])[0];
  if(best)ranked.set(best[0],Math.max(ranked.get(best[0])||0,best[1]+1));
  const top=[...ranked].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,4);
- const passageIds=new Map(),located=new Map();
+ const passageIds=new Map(),located=neighbors?.locations||new Map();
  async function landing(k){
    const packet=await get('landing/'+(k%d.landingBuckets).toString(16).padStart(2,'0')+'.json');
    const slot=Math.floor(k/d.landingBuckets),row=packet.rows[slot];
@@ -1495,8 +1517,8 @@ async function resolveQuery(query,d,get,collection=''){
  const {targets=[]}=investigate(norm,d);
  const ids=choices.length?choices.map(r=>r[3]):targets;
  const leads=ids.filter(k=>k!=='parameter-history'||!except('model')||except('model-name')).map(lead).filter(Boolean);
- const basis=new Map();
- const rows=(await rank(norm,d,get,ok,leads,query,false,basis)).filter((r,j,a)=>a.findIndex(t=>t[2]===r[2])===j);
+ const basis=new Map(),neighbors={};
+ const rows=(await rank(norm,d,get,ok,leads,query,false,basis,neighbors)).filter((r,j,a)=>a.findIndex(t=>t[2]===r[2])===j);
  if(/\b(loop|loops|repeated|recurrence|recurrent|shared|tied)\b/.test(norm)&&
     /\b(copies|stored|storage|weights|parameters)\b/.test(norm)&&
     rows.length>2&&rows.slice(0,2).every(r=>r[3]==='Passage')){
@@ -1514,10 +1536,13 @@ async function resolveQuery(query,d,get,collection=''){
    return {...suggestion,rows:[...rows,...suggestion.rows.filter(r=>!rows.some(t=>t[2]===r[2]))]};
  }
  if(rows.length){
-   const selected=workedReadings(rows,norm,d,ok);
+   let selected=workedReadings(rows,norm,d,ok);
    const gap=await passageLimit(last,selected,basis,i?.passageAsks||[],
                                async n=>(await get('senses/evidence-passages-'+n+'.json')).rules);
    if(gap)return {rows:selected,gap,why:'Evidence scope'};
+   const reranked=neighborChoice(selected,d,neighbors);
+   if(reranked!==selected&&!await passageLimit(last,reranked,basis,i?.passageAsks||[],
+         async n=>(await get('senses/evidence-passages-'+n+'.json')).rules))selected=reranked;
    return {rows:selected,why:choices.length&&lead(choices[0][3])?.[2]===rows[0][2]?choices[0][4]:'Related passage · topic or text match'};
  }
  const fallback=await lexical(query,get,ok);
