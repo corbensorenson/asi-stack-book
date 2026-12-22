@@ -869,6 +869,8 @@ function measurementRequest(text,last,roles){
    }
    if(has('partial')&&!has('service'))return 'example';
  }
+ if(has('actor')&&has('past')&&!has('scenario')&&(has('experienceMetric')||has('activeTime')))return 'participant';
+ if(has('scenario')&&has('decision')&&!has('outside')&&!has('past'))return 'example';
  if(has('conditional')&&has('scenario')&&!has('outside'))return 'condition';
  if((has('scenario')||has('experiment'))&&!has('outside'))return 'example';
  if(has('claim')){

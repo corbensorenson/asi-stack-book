@@ -71,6 +71,10 @@ def measurement_request(text,last,roles):
             if has('counterfactual') and not has('claim'):return 'example'
             if has('learner') and has('mechanism') and not has('claim'):return 'example'
         if has('partial') and not has('service'):return 'example'
+    # A simulated policy may prompt a question about actual human effort.
+    if (has('actor') and has('past') and not has('scenario') and
+            (has('experienceMetric') or has('activeTime'))):return 'participant'
+    if has('scenario') and has('decision') and not has('outside') and not has('past'):return 'example'
     if has('conditional') and has('scenario') and not has('outside'):return 'condition'
     if (has('scenario') or has('experiment')) and not has('outside'):return 'example'
     if has('claim'):

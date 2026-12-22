@@ -1,0 +1,78 @@
+"""Development probes. Mix the setting independently of the requested measurement."""
+from pathlib import Path
+import json
+import runpy
+import sys
+
+
+def controls():
+    # A deployment and a training exercise can both involve a human reviewer.
+    # Keep the requested quantity fixed while changing the subject of the first clause.
+    for context in ('', 'During the software rollout, ', 'After the ticket simulation, ',
+                    'In the checkpoint recovery exercise, '):
+        for q,expected in [
+            ('how much fatigue did the inspectors report?', 'participant fatigue'),
+            ('what was the typical time operators spent checking each result?', 'participant time'),
+            ('how many actual beginners solved the puzzle without assistance?', 'participant first-attempt'),
+            ('what were the annual staffing costs?', 'runtime payroll'),
+            ('what fraction of customer installations failed?', 'runtime installations'),
+            ('how often did real operators double book a resource?', 'runtime duplicate'),
+            ('which outside team reproduced the difference on separate equipment?', 'replication'),
+        ]:
+            yield context+q,'question',expected
+    for q,expected in [
+        ('Does saving a checkpoint guarantee equivalent training across all accelerators?', 'universal restarted'),
+        ('Will keeping a procedure in the library always improve a future search?', 'universal transfer'),
+        ('Can one staffing threshold guarantee safe oversight at any queue length?', 'universal workload'),
+        ('What fraction of first-time readers solved a new puzzle two weeks later?', 'participant delayed'),
+        ('Did the paid operators feel the reviewers were fair?', 'participant fair'),
+        ('How much did actual workers improve on another task after instruction?', 'participant'),
+    ]:
+        yield q,'question',expected
+    for q in [
+        'Which status should we check before repeating a payroll transfer?',
+        'How would we measure fatigue in a software deployment?',
+        'What should I record to establish a double booking rate?',
+        'How should I count customer installations that fail?',
+        'How can a lab reproduce the throughput difference with its own equipment?',
+        'If a form loses a field should we invalidate dependent claims?',
+        'How do we test whether a skill helps future searches?',
+        'What should be saved beside the weights for a restart?',
+    ]:
+        yield q,'comparison',''
+    for q,expected in [
+        ('Which version matters here?', 'edition deployment'),
+        ('What survives a restart?', 'optimizer persistent'),
+        ('How should I assign credit?', 'correctness component'),
+        ('Which candidate would you recommend?', 'answer checkpoint'),
+        ('Where do I look for changes made?', 'revision audit'),
+        ('What about a ticket?', 'booking destination token'),
+        ('Who owns the review?', 'case reviewer'),
+        ('What counts as a release?', 'book software'),
+        ('How do I replace a specialist?', 'model person'),
+        ('Which source do I need?', 'cited status'),
+    ]:
+        yield q,'choice',expected
+
+
+def verify(site,output):
+    client=runpy.run_path(str(site/'explore/lookup.py'))['Reader'](str(site))
+    records=[]
+    failures=[]
+    for q,kind,terms in controls():
+        rows,note=client.search(q)
+        scope='question' if kind=='question' else 'comparison'
+        ok=note.startswith('No ')==(kind=='question') and all(w in note.lower() for w in terms.split())
+        if kind=='comparison':ok=ok and bool(rows)
+        if kind=='choice':ok=ok and '?' in note and len({r[2] for r in rows})>=2
+        if not ok:failures.append((q,note))
+        records.append(dict(q=q,note=note,scope=scope,links=[r[2]for r in rows[:2]]))
+    assert len(records)==len({item['q']for item in records})==52
+    print(len(records),'probes,',len(failures),'failures')
+    for q,note in failures:print(q,'=>',note[:110])
+    if failures:raise AssertionError('Outcome or action mismatch')
+    output.write_text(json.dumps(records,ensure_ascii=False))
+
+
+if __name__=='__main__':
+    verify(Path(sys.argv[1]),Path(sys.argv[2]))
