@@ -30,6 +30,7 @@ assert.equal(new URL(base).hostname,'127.0.0.1');
     ['How quickly did workers notice an error?',/^No participant.*timings/,false],
     ['Could you help me? Which branches?',/alternative plan.*context/,true],
     ['Did users notice a change in quality?',/^No participant.*noticed/,false],
+    ['One basic question. Could you explain agent memory?',/durable knowledge.*context window/,true],
     ['What if we change the agent memory again?',/durable knowledge.*context window/,true],
     ['Could you help me understand the latency?',/benchmark hardware.*competing answers/,true],
     ['Is this fresh information?',/status observation.*inventory/,true],

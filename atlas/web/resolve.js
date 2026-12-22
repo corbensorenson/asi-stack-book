@@ -41,13 +41,16 @@ function reference(q){
  const m=q.match(/^(?:arxiv:\s*|https?:\/\/(?:www\.)?arxiv\.org\/(?:abs|pdf)\/)?(\d{4}\.\d{4,5})(v\d+)?(?:\.pdf)?(?:[#?].*)?$/i);
  return m?[m[1],m[2]?.toLowerCase()]:[q.replace(/^(https?:\/\/(dx\.)?doi\.org\/|doi:\s*)/i,'')];
 }
-function clarify(norm,i,offer=false){
+function namedSense(norm,i){
  const broad=new Set(i.broad.split(' '));
- if(!offer)for(const phrase of Object.keys(i.clarify)){
+ for(const phrase of Object.keys(i.clarify)){
    if(!phrase.includes(' '))continue;
    const query=' '+norm+' ',term=' '+phrase+' ';
    if(query.includes(term)&&query.replace(term,' ').trim().split(/ +/).every(w=>!w||broad.has(w)))return phrase;
  }
+}
+function clarify(norm,i,offer=false){
+ const broad=new Set(i.broad.split(' '));
  const words=norm.split(' ').map(w=>!Object.hasOwn(i.clarify,w)&&w.endsWith('s')&&Object.hasOwn(i.clarify,w.slice(0,-1))?w.slice(0,-1):w)
    .map(w=>Object.hasOwn(i.senseForms,w)?i.senseForms[w]:w);
  const topics=words.filter(x=>Object.hasOwn(i.clarify,x));
@@ -570,7 +573,7 @@ async function resolveQuery(query,d,get,collection=''){
  const question=norm.replace(/^(tell me about|what about|explain|help with|show me|how about|what is|which|i need help with) (the )?/,'');
  if(i&&Object.hasOwn(i.clarify,question))return sense(question);
  const subject=i&&questionSubject(query,i,norm);
- const clarifyText=i&&subject===norm&&clarify(norm,i);
+ const clarifyText=i&&(namedSense(norm,i)||(subject===norm&&clarify(norm,i)));
  if(clarifyText)return sense(clarifyText);
  const observed=Object.entries(i?.observations||{}).find(([,pattern])=>
    matches(pattern,'how (many|much|long|often)|observed|measured|did |what (fraction|share|percentage|rate|was|were)|show me|give (the|me)|pull (the|up)|provide'))?.[0];
