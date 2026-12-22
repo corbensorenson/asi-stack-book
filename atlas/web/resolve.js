@@ -311,7 +311,8 @@ function comparisonReading(rows,d,raw,terms,posts,alphabet,ok){
  pair[charts.length&&charts[0]!==first?0:1]=passage;
  return pair.concat(rows);
 }
-async function rank(q,d,get,ok,lead,raw=q,cap=12){
+async function rank(q,d,get,ok,lead,raw=q,relatedOnly=false){
+ const cap=relatedOnly?8:12;
  if(!d.subjects)return lead;
  function stem(w){
    if(w.length<=4||w.endsWith('ss'))return w;
@@ -431,6 +432,12 @@ async function rank(q,d,get,ok,lead,raw=q,cap=12){
    const row=(await get('landing/'+(k%d.landingBuckets).toString(16).padStart(2,'0')+'.json')).rows[Math.floor(k/d.landingBuckets)];
    located.set(row[2],k);
    return row;
+ }
+ if(relatedOnly){
+   // Require several strong matches together in each related passage.
+   const eligible=[...specific.keys()].filter(k=>specific.get(k)[1]>=4&&specific.get(k)[0]>=32);
+   eligible.sort((a,b)=>specific.get(b)[0]-specific.get(a)[0]||(ranked.get(b)||0)-(ranked.get(a)||0)||a-b);
+   return (await Promise.all(eligible.slice(0,2).map(landing))).filter(ok);
  }
  const candidates=(await Promise.all(top.map(async([k,s])=>{
    const row=await landing(k);
@@ -1073,7 +1080,7 @@ async function resolveQuery(query,d,get,collection=''){
    let rows=reasons.related.filter(([a,b,row])=>evidenceMatch(a,b)&&ok(row)).map(r=>r[2]);
    if(/where do i try|can i practice|can i try/.test(norm)&&lead('notice-budget'))rows.unshift(lead('notice-budget'));
    const intro=typeof limits[3]==='number'?reasons.reasons[limits[3]]:limits[3];
-   if(!rows.length&&suggestion==='reading')rows=await rank(norm,d,get,ok,[],query,8);
+   if(!rows.length&&suggestion==='reading')rows=await rank(norm,d,get,ok,[],query,true);
    const gap=(reason||[intro,...details].join(' '))+(rows.length?' Related reading only.':'');
    return {gap,rows,why:limits[0]};
  }

@@ -748,7 +748,7 @@ class Reader:
         if digest and not path.startswith('agent/sections/') and PIN.get('searchDigest')=='base64':
             digest=base64.b64decode(digest,validate=True).hex()
         return self.read(path,digest)
-    def rank(self,q,d,lead,raw=None,cap=12):
+    def rank(self,q,d,lead,raw=None,related_only=False):
         """Combine cue pairs with capped BM25 postings. Reserve a second angle."""
         def stem(w):
             if len(w)<=4 or w.endswith('ss'):return w
@@ -771,6 +771,7 @@ class Reader:
         use_essay=essay and (model or (lead and lead[0][0]=='parameter-history'))
         compare=bool(re.search(r'\b(layer|layers|parameter|parameters|attention|gemma|qwen|deepseek|mamba|expert|experts|moe|loop|depth|width|ouro|huginn|embedding)\b',q))
         content=[stem(w) for w in q.split() if (len(w)>2 or (len(w)==2 and w.isdigit())) and w not in d['stop']]
+        cap=8 if related_only else 12
         ts=list(dict.fromkeys(content))[:cap]
         # Reuse the ordinary term shards. Up to two spare positions can
         # carry a short technical name or quantity that BM25 filtered out.
@@ -868,6 +869,12 @@ class Reader:
             r=self.get('explore/landing/%02x.json'%(k%width))['rows'][k//width]
             lookup[r[2]]=k
             return r
+        if related_only:
+            # Only show direct passages with several strong matches together.
+            # A general topic or a loose collection of hits is insufficient.
+            eligible=[k for k,(score,n) in specific.items() if n>=4 and score>=32]
+            order=sorted(eligible,key=lambda k:(-specific[k][0],-ranked.get(k,0),k))
+            return [landing(k) for k in order[:2]]
         for k in sorted(ranked,key=lambda k:(-ranked[k],k))[:4]:
             r=landing(k)
             candidates.append((ranked[k],r))
@@ -1314,7 +1321,7 @@ class Reader:
             if re.search('where do i try|can i practice|can i try',t):
                 rows.insert(0,quick['notice-budget'])
             if not rows and suggestion=='reading':
-                rows=self.rank(t,d,[],q,cap=8)
+                rows=self.rank(t,d,[],q,related_only=True)
             return rows,reason+(' Related reading only.' if rows else '')
         quotation=fold(q.strip('“”"'))
         if quotation.endswith('?') and len(quotation.split())>=5:
