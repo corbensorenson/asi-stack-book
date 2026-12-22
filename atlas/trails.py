@@ -231,6 +231,14 @@ def install(src,out,volumes,book,page,read,save):
         save(out/'senses'/f'evidence-{label}.json',
              dict(book=book,details=details,outcomes=outcomes[label],related=links))
     glossary=index['intents']['clarify']
+    # The notebook, library and agent instructions are tools, not book
+    # passages. Allow direct follow-up without adding a synthetic document.
+    for key,title,hint in [
+        ('notebook','Back up or recover research notes','Local to this browser. Export a copy before changing devices.'),
+        ('library','Browse the manuscript and source catalogue','Check the record and the limits of the cited work.'),
+        ('agents','Find a book record with an agent','Inspect the source before using a search result as evidence.'),
+    ]:
+        index['activitiesIndex'].append(['activity:'+key,title,'/explore/'+key+'/', 'Activity',hint,'passage'])
     directory={r[0]:r for r in index['quick']+index['activitiesIndex']+[r for _,_,r in routes]}
     alternatives={}
     for line in (HERE/'meanings.psv').read_text().splitlines()[1:]:
@@ -238,12 +246,16 @@ def install(src,out,volumes,book,page,read,save):
         choices=[directory[k] for k in names.split()]
         if len({r[2] for r in choices})!=len(choices) or len(choices)<2:
             raise ValueError('Distinct alternatives required for '+words)
-        for word in words.split():
+        for word in ([words] if words in glossary else words.split()):
             if word in alternatives or word not in glossary:
                 raise ValueError('Unknown or duplicate sense '+word)
             alternatives[word]=choices
     examples(glossary,alternatives,sections)
-    groups=128
+    for word in glossary:
+        urls=[r[2]for r in alternatives.get(word,[])]
+        if len(urls)<2 or len(set(urls))!=len(urls):
+            raise ValueError('Incomplete or repeated destinations for '+word)
+    groups=256
     index['intents']['clarify']={word:j%groups for j,word in enumerate(sorted(glossary))}
     for group in range(groups):
         entries={k:[glossary[k],alternatives.get(k,[])] for k,v in index['intents']['clarify'].items() if v==group}

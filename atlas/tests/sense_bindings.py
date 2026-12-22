@@ -9,7 +9,7 @@ def verify(root):
     bindings=set()
     for word,group in entries.items():
         prompt,rows=reader.get(f'explore/senses/{group}.json')['entries'][word]
-        assert '?' in prompt and len({r[2] for r in rows})==len(rows),word
+        assert '?' in prompt and len({r[2] for r in rows})==len(rows)>=2,word
         for row in rows:
             if row[3]!='Passage' or '#' not in row[0]:continue
             record=reader.open(row)
