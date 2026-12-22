@@ -66,7 +66,7 @@ def bind(out,save,book):
     from hashlib import sha256
     here=Path(__file__).parent
     table=collections.defaultdict(dict)
-    for path in ['seek.json','addresses/*.json','records/*.json','frontier.json','claims.json',
+    for path in ['citations/*.json','citation-index.json','seek.json','addresses/*.json','records/*.json','frontier.json','claims.json',
                  'sources.json','sources/*.json','calculator.json','downloads.json','paths.json','history.json']:
         for f in out.glob(path):
             name=f.relative_to(out.parent).as_posix()
@@ -82,6 +82,7 @@ def bind(out,save,book):
     binding=json.dumps(dict(book=book,pins=pins,library=int((out/'sources.json').exists())),sort_keys=True,separators=(',',':'))
     js='const trustedEdition='+binding+';\n'+(here/'web/resolve.js').read_text()
     (out/'resolve.js').write_text(js)
+    (out/'citations.js').write_text(js+(here/'web/citations.js').read_text())
     api=(out/'calculator.js').read_text()+js+(here/'edge/tools.js').read_text()
     (out/'tools.js').write_text(api)
     (out/'research.cjs').write_text(api+(here/'edge/cli.cjs').read_text())

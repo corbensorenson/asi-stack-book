@@ -10,13 +10,8 @@
   const current=()=>sections.findLast(s=>s.getBoundingClientRect().top<=150)||sections[0];
   const text=(s)=>s?.querySelector('h2,h3,h4,h5')?.textContent.trim()||document.title;
   const active=()=>chosen||current();
-  const book=()=>({edition:rev,unit,page,heading:active().id,source,readerSource:panel.dataset.reader,position:Math.round(scrollY),title:text(active()),
-    excerpt:active().innerText.slice(0,640),canonical:'https://corbensorenson.github.io/asi-stack-book/'+page+'#'+encodeURIComponent(active().id)});
-  const snapshot=async r=>{
-    const bytes=new TextEncoder().encode(active().innerText);
-    r.section=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
-    return r;
-  };
+  const book=()=>({page,heading:active().id});
+  const snapshot=async r=>({...await citations.read(r.page,r.heading),position:Math.round(scrollY)});
   const address=r=>'/'+r.page+'#'+encodeURIComponent(r.heading);
   const message=document.createElement('span');
   message.setAttribute('role','status');
@@ -28,7 +23,7 @@
   let size=zoom(Math.min(180,Math.max(90,Number(read('atlas.size',110))||110)));
   const marks=()=>[...new Map([...read(key,[]),...memory].map(r=>[r.edition+address(r),r])).values()];
   async function save(){
-    const r=await snapshot(book());memory.push(r);
+    let r;try{r=await snapshot(book())}catch{tell("Passage unavailable. Retry to save.");return}memory.push(r);
     const all=marks();
     if(keep(key,all)){memory=[];tell('Saved · '+r.title)}
     else tell('Temporary bookmark. Export before closing this page.');
@@ -43,7 +38,7 @@
     const h=document.createElement('h2');h.textContent='Saved passages';modal.append(h);
     for(const r of marks()){
       const p=document.createElement('p'),a=document.createElement('a');
-      a.textContent=r.title+' · '+r.edition.slice(0,9);if(r.edition===rev)a.href=address(r);
+      a.textContent=r.title+' · '+r.edition.slice(0,9)+(r.schema?'':' · legacy fingerprint');if(r.edition===rev)a.href=address(r);
       a.onclick=()=>{chosen=null;modal.close()};
       p.append(a);
       if(r.edition!==rev)citations.show(p,r).catch(()=>p.append(' Archive offline. '+(r.excerpt||'')));
@@ -71,8 +66,7 @@
       const question=button(editionBox,'Ask privately about this passage',async()=>{
         choose(s);
         const passage=await snapshot(book());
-        if(!keep('atlas.passage',passage)){tell('Storage unavailable. Copy the citation before opening the notebook.');return}
-        location.href='/explore/notebook/?from=passage';
+        location.href='/explore/notebook/?from=passage#'+encodeURIComponent(JSON.stringify([passage.edition,passage.release,passage.id]));
       });
       button(editionBox,'Copy citation',async()=>{
         choose(s);const r=await snapshot(book());
@@ -123,6 +117,7 @@
         if(r.edition===archive.previous&&oldPage?.entries[r.heading]&&oldPage.old.unit===r.unit)return false;
         return ![rev,old.source_commit].includes(r.edition)||!routes.anchors[r.page]?.includes(r.heading)||!routes.crosswalk.some(x=>x.unit_id===r.unit&&(x.technical_path===r.page||'reader/'+x.reader_path===r.page));
       }))throw Error();
+      for(const row of rows)await citations.validate(row);
       memory.push(...rows);tell(keep(key,marks())?'Imported passages.':'Temporary import. Export before closing.');
     }catch{tell('Invalid or unavailable passage. Existing bookmarks retained.')}finally{input.value=''}
   };

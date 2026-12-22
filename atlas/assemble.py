@@ -36,7 +36,7 @@ def media(p):
 
 def source_id():
     return sha(encode({p:sha(f.read_bytes()) for p,f in files(HERE)
-                  if p.split('/')[0] in {'web','v1','map.json','aliases.json','p06.json','change.json','studies.psv','paths.json','intents.json','edge','approved.sha256'} or p.endswith('.py')}))
+                  if p.split('/')[0] in {'web','v1','map.json','source-terms.json','rivals.psv','aliases.json','p06.json','change.json','studies.psv','paths.json','intents.json','edge','approved.sha256'} or p.endswith('.py')}))
 
 def local(url):
     return '/' + url[len(PUBLIC):] if url.startswith(PUBLIC) else url
@@ -118,6 +118,8 @@ def build(src, dest, manifest, history=None):
             shutil.copyfile(dest/(prefix+new),dest/(prefix+old))
     save(out/'routes.json' ,dict(source_commit=BOOK,anchors=routes,volumes=volumes,crosswalk=read(src/'reader/route-map.json')['routes']))
     pages(src,out,nodes,ui,models,volumes)
+    import citation
+    citation.install(src,out,save,BOOK,ui)
     addresses.install(out,save,BOOK)
     for file in out.rglob('*.html'):
         content=file.read_text()

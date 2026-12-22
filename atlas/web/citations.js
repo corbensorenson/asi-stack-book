@@ -28,5 +28,41 @@ const citations=(()=>{
    for(const s of entry.successors)link(p,'/'+s,'Read successor');
    for(const s of page.added)link(p,'/'+s,'Added · '+s.split('#')[1]);
  }
- return {history,show,link};
+ const cache=new Map();
+ function load(name){
+   if(!cache.has(name))cache.set(name,verifiedRead('explore/'+name+'.json',rev,async path=>{
+     const response=await fetch('/'+path);if(!response.ok)throw Error('Missing citation');
+     return response.arrayBuffer();
+   }).catch(e=>{cache.delete(name);throw e}));
+   return cache.get(name);
+ }
+ async function read(page,anchor){
+   const index=await load('citation-index'),volume=index.paths[page];
+   if(typeof volume!=='string')throw Error('Unknown volume');
+   const r=(await load('citations/'+volume)).records[anchor];
+   if(!r||r.page!==page||r.heading!==anchor||r.release!==index.release)throw Error('Missing passage');
+   return r;
+ }
+ async function resolve(hash){
+   const [edition,release,id]=JSON.parse(decodeURIComponent(hash.slice(1)));
+   const [volume,anchor]=id.split('#');
+   const index=await load('citation-index');
+   if(edition!==rev||release!==index.release)throw Error('Changed edition');
+   const r=await read(Object.keys(index.paths).find(k=>index.paths[k]===volume),anchor);
+   if(r.id!==id)throw Error('Changed heading');
+   return r;
+ }
+ async function validate(c){
+   if(c.edition!==rev){
+     const h=await history(),p=h.pages[c.page];
+     if(c.edition!==h.previous||!Object.hasOwn(p?.entries||{},c.heading)||p.old.unit!==c.unit||
+        ![p.old.source,'v1'].includes(c.source))throw Error('Unverified archive');
+     return null;
+   }
+   const r=await read(c.page,c.heading);
+   if(c.unit!==r.unit||c.source!==r.source||c.schema&&Object.keys(r).some(k=>JSON.stringify(r[k])!==JSON.stringify(c[k])))
+     throw Error('Conflicting passage');
+   return r;
+ }
+ return {history,show,link,read,resolve,validate,load};
 })();
