@@ -107,6 +107,17 @@ def cohort_notice(text,policy):
     return ' '.join([notice,*conditions.values()])
 
 
+def operating_notice(text, design):
+    """A rate needs a unit and an operating context. Decline competing quantities."""
+    policy=(design or {}).get('operating')
+    if not policy:return
+    def matches(pattern):
+        return re.search(r'(?:^| )('+pattern+r')(?= |$)',text)
+    if not matches(policy['ask']) or not matches(policy['observed']) or matches(policy['exclude']):return
+    choices=[notice for tests,notice in policy['measures'] if all(matches(p) for p in tests)]
+    if len(choices)==1:return choices[0]
+
+
 def design_notice(text, design, reason, direct):
     """Keep a specific source limit. Otherwise join the observation to its conditions."""
     if not design:return reason
@@ -1898,7 +1909,8 @@ class Reader:
             focus=last if last!=scope and re.match(r'(how|what|which|did|was|were|where|has|have) ',last) else scope
             direct=purpose in ('participantStudy','runtimeTrace','generalClaim') and label!='replication'
             cohort=cohort_notice(last,evidence.get('design',{}).get('cohort'))
-            reason=joint or cohort or design_notice(last if direct else focus,evidence.get('design'),reason,direct)
+            units=operating_notice(scope,evidence.get('design'))
+            reason=units or joint or cohort or design_notice(last if direct else focus,evidence.get('design'),reason,direct)
             if not reason:
                 details=[s for pattern,s in evidence['details'] if evidence_match(pattern,'.')]
                 reason=' '.join([why]+details[:2])

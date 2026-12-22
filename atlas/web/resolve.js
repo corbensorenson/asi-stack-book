@@ -1109,6 +1109,15 @@ function cohortNotice(text,policy){
  }
  return [notice,...conditions.values()].join(' ');
 }
+function operatingNotice(text,design){
+ const policy=design?.operating;
+ if(!policy)return;
+ const matches=p=>new RegExp('(?:^| )('+p+')(?= |$)').test(text);
+ if(!matches(policy.ask)||!matches(policy.observed)||matches(policy.exclude))return;
+ const choices=policy.measures.filter(([tests])=>tests.every(matches));
+ if(choices.length===1)return choices[0][1];
+}
+
 function designNotice(text,design,reason,direct){
  if(!design)return reason;
  const fits=tests=>tests.every(t=>new RegExp('(?:^| )('+t+')(?= |$)').test(text));
@@ -1530,7 +1539,8 @@ async function resolveQuery(query,d,get,collection=''){
    const joint=studyFrame(query,reasons.joint?.frame)||measurementPlan(query,reasons.joint?.plan)||jointEvidence(scope,last,reasons.joint);
    const specific=(followup&&outcome(last))||outcome(scope);
    const direct=['participantStudy','runtimeTrace','generalClaim'].includes(purpose)&&limits[0]!=='replication';
-   const reason=joint||cohortNotice(last,reasons.design?.cohort)||designNotice(direct||followup?last:scope,reasons.design,specific,direct);
+   const units=operatingNotice(scope,reasons.design);
+   const reason=units||joint||cohortNotice(last,reasons.design?.cohort)||designNotice(direct||followup?last:scope,reasons.design,specific,direct);
    const details=reasons.details.filter(([pattern])=>evidenceMatch(pattern,'.')).slice(0,2).map(r=>r[1]);
    let rows=reasons.related.filter(([a,b,row])=>evidenceMatch(a,b)&&ok(row)).map(r=>r[2]);
    if(/where do i try|can i practice|can i try/.test(norm)&&lead('notice-budget'))rows.unshift(lead('notice-budget'));

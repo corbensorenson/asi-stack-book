@@ -1,0 +1,39 @@
+{
+  "ask": "how (?:many|much|fast|long)|what (?:was|were|is|rate|throughput|load|time)|at what|did|has|show me|give me|i d like",
+  "observed": "actual|real|physical|measured|observed|recorded|logged|live|production|deployed|in service|on site|working|in the field",
+  "exclude": "how (?:do|should|can|would) (?:we|i|you)|how to|plan|design|could|would|suppose|assume|calculate|practice|hypothetical|what if|always|guarantee[a-z]*|every|theorem|replicat[a-z]*|reproduc[a-z]*|instead of|rather than|unlike|versus|compared|not|except|excluding",
+  "measures": [
+    [
+      ["saturat[a-z]*|overload[a-z]*|capacity limit|breaking point|unstable queue|queue (?:grew|grows|began growing)", "traffic|service|load|arrivals?|backlog|requests?|queue|rate|throughput"],
+      "No measured saturation point follows from a service example. Sweep the offered load on the deployed configuration. Record successful completions per second, queue growth, tail latency and dropped requests at each step. State which service limit defines saturation."
+    ],
+    [
+      ["(?:bookings?|tickets?|orders?|cases?|transactions?|payments?|jobs?|requests?|queries|messages?|records?|documents?|tasks?|images?|deliveries|packages?) (?:processed |completed |served |handled |accepted |settled )?per (?:second|minute|hour|day)", "service|system|processor|engine|matcher|server|pipeline|production|deployed|sustain[a-z]*|handle[a-z]*|process(?:es|ed|ing)?|station|deployment"],
+      "No measured production throughput follows from a worked example. Count distinct successful completions per stated time unit over a sustained interval at the specified site. Record the offered workload, retries, failures and timeouts separately."
+    ],
+    [
+      ["cpu time|processor time|cpu seconds?|core seconds?|cpu minutes?", "process(?:es)?|runs?|operations?|computations?|[a-z]+ing|jobs?|workload|tasks?"],
+      "No measured CPU time follows from operation counts. Record the change in process CPU counters over the operation on the target hardware. Report elapsed wall time separately because it includes waits."
+    ],
+    [
+      ["budget|steps?|iterations?|passes|rounds?|search states?|work units?|operations?", "how (?:long|many (?:seconds?|minutes?|hours?))|elapsed time|wall (?:time|clock)", "machines?|hardware|servers?|devices?|processors?|accelerators?|gpus?|cpus?"],
+      "No measured wall time follows from a work budget. Time the run from a declared start to completion on the specified machines. Record work actually performed, concurrency and waiting time."
+    ],
+    [
+      ["actuators?|motors?|robots?|vehicles?|gantr(?:y|ies)|drones?|brakes?|pumps?|valves?", "stop(?:ped|ping)?|brak(?:e|ed|ing)|halt(?:ed)?|shut down|clos(?:e|ed)", "within|milliseconds?|ms|seconds?|delay|latency|how long|time to"],
+      "No measured physical stopping delay follows from a software acknowledgment. Compare the triggering event with an independent sensor trace of the physical stop on a synchronized clock. Check the deadline including timing uncertainty and report failures to stop."
+    ],
+    [
+      ["payroll|wages?|overtime|labou?r bill|staffing costs?", "how much|paid|cost|expense|bill|total|spend|spent", "workers?|staff|on call|operators?|employees?|engineers?|technicians?|responders?|support|payroll"],
+      "No measured labor cost follows from a staff schedule or simulation. Reconcile actual paid hours, overtime and standby pay with payroll at the site for that interval. Savings require a separate comparison."
+    ],
+    [
+      ["rack|racks|facility|data cent(?:er|re)|cluster", "power draw|power demand|watts|kilowatts|peak power"],
+      "No measured power draw for the full installation follows from a device rating. Meter the specified rack or facility boundary under the stated concurrent load. Report peak and average watts, the sampling interval and which shared equipment was included."
+    ],
+    [
+      ["network (?:tail |round trip |p ?(?:95|99) )?(?:latency|delay)|transport|on the wire|packet delay|link latency", "latency|transmission delay|packet delay|round trip", "tail|percentile|p ?(?:95|99)|distribution"],
+      "No measured network latency distribution follows from an end-to-end deadline. Timestamp matching messages at the transport endpoints with a common time base. Separate network delay from application and queue time. Report the requested tail percentile and timeouts."
+    ]
+  ]
+}

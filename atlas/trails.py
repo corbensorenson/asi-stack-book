@@ -327,6 +327,16 @@ def install(src,out,volumes,book,page,read,save):
             if not key or not notice or re.compile(pattern).match(''):
                 raise ValueError('Incomplete cohort measurement')
     designs['participant']['cohort']=cohort
+    # A passenger or operator can be mentioned in a service-rate question.
+    # Resolve units within an already established evidence boundary.
+    operating=read(HERE/'operating-measures.json')
+    for pattern in (operating['ask'],operating['observed'],operating['exclude']):
+        if re.compile(pattern).match(''):raise ValueError('Empty measurement selector')
+    for tests,notice in operating['measures']:
+        if len(tests)<2 or any(re.compile(t).match('') for t in tests) or not notice.startswith('No '):
+            raise ValueError('Incomplete operating measurement')
+    for kind in ('participant','runtime'):
+        designs[kind]['operating']=operating
     for slot in ('observables','conditions','comparisons'):
         for tests,action in joint['replication'][slot]:
             if not tests or not action or any(re.compile(p).match('') for p in tests):
