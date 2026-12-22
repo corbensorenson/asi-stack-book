@@ -595,7 +595,20 @@ async function lexical(query,get,ok){
  return hits.filter(x=>x[1]>=Math.min(2,terms.size)).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0].slice(0,6));
 }
 // Keep the requested outcome distinct from the participants of a worked example.
+function evidenceRequest(query,intent,full){
+ const parts=query.split(/(?<=[.!?])\s+/);
+ if(parts.length!==2||parts[0].endsWith('?'))return full;
+ const [intro,request]=parts.map(key);
+ if(!new RegExp('(?:^| )('+intent.roles.assertion+')(?= |$)').test(intro))return full;
+ if(/^(if|when|given|assume|suppose|unless|under|in this|for this|without) /.test(intro))return full;
+ if(!/^(?:who|what|which|when|where|can|could|would|will|should|did|does|do|how|have|has|are|is|was|were|show|give|find) /.test(request))return full;
+ if(request.split(' ').length<7)return full;
+ const tail=request.replace(/^(?:is|are|was|were) there /,'');
+ if(/\b(?:it|its|they|them|that|those|this|these|there|same|such|instead|above|former|latter)\b/.test(tail))return full;
+ return request.split(' ').map(w=>Object.hasOwn(intent.variants,w)?intent.variants[w]:w).join(' ');
+}
 function measurementRequest(text,last,roles){
+ if(last.startsWith('please '))last=text;
  const has=(role,s=text)=>new RegExp('(?:^| )('+roles[role]+')(?= |$)').test(s);
  if(has('procedure',last)&&!has('invariant',last)&&!has('retrieve',last))return 'method';
  if(has('invariant')&&!has('explanation')){
@@ -656,31 +669,33 @@ async function resolveQuery(query,d,get,collection=''){
  const subject=i&&questionSubject(query,i,norm);
  const clarifyText=i&&(namedSense(norm,i)||(subject===norm&&clarify(norm,i)));
  if(clarifyText)return sense(clarifyText);
+ const scope=i?.roles?evidenceRequest(query,i,norm):norm;
+ const evidenceMatch=(a,b)=>[a,b].every(source=>new RegExp('(?:^| )('+source+')').test(scope));
  const observed=Object.entries(i?.observations||{}).find(([,pattern])=>
-   matches(pattern,'how (many|much|long|often)|observed|measured|did |what (fraction|share|percentage|rate|was|were)|show me|give (the|me)|pull (the|up)|provide'))?.[0];
+   evidenceMatch(pattern,'how (many|much|long|often)|observed|measured|did |what (fraction|share|percentage|rate|was|were)|show me|give (the|me)|pull (the|up)|provide'))?.[0];
  const last=key(query.split(/[.?!]\s+/).at(-1));
  const except=(label,a,b)=>{
    const pattern=i?.exceptions?.[label];
    if(!pattern||label===observed)return false;
    const independent=label==='replication'&&/^(did|has|have|was|were) /.test(last)&&
      [a,b].every(s=>new RegExp('(?:^| )('+s+')').test(last));
-   return new RegExp('(?:^| )(?:'+pattern+')').test(independent?last:norm);
+   return new RegExp('(?:^| )(?:'+pattern+')').test(independent?last:(label==='model'||label==='model-name'?norm:scope));
  };
- const priority=label=>label===observed?-1:label==='replication'||matches(i.prefer[label],'.')?i.ordering.indexOf(label):10;
- let candidates=i?.limits.filter(([label,a,b])=>matches(a,b)&&!except(label,a,b))||[];
+ const priority=label=>label===observed?-1:label==='replication'||evidenceMatch(i.prefer[label],'.')?i.ordering.indexOf(label):10;
+ let candidates=i?.limits.filter(([label,a,b])=>evidenceMatch(a,b)&&!except(label,a,b))||[];
  const repeated=()=>candidates.some(r=>r[0]==='replication');
  const m=i?.measurement;
- const requested=m&&matches(m.ask,'.')&&!matches(m.design,'.')&&m.fields.find(([,subject,metric])=>matches(subject,metric))?.[0];
+ const requested=m&&evidenceMatch(m.ask,'.')&&!evidenceMatch(m.design,'.')&&m.fields.find(([,subject,metric])=>evidenceMatch(subject,metric))?.[0];
  if(requested&&!repeated())candidates=[[requested,null,null,i.scope[requested]]];
- else if(!requested&&!observed&&i?.bounded&&matches(i.bounded,'.'))candidates=candidates.filter(r=>r[0]==='replication');
+ else if(!requested&&!observed&&i?.bounded&&evidenceMatch(i.bounded,'.'))candidates=candidates.filter(r=>r[0]==='replication');
  let methods=[];
- if((candidates.length||m&&matches(m.design,m.protocol))&&!requested&&!observed&&m?.study.some(([a,b])=>matches(a,b))){
+ if((candidates.length||m&&evidenceMatch(m.design,m.protocol))&&!requested&&!observed&&m?.study.some(([a,b])=>evidenceMatch(a,b))){
    const study=await get('senses/evidence-methods.json');
-   methods=study.related.filter(([a,b,row])=>matches(a,b)&&ok(row)).map(r=>r[2]);
+   methods=study.related.filter(([a,b,row])=>evidenceMatch(a,b)&&ok(row)).map(r=>r[2]);
    candidates=[];
  }
  if(i?.roles){
-   const purpose=measurementRequest(norm,last,i.roles);
+   const purpose=measurementRequest(scope,last,i.roles);
    if(purpose==='method')candidates=[];
    else if(purpose==='general'&&candidates.some(r=>r[0]==='universal')){
      candidates=candidates.filter(r=>r[0]==='universal');
@@ -697,9 +712,9 @@ async function resolveQuery(query,d,get,collection=''){
  if(limits){
    const reasons=await get('senses/evidence-'+limits[0]+'.json');
    const reason=reasons.outcomes.find(([pattern])=>
-     Array.isArray(pattern)?matches(...pattern):matches(pattern,'.'))?.[1];
-   const details=reasons.details.filter(([pattern])=>matches(pattern,'.')).slice(0,2).map(r=>r[1]);
-   const rows=reasons.related.filter(([a,b,row])=>matches(a,b)&&ok(row)).map(r=>r[2]);
+     Array.isArray(pattern)?evidenceMatch(...pattern):evidenceMatch(pattern,'.'))?.[1];
+   const details=reasons.details.filter(([pattern])=>evidenceMatch(pattern,'.')).slice(0,2).map(r=>r[1]);
+   const rows=reasons.related.filter(([a,b,row])=>evidenceMatch(a,b)&&ok(row)).map(r=>r[2]);
    if(/where do i try|can i practice|can i try/.test(norm)&&lead('notice-budget'))rows.unshift(lead('notice-budget'));
    const intro=typeof limits[3]==='number'?reasons.reasons[limits[3]]:limits[3];
    const gap=(reason||[intro,...details].join(' '))+(rows.length?' Related reading only.':'');

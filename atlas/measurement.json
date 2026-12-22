@@ -1,6 +1,6 @@
 {
-  "procedure": "^(?:how (?:can|could|do|should|would|to)|what (?:could|should|would) (?:i|we|you|a team)|where can .*practi[cs]e|help me (?:plan|design|test)|design (?:a|an))",
-  "claim": "did|^has|^have|measur[a-z]*|observed|reported|said|say|was|were|what (?:fraction|share|percent[a-z]*)|how (?:many|much|long|often|fast|well|quickly)",
+  "procedure": "^(?:how (?:can|could|might|do|should|would|to)|what (?:could|should|would) (?:i|we|you|a team)|where can .*practi[cs]e|help me (?:plan|design|test)|design (?:a|an))",
+  "claim": "did|^has|^have|measur[a-z]*|observed|reported|said|say|was|were|what (?:number|proportion|fraction|share|percent[a-z]*)|how (?:many|much|long|often|fast|well|quickly)",
   "population": "actual|enrolled|human|paid|real|students?|volunteers?|workshop|participants?",
   "behavior": "accura[a-z]*|changed? (?:their |the )?(?:minds?|decisions?|votes?|answers?)|complet[a-z]*|correctly|deadline|decided|defended|detect[a-z]*|easier|expect[a-z]*|fair[a-z]*|felt|finish[a-z]*|improve[a-z]*|notice[a-z]*|prefer[a-z]*|predict(?:ed)?|remember[a-z]*|reversed?|satisf[a-z]*|stress[a-z]*|time (?:limit|ran out)|underst[a-z]*|workload|overwhelm[a-z]*",
   "experience": "actual|in the field|real|reported|feel|felt|found|find|judge[a-z]*|survey[a-z]*",
@@ -15,5 +15,6 @@
   "device": "device|cpu|gpu|vram|latency|hardware|machine|production|running|memory|server|phone|deployed|elapsed|throughput|speed|seconds?|milliseconds?|tokens per|bytes?|power|energy|dollars?",
   "concept": "independent|different|same|shared",
   "retrieve": "(?:see|view|read|access|locate|obtain|download|get|find) (?:the |an? |my |our )?(?:original |published |actual |independent |observed |measured |real )?(?:evidence|report|results?|answers?|data|latency|replication|measurements?|logs?|timings?|counts?)",
-  "conditional": "(?:can|could|does|do|is|will|would) .+ if (?:[a-z0-9]+ ){0,8}(?:every|each|all)"
+  "conditional": "(?:can|could|does|do|is|will|would) .+ if (?:[a-z0-9]+ ){0,8}(?:every|each|all)",
+  "assertion": "replicat[a-z]*|reproduc[a-z]*|guarantee[a-z]*|always|never|universal[a-z]*|outages?|downtime|interruption|experiment|study|survey|evaluation"
 }

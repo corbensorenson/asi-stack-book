@@ -17,10 +17,29 @@ def shard(s,mod=256):
 def words(s):
     return ' '.join(re.findall(r'\d+(?:\.\d+)?|[^\W\d_]+',fold(s)))
 
+def evidence_request(query,intent,full):
+    """Separate an introductory assertion from a self-contained request.
+
+    Do not strip a condition, a previous question, or the antecedent of
+    a follow-up. This narrows evidence classification only, never ranking.
+    """
+    parts=re.split(r'(?<=[.!?])\s+',query)
+    if len(parts)!=2 or parts[0].endswith('?'):return full
+    intro,request=map(words,parts)
+    if not re.search(r'(?:^| )('+intent['roles']['assertion']+r')(?= |$)',intro):return full
+    if re.match(r'(if|when|given|assume|suppose|unless|under|in this|for this|without) ',intro):return full
+    if not re.match(r'(?:who|what|which|when|where|can|could|would|will|should|did|does|do|how|have|has|are|is|was|were|show|give|find) ',request):return full
+    if len(request.split())<7:return full
+    tail=re.sub(r'^(?:is|are|was|were) there ','',request)
+    if re.search(r'\b(?:it|its|they|them|that|those|this|these|there|same|such|instead|above|former|latter)\b',tail):return full
+    return ' '.join(intent['variants'].get(w,w) for w in request.split())
+
+
 def measurement_request(text,last,roles):
     """Distinguish the outcome being requested from a person or service in an example."""
     def has(role,clause=text):
         return re.search(r'(?:^| )('+roles[role]+r')(?= |$)',clause) is not None
+    if last.startswith('please '):last=text
     if has('procedure',last) and not has('invariant',last) and not has('retrieve',last):return 'method'
     if has('invariant') and not has('explanation'):
         if has('claim') and not has('invariant',last) and re.match(r'(did|has|have|was|were) ',last):
@@ -747,8 +766,10 @@ class Reader:
         # The source may be a simulation while the requested result is an
         # observed service metric. Identify the measurement before excluding
         # conceptual or hypothetical questions.
+        scope=evidence_request(q,i,t) if i.get('roles') else t
+        evidence_match=lambda a,b:all(re.search('(?:^| )('+s+')',scope) for s in (a,b))
         observed=next((k for k,pattern in i['observations'].items()
-                       if matches(pattern,'how (many|much|long|often)|observed|measured|did |what (fraction|share|percentage|rate|was|were)|show me|give (the|me)|pull (the|up)|provide')),None)
+                       if evidence_match(pattern,'how (many|much|long|often)|observed|measured|did |what (fraction|share|percentage|rate|was|were)|show me|give (the|me)|pull (the|up)|provide')),None)
         # Apply method qualifiers in the clause asking about replication.
         # A preamble about how to run code need not qualify a later request
         # for an independent observation. Require both cues in that request.
@@ -759,29 +780,29 @@ class Reader:
             if (label=='replication' and pattern and re.match(r'(did|has|have|was|were) ',last)
                 and all(re.search('(?:^| )('+s+')',last) for s in (a,b))):
                 return re.search('(?:^| )(?:'+pattern+')',last)
-            return pattern and re.search('(?:^| )(?:'+pattern+')',t)
+            return pattern and re.search('(?:^| )(?:'+pattern+')',t if label in ('model','model-name') else scope)
         nonmodel=exception('model') and not exception('model-name')
-        limits=[(label,why) for label,a,b,why in i['limits'] if matches(a,b) and not exception(label,a,b)]
+        limits=[(label,why) for label,a,b,why in i['limits'] if evidence_match(a,b) and not exception(label,a,b)]
         # Require an outcome, a subject and a request for observation together.
         # A bounded comparison can still have a useful local result.
         m=i['measurement']
         requested=None
-        if matches(m['ask'],'.') and not matches(m['design'],'.'):
-            requested=next((label for label,subject,metric in m['fields'] if matches(subject,metric)),None)
+        if evidence_match(m['ask'],'.') and not evidence_match(m['design'],'.'):
+            requested=next((label for label,subject,metric in m['fields'] if evidence_match(subject,metric)),None)
         if requested and not any(k=='replication' for k,_ in limits):
             limits=[(requested,i['scope'][requested])]
-        elif not requested and not observed and matches(i['bounded'],'.'):
+        elif not requested and not observed and evidence_match(i['bounded'],'.'):
             limits=[pair for pair in limits if pair[0]=='replication']
         # A method, an implementation detail and an observed effect can
         # share a vocabulary. Prefer the procedure only without a measurement.
         methods=[]
-        if (limits or matches(m['design'],m['protocol'])) and not requested and not observed and any(matches(a,b) for a,b in m['study']):
+        if (limits or evidence_match(m['design'],m['protocol'])) and not requested and not observed and any(evidence_match(a,b) for a,b in m['study']):
             study=self.get('explore/senses/evidence-methods.json')
-            methods=[row for a,b,row in study['related'] if matches(a,b)]
+            methods=[row for a,b,row in study['related'] if evidence_match(a,b)]
             limits=[]
         roles=i.get('roles')
         if roles:
-            purpose=measurement_request(t,last,roles)
+            purpose=measurement_request(scope,last,roles)
             if purpose=='method':
                 limits=[]
             elif purpose=='general' and any(k=='universal' for k,_ in limits):
@@ -796,18 +817,18 @@ class Reader:
         if limits:
             def priority(label):
                 if label==observed:return -1
-                return i['ordering'].index(label) if label=='replication' or matches(i['prefer'][label],'.') else 10
+                return i['ordering'].index(label) if label=='replication' or evidence_match(i['prefer'][label],'.') else 10
             label,why=min(limits,key=lambda pair:priority(pair[0]))
             evidence=self.get(f'explore/senses/evidence-{label}.json')
             if isinstance(why,int):why=evidence['reasons'][why]
             # Require both the mechanism and the requested outcome for
             # conclusions that would otherwise apply to a neighboring task.
             reason=next((s for pattern,s in evidence['outcomes']
-                         if (matches(*pattern) if isinstance(pattern,list) else matches(pattern,'.'))),None)
+                         if (evidence_match(*pattern) if isinstance(pattern,list) else evidence_match(pattern,'.'))),None)
             if not reason:
-                details=[s for pattern,s in evidence['details'] if matches(pattern,'.')]
+                details=[s for pattern,s in evidence['details'] if evidence_match(pattern,'.')]
                 reason=' '.join([why]+details[:2])
-            rows=[row for a,b,row in evidence['related'] if matches(a,b)]
+            rows=[row for a,b,row in evidence['related'] if evidence_match(a,b)]
             if re.search('where do i try|can i practice|can i try',t):
                 rows.insert(0,quick['notice-budget'])
             return rows,reason+(' Related reading only.' if rows else '')
