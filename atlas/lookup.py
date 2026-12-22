@@ -46,8 +46,9 @@ def design_notice(text, design, reason, direct):
                 return action
     paired=match('paired')
     if paired:return design['intro']+' '+paired
-    if reason and not direct:return reason
-    outcome=match('outcomes')
+    outcome=match('contrasts')
+    if reason and not (direct and outcome):return reason
+    outcome=outcome or match('outcomes')
     if not outcome:return reason
     condition=match('conditions')
     return ' '.join(s for s in (design['intro'],outcome,condition) if s)
@@ -106,6 +107,16 @@ def measurement_request(text,last,roles):
         if has('scopeWording') and has('claimObject'):return 'method'
         if has('operationalChoice') and has('resourceGrant'):return 'method'
     if not has('procedure',last) and not has('designRequirement',last):
+        # Ask which unit was observed in the request itself. A setup can
+        # mention a different experiment, person or machine.
+        def asked(key):return has(key,last)
+        if asked('elsewhere') and asked('researchers') and asked('repeatStudy'):return 'externalStudy'
+        if asked('sweeping') and asked('inference') and not asked('localCondition'):return 'generalClaim'
+        if asked('observedQuestion'):
+            if asked('respondents') and (asked('testimony') or asked('respondentAction')):return 'participantStudy'
+            if asked('fieldObservation') and asked('fieldEvent'):return 'runtimeTrace'
+        if (has('finiteSet') and has('localAnalysis') and not has('field')
+                and not has('invariant') and not has('sweeping') and not has('retrieve')):return 'method'
         if has('peopleStudy') and has('peopleResult') and has('humanAction'):return 'participantStudy'
         if has('fieldMetric') and has('liveDevice') and has('observation'):return 'runtimeTrace'
         if has('generalLaw') and has('proveLaw') and not has('localCondition'):return 'extrapolation'
@@ -1529,7 +1540,11 @@ class Reader:
             # when an incidental word also suggests replication.
             if purpose=='extrapolation':
                 purpose='general' if any(k=='universal' for k,_ in limits) else 'dominance'
-            if purpose in ('participantStudy','runtimeTrace') and not evidence_match(roles['investigator'],'.'):
+            if purpose=='externalStudy':
+                limits=[('replication','No independent replication of the requested result is established here.')]
+            elif purpose=='generalClaim':
+                limits=[('universal',i['scope']['universal'])]
+            elif purpose in ('participantStudy','runtimeTrace') and not evidence_match(roles['investigator'],'.'):
                 label='participant' if purpose=='participantStudy' else 'runtime'
                 limits=[(label,i['scope'][label])]
             elif purpose=='method':
@@ -1579,13 +1594,14 @@ class Reader:
                 for pattern,text in evidence['outcomes']:
                     terms=pattern if isinstance(pattern,list) else [pattern]
                     if all(re.search('(?:^| )('+p+')',clause) for p in terms):return text
-            reason=joint_evidence(scope,last,evidence.get('joint'))
+            joint=joint_evidence(scope,last,evidence.get('joint'))
+            reason=joint
             if not reason and scope!=last and re.match(r'(how|what|which|did|was|were|where|has|have) ',last):
                 reason=outcome(last)
             reason=reason or outcome(scope)
             focus=last if last!=scope and re.match(r'(how|what|which|did|was|were|where|has|have) ',last) else scope
-            reason=design_notice(focus,evidence.get('design'),reason,
-                                 purpose in ('participantStudy','runtimeTrace') and label!='replication')
+            direct=purpose in ('participantStudy','runtimeTrace','generalClaim') and label!='replication'
+            reason=joint or design_notice(last if direct else focus,evidence.get('design'),reason,direct)
             if not reason:
                 details=[s for pattern,s in evidence['details'] if evidence_match(pattern,'.')]
                 reason=' '.join([why]+details[:2])

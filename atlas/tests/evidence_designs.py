@@ -5,6 +5,15 @@ import runpy
 import sys
 
 CASES = [
+    ('With six approvals what share of customers understood the manual?',
+     ['participant', 'understanding', 'graded']),
+    ('After the reboot which version did the service actually serve after deployment?',
+     ['runtime', 'version', 'loaded']),
+    ('Which participants changed their choice after a recommendation?',
+     ['participant', 'original choice', 'unaided']),
+    ('What was the measured peak memory on our server?', ['runtime', 'high-water', 'memory']),
+    ('How can we measure client preferences?', []),
+    ('How should we measure peak memory on a server?', []),
     ('How many actual operators identified the correct action on the first attempt?',
      ['participant', 'identified', 'first response']),
     ('What level of agreement did human judges achieve in the rating exercise?',

@@ -302,7 +302,7 @@ def install(src,out,volumes,book,page,read,save):
     joint=read(HERE/'joint-evidence.json')
     designs=read(HERE/'evidence-designs.json')
     for design in designs.values():
-        for slot in ('outcomes','conditions','paired'):
+        for slot in ('outcomes','conditions','paired','contrasts'):
             for tests,action in design.get(slot,()):
                 if not tests or not action or any(re.compile(t).match('') for t in tests):
                     raise ValueError('Incomplete evidence requirement')

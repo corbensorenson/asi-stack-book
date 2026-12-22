@@ -1037,8 +1037,9 @@ function designNotice(text,design,reason,direct){
  const match=slot=>design[slot]?.find(([tests])=>fits(tests))?.[1];
  const paired=match('paired');
  if(paired)return design.intro+' '+paired;
- if(reason&&!direct)return reason;
- const outcome=match('outcomes');
+ const contrast=match('contrasts');
+ if(reason&&!(direct&&contrast))return reason;
+ const outcome=contrast||match('outcomes');
  if(!outcome)return reason;
  const condition=match('conditions');
  return [design.intro,outcome,condition].filter(Boolean).join(' ');
@@ -1077,6 +1078,14 @@ function measurementRequest(text,last,roles){
    if(has('operationalChoice')&&has('resourceGrant'))return 'method';
  }
  if(!has('procedure',last)&&!has('designRequirement',last)){
+   const asked=key=>has(key,last);
+   if(asked('elsewhere')&&asked('researchers')&&asked('repeatStudy'))return 'externalStudy';
+   if(asked('sweeping')&&asked('inference')&&!asked('localCondition'))return 'generalClaim';
+   if(asked('observedQuestion')){
+     if(asked('respondents')&&(asked('testimony')||asked('respondentAction')))return 'participantStudy';
+     if(asked('fieldObservation')&&asked('fieldEvent'))return 'runtimeTrace';
+   }
+   if(has('finiteSet')&&has('localAnalysis')&&!has('field')&&!has('invariant')&&!has('sweeping')&&!has('retrieve'))return 'method';
    if(has('peopleStudy')&&has('peopleResult')&&has('humanAction'))return 'participantStudy';
    if(has('fieldMetric')&&has('liveDevice')&&has('observation'))return 'runtimeTrace';
    if(has('generalLaw')&&has('proveLaw')&&!has('localCondition'))return 'extrapolation';
@@ -1243,7 +1252,11 @@ async function resolveQuery(query,d,get,collection=''){
  if(i?.roles){
    purpose=measurementRequest(scope,last,i.roles);
    if(purpose==='extrapolation')purpose=candidates.some(r=>r[0]==='universal')?'general':'dominance';
-   if(['participantStudy','runtimeTrace'].includes(purpose)&&!evidenceMatch(i.roles.investigator,'.')){
+   if(purpose==='externalStudy'){
+     candidates=[['replication',null,null,'No independent replication of the requested result is established here.']];
+   }else if(purpose==='generalClaim'){
+     candidates=[['universal',null,null,i.scope.universal]];
+   }else if(['participantStudy','runtimeTrace'].includes(purpose)&&!evidenceMatch(i.roles.investigator,'.')){
      const label=purpose==='participantStudy'?'participant':'runtime';
      candidates=[[label,null,null,i.scope[label]]];
    }else if(purpose==='method')candidates=[];
@@ -1283,9 +1296,10 @@ async function resolveQuery(query,d,get,collection=''){
    const outcome=clause=>reasons.outcomes.find(([pattern])=>
      [pattern].flat().every(p=>new RegExp('(?:^| )('+p+')').test(clause)))?.[1];
    const followup=last!==scope&&/^(how|what|which|did|was|were|where|has|have) /.test(last);
-   const specific=jointEvidence(scope,last,reasons.joint)||(followup&&outcome(last))||outcome(scope);
-   const reason=designNotice(followup?last:scope,reasons.design,specific,
-     ['participantStudy','runtimeTrace'].includes(purpose)&&limits[0]!=='replication');
+   const joint=jointEvidence(scope,last,reasons.joint);
+   const specific=(followup&&outcome(last))||outcome(scope);
+   const direct=['participantStudy','runtimeTrace','generalClaim'].includes(purpose)&&limits[0]!=='replication';
+   const reason=joint||designNotice(direct||followup?last:scope,reasons.design,specific,direct);
    const details=reasons.details.filter(([pattern])=>evidenceMatch(pattern,'.')).slice(0,2).map(r=>r[1]);
    let rows=reasons.related.filter(([a,b,row])=>evidenceMatch(a,b)&&ok(row)).map(r=>r[2]);
    if(/where do i try|can i practice|can i try/.test(norm)&&lead('notice-budget'))rows.unshift(lead('notice-budget'));
