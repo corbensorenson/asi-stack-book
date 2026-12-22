@@ -62,7 +62,7 @@ def source_id():
     # sees even when neither the executable nor the book has changed.
     return sha(encode({p:sha(f.read_bytes()) for p,f in files(HERE)
                        if p.split('/')[0] in {'web','v1','edge','approved.sha256'}
-                       or p.endswith('.py') or '/' not in p and p.endswith(('.json','.psv'))}))
+                       or p.endswith('.py') or '/' not in p and p.endswith(('.json','.psv','.html'))}))
 
 
 def local(url):
@@ -96,6 +96,7 @@ def guide(src, out, volumes, models):
     legacy={**old,'units':{n:{**u,'id':bypath[u['path']]['id']}for n,u in old['units'].items()},
             'loops':{m['id']:[m['loop_core'],m['passes']]for m in models['models'] if m['loop_core']}}
     save(out/'data/legacy.json',legacy)
+    save(out/'bookmark-map.json',dict(book=BOOK,legacy=legacy))
     mapping=dict(sha=BOOK,nodes=nodes)
     save(out/'data/map.json',mapping)
     tech=read(src/'agent/chapters.json')

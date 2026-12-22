@@ -12,12 +12,19 @@ const citations=(()=>{
    const a=document.createElement('a');a.href=href;a.textContent=label;p.append(' ',a);return a;
  }
  async function show(p,r){
-   const h=r.edition===rev&&!r.schema?await load('history-v6'):await history();
+   if(r.source==='v1'){
+     await validate(r);
+     p.append(' Numeric bookmark. No original excerpt was recorded.');
+     link(p,'/'+r.page+'#'+encodeURIComponent(r.heading),'Current heading');
+     return;
+   }
+   const h=await archive(r.edition);
    const page=h.pages[r.page],entry=page?.entries[r.heading];
    if(!entry||r.edition!==h.previous){
      p.append(' Archive unavailable. '+(r.excerpt||'No saved excerpt.'));
      return;
    }
+   if(r.excerpt)p.append(' Original excerpt · '+r.excerpt);
    const a=link(p,'/explore/archive/'+h.previous+'/'+r.page+'#'+encodeURIComponent(r.heading),'Open archived passage');
    a.dataset.archive=h.previous;
    p.append(' '+entry.state+'. '+[
@@ -25,7 +32,9 @@ const citations=(()=>{
      ['support',page.old.support!==page.current?.support],['presentation',h.presentationChanged],
      ['calculator code',h.calculatorChanged],['model inputs',h.profilesChanged]
    ].map(([name,changed])=>name+' '+(changed===undefined?'unknown':changed?'changed':'unchanged')).join(' · ')+'.');
-   for(const s of entry.successors)link(p,'/'+s,'Read successor');
+   for(const s of entry.successors)link(p,'/'+s,entry.successors.length===1?'Read successor':'Possible successor · '+s.split('#')[1]);
+   if(!entry.successors.length)p.append(' No verified current target.');
+   if(page.old.support!==page.current?.support)link(p,'/explore/decisions/','Review current support');
    for(const s of page.added)link(p,'/'+s,'Added · '+s.split('#')[1]);
  }
  const cache=new Map();
@@ -52,20 +61,64 @@ const citations=(()=>{
    if(r.id!==id)throw Error('Changed heading');
    return r;
  }
+ async function archive(edition){
+   const h=await history();
+   if(h.previous===edition)return h;
+   const other=await load('history-v6');
+   if(other.previous!==edition)throw Error('Unknown archive edition');
+   return other;
+ }
+ async function numeric(position){
+   const old=(await load('bookmark-map')).legacy;
+   if(typeof position!=='string'||!/^\d+\/\d+$/.test(position))throw Error('Unknown numeric bookmark');
+   const [u,n]=position.split('/'), a=old.units[u], heading=a?.anchors[n];
+   if(typeof heading!=='string')throw Error('Missing numeric bookmark');
+   return {page:a.path,unit:a.id,heading,title:heading,edition:old.source_commit,source:'v1'};
+ }
+ async function digest(text){
+   if(typeof text!=='string')throw Error('Missing excerpt');
+   const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+   return Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('');
+ }
  async function validate(c){
+   if(!c||typeof c.title!=='string'||typeof c.page!=='string'||typeof c.heading!=='string'||
+      (c.position!==undefined&&!Number.isSafeInteger(c.position)))throw Error('Malformed bookmark');
+   if(c.source==='v1'&&!c.schema){
+     const old=(await load('bookmark-map')).legacy;
+     if(c.edition!==old.source_commit||!Object.values(old.units).some(x=>
+        x.path===c.page&&x.id===c.unit&&x.anchors.includes(c.heading))||c.excerpt||c.section)
+       throw Error('Unrecognized v1 bookmark');
+     const now=await read(c.page,c.heading);
+     if(now.unit!==c.unit)throw Error('Moved unit');
+     return null;
+   }
    if(c.edition!==rev){
-     const h=await history(),p=h.pages[c.page];
-     if(c.edition!==h.previous||!Object.hasOwn(p?.entries||{},c.heading)||p.old.unit!==c.unit||
-        ![p.old.source,p.old.bookmarkSource].filter(Boolean).includes(c.source)&&!(c.source==='v1'&&!c.schema))throw Error('Unverified archive');
+     const h=await archive(c.edition),p=h.pages[c.page];
+     if(!Object.hasOwn(p?.entries||{},c.heading)||p.old.unit!==c.unit||
+        ![p.old.source,p.old.bookmarkSource].filter(Boolean).includes(c.source))throw Error('Unverified archive');
      const entry=p.entries[c.heading];
+     if(c.schema==='archived/1'){
+       if(c.id!==entry.id||c.section!==entry.section||c.release!==h.release||c.title!==entry.title||
+          c.excerpt!=='Archived text · open the preserved edition.')throw Error('Changed archive');
+     }else if(c.schema)throw Error('Unknown historical format');
+     else if(h.previous===(await history()).previous){
+       if(c.section!==undefined||c.excerpt!==undefined)throw Error('Unexpected legacy quote');
+     }else{
+       const canonical='https://corbensorenson.github.io/asi-stack-book/'+c.page+'#'+encodeURIComponent(c.heading);
+       if(!entry.display||entry.display[0]!==c.section||entry.display[1]!==await digest(c.excerpt)||c.canonical!==canonical)
+         throw Error('Unverified display or excerpt. Preserve this copy for manual recovery.');
+     }
      return {schema:'archived/1',id:entry.id,edition:h.previous,release:h.release,title:entry.title,heading:c.heading,page:c.page,
        source:p.old.source,unit:p.old.unit,section:entry.section,excerpt:'Archived text · open the preserved edition.',evidence:'Archived text only.',uses:[]};
    }
    const r=await read(c.page,c.heading);
-   if(!c.schema&&c.source==='v1'&&c.unit===r.unit)return null;
-   if(c.unit!==r.unit||c.source!==r.source||!c.schema&&c.canonical&&c.canonical!==r.canonical&&decodeURI(c.canonical)!==decodeURI(r.canonical)||c.schema&&Object.keys(r).some(k=>JSON.stringify(r[k])!==JSON.stringify(c[k])))
+   // The integrated predecessor used this same book. Only the UI identifier
+   // can differ. Compare every passage field against the pinned edition.
+   const predecessor=rev==='0d5ca62bec048b79d4800ba13a3e81587720f512'&&
+     c.release==='5e14031d9efbc16996d308c9a58d04c544c03e1c289b4e62e045deca539c0c5f';
+   if(Object.keys(r).some(k=>!(k==='release'&&predecessor)&&JSON.stringify(r[k])!==JSON.stringify(c[k])))
      throw Error('Conflicting passage');
    return r;
  }
- return {history,show,link,read,resolve,validate,load};
+ return {history,show,link,read,resolve,validate,load,numeric};
 })();

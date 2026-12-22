@@ -31,7 +31,7 @@ def augment(src,p,doc,revision):
     panel=f'''<div class="atlas-reader" data-unit="{u['unit_id']}" data-source="{source}" data-reader="{u['human_reader_source_sha256']}" data-page="{p}">
 <details><summary>{action}</summary><p>{e(u['central_question'])}</p>{lead}{entries}
 <a href="/reader/conclusion-claim-crosswalk.json">Full source, proof and test crosswalk</a></details>
-<div id="reading-tools"></div></div><script defer src="/explore/citations.js"></script><script defer src="/explore/reader.js"></script>'''
+<div id="reading-tools"></div></div><script defer src="/explore/citations.js"></script><script defer src="/explore/store.js"></script><script defer src="/explore/reader.js"></script>'''
     doc=doc.replace('</header>\n\n', '</header>\n\n',1)
     marker=re.search(r'<header id="title-block-header".*?</header>',doc,re.S)
     if not marker: raise ValueError(p)

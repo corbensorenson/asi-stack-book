@@ -1,0 +1,20 @@
+<p>Move your notes, attached comparisons, saved passages and reading settings between browsers. Keep the file private. No data leaves this browser unless you move the file.</p>
+<p id="backup-summary" role="status">Enable JavaScript for local backup and recovery.</p>
+<div class="row"><button class="btn primary" id="download-all">Download backup</button>
+<button class="btn" id="download-text">Readable copy</button></div>
+<h2>Restore from a file</h2>
+<p>Preview before merging. Existing choices take priority. You can undo the last merge on this page until your saved work changes. Close other reading tabs first.</p>
+<label>Backup, bookmarks or notes (up to 10 MB) <input type="file" id="restore-all" accept=".json"></label>
+<p id="pending-summary" role="status"></p>
+<div class="row">
+<button class="btn" id="confirm-all" hidden>Merge checked items</button>
+<button class="btn" id="undo-all" hidden>Undo merge</button>
+<button class="btn" id="rejected-all" hidden>Download rejected items and reasons</button></div>
+<div id="preview-all"></div>
+<h2>Open an older link</h2>
+<p>Paste a reading, map or model comparison link. Only the location inside the book is used.</p>
+<form id="old-route"><label>Old address or fragment <input id="old-url" required maxlength="2048" placeholder="#read/1/0"></label> <button class="btn">Find destination</button></form>
+<p id="resolved" role="status"></p>
+<h2>Saved passages</h2>
+<div id="saved-all"></div><p><a href="/explore/notebook/">Open your notes and comparisons</a></p>
+<script src="/explore/citations.js" defer></script><script src="/explore/store.js" defer></script><script src="/explore/calculator.js" defer></script><script src="/explore/backup.js" defer></script>

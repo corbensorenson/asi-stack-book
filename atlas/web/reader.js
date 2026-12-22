@@ -30,11 +30,17 @@
     const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=fn;parent.append(b);return b;
   }
   const zoom=n=>{document.documentElement.style.setProperty('--reading-size',n+'%');document.body.classList.add('atlas-size');return n};
-  let size=zoom(Math.min(180,Math.max(90,Number(read('atlas.size',110))||110)));
-  const marks=()=>[...new Map([...read(key,[]),...memory].map(r=>[r.edition+address(r),r])).values()];
+  const store=researchStore();
+  let restored;
+  try{restored=await store.shelf()}catch{/* Local-only bookmarks remain usable. */}
+  let size=zoom(Math.min(180,Math.max(90,Number(read('atlas.size',restored?.reading.preferences.size??110))||110)));
+  const marks=()=>[...new Map([...(restored?.reading.marks||[]),...read(key,[]),...memory].map(r=>[r.edition+address(r),r])).values()];
+  if(restored?.reading.preferences.sans)document.querySelector('main').style.fontFamily='StackText,system-ui,sans-serif';
+  if(restored?.reading.preferences.theme)window.dispatchEvent(new CustomEvent('reading-theme',{detail:restored.reading.preferences.theme}));
+  const originalRows=()=>[...new Map([...read(key,[]),...memory].map(r=>[r.edition+address(r),r])).values()];
   async function save(){
     let r;try{r=snapshot(book())}catch{tell("Passage unavailable. Retry to save.");return}memory.push(r);
-    const all=marks();
+    const all=originalRows();
     if(keep(key,all)){memory=[];tell('Saved · '+r.title)}
     else tell('Temporary bookmark. Export before closing this page.');
   }
@@ -52,7 +58,19 @@
       a.onclick=()=>{chosen=null;modal.close()};
       p.append(a);
       if(r.edition!==rev||!r.schema)citations.show(p,r).catch(()=>p.append(' Archive offline. '+(r.excerpt||'')));
-      button(p,'Remove',()=>{const rows=marks().filter(x=>x.edition+address(x)!==r.edition+address(r));memory=rows;if(keep(key,rows)){memory=[];library()}else tell('Storage unavailable')});
+      button(p,'Remove',async()=>{
+        const other=x=>x.edition+address(x)!==r.edition+address(r);
+        try{
+          if(restored?.reading.marks.some(x=>!other(x))){
+            const next=structuredClone(restored);
+            next.reading.marks=next.reading.marks.filter(other);
+            restored=await store.shelf(restored,next);
+          }
+          const rows=originalRows().filter(other);
+          if(!keep(key,rows))throw Error('Storage unavailable');
+          memory=[];library();
+        }catch(err){p.append(' '+err.message)}
+      });
       modal.append(p);
     }
     if(!marks().length) modal.append('Choose a heading to save a passage.');
@@ -97,6 +115,7 @@
   button(box,'Larger',()=>{size=zoom(Math.min(180,size+10));keep('atlas.size',size)});
   button(box,'Reset size',()=>{size=zoom(110);keep('atlas.size',size)});
   button(box,'Saved passages',library);
+  citations.link(box,'/explore/backup/','Move saved work');
   modal.setAttribute('aria-label','Saved passages');
   panel.querySelectorAll('a[data-hop]').forEach(a=>a.addEventListener('click',()=>{
     const s=sections.find(s=>s.id===location.hash.slice(1))||current();if(s)choose(s)
@@ -110,32 +129,26 @@
   input.onchange=async()=>{
     try{
       const file=input.files[0];if(!file||file.size>2000000)throw Error();
-      const data=JSON.parse(await file.text()),old=await (await fetch('/explore/data/legacy.json')).json();
-      let rows;
-      if(Array.isArray(data)){
-        rows=data.map(position=>{
-          if(!/^\d+\/\d+$/.test(position))throw Error();
-          const [u,n]=position.split('/'),a=old.units[u];
-          return {page:a.path,unit:a.id,heading:a.anchors[n],title:a.anchors[n],edition:old.source_commit,source:'v1'};
-        });
-      }else if(['passages/2','passages/3'].includes(data.schema))rows=data.marks;
-      const routes=await (await fetch('/explore/routes.json')).json();
-      const archive=await citations.history();
-      if(routes.source_commit!==rev||!Array.isArray(rows)||rows.some(r=>{
-        if(!r||typeof r.title!=='string'||!/^([a-f0-9]{40})$/.test(r.edition)||typeof r.page!=='string'||typeof r.heading!=='string')return true;
-        const oldPage=archive.pages[r.page];
-        if(r.edition===archive.previous&&oldPage?.entries[r.heading]&&oldPage.old.unit===r.unit)return false;
-        return ![rev,old.source_commit].includes(r.edition)||!routes.anchors[r.page]?.includes(r.heading)||!routes.crosswalk.some(x=>x.unit_id===r.unit&&(x.technical_path===r.page||'reader/'+x.reader_path===r.page));
-      }))throw Error();
+      const data=JSON.parse(await file.text());
+      const rows=Array.isArray(data)?await Promise.all(data.map(citations.numeric)):
+        ['passages/2','passages/3'].includes(data?.schema)?data.marks:null;
+      if(!Array.isArray(rows)||!rows.length)throw Error();
       for(const row of rows)await citations.validate(row);
-      memory.push(...rows);tell(keep(key,marks())?'Imported passages.':'Temporary import. Export before closing.');
+      const seen=new Map(marks().map(r=>[r.edition+address(r),r]));
+      for(const r of rows){
+        const k=r.edition+address(r),prior=seen.get(k);
+        if(prior&&JSON.stringify(prior)!==JSON.stringify(r))throw Error('Conflicting bookmark. Use backup preview.');
+        seen.set(k,r);
+      }
+      memory.push(...rows);tell(keep(key,originalRows())?'Imported passages.':'Temporary import. Export before closing.');
     }catch{tell('Invalid or unavailable passage. Existing bookmarks retained.')}finally{input.value=''}
   };
   box.append(input,message);
   const track=document.createElement('progress');track.max=1;track.className='atlas-progress';track.setAttribute('aria-label','Reading position');box.append(track);
   function scroll(){
     track.value=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);
-    clearTimeout(timer);timer=setTimeout(()=>{const s=current();keep(progress,[s.id,Math.round(s.getBoundingClientRect().top)])},220);
+    clearTimeout(timer);timer=setTimeout(()=>{const s=current();keep(progress,[s.id,Math.round(s.getBoundingClientRect().top)]);
+      try{localStorage.setItem('atlas.last','/'+page+'#'+s.id)}catch{}},220);
   }
   addEventListener('scroll',scroll,{passive:true});
   const saved=read(progress,null);

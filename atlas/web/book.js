@@ -30,11 +30,9 @@
     revealReading();
     window.addEventListener('hashchange',revealReading);
   }
-  async function legacy() {
-    if (!/^#(read|map|compare|home)(\/|$)/.test(location.hash)) return;
-    const [mode,...args] = location.hash.slice(1).split('/');
-    try {
-      const data = await (await fetch('/explore/data/legacy.json')).json();
+  function resolveLegacy(hash,data) {
+      const [mode,...args] = hash.slice(1).split('/');
+      if(!['read','map','home','compare'].includes(mode))throw Error('Unsupported location');
       const demand = ok => {if (!ok) throw Error('Invalid saved location')};
       const number = (n,max,min=0) => {
         demand(/^\d+$/.test(n) && +n>=min && +n<=max);
@@ -60,7 +58,14 @@
         });
         url='/architecture/?'+params+'#compare';
       } else demand(args.length===0);
-      location.replace(url);
+      return url;
+  }
+  if(location.pathname.startsWith('/explore/backup/'))window.resolveLegacy=resolveLegacy;
+  async function legacy() {
+    if (!/^#(read|map|compare|home)(\/|$)/.test(location.hash)) return;
+    try {
+      const data = await (await fetch('/explore/data/legacy.json')).json();
+      location.replace(resolveLegacy(location.hash,data));
     } catch {
       const banner=document.createElement('div');
       banner.setAttribute('role','alert');
@@ -81,6 +86,9 @@
   const apply=dark=>{theme.textContent=dark?'Light':'Dark';document.body.classList.toggle('atlas-night',dark);document.documentElement.dataset.theme=dark?'dark':'light'};
   let dark=false;try{dark=localStorage.getItem('atlas.theme')==='dark'}catch{}
   apply(dark);
+  addEventListener('reading-theme',e=>{
+    try{if(!localStorage.getItem('atlas.theme')){dark=e.detail==='dark';apply(dark)}}catch{}
+  });
   const actions=bar.querySelector('.u-actions')||bar;
   const drawer=bar.querySelector('.u-drawer');
   const resize=()=>{

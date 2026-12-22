@@ -39,6 +39,11 @@ def install(src,out,old,save,book,edition='history',moves=None):
     previous=manifest['release']['source_commit']
     verified('reader/conclusion-claim-crosswalk.json')
     oldPages=crosswalk(old);newPages=crosswalk(src)
+    display = {}
+    if edition == 'history-v6':
+        fingerprints = read(Path(__file__).with_name('v6-display.json'))
+        check(fingerprints['manifest']==sha(old/'explore/manifest.json'),'v6 bookmark baseline')
+        display = fingerprints['pages']
     volumes=read(src/'agent/sections.json')['volumes']
     current={v['path']+'#'+s['anchor']:s for v in volumes for s in v['sections']}
     changes={}
@@ -64,6 +69,8 @@ def install(src,out,old,save,book,edition='history',moves=None):
             if len(choices)==1:
                 nextPacket=read(src/current[choices[0]]['file'])
                 change['dataChanged']=oldHash!=canonical(nextPacket)
+            if anchor in display.get(path, {}):
+                change['display'] = display[path][anchor]
             entries[anchor]=change
             links=''.join(f'<a href="/{escape(k)}">Read successor</a>' for k in choices)
             tables=escape(json.dumps({k:item[k] for k in ('tables','footnotes','links') if item[k]},ensure_ascii=False,indent=2))

@@ -88,5 +88,29 @@ function researchStore() {
       current.splice(i,1,...(row?[row]:[]));return current;
     });
   }
-  return {backup,decode,merge,mutate,seal,load:()=>state(),legacy:()=>localStorage.getItem(filename),bytes};
+  // Restore notes and the reading shelf as a single IndexedDB transaction.
+  // Existing local preferences and marks remain on their own keys. No import
+  // can erase them. Recheck the snapshot after preview and again before undo.
+  async function shelf(expected,next) {
+    db??=await open();
+    return new Promise((resolve,reject)=>{
+      const tx=db.transaction(table,expected?'readwrite':'readonly'),bucket=tx.objectStore(table);
+      const n=bucket.get('active'),s=bucket.get('shelf');
+      let result,failure;
+      tx.oncomplete=()=>resolve(result);
+      tx.onabort=()=>reject(failure||tx.error||Error('Restore interrupted'));
+      s.onsuccess=()=>{
+        try{
+          result={notes:n.result||[],reading:s.result||{marks:[],preferences:{}}};
+          if(!expected)return;
+          check(encode(result)===encode(expected),'Another tab changed saved work. Preview again.');
+          backup(next.notes);
+          bucket.put(next.notes,'active');
+          bucket.put(next.reading,'shelf');
+          result=next;
+        }catch(err){failure=err;tx.abort()}
+      };
+    });
+  }
+  return {backup,decode,merge,mutate,seal,shelf,load:()=>state(),legacy:()=>localStorage.getItem(filename),bytes};
 }
