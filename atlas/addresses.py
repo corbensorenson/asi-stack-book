@@ -126,24 +126,42 @@ def install(out,save,book):
         save(out/'records'/(key+'.json'),dict(book=book,entries=entries))
 
 def pack_rules(s):
-    # Short copies from earlier positions. No overlapping references.
+    """Minimize JSON bytes over the available non-overlapping copies.
+
+    All inputs are ASCII JSON. Quotes and backslashes need a JSON escape
+    and a literal @ needs doubling. A shorter copy can leave a much better
+    match at the next position. The decoder and reference format stay fixed.
+    """
     alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
     prefix=collections.defaultdict(lambda:collections.deque(maxlen=24))
-    out=[];i=0
-    while i<len(s):
+    matches=[]
+    for i in range(len(s)):
         start=0;length=0
         for j in reversed(prefix[s[i:i+6]]):
             if j+6>i:continue
             n=6
             while n<69 and j+n<i and i+n<len(s) and s[j+n]==s[i+n]:n+=1
             if n>length:start,length=j,n
-        if length>=6:
-            out.append('@'+alphabet[start>>12]+alphabet[start>>6&63]+alphabet[start&63]+alphabet[length-6])
-        else:
-            length=1
+        matches.append((start,length))
+        if i+6<=len(s):prefix[s[i:i+6]].append(i)
+
+    cost=[0]*(len(s)+1)
+    step=bytearray([1])*len(s)
+    for i in reversed(range(len(s))):
+        cost[i]=cost[i+1]+1+(s[i] in '"\\@')
+        for n in range(6,matches[i][1]+1):
+            if 5+cost[i+n]<cost[i]:
+                cost[i]=5+cost[i+n]
+                step[i]=n
+
+    out=[];i=0
+    while i<len(s):
+        length=step[i]
+        if length==1:
             out.append('@@' if s[i]=='@' else s[i])
-        for j in range(i,i+length):
-            if j+6<=len(s):prefix[s[j:j+6]].append(j)
+        else:
+            start=matches[i][0]
+            out.append('@'+alphabet[start>>12]+alphabet[start>>6&63]+alphabet[start&63]+alphabet[length-6])
         i+=length
     return ''.join(out)
 
@@ -203,7 +221,9 @@ def pack_search(index):
     alphabet='0123456789abcdefghijklmnopqrstuvwxyz'
     # Each use costs three bytes, each dictionary entry a word and a space.
     savings=[((len(t)-3)*n-len(t)-1,t) for t,n in counts.items()]
-    words=[t for saving,t in sorted(savings,reverse=True) if saving>0][:36**2]
+    # The second pass already copies most long phrases. A large word table
+    # charges for many of those same words again. Keep the highest savings.
+    words=[t for saving,t in sorted(savings,reverse=True) if saving>0][:384]
     refs={t:'~'+alphabet[i//36]+alphabet[i%36] for i,t in enumerate(words)}
     fields(lambda s:re.sub('[A-Za-z]{5,}',lambda m:refs.get(m[0],m[0]),s.replace('~','~~')))
     index['vocabulary']=' '.join(words)
