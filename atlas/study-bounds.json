@@ -55,5 +55,11 @@
    "No runtime guarantee of spare capacity for a second job follows from the cache saving. In the reported Qwen3-32B run cache peak fell from 14.64 to 9.94 GiB and total device peak from 79.26 to 74.43 GiB. Check available memory when the other job runs."],
   ["unit-19#translate-a-prompt-cache-between-models",
    ["bridge ?kv(?: |$)", "handoff|speed|faster|timing|a ?40|simulat|measur|accelerat|latency|serving"],
-   "No runtime speedup on the 70B setup follows from the A40 measurement. BridgeKV measured a 3.0× speedup for 8B to 1B against all-large on one A40. The 70B serving comparison was simulated."]
+   "No runtime speedup on the 70B setup follows from the A40 measurement. BridgeKV measured a 3.0× speedup for 8B to 1B against all-large on one A40. The 70B serving comparison was simulated."],
+  ["moral-uncertainty-and-value-conflict#minority-stakes",
+   ["vot(?:e|ing)|bloc(?:s| |$)|minority|majority|parliament", "rescal|scale|intensit|strength of preference|comparable units", "guarantee|every|always|invariant|never|necessarily|must |regardless"],
+   "No universal winner follows from the votes when the rule weights preference intensity. Rescaling one viewpoint can reverse the weighted ranking while leaving every vote fixed. Check how the units are made comparable."],
+  ["human-ai-symbiosis-neurotechnology-and-cognitive-sovereignty#worked-complementarity-check-8-beats-the-human-and-loses-to-the-ai",
+   ["neural (?:assistan|sens|adapt|stimulat)|neurotechnolog|brain interface", "retain|retention|preserv|unaided|dependen|recover", "after|exit|discontinu|remov|withdr|giving (?:it |them )?up|stopp"],
+   "No participant estimate of post-exit skill retention follows from the authored checkpoints. They illustrate what to record. Compare real participants’ unaided performance after exit with their baseline and account for missing follow-up."]
 ]

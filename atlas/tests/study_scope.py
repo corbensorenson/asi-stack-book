@@ -48,6 +48,10 @@ PAIRS = [
      'What is mixed precision?', '74.43 GiB'),
     ('Was the BridgeKV serving speedup measured for the larger pair?',
      'Which decoder chooses the words?', 'simulated'),
+    ('Does a majority always win when we rescale preference intensity?',
+     'How do the blocs vote on the motion?', 'weighted ranking'),
+    ('Did users of neural assistance retain their skill after withdrawal?',
+     'How does neural sensing differ from stimulation?', 'authored checkpoints'),
 ]
 
 
