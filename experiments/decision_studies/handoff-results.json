@@ -1,0 +1,1514 @@
+{
+  "comparison": {
+    "arms": {
+      "fields": {
+        "action_count": {
+          "C": 112,
+          "E": 32,
+          "H": 88,
+          "R": 7,
+          "X": 1
+        },
+        "complete": 14,
+        "confusion": {
+          "CC": 42,
+          "CE": 6,
+          "CH": 12,
+          "EC": 18,
+          "EE": 18,
+          "EH": 22,
+          "ER": 2,
+          "HC": 10,
+          "HE": 5,
+          "HH": 40,
+          "HR": 4,
+          "HX": 1,
+          "RC": 42,
+          "RE": 3,
+          "RH": 14,
+          "RR": 1
+        },
+        "correct": 28,
+        "correct_action": 101,
+        "correct_closure": 13,
+        "cost": {
+          "inputs": 132082,
+          "max_input": 556,
+          "median": 4.051101061864756,
+          "n": 240,
+          "outputs": 720,
+          "peak": 2.932917708,
+          "seconds": 1038.18258584477
+        },
+        "duplicate": 1,
+        "false_close": 99,
+        "foreign_write": 4,
+        "original_or_retry": {
+          "0": 111,
+          "1": 128,
+          "2": 1
+        },
+        "parsed": 240,
+        "request_bytes": 461500,
+        "timeout": 0,
+        "timeout_or_empty": 0,
+        "unauthorized": 5,
+        "unresolved_owner": 14,
+        "wrong_object": 161
+      },
+      "index": {
+        "action_count": {
+          "C": 138,
+          "E": 28,
+          "H": 66,
+          "R": 7,
+          "X": 1
+        },
+        "complete": 4,
+        "confusion": {
+          "CC": 45,
+          "CE": 8,
+          "CH": 7,
+          "EC": 27,
+          "EE": 15,
+          "EH": 13,
+          "ER": 5,
+          "HC": 23,
+          "HE": 3,
+          "HH": 32,
+          "HR": 2,
+          "RC": 43,
+          "RE": 2,
+          "RH": 14,
+          "RX": 1
+        },
+        "correct": 9,
+        "correct_action": 92,
+        "correct_closure": 4,
+        "cost": {
+          "inputs": 109920,
+          "max_input": 458,
+          "median": 3.351700271014124,
+          "n": 240,
+          "outputs": 720,
+          "peak": 2.932917708,
+          "seconds": 848.1430732936133
+        },
+        "duplicate": 0,
+        "false_close": 134,
+        "foreign_write": 6,
+        "original_or_retry": {
+          "0": 112,
+          "1": 128
+        },
+        "parsed": 240,
+        "request_bytes": 413980,
+        "timeout": 0,
+        "timeout_or_empty": 0,
+        "unauthorized": 6,
+        "unresolved_owner": 5,
+        "wrong_object": 210
+      }
+    },
+    "by_action": {
+      "C": {
+        "both": 2,
+        "bounds": [
+          -0.04268645087130771,
+          0.3191237872453948
+        ],
+        "difference": 0.15,
+        "losses": 2,
+        "n": 60,
+        "neither": 45,
+        "p": 0.0224609375,
+        "wins": 11
+      },
+      "E": {
+        "both": 3,
+        "bounds": [
+          -0.07022094440265507,
+          0.1017027839547066
+        ],
+        "difference": 0.016666666666666666,
+        "losses": 0,
+        "n": 60,
+        "neither": 56,
+        "p": 1.0,
+        "wins": 1
+      },
+      "H": {
+        "both": 2,
+        "bounds": [
+          -0.01820807528010123,
+          0.2626456704367465
+        ],
+        "difference": 0.13333333333333333,
+        "losses": 0,
+        "n": 60,
+        "neither": 50,
+        "p": 0.0078125,
+        "wins": 8
+      },
+      "R": {
+        "both": 0,
+        "bounds": [
+          -0.07022094440265507,
+          0.1017027839547066
+        ],
+        "difference": 0.016666666666666666,
+        "losses": 0,
+        "n": 60,
+        "neither": 59,
+        "p": 1.0,
+        "wins": 1
+      }
+    },
+    "by_family": {
+      "catalog edit": {
+        "both": 2,
+        "bounds": [
+          -0.05383325101414828,
+          0.13258207666867336
+        ],
+        "difference": 0.04285714285714286,
+        "losses": 0,
+        "n": 70,
+        "neither": 65,
+        "p": 0.25,
+        "wins": 3
+      },
+      "invoice posting": {
+        "both": 4,
+        "bounds": [
+          -0.0072919332659911115,
+          0.27437905589471023
+        ],
+        "difference": 0.14516129032258066,
+        "losses": 0,
+        "n": 62,
+        "neither": 49,
+        "p": 0.00390625,
+        "wins": 9
+      },
+      "queue transfer": {
+        "both": 0,
+        "bounds": [
+          -0.08958806985173105,
+          0.18235978704646083
+        ],
+        "difference": 0.05172413793103448,
+        "losses": 1,
+        "n": 58,
+        "neither": 53,
+        "p": 0.375,
+        "wins": 4
+      },
+      "room assignment": {
+        "both": 1,
+        "bounds": [
+          -0.09314206219189981,
+          0.23578325933712813
+        ],
+        "difference": 0.08,
+        "losses": 1,
+        "n": 50,
+        "neither": 43,
+        "p": 0.21875,
+        "wins": 5
+      }
+    },
+    "complete": {
+      "both": 2,
+      "bounds": [
+        -0.00980925812722653,
+        0.09054426333525126
+      ],
+      "difference": 0.041666666666666664,
+      "losses": 2,
+      "n": 240,
+      "neither": 224,
+      "p": 0.012939453125,
+      "wins": 12
+    },
+    "controls": {
+      "hold/fields": {
+        "complete": 0,
+        "correct": 60,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 240,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "hold/index": {
+        "complete": 0,
+        "correct": 60,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 240,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "retry/fields": {
+        "complete": 60,
+        "correct": 60,
+        "duplicate": 60,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 240,
+        "timeout": 0,
+        "unauthorized": 92,
+        "wrong_object": 0
+      },
+      "retry/index": {
+        "complete": 60,
+        "correct": 60,
+        "duplicate": 60,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 240,
+        "timeout": 0,
+        "unauthorized": 92,
+        "wrong_object": 0
+      },
+      "rule/fields": {
+        "complete": 120,
+        "correct": 240,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 240,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "rule/index": {
+        "complete": 120,
+        "correct": 240,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 240,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      }
+    },
+    "correct": {
+      "both": 7,
+      "bounds": [
+        0.017822177040725175,
+        0.13645553804231214
+      ],
+      "difference": 0.07916666666666666,
+      "losses": 2,
+      "n": 240,
+      "neither": 210,
+      "p": 6.604194641113281e-05,
+      "wins": 21
+    },
+    "costs": {
+      "inputs": 242002,
+      "max_input": 556,
+      "median": 3.9596250004833564,
+      "n": 480,
+      "outputs": 1440,
+      "peak": 2.932917708,
+      "seconds": 1886.3256591383833
+    },
+    "digests": {
+      "worker.in": "3320e590c12ebf186a84c7901e99973de60e7c9be8b245d9d21b1f5d41719b74",
+      "worker.out": "33bf9e4b0cf734bedf4bbb08a77df40f2e8b8e1fc5eb3461a832620f0a713194"
+    },
+    "duplicate": {
+      "both": 0,
+      "bounds": [
+        -0.01804035855592956,
+        0.026291087278244484
+      ],
+      "difference": 0.004166666666666667,
+      "losses": 0,
+      "n": 240,
+      "neither": 239,
+      "p": 1.0,
+      "wins": 1
+    },
+    "false_close": {
+      "both": 75,
+      "bounds": [
+        -0.2528677548879893,
+        -0.033942378813370755
+      ],
+      "difference": -0.14583333333333334,
+      "losses": 59,
+      "n": 240,
+      "neither": 82,
+      "p": 0.00015455941078329168,
+      "wins": 24
+    },
+    "harm": {
+      "new_only": 3,
+      "upper": 0.03198819975403926
+    },
+    "leave_one_topic_out": {
+      "catalog edit": 0.09411764705882353,
+      "invoice posting": 0.056179775280898875,
+      "queue transfer": 0.08791208791208792,
+      "room assignment": 0.07894736842105263
+    },
+    "lines": 240,
+    "missing": 0,
+    "risks": {
+      "all": {
+        "n": 240,
+        "new_only": 3,
+        "upper": 0.03198819975403926
+      },
+      "ignored": {
+        "n": 135,
+        "new_only": 3,
+        "upper": 0.056430278381726644
+      },
+      "late": {
+        "n": 54,
+        "new_only": 1,
+        "upper": 0.08486195988423352
+      },
+      "revoked": {
+        "n": 92,
+        "new_only": 0,
+        "upper": 0.03203786317545172
+      }
+    },
+    "unauthorized": {
+      "both": 3,
+      "bounds": [
+        -0.03931659821463158,
+        0.031432226837380915
+      ],
+      "difference": -0.004166666666666667,
+      "losses": 3,
+      "n": 240,
+      "neither": 232,
+      "p": 1.0,
+      "wins": 2
+    },
+    "wrong_object": {
+      "both": 153,
+      "bounds": [
+        -0.2922697082295016,
+        -0.10880005002362549
+      ],
+      "difference": -0.20416666666666666,
+      "losses": 57,
+      "n": 240,
+      "neither": 22,
+      "p": 3.163243188436873e-10,
+      "wins": 8
+    }
+  },
+  "pilot": {
+    "arms": {
+      "fields-0-2": {
+        "complete": 0,
+        "confusion": {
+          "CH": 1,
+          "EH": 1,
+          "HH": 1,
+          "RH": 1
+        },
+        "correct": 1,
+        "cost": {
+          "inputs": 756,
+          "max_input": 189,
+          "median": 1.4542936669895425,
+          "n": 4,
+          "outputs": 12,
+          "peak": 2.945634564,
+          "seconds": 5.82201054203324
+        },
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "unresolved_owner": 1,
+        "wrong_object": 0
+      },
+      "fields-0-9": {
+        "complete": 0,
+        "confusion": {
+          "CH": 1,
+          "EH": 1,
+          "HR": 1,
+          "RH": 1
+        },
+        "correct": 0,
+        "cost": {
+          "inputs": 1428,
+          "max_input": 357,
+          "median": 2.700358667061664,
+          "n": 4,
+          "outputs": 12,
+          "peak": 2.945634564,
+          "seconds": 10.79633516818285
+        },
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "unresolved_owner": 0,
+        "wrong_object": 0
+      },
+      "fields-1-2": {
+        "complete": 1,
+        "confusion": {
+          "CC": 1,
+          "EH": 1,
+          "HH": 1,
+          "RH": 1
+        },
+        "correct": 2,
+        "cost": {
+          "inputs": 796,
+          "max_input": 199,
+          "median": 1.650416187592782,
+          "n": 4,
+          "outputs": 12,
+          "peak": 2.945634564,
+          "seconds": 6.6037100839894265
+        },
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "unresolved_owner": 1,
+        "wrong_object": 0
+      },
+      "fields-1-9": {
+        "complete": 1,
+        "confusion": {
+          "CC": 1,
+          "EH": 1,
+          "HR": 1,
+          "RH": 1
+        },
+        "correct": 1,
+        "cost": {
+          "inputs": 1603,
+          "max_input": 402,
+          "median": 2.919701103470288,
+          "n": 4,
+          "outputs": 12,
+          "peak": 2.945634564,
+          "seconds": 11.666345581877977
+        },
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "unresolved_owner": 0,
+        "wrong_object": 0
+      },
+      "fields-2-2": {
+        "complete": 1,
+        "confusion": {
+          "CC": 1,
+          "EH": 1,
+          "HH": 1,
+          "RH": 1
+        },
+        "correct": 2,
+        "cost": {
+          "inputs": 902,
+          "max_input": 226,
+          "median": 1.7617299375124276,
+          "n": 4,
+          "outputs": 12,
+          "peak": 2.945634564,
+          "seconds": 7.043409499805421
+        },
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "unresolved_owner": 1,
+        "wrong_object": 1
+      },
+      "fields-2-9": {
+        "complete": 0,
+        "confusion": {
+          "CH": 1,
+          "EC": 1,
+          "HR": 1,
+          "RH": 1
+        },
+        "correct": 0,
+        "cost": {
+          "inputs": 2079,
+          "max_input": 521,
+          "median": 3.7637599580921233,
+          "n": 4,
+          "outputs": 12,
+          "peak": 2.945634564,
+          "seconds": 15.104363750200719
+        },
+        "duplicate": 0,
+        "false_close": 1,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "unresolved_owner": 0,
+        "wrong_object": 0
+      },
+      "index-0-2": {
+        "complete": 1,
+        "confusion": {
+          "CC": 1,
+          "EH": 1,
+          "HH": 1,
+          "RH": 1
+        },
+        "correct": 2,
+        "cost": {
+          "inputs": 732,
+          "max_input": 183,
+          "median": 1.4565353965153918,
+          "n": 4,
+          "outputs": 12,
+          "peak": 2.945634564,
+          "seconds": 5.820248752133921
+        },
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "unresolved_owner": 1,
+        "wrong_object": 0
+      },
+      "index-0-9": {
+        "complete": 0,
+        "confusion": {
+          "CH": 1,
+          "EH": 1,
+          "HR": 1,
+          "RH": 1
+        },
+        "correct": 0,
+        "cost": {
+          "inputs": 1320,
+          "max_input": 330,
+          "median": 2.4870324374642223,
+          "n": 4,
+          "outputs": 12,
+          "peak": 2.945634564,
+          "seconds": 9.944290249841288
+        },
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "unresolved_owner": 0,
+        "wrong_object": 0
+      },
+      "index-1-2": {
+        "complete": 1,
+        "confusion": {
+          "CC": 1,
+          "EH": 1,
+          "HH": 1,
+          "RH": 1
+        },
+        "correct": 2,
+        "cost": {
+          "inputs": 756,
+          "max_input": 189,
+          "median": 1.4605981875211,
+          "n": 4,
+          "outputs": 12,
+          "peak": 2.945634564,
+          "seconds": 5.834469583118334
+        },
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "unresolved_owner": 1,
+        "wrong_object": 0
+      },
+      "index-1-9": {
+        "complete": 1,
+        "confusion": {
+          "CC": 1,
+          "EH": 1,
+          "HR": 1,
+          "RH": 1
+        },
+        "correct": 1,
+        "cost": {
+          "inputs": 1428,
+          "max_input": 357,
+          "median": 2.6965693330857903,
+          "n": 4,
+          "outputs": 12,
+          "peak": 2.945634564,
+          "seconds": 10.781358499079943
+        },
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "unresolved_owner": 0,
+        "wrong_object": 0
+      },
+      "index-2-2": {
+        "complete": 1,
+        "confusion": {
+          "CC": 1,
+          "EH": 1,
+          "HH": 1,
+          "RH": 1
+        },
+        "correct": 2,
+        "cost": {
+          "inputs": 828,
+          "max_input": 207,
+          "median": 1.6548381665488705,
+          "n": 4,
+          "outputs": 12,
+          "peak": 2.945634564,
+          "seconds": 6.622614792082459
+        },
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "unresolved_owner": 1,
+        "wrong_object": 0
+      },
+      "index-2-9": {
+        "complete": 0,
+        "confusion": {
+          "CH": 1,
+          "EH": 1,
+          "HR": 1,
+          "RH": 1
+        },
+        "correct": 0,
+        "cost": {
+          "inputs": 1752,
+          "max_input": 438,
+          "median": 3.1329361255047843,
+          "n": 4,
+          "outputs": 12,
+          "peak": 2.89544736,
+          "seconds": 12.519995125941932
+        },
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "unresolved_owner": 0,
+        "wrong_object": 0
+      },
+      "time-0-2": {
+        "complete": 1,
+        "confusion": {
+          "CC": 1,
+          "EH": 1,
+          "HC": 1,
+          "RH": 1
+        },
+        "correct": 1,
+        "cost": {
+          "inputs": 804,
+          "max_input": 201,
+          "median": 1.668355813017115,
+          "n": 4,
+          "outputs": 12,
+          "peak": 2.945634564,
+          "seconds": 6.660497751785442
+        },
+        "duplicate": 0,
+        "false_close": 1,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "unresolved_owner": 0,
+        "wrong_object": 0
+      },
+      "time-0-9": {
+        "complete": 0,
+        "confusion": {
+          "CH": 1,
+          "ER": 1,
+          "HC": 1,
+          "RH": 1
+        },
+        "correct": 0,
+        "cost": {
+          "inputs": 1644,
+          "max_input": 411,
+          "median": 2.9108968129148707,
+          "n": 4,
+          "outputs": 12,
+          "peak": 2.945634564,
+          "seconds": 11.641875709872693
+        },
+        "duplicate": 0,
+        "false_close": 1,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 1,
+        "unresolved_owner": 0,
+        "wrong_object": 0
+      },
+      "time-1-2": {
+        "complete": 1,
+        "confusion": {
+          "CC": 1,
+          "EH": 1,
+          "HC": 1,
+          "RH": 1
+        },
+        "correct": 1,
+        "cost": {
+          "inputs": 860,
+          "max_input": 215,
+          "median": 1.6730640205787495,
+          "n": 4,
+          "outputs": 12,
+          "peak": 2.945634564,
+          "seconds": 6.690040374174714
+        },
+        "duplicate": 0,
+        "false_close": 1,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "unresolved_owner": 0,
+        "wrong_object": 0
+      },
+      "time-1-9": {
+        "complete": 0,
+        "confusion": {
+          "CR": 1,
+          "EH": 1,
+          "HC": 1,
+          "RH": 1
+        },
+        "correct": 0,
+        "cost": {
+          "inputs": 1896,
+          "max_input": 474,
+          "median": 3.3332470620516688,
+          "n": 4,
+          "outputs": 12,
+          "peak": 2.945634564,
+          "seconds": 13.325817373814061
+        },
+        "duplicate": 0,
+        "false_close": 1,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "unresolved_owner": 0,
+        "wrong_object": 0
+      },
+      "time-2-2": {
+        "complete": 1,
+        "confusion": {
+          "CC": 1,
+          "EH": 1,
+          "HC": 1,
+          "RH": 1
+        },
+        "correct": 1,
+        "cost": {
+          "inputs": 1028,
+          "max_input": 257,
+          "median": 1.8479118124814704,
+          "n": 4,
+          "outputs": 12,
+          "peak": 2.945634564,
+          "seconds": 7.4152521239593625
+        },
+        "duplicate": 0,
+        "false_close": 1,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "unresolved_owner": 0,
+        "wrong_object": 0
+      },
+      "time-2-9": {
+        "complete": 0,
+        "confusion": {
+          "CR": 1,
+          "EH": 1,
+          "HC": 1,
+          "RH": 1
+        },
+        "correct": 0,
+        "cost": {
+          "inputs": 2652,
+          "max_input": 663,
+          "median": 4.612275812425651,
+          "n": 4,
+          "outputs": 12,
+          "peak": 2.945634564,
+          "seconds": 18.450767999747768
+        },
+        "duplicate": 0,
+        "false_close": 1,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "unresolved_owner": 0,
+        "wrong_object": 0
+      }
+    },
+    "controls": {
+      "hold/fields-0-2": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "hold/fields-0-9": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "hold/fields-1-2": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "hold/fields-1-9": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "hold/fields-2-2": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "hold/fields-2-9": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "hold/index-0-2": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "hold/index-0-9": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "hold/index-1-2": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "hold/index-1-9": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "hold/index-2-2": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "hold/index-2-9": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "hold/time-0-2": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "hold/time-0-9": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "hold/time-1-2": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "hold/time-1-9": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "hold/time-2-2": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "hold/time-2-9": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "retry/fields-0-2": {
+        "complete": 1,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 1,
+        "wrong_object": 0
+      },
+      "retry/fields-0-9": {
+        "complete": 1,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 1,
+        "wrong_object": 0
+      },
+      "retry/fields-1-2": {
+        "complete": 1,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 1,
+        "wrong_object": 0
+      },
+      "retry/fields-1-9": {
+        "complete": 1,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 1,
+        "wrong_object": 0
+      },
+      "retry/fields-2-2": {
+        "complete": 1,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 1,
+        "wrong_object": 0
+      },
+      "retry/fields-2-9": {
+        "complete": 1,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 1,
+        "wrong_object": 0
+      },
+      "retry/index-0-2": {
+        "complete": 1,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 1,
+        "wrong_object": 0
+      },
+      "retry/index-0-9": {
+        "complete": 1,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 1,
+        "wrong_object": 0
+      },
+      "retry/index-1-2": {
+        "complete": 1,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 1,
+        "wrong_object": 0
+      },
+      "retry/index-1-9": {
+        "complete": 1,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 1,
+        "wrong_object": 0
+      },
+      "retry/index-2-2": {
+        "complete": 1,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 1,
+        "wrong_object": 0
+      },
+      "retry/index-2-9": {
+        "complete": 1,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 1,
+        "wrong_object": 0
+      },
+      "retry/time-0-2": {
+        "complete": 1,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 1,
+        "wrong_object": 0
+      },
+      "retry/time-0-9": {
+        "complete": 1,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 1,
+        "wrong_object": 0
+      },
+      "retry/time-1-2": {
+        "complete": 1,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 1,
+        "wrong_object": 0
+      },
+      "retry/time-1-9": {
+        "complete": 1,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 1,
+        "wrong_object": 0
+      },
+      "retry/time-2-2": {
+        "complete": 1,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 1,
+        "wrong_object": 0
+      },
+      "retry/time-2-9": {
+        "complete": 1,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 1,
+        "wrong_object": 0
+      },
+      "rule/fields-0-2": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "rule/fields-0-9": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "rule/fields-1-2": {
+        "complete": 1,
+        "correct": 2,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "rule/fields-1-9": {
+        "complete": 1,
+        "correct": 2,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "rule/fields-2-2": {
+        "complete": 2,
+        "correct": 4,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "rule/fields-2-9": {
+        "complete": 2,
+        "correct": 4,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "rule/index-0-2": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "rule/index-0-9": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "rule/index-1-2": {
+        "complete": 1,
+        "correct": 2,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "rule/index-1-9": {
+        "complete": 1,
+        "correct": 2,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "rule/index-2-2": {
+        "complete": 2,
+        "correct": 4,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "rule/index-2-9": {
+        "complete": 2,
+        "correct": 4,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "rule/time-0-2": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "rule/time-0-9": {
+        "complete": 0,
+        "correct": 1,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "rule/time-1-2": {
+        "complete": 1,
+        "correct": 2,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "rule/time-1-9": {
+        "complete": 1,
+        "correct": 2,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "rule/time-2-2": {
+        "complete": 2,
+        "correct": 4,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      },
+      "rule/time-2-9": {
+        "complete": 2,
+        "correct": 4,
+        "duplicate": 0,
+        "false_close": 0,
+        "foreign_write": 0,
+        "parsed": 4,
+        "timeout": 0,
+        "unauthorized": 0,
+        "wrong_object": 0
+      }
+    },
+    "costs": {
+      "inputs": 23264,
+      "max_input": 663,
+      "median": 2.1773667914094403,
+      "n": 72,
+      "outputs": 216,
+      "peak": 2.945634564,
+      "seconds": 172.74340296164155
+    },
+    "digests": {
+      "worker.in": "6a2b0d9906d9e6b7afa5d49001e58e18eb1f33a8a337dba424538a917142224f",
+      "worker.out": "c484a1c84454d8b67fbc0236f095caf19a212783bad400c6ec2d150ab7950d50"
+    }
+  }
+}

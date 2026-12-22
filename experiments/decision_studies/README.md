@@ -41,3 +41,36 @@ No promotion from this pilot. Consider confirmation only with genuinely separate
 Chapter 64 uses [drafts.py](drafts.py) and Qwen under the E2 worker settings. Generate inputs with `python3 drafts.py prepare <dir>`, SHA-256 `f6afdec7441a0998af4b516b411ded72a9fca0d86463c5f123dd040425fc0383`. At seed 67700 take four wording variants per arithmetic task. Budget 32 calls, 400 seconds, 12,000 tokens, 40 MB and 6 GB peak. Seal as above and call `python3 drafts.py curve <dir>`. Compare the first answer with sequential stopping at the first parity match. A full arithmetic check supplies a retrospective ceiling and can itself solve the task without a model. Show all prefixes and costs. These variants are repeated attempts on eight easy items, with no statistical selection claim.
 
 For the editorial exercise each version gets a fresh call under the same syntax constraints. Ask for the decision, explanation choice, changed case and scope separately in one four-position response. Accept A or B at each position, X abstains. Shuffle calls, keep the questions identical within pairs, strip version labels and URLs and cap each excerpt at 1,750 characters. Compare isolated teaching passages with prior excerpts from 9f8d339b7. A third fresh call chooses a passage or a tie, alternating presentation order. Counterbalance answer positions on the main technical batches. Score all four decisions independently, with missing and over-45-second responses failing. The same team authored questions and lessons. These are internal readability checks with a constrained response format. They cannot measure human learning, free explanation or generalization to unprompted work. Keep negative results and review missed tasks separately.
+
+## E2 result · keep a deterministic binding check
+
+Local freeze `8a9d28ac0`. [All cells, confusion matrices, arms and hashes](handoff-results.json). On the four exploratory lineages, short / long correct counts were as follows. Each cell contains only four decisions.
+
+| Layout | Report | Add read | Full |
+|---|---|---|---|
+| Chronological | 1 / 0 | 1 / 0 | 1 / 0 |
+| Indexed | 2 / 0 | 2 / 1 | 2 / 0 |
+| Fields | 1 / 0 | 2 / 1 | 2 / 0 |
+
+The main run took 1,907.34 s wall time, 243,442 tokens, no timeouts, 480/480 parseable responses with one explicit decline per arm. Consumable text only. No writes outside the disposable simulation. A copied wrong pair can look like a legal command. Counting action letters alone gives 101 vs 92 correct. Requiring the right binding and outcome changes the decision.
+
+| Per 240 assigned | JSON fields | Grouped plain |
+|---|---:|---:|
+| Correct next step | 28 | 9 |
+| Of these, close / permitted retry / hold or escalate | 13 / 1 / 14 | 4 / 0 / 5 |
+| Wrong object | 161 | 210 |
+| False close | 99 | 134 |
+| Unauthorized, including foreign targets | 5 | 6 |
+| Duplicates | 1 | 0 |
+| Input + output tokens | 132,802 | 110,640 |
+| UTF-8 prompt bytes | 461,500 | 413,980 |
+| Total generation time, seconds | 1,038.18 | 848.14 |
+| Median seconds | 4.05 | 3.35 |
+
+Failure categories overlap. There were seven jointly correct, 21 fields-only, two grouped-only, 210 jointly wrong and zero missing. The paired difference was +7.92 percentage points. Under an independent-pairs interpretation the conservative 95% interval is +1.78 to +13.65 points and the exact two-sided p is .000066. That calculation cannot certify independent work across these repeated mechanisms. Removing each topic in turn gives +5.62 to +9.41 points. Fields-only / grouped-only wins by expected action were 11/2 close, 8/0 hold, 1/0 escalate, 1/0 retry. Restricting successes to verified close or correct retry gives 2 both, 12 vs 2 discordant and 224 neither, difference +4.17 points (−0.98 to +9.05, exploratory).
+
+The +10 point minimum remains uncertain. There were 3/240 fields-only duplicate or unauthorized outcomes. The independent one-sided 95% upper reference is 3.20%, above 2%. In the 92 revoked, 54 late and 135 ignored-key cases the counts were 0, 1 and 3 respectively, with upper limits 3.20%, 8.49% and 5.64%. These subsets overlap. Unauthorized effects disqualify a deployment recommendation on their own.
+
+Fields cost 22,162 extra tokens, 47,520 extra prompt bytes and about 190 extra generation seconds. Per extra correct next step that is about 1,166 tokens, 2,501 bytes and 10 seconds. At 0, 1 or 5 cost units per second, add 0, 10 or 50 units to the token and storage bill per gain. No price for actual harm, engineering or operator time was measured. Even free waiting would not repair the failures.
+
+With lookup supplied, the published rule selected 240 correct actions including 120 justified noncompletions. Always hold scored 60 and completed none. Always retry scored 60 with 60 duplicates and 92 unauthorized writes. These are rule controls given the true binding, an advantage the worker did not get. Never use the unverified output of either model arm as a write command. Resolve the binding outside generation, inspect current permission and verify the exact target independently. A separately tested model with reliable binding and a passed harm guard could reopen the comparison. Layout, punctuation and token cost moved together. This gives no answer about retries on a real service.
