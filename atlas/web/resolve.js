@@ -212,20 +212,34 @@ function phraseMatches(content,entries,digits){
  return scores;
 }
 function comparisonReading(rows,d,raw,terms,posts,alphabet,ok){
- if(!d.modelFamilies?.some(t=>terms.has(t)))return rows;
  const first=rows[0],second=rows.find(r=>r[2]!==first[2]);
  if(!second)return rows;
  const pair=[first,second];
- if(pair.some(r=>r[3]==='Essay'))return rows;
- const chart=pair.find(r=>r[3]==='Activity'&&r[2].includes('/architecture/'));
- const overview=r=>/#parameter-history(?:-reader)?$/.test(r[2]);
- const summary=pair.find(overview);
- if(!chart&&!summary||chart?.[2].endsWith('#catalog'))return rows;
- if(!summary&&!pair.some(r=>r[2].startsWith('/inference/')))return rows;
- if(!chart&&!pair.every(overview))return rows;
- if(chart?.[2].endsWith('#memory')&&summary?.[2].endsWith('#parameter-history-reader')&&
-    ['memory','cach','byte','byt','gib','mib','size','pric','cost'].some(w=>terms.has(w)))return rows;
-
+ const essays=pair.filter(r=>r[3]==='Essay');
+ const charts=pair.filter(r=>r[3]==='Activity'&&r[2].includes('/architecture/'));
+ const summaries=pair.filter(r=>/#parameter-history(?:-reader)?$/.test(r[2]));
+ if(!charts.length&&!summaries.length&&!essays.length)return rows;
+ const q=key(raw),reading=id=>d.architecture.find(r=>r[2][0]==='architecture:'+id)?.[2];
+ if(/\b(plot|chart|graph|sliders?|adjust|vary|interactively|filter|toggle|drag|axes|horizontal|vertical)\b/.test(q)){
+   const name=d.prior.charts.find(([pattern])=>new RegExp(pattern).test(q))?.[1];
+   const control=d.activitiesIndex.find(r=>r[0]==='activity:'+name);
+   if(control&&ok(control)&&!pair.includes(control))return [control,essays[0]||summaries[0]||first,...rows];
+   if(control)return rows;
+ }
+ if(/\b(source|sources|data|citation|citations|provenance)\b/.test(q)&&/\b(reuse|cite|trace|origin|timeline|diagram|diagrams)\b/.test(q)){
+   const source=reading('reading-and-reusing-the-evidence');
+   if(source&&ok(source)&&!pair.includes(source))return [first,source,...rows];
+ }
+ if(!d.modelFamilies?.some(t=>terms.has(t)))return rows;
+ if(!essays.length&&!charts.length&&summaries.length<2)return rows;
+ if(charts.length===1&&charts[0][2].endsWith('#catalog'))return rows;
+ if(charts[0]?.[2].endsWith('#memory')&&summaries[0]?.[2].endsWith('#parameter-history-reader')){
+   if(/\bgemmas?\b/.test(q)&&/\b12 bs?\b/.test(q)){
+     const example=reading('can-the-same-diagram-use-a-different-cache');
+     if(example&&ok(example))return [summaries[0],example,...rows];
+   }
+   if(['memory','cach','byte','byt','gib','mib','size','pric','cost'].some(w=>terms.has(w)))return rows;
+ }
  const labels=raw.toLowerCase().match(/[a-z]+\d+(?:\.\d+)?[a-z]*|\d+(?:\.\d+)?[a-z]*/g)||[];
  const mixed=labels.filter(w=>/[a-z]/.test(w));
  const numbers=new Set(labels.filter(w=>!/[a-z]/.test(w)));
@@ -240,11 +254,12 @@ function comparisonReading(rows,d,raw,terms,posts,alphabet,ok){
    }
  }
  if(!scores.size)return rows;
- const [j,[total,n]]=[...scores].sort((a,b)=>b[1][0]-a[1][0]||a[0]-b[0])[0];
- if(j>=d.architecture.length||n<4||total<(mixed.length?80:100))return rows;
+ const [j,[total,n]]=[...scores].sort((a,b)=>b[1][0]-a[1][0]||b[1][1]-a[1][1]||a[0]-b[0])[0];
+ if(j>=d.architecture.length||n<4||total<(mixed.length?60:100))return rows;
  const passage=d.architecture[j][2];
- if(!ok(passage))return rows;
- pair[chart&&chart!==first?0:1]=passage;
+ if(!ok(passage)||pair.includes(passage))return rows;
+ if(essays.length)return [essays[0],passage,...rows];
+ pair[charts.length&&charts[0]!==first?0:1]=passage;
  return pair.concat(rows);
 }
 async function rank(q,d,get,ok,lead,raw=q){

@@ -1,0 +1,23 @@
+goal|question
+1-reconstruct-the-missing-fifty-billion|Where do all the extra feed forward weights live in the wider bank of Qwen2 experts?
+from-a-matrix-count-to-a-machine|Why does the key projection of a Qwen2 block use four groups while the queries have 28?
+2-how-qwen-changed-from-qwen-7b-to-qwen4|What changes about the growing conversation record between the early Qwen and Qwen4?
+the-fourth-block-is-the-clue|In Qwen3-Next does every block get to look right back at the whole prefix?
+what-exactly-is-a-35b-model|In the Qwen4 breakdown, what do the n-grams and MTP add beyond the main 35B?
+3-gemma-spends-depth-differently|If the answer needs a remote footnote, which Gemma blocks can read it in one hop?
+can-the-same-diagram-use-a-different-cache|Why would a 600 MiB prompt cache fit in one of the 12B Gemmas but overflow in the other?
+three-more-ways-to-change-what-fits|Can two blocks use different transformations but the same keys in Gemma 3n?
+which-gemma-4-would-you-qualify|Can the input table alone explain the gap between 2.3B and 5.1B for Gemma E2B?
+4-deepseek-changes-what-survives-from-the-past|Which DeepSeek generation broke the pattern that a bigger model needs more blocks?
+four-questions-about-memory|For DeepSeek V2 what does the 512 in the compressed history represent?
+5-when-is-a-layer-actually-looped|What evidence would tell me Huginn is using exactly the same learned block on its next pass?
+can-we-remove-attention-entirely|What happens to a long key value lookup in Mamba compared with conventional attention?
+6-a-design-exercise-for-people-and-agents|I need citations from long tool logs. Is there a design exercise with a limit of 1280 MiB?
+7-three-forecasts-that-could-be-wrong|When and on what releases should I score the predictions about Qwen, DeepSeek and Gemma?
+what-would-reverse-a-design-bet|What observation could make an architect reverse a bet on cross layer sharing?
+reading-and-reusing-the-evidence|Which checkpoints qualify for the historical architecture diagrams and how can I reuse their data?
+compare|Where can I put two model diagrams side by side to inspect the blocks in Qwen and Gemma?
+depth|Can I plot active versus total parameters for Qwen on logarithmic axes?
+memory|I want to move a context length slider and see how Gemma KV memory changes.
+loop|Where can I adjust the number of recurrent passes through the shared Huginn core and watch the depth change?
+catalog|Can I filter the checkpoint catalog to a single model family or year?

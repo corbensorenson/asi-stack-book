@@ -335,21 +335,37 @@ def best_edit(policy, proposals):
     return choice
 
 
-def comparison_reading(rows,d,raw,terms,stem,postings,alphabet):
-    """Keep an interactive chart and offer an explanation for a specific model."""
-    if not terms.intersection(d.get('modelFamilies',[])) or not postings:return rows
-    first=rows[0] if rows else None
-    second=next((r for r in rows if r[2]!=first[2]),None)
+def comparison_reading(rows,d,raw,terms,postings,alphabet):
+    """Offer a relevant explanation without dropping an explicitly requested tool."""
+    if not rows:return rows
+    second=next((r for r in rows if r[2]!=rows[0][2]),None)
     if not second:return rows
-    pair=[first,second]
-    if any(r[3]=='Essay' for r in pair):return rows
-    chart=next((r for r in pair if r[3]=='Activity' and '/architecture/' in r[2]),None)
-    summary=next((r for r in pair if r[2].endswith(('#parameter-history','#parameter-history-reader'))),None)
-    if not chart and not summary:return rows
-    if chart and chart[2].endswith('#catalog'):return rows
-    if not summary and not any(r[2].startswith('/inference/') for r in pair):return rows
-    if not chart and not all(r[2].endswith(('#parameter-history','#parameter-history-reader')) for r in pair):return rows
-    if chart and summary and chart[2].endswith('#memory') and summary[2].endswith('#parameter-history-reader') and terms.intersection(('memory','cach','byte','byt','gib','mib','size','pric','cost')):return rows
+    pair=[rows[0],second]
+    essays=[r for r in pair if r[3]=='Essay']
+    charts=[r for r in pair if r[3]=='Activity' and '/architecture/' in r[2]]
+    summaries=[r for r in pair if r[2].endswith(('#parameter-history','#parameter-history-reader'))]
+    if not (charts or summaries or essays):return rows
+    q=words(raw)
+    # Choosing a plot or tracing the source data is a different task from
+    # interpreting the plotted value. These routes already exist in the index.
+    if re.search(r'\b(plot|chart|graph|sliders?|adjust|vary|interactively|filter|toggle|drag|axes|horizontal|vertical)\b',q):
+        name=next((k for rule,k in d['prior']['charts'] if re.search(rule,q)),None)
+        control=next((r for r in d['activitiesIndex'] if r[0]=='activity:'+str(name)),None)
+        if control and control not in pair:return [control,(essays or summaries or pair)[0]]+rows
+        if control:return rows
+    if re.search(r'\b(source|sources|data|citation|citations|provenance)\b',q) and re.search(r'\b(reuse|cite|trace|origin|timeline|diagram|diagrams)\b',q):
+        evidence=next(r for _,_,r in d['architecture'] if r[0]=='architecture:reading-and-reusing-the-evidence')
+        if evidence not in pair:return [pair[0],evidence]+rows
+    if not terms.intersection(d.get('modelFamilies',[])) or not postings:return rows
+    if not essays and not charts and len(summaries)<2:return rows
+    if len(charts)==1 and charts[0][2].endswith('#catalog'):return rows
+    # The cache slider exercises only the two 27B checkpoints. The 12B
+    # calculation belongs beside the worked account in the reader.
+    if charts and summaries and charts[0][2].endswith('#memory') and summaries[0][2].endswith('#parameter-history-reader'):
+        if re.search(r'\bgemmas?\b',q) and re.search(r'\b12 bs?\b',q):
+            reading=next(r for _,_,r in d['architecture'] if r[0]=='architecture:can-the-same-diagram-use-a-different-cache')
+            return [summaries[0],reading]+rows
+        if terms.intersection(('memory','cach','byte','byt','gib','mib','size','pric','cost')):return rows
 
     labels=re.findall(r'[a-z]+\d+(?:\.\d+)?[a-z]*|\d+(?:\.\d+)?[a-z]*',raw.lower())
     mixed=[w for w in labels if re.search('[a-z]',w)]
@@ -364,11 +380,13 @@ def comparison_reading(rows,d,raw,terms,stem,postings,alphabet):
             total,count=scores.get(j,(0,0))
             scores[j]=(total+alphabet.index(code[pos+1]),count+1)
     if not scores:return rows
-    j=max(scores,key=lambda k:(scores[k][0],-k))
+    j=max(scores,key=lambda k:(scores[k],-k))
     total,count=scores[j]
-    if j>=len(d['architecture']) or count<4 or total<(80 if mixed else 100):return rows
+    if j>=len(d['architecture']) or count<4 or total<(60 if mixed else 100):return rows
     passage=d['architecture'][j][2]
-    if chart:pair[1 if first==chart else 0]=passage
+    if passage in pair:return rows
+    if essays:return [essays[0],passage]+rows
+    if charts:pair[1 if pair[0]==charts[0] else 0]=passage
     else:pair[1]=passage
     return pair+rows
 
@@ -630,7 +648,7 @@ class Reader:
 
         def focus(rows):
             result=resolve_sources(rows)
-            return comparison_reading(result,d,raw or q,terms,stem,comparisons,alphabet)
+            return comparison_reading(result,d,raw or q,terms,comparisons,alphabet)
 
         def resolve_sources(rows):
             if alternatives and rows:
