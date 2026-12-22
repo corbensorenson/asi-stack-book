@@ -767,10 +767,10 @@ def unpack_search(index):
             else:k=number(pair)
             index['subjects'].append([k,digits.index(keys[i+2])])
         if used!=len(names):raise ValueError('Unused subject name')
-    if 'wire' in index:
+    def decode(source):
         alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
         decoded=''
-        for part in re.finditer(r'[^@]+|@@|@.{4}|@',index.pop('wire')):
+        for part in re.finditer(r'[^@]+|@@|@.{4}|@',source):
             token=part[0]
             if token=='@@':decoded+='@'
             elif token.startswith('@'):
@@ -779,7 +779,9 @@ def unpack_search(index):
                 if start+n+6>len(decoded):raise ValueError('Invalid search reference')
                 decoded+=decoded[start:start+n+6]
             else:decoded+=token
-        index['intents'].update(json.loads(decoded))
+        return json.loads(decoded)
+    if 'wire' in index:index['intents'].update(decode(index.pop('wire')))
+    if 'routesWire' in index:index.update(decode(index.pop('routesWire')))
     words=index.pop('vocabulary').split()
     def expand(value):
         if isinstance(value,str):

@@ -1,6 +1,7 @@
 const fs=require('fs'),vm=require('vm'),e={TextDecoder,TextEncoder,URL,crypto:require('crypto').webcrypto},root=process.argv[2]+'/',{chromium}=require('playwright'),assert=require('node:assert/strict');
 const read=f=>fs.readFileSync(root+f),d=JSON.parse(read('explore/seek.json'));
 vm.runInNewContext(read('explore/tools.js','').toString(),e);
+if(d.routesWire)e.unpackSearch(d);
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE});
  const base=process.argv[3];

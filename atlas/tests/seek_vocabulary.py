@@ -35,6 +35,9 @@ if __name__=='__main__':
     check(dict(intents={'runs':['a'*40,'x'*80,'(a?)'*29]*4},guides=[]))
     repeated={'rules':['@@~00@8@ñ🌱\n [ab]*|rc']*120,'clarify':{'claim':3}}
     assert 'wire' in json.loads(check(dict(intents=repeated,guides=[])))
+    route=['service:@@~00','Which station? 🚉','/station/é.html#@1','Model','~ticket']
+    example=dict(intents=repeated,guides=[],quick=[route]*90+[route[::-1]])
+    assert 'routesWire' in json.loads(check(example))
     # Preserve order, empty groups, repeated entries and named destinations.
     example=dict(intents={},guides=[],members=[[],[0,79,80,4096,6399]*10],
                  subjects=[[0,0],['activity:~~',7],[6399,79],['activity:~~',5]]*5)

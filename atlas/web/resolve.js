@@ -1252,10 +1252,10 @@ function unpackSearch(index){
    if(used!==names.length)throw Error('Subject name count mismatch');
    delete index.postings80;
  }
- if(Object.hasOwn(index,'wire')){
+ function decode(source){
    const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
    let decoded='';
-   for(const token of index.wire.match(/[^@]+|@@|@.{4}|@/g)){
+   for(const token of source.match(/[^@]+|@@|@.{4}|@/g)){
      if(token==='@@')decoded+='@';
      else if(token.startsWith('@')){
        const digits=Array.from(token.slice(1),c=>alphabet.indexOf(c));
@@ -1264,7 +1264,14 @@ function unpackSearch(index){
        decoded+=decoded.slice(start,start+n+6);
      }else decoded+=token;
    }
-   index.intents={...index.intents,...JSON.parse(decoded)};
+   return JSON.parse(decoded);
+ }
+ if(Object.hasOwn(index,'routesWire')){
+   Object.assign(index,decode(index.routesWire));
+   delete index.routesWire;
+ }
+ if(Object.hasOwn(index,'wire')){
+   index.intents={...index.intents,...decode(index.wire)};
    delete index.wire;
  }
  const words=index.vocabulary.split(' ');

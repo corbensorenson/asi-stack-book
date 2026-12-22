@@ -16,7 +16,9 @@ const call=async(name,args)=>{
 };
 const volumes=load('agent/sections.json').volumes;
 const ids=new Map(volumes.flatMap(v=>v.sections.map(s=>[v.id+'#'+s.anchor,'/'+v.path+'#'+s.anchor])));
-const rows=load('explore/directory.json').rows.concat(load('explore/seek.json').quick.filter(r=>r[3]==='Model'));
+const index=load('explore/seek.json');
+if(index.routesWire)context.unpackSearch(index);
+const rows=load('explore/directory.json').rows.concat(index.quick.filter(r=>r[3]==='Model'));
 // A reviewed claim retains its graph node as a typed alias. Check both
 // endpoints against the original directory ID, without relaxing any other URL.
 const reviews=new Map(load('explore/reviews.json').records.filter(r=>r.graph).map(r=>['claim:'+r.id,r]));

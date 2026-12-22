@@ -170,7 +170,7 @@ def pack_postings(index):
 
 
 def pack_search(index):
-    """Share repeated words in routing rules and guides. Keys, URLs and IDs stay literal."""
+    """Share repeated words in routing rules and guides. Preserve exact keys, URLs and IDs."""
     if 'vocabulary' in index:return
     pack_postings(index)
     counts=collections.Counter()
@@ -196,6 +196,16 @@ def pack_search(index):
     refs={t:'~'+alphabet[i//36]+alphabet[i%36] for i,t in enumerate(words)}
     fields(lambda s:re.sub('[A-Za-z]{5,}',lambda m:refs.get(m[0],m[0]),s.replace('~','~~')))
     index['vocabulary']=' '.join(words)
+    # Store repeated titles and route prefixes once. Preserve array order
+    # (including identical records) and keep the search identity outside.
+    directory={k:index[k] for k in ('quick','guides','architecture') if k in index}
+    original=json.dumps(directory,ensure_ascii=False,separators=(',',':'))
+    payload=json.dumps(directory,ensure_ascii=True,separators=(',',':'))
+    if 256<len(payload)<=64**3:
+        packed=pack_rules(payload)
+        if len(json.dumps(packed))+16<len(original.encode()):
+            index['routesWire']=packed
+            for k in directory:del index[k]
     # Regex fragments and punctuation repeat even after word substitution.
     # ASCII offsets agree in Python and JS. Leave the sense directory visible.
     rules={k:v for k,v in index['intents'].items() if k not in ('clarify','boundary')}
