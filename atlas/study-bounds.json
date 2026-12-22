@@ -40,5 +40,11 @@
    "No measured duration of weight updates on the evaluated learner follows from the elapsed workflow time or step count. Trace its checkpoint ancestry and time the optimizer steps separately."],
   ["procedural-memory-and-cognitive-loop-closure#forward-transfer-is-the-admission-test-for-reusable-knowledge",
    ["lemma|lemmas|prover|proof search|proof librar", "prun|remov|delet|withheld|reus", "speedup|speed up|cheaper|faster|sav[ei]|gain|improve|transfer", "new|other|different|another|unseen|across|fresh"],
-   "No speedup on a new problem family follows from the removal replay. Test the library on fresh families at matched search budgets and count failures alongside solved cases."]
+   "No speedup on a new problem family follows from the removal replay. Test the library on fresh families at matched search budgets and count failures alongside solved cases."],
+  ["unit-24#from-a-token-meter-to-an-answer-bill",
+   ["b ?200(?: |$)", "joule|kilojoule|energy|j per token|gpu power", "conversational|conversation|problem solving|generation mode|reasoning mode|task mix|workload mix|chat(?: |$)"],
+   "No runtime estimate of the effect of switching modes alone follows from these two GPU energy measurements. Each total uses that workload’s token count and measured joules per token. The task mix also changed. Compare modes on identical questions at the same batch size and count energy per accepted answer."],
+  ["unit-23#reader-b390-decode-qualification",
+   ["b ?390(?: |$)", "multi user|users|streams|aggregate|shared|sharing|concurrent|combined", "slowest|fastest|worst|minimum|maximum|per user|each (?:user|stream)|individual"],
+   "No runtime rate for an individual stream follows from combined throughput. The total divided by the number of users gives a mean over the same interval. Measure each stream over that window to find the slowest or fastest."]
 ]

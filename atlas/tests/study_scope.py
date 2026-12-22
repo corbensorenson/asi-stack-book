@@ -38,6 +38,10 @@ PAIRS = [
      'What is the role of an optimizer in training?', 'elapsed'),
     ('How much faster was the prover across new tasks after removing a lemma?',
      'How does a prover search for a lemma?', 'families'),
+    ('How does chat energy on a B200 compare with generation in reasoning mode?',
+     'How does a token count affect GPU energy?', 'task mix'),
+    ('Did each stream match the maximum rate when concurrent users shared the B390?',
+     'What did the combined throughput test on the B390 report?', 'individual stream'),
 ]
 
 
