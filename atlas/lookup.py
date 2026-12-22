@@ -65,7 +65,7 @@ def field_notice(text,rules,existing):
     machine=hit(rules['machine'],main)
     person=hit(rules['human'],main)
     if machine and (not person or machine.start()<person.start()):
-        if main!=text and hit('drop|dropped|failed|lost|disconnect[a-z]*|cancel[a-z]*',main):
+        if (main!=text or hit('no [a-z]+ was assigned|with no [a-z]+ assigned')) and hit('drop|dropped|failed|lost|disconnect[a-z]*|cancel[a-z]*',main):
             return 'No runtime failure count is established here. Trace each eligible operation to its termination event. Separate system failures from user cancellations and unresolved cases before counting losses.'
         return
     if not person and not hit('staff hours|labor|labour'):return
@@ -78,6 +78,7 @@ def field_notice(text,rules,existing):
     kind,notice=options[0]
     extra=next((s for k,p,s in rules['situations'] if k==kind and hit(p)),None)
     controls=[s for p,s in rules['controls'] if hit(p)]
+    if kind=='duration':controls.extend(s for p,s in rules['duration'] if hit(p))
     return ' '.join(s for s in [notice,extra,*controls] if s)
 
 

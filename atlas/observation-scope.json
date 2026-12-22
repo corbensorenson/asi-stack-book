@@ -1,6 +1,6 @@
 {
   "reject": "how (?:should|can|would|might|do) (?:i|you|we)|how to|what if|suppose|assume|hypothetical|imagine|what would|design|worked example|toy|made up|in an example|how (?:can|could) (?:a|the)|show me how|what should|should we|why (?:does|did)|calculate|given|find the|download|where can|which (?:chapter|lesson|unit)|independent(?:ly)? replicat[a-z]*|replicat(?:ed|ion)|reproduced|simulation|in the table|model training|in this example|numerical example|made up|exercise says|calculation|dry run|hypothetical|replay|classify|practice file|simulated|calculator|toy model|supposed to",
-  "machine": "(?:algorithm|classifier|bot|agent|model|parser|software|machine|automation|automated|processor|server|system|scanner|service|detector|sensor)s?",
+  "machine": "(?:algorithm|classifier|bot|agent|model|parser|software|machine|automation|automated|processor|server|system|scanner|service|detector|sensor|queue|scheduler)s?",
   "observations": [
     [
       "attrition",
@@ -15,7 +15,7 @@
         "how long|time (?:did|that|spent)|median time|mean time|how many minutes|how many hours",
         "spent|take|took|spend|working|checking|spent actively"
       ],
-      "No participant timing measurement is established here. Define the start and first verified completion, include required rework and retain unfinished tasks as censored observations. Report the requested statistic across the eligible people."
+      "No participant timing measurement is established here. Start one clock per requested unit. Link work and required revisions to that unit and record verified completion. Keep unfinished observations visible. A distribution by task can differ from one by worker."
     ],
     [
       "effort",
@@ -90,21 +90,6 @@
   ],
   "situations": [
     [
-      "duration",
-      "actively|active time|exclude waiting|leave out time",
-      "Measure only hands-on work for active time. Subtract waits using separate pause and resume records."
-    ],
-    [
-      "duration",
-      "median",
-      "Use the median of the individual times, with a stated rule for censoring."
-    ],
-    [
-      "duration",
-      "slowest tenth|90th|p90",
-      "Report the 90th percentile and the upper tail, including cases still open."
-    ],
-    [
       "effort",
       "per|each",
       "Divide by verified successes and charge the effort of unsuccessful cases to the numerator."
@@ -150,5 +135,23 @@
       "Compare the change rate across exposures for people meeting the same initial eligibility condition."
     ]
   ],
-  "human": "people|workers?|students?|learners?|[a-z]{3,}(?:ists|ians|ants|ees)|researchers|engineers|designers|jurors|voters|workers|technicians|trainees|developers|translators|programmers|apprentices|witnesses|dispatchers|adjusters|reviewers|readers|writers|callers|beginners|analysts|instructors|maintainers|practitioners|graders|inspectors|staff|users?|volunteers?|team|teams|nurses?|mechanics?|employees?|clerks?|crews?|officers?|pilots?|operators?|authorities|auditors?|families|adults?|parents?|children|patients?|applicants?|professionals?|editors?|participants?|members?|clinicians?|teachers?|drivers?|analysts?|scientists?|faculty|volunteers|cashiers|administrators|students|counselors|clients|tutors|audience|assistants|frontline personnel"
+  "human": "people|workers?|students?|learners?|[a-z]{3,}(?:ists|ians|ants|ees)|researchers|engineers|designers|jurors|voters|workers|technicians|trainees|developers|translators|programmers|apprentices|witnesses|dispatchers|adjusters|reviewers|readers|writers|callers|beginners|analysts|instructors|maintainers|practitioners|graders|inspectors|staff|users?|volunteers?|team|teams|nurses?|mechanics?|employees?|clerks?|crews?|officers?|pilots?|operators?|authorities|auditors?|families|adults?|parents?|children|patients?|applicants?|professionals?|editors?|participants?|members?|clinicians?|teachers?|drivers?|analysts?|scientists?|faculty|volunteers|cashiers|administrators|students|counselors|clients|tutors|audience|assistants|frontline personnel",
+  "duration": [
+    [
+      "per (?:accepted|verified|correct|completed|successful|approved|finished|delivered)|each (?:accepted|verified|correct|completed|successful|approved|finished|delivered)",
+      "Divide total effort, including rejected and unfinished attempts, by the count of accepted units."
+    ],
+    [
+      "actively|active time|exclude waiting|leave out time",
+      "For active time subtract waits using separate pause and resume records."
+    ],
+    [
+      "median",
+      "Use the median of those unit times with a stated rule for censoring."
+    ],
+    [
+      "slowest tenth|90th|p90",
+      "Report the 90th percentile and the upper tail, including cases still open."
+    ]
+  ]
 }

@@ -1066,7 +1066,7 @@ function fieldNotice(text,rules,existing){
  const main=text.split(/ excluding | except for | not counting /)[0];
  const machine=hit(rules.machine,main),person=hit(rules.human,main);
  if(machine&&(!person||machine.index<person.index)){
-   if(main!==text&&hit('drop|dropped|failed|lost|disconnect[a-z]*|cancel[a-z]*',main))
+   if((main!==text||hit('no [a-z]+ was assigned|with no [a-z]+ assigned'))&&hit('drop|dropped|failed|lost|disconnect[a-z]*|cancel[a-z]*',main))
      return 'No runtime failure count is established here. Trace each eligible operation to its termination event. Separate system failures from user cancellations and unresolved cases before counting losses.';
    return;
  }
@@ -1080,6 +1080,7 @@ function fieldNotice(text,rules,existing){
  const [kind,,notice]=options[0];
  const extra=rules.situations.find(([k,p])=>k===kind&&hit(p))?.[2];
  const controls=rules.controls.filter(([p])=>hit(p)).map(([,s])=>s);
+ if(kind==='duration')controls.push(...rules.duration.filter(([p])=>hit(p)).map(([,s])=>s));
  return [notice,extra,...controls].filter(Boolean).join(' ');
 }
 function cohortNotice(text,policy){

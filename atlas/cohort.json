@@ -21,7 +21,7 @@
     [
       "elapsed",
       "how long did .* take|how many (?:minutes|hours|seconds) did .* take",
-      "No participant completion time is established here. Time each person from the same start to the completed task or decision. Report the distribution, mean and unfinished attempts separately."
+      "No participant completion time is established here. Record individual timings from a common start to the completed task or decision. Report the distribution, mean and unfinished attempts separately."
     ],
     [
       "detection",
@@ -35,7 +35,7 @@
     ],
     [
       "performance",
-      "recover(?:ed)?|restor(?:e|ed)|solv(?:e|ed)|diagnos(?:e|ed)|fix(?:ed)?|finish(?:ed)?|complet(?:e|ed)|pass(?:ed)?|succeed(?:ed)?|answer(?:ed)?|perform(?:ed)?|correctly|accuracy",
+      "recover(?:ed)?|restor(?:e|ed)|solv(?:e|ed)|diagnos(?:e|ed)|fix(?:ed)?|finish(?:ed)?|complet(?:e|ed)|pass(?:ed)?|succeed(?:ed)?|answered|answer (?:a|an|the|correctly|without|within)|perform(?:ed)?|correctly|accuracy",
       "No participant success count is established here. Define success independently and score each person's first response and final result separately. Report both counts among everyone assigned, including noncompletions."
     ]
   ],

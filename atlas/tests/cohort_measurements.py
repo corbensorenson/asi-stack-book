@@ -25,6 +25,8 @@ def test_cohorts():
         ('how long did staff take to finish the review', ('completion time','distribution')),
     ]
     reject = [
+        'what did the students predict before they saw the answer key',
+        'what were learners told before reading the answer sheet',
         'how many hours did staff save repairing the device',
         'did anyone measure the dropout rate of the model',
         'did readers improve on the notice exercise a month later',
