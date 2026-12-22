@@ -1178,14 +1178,14 @@ function measurementRequest(text,last,roles){
  if(has('concept')&&!has('claim')&&!has('device'))return 'concept';
 }
 // These flags belong to the two displayed passages, never to the query alone.
-async function passageLimit(text,rows,basis,load){
+async function passageLimit(text,rows,basis,asks,load){
  let mask=0;
  for(const row of rows.slice(0,2))if(row[3]==='Passage')mask|=basis.get(row[0])||0;
  if(!mask||/\b(?:how (?:do|would|can|should|could) (?:i|we|you) (?!prove|know|conclude)|where (?:is|do|can)|design a|plan a|how to|how should|what would|what if|suppose|practice exercise|exercise file|worksheet|download|find the|show me the)\b/.test(text))return;
  const hit=p=>new RegExp('(?:^| )('+p+')').test(text);
- for(const [ask,entries] of await load()){
+ for(const [n,ask] of asks.entries()){
    if(!hit(ask))continue;
-   for(const [flag,terms,notice] of entries)if((mask&flag)&&terms.every(hit))return notice;
+   for(const [flag,terms,notice] of await load(n))if((mask&flag)&&terms.every(hit))return notice;
  }
 }
 async function resolveQuery(query,d,get,collection=''){
@@ -1381,7 +1381,8 @@ async function resolveQuery(query,d,get,collection=''){
  }
  if(rows.length){
    const selected=workedReadings(rows,norm,d,ok);
-   const gap=await passageLimit(last,selected,basis,async()=>(await get('senses/evidence-passages.json')).groups);
+   const gap=await passageLimit(last,selected,basis,i?.passageAsks||[],
+                               async n=>(await get('senses/evidence-passages-'+n+'.json')).rules);
    if(gap)return {rows:selected,gap,why:'Evidence scope'};
    return {rows:selected,why:choices.length&&lead(choices[0][3])?.[2]===rows[0][2]?choices[0][4]:'Related passage · topic or text match'};
  }

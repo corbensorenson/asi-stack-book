@@ -272,8 +272,9 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
     blocks=collections.defaultdict(list)
     chunks=collections.defaultdict(list)
     tests,prompts=passage_tests()
-    save(out/'senses/evidence-passages.json',pack_evidence(dict(book=book,groups=prompts)))
-    masks=collections.defaultdict(list)
+    for n,(_,rules) in enumerate(prompts):
+        save(out/'senses'/f'evidence-passages-{n}.json',pack_evidence(dict(book=book,rules=rules)))
+    masks={}
     worked=set()
     def corpus():
         from disclosures import Disclosures
@@ -298,7 +299,8 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
         if row[3] in ('Passage','Essay'):
             evidence.append((idx,row,text,' '.join(aliases.get(idx,[]))))
         chunks[idx%LANDINGS].append(row)
-        masks[idx%LANDINGS].append(passage_mask(text,tests) if row[3]=='Passage' else 0)
+        if row[3]=='Passage':
+            masks[row[0]]=passage_mask(text,tests)
         words=terms(text)
         for pair in sorted(set(zip(words,words[1:]))):
             pairs[pair].append(idx)
@@ -336,7 +338,6 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
     exercises=task_index(locations,'exercises.psv',variants=8)
     for n, item in enumerate(kit_rows, idx+1):
         chunks[n%LANDINGS].append(kit_row(item))
-        masks[n%LANDINGS].append(0)
     groups=collections.defaultdict(dict)
     size=sum(map(len,chunks.values()))
     for term,group in postings.items():
@@ -381,5 +382,9 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
         if k in learned:data['profiles']=learned[k]
         if k in exercises:data['exercises']=exercises[k]
         save(out/'terms'/(k+'.json'),data)
-        if i<LANDINGS:save(out/'landing'/(k+'.json'),dict(book=book,rows=chunks[i],basis=masks[i]))
-    return worked
+        if i<LANDINGS:
+            # Bibliography and registry readings append rows after the corpus pass.
+            # Bind by identity after all additions. Non-passages supply no premise.
+            basis=[masks[row[0]] if row[3]=='Passage' else 0 for row in chunks[i]]
+            save(out/'landing'/(k+'.json'),dict(book=book,rows=chunks[i],basis=basis))
+    return worked,[ask for ask,_ in prompts]

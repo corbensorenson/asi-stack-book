@@ -264,7 +264,7 @@ def install(src,out,volumes,book,page,read,save):
             aliases[keys[key]].extend((topic,action))
     index['modelFamilies']=lexicon.FAMILIES
     index['essays']={r[0]:keys[r[0]] for _,_,r in index['architecture']}
-    worked=lexicon.build(src,out,save,book,volumes,extra,kit_rows,features,weights,aliases)
+    worked,index['intents']['passageAsks']=lexicon.build(src,out,save,book,volumes,extra,kit_rows,features,weights,aliases)
     from disclosures import Disclosures
     worked.update('/reader/quickstart.html#'+k
                   for k in Disclosures((src/'reader/quickstart.html').read_text()).worked)

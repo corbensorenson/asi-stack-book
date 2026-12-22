@@ -13,6 +13,7 @@ from lookup import passage_limit, words
 
 def exercise():
     tests, groups = passage_tests()
+    asks = [q for q,_ in groups]
     # Keep the question constant. An unrelated second hit cannot veto a
     # suitable first hit and a third hit cannot authorize a warning.
     rows = [[str(i), '', '/'+str(i), 'Passage'] for i in range(3)]
@@ -32,7 +33,7 @@ def exercise():
         for pos in range(3):
             basis = {str(pos): mask}
             q = words(question)
-            value = passage_limit(q, rows, basis, lambda: groups)
+            value = passage_limit(q, rows, basis, asks, lambda n: groups[n][1])
             if pos < 2:
                 assert value and required in value, (question, value)
             else:
@@ -41,13 +42,13 @@ def exercise():
         # A request to design an experiment calls for a method.
         q = 'design a study to answer ' + words(question)
         basis = {'0': mask}
-        assert not passage_limit(q, rows, basis, lambda: groups)
+        assert not passage_limit(q, rows, basis, asks, lambda n: groups[n][1])
         controls.append([q, basis, None])
     js = """
     const fs=require('fs'),vm=require('vm'),ctx={};
     vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'),ctx);
     const [groups,rows,cases]=JSON.parse(fs.readFileSync(0,'utf8'));
-    Promise.all(cases.map(([q,b])=>ctx.passageLimit(q,rows,new Map(Object.entries(b)),async()=>groups)))
+    Promise.all(cases.map(([q,b])=>ctx.passageLimit(q,rows,new Map(Object.entries(b)),groups.map(g=>g[0]),async n=>groups[n][1])))
       .then(values=>process.stdout.write(JSON.stringify(values)));
     """
     got = subprocess.check_output(['node','-e',js,str(HERE/'web/resolve.js')],
@@ -60,7 +61,9 @@ def verify(site):
     read = lambda p: json.loads(p.read_bytes())
     tests, groups = passage_tests()
     reader = runpy.run_path(str(site/'explore/lookup.py'))['Reader'](str(site))
-    assert reader.get('explore/senses/evidence-passages.json')['groups'] == groups
+    assert reader.get('explore/seek.json')['intents']['passageAsks'] == [q for q,_ in groups]
+    for n, (_,rules) in enumerate(groups):
+        assert reader.get(f'explore/senses/evidence-passages-{n}.json')['rules'] == rules
     actual = {}
     for path in (site/'explore/landing').glob('*.json'):
         record = reader.get(str(path.relative_to(site)))

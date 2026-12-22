@@ -17,7 +17,7 @@ def shard(s,mod=256):
 def words(s):
     return ' '.join(re.findall(r'\d+(?:\.\d+)?|[^\W\d_]+',fold(s)))
 
-def passage_limit(text,rows,basis,load):
+def passage_limit(text,rows,basis,asks,load):
     """Keep both readings. Explain a measurement gap only for a matching premise."""
     mask=0
     for row in rows[:2]:
@@ -26,9 +26,9 @@ def passage_limit(text,rows,basis,load):
         return
     def hit(p):
         return re.search(r'(?:^| )('+p+')',text)
-    for ask,entries in load():
+    for n,ask in enumerate(asks):
         if not hit(ask):continue
-        for flag,terms,notice in entries:
+        for flag,terms,notice in load(n):
             if mask&flag and all(hit(p) for p in terms):return notice
 
 
@@ -1700,7 +1700,8 @@ class Reader:
         if results:
             selected=worked_readings(results,t,d)
             distinct=[r for j,r in enumerate(selected) if r[2] not in [p[2] for p in selected[:j]]]
-            gap=passage_limit(last,distinct,basis,lambda:self.get('explore/senses/evidence-passages.json')['groups'])
+            gap=passage_limit(last,distinct,basis,i.get('passageAsks',()),
+                              lambda n:self.get(f'explore/senses/evidence-passages-{n}.json')['rules'])
             if gap:return distinct,gap
             return distinct,found[0][1] if found and results[0][2]==found[0][0][2] else 'Related passage · topic or text match'
         if not ids:
