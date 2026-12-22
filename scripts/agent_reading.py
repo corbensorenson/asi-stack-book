@@ -1221,13 +1221,16 @@ def publish(site, files, commit, read):
 
 Corben Sorenson’s book for people and agents building and checking AI systems. ASI means hypothetical capability far beyond human experts across many kinds of cognitive work. Edition {commit}.
 
-Thesis to test. Check permission, inspect the actual outcome and keep a way to repair it. Add structured records only when they improve decisions enough to pay for themselves. A proposal is to keep a pending note across owners. The incremental benefit remains open.
+Check permission and the actual outcome. Keep a way to repair mistakes. Add records only if better decisions cover their cost.
 
-Withdrawal. The [P4 comparison](products/evidence-registry/claim-citations.html#governed-usefulness.held-out-local-policy-effect) used the evaluator’s answer in release decisions. Its nine releases cannot establish a policy gain.
-
-[Can I retry after silence?](reader/quickstart.html#retry-table) Check the destination, grant and possible late arrivals before repeating a write.
+- Observed. Scoped Git tied the decisions for a known repair and saved 14 receipts.
+- Proposal. Test whether a pending note helps the next owner.
+- Withdrawn. The [P4 comparison](products/evidence-registry/claim-citations.html#governed-usefulness.held-out-local-policy-effect) used the answer key to choose releases. Its nine releases cannot show a policy gain.
+- [Retry after silence](reader/quickstart.html#retry-table). Check the destination, permission and late arrivals.
 
 {table}
+
+In 64 local plan choices, plain text scored 39, chapter index 35, checklist 33 and no reference 29. Ten index choices were unsafe. [Costs and uncertainty](https://github.com/corbensorenson/asi-stack-book/tree/main/experiments/decision_studies#e3-result--plain-search-led-in-this-test).
 
 [Download the decisions, costs, limits and run histories](products/evidence-registry/research-studies.json). Human time remains unpriced. A rule check establishes conformance to its assumptions. Use a separate observation to judge delivery.
 
