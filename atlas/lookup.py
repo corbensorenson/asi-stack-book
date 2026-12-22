@@ -1527,7 +1527,7 @@ class Reader:
                      if all(re.search('(?:^| )('+p+')',t) for p in conditions)]
             if len(studies)==1:
                 row,reason=self.get('explore/senses/studies.json')['entries'][studies[0]]
-                return [row],reason+' Related reading only.'
+                return [row],reason+' See the linked passage for the scope of the evidence.'
         operational=roles and evidence_match(roles['operatorIndependence'],'.') and not evidence_match(roles['investigator'],'.')
         if operational and any(k=='replication' for k,_ in limits):
             limits=[(k,v) for k,v in limits if k!='replication']

@@ -1244,7 +1244,7 @@ async function resolveQuery(query,d,get,collection=''){
      conditions.every(p=>new RegExp('(?:^| )('+p+')').test(norm))?[j]:[]);
    if(studies.length===1){
      const [row,reason]=(await get('senses/studies.json')).entries[studies[0]];
-     if(ok(row))return {rows:[row],gap:reason+' Related reading only.',why:'study'};
+     if(ok(row))return {rows:[row],gap:reason+' See the linked passage for the scope of the evidence.',why:'study'};
    }
  }
  const operational=i?.roles&&evidenceMatch(i.roles.operatorIndependence,'.')&&!evidenceMatch(i.roles.investigator,'.');
