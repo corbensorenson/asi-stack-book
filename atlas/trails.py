@@ -314,6 +314,11 @@ def install(src,out,volumes,book,page,read,save):
             alternatives[word]=choices
     examples(glossary,alternatives,sections)
     decision_links(glossary,alternatives,sections)
+    # Two signals are required. An overlapping word cannot do both jobs.
+    for sense,objects,actions in policy['ambiguity']['actions']:
+        a,b=set(objects.split()),set(actions.split())
+        if sense not in glossary or not a or not b or a & b:
+            raise ValueError('Invalid action distinction for '+sense)
     for word in glossary:
         urls=[r[2]for r in alternatives.get(word,[])]
         if len(urls)<2 or len(set(urls))!=len(urls):

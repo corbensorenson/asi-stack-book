@@ -99,6 +99,17 @@ function questionSubject(query,i,full){
  }
  return core.length===1?core[0]:full;
 }
+function decisionSense(text,i){
+ const words=new Set(text.split(' '));
+ if(words.size>16||/\d/.test(text))return;
+ const cues=i.ambiguity,light=new Set((i.broad+' '+cues.light).split(' '));
+ const specific=[...words].filter(w=>!light.has(w)),choices=new Set();
+ for(const [sense,objects,actions] of cues.actions||[]){
+   const a=objects.split(' ').filter(w=>words.has(w)),b=actions.split(' ').filter(w=>words.has(w));
+   if(a.length&&b.length&&specific.filter(w=>!a.includes(w)&&!b.includes(w)).length<=1)choices.add(sense);
+ }
+ if(choices.size===1)return [...choices][0];
+}
 function competingReading(norm,i,fallback){
  const raw=norm.split(' ');
  if(raw.length>18||/\d/.test(norm))return fallback;
@@ -929,7 +940,9 @@ async function resolveQuery(query,d,get,collection=''){
  const question=norm.replace(/^(tell me about|what about|explain|help with|show me|how about|what is|which|i need help with) (the )?/,'');
  if(i&&Object.hasOwn(i.clarify,question))return sense(question);
  const subject=i&&questionSubject(query,i,norm);
- const clarifyText=i&&(namedSense(norm,i)||(subject===norm&&clarify(norm,i)));
+ const decision=i&&decisionSense(subject,i);
+ const topic=i&&subject===norm&&clarify(norm,i);
+ const clarifyText=i&&(namedSense(norm,i)||(topic&&(decision||topic)));
  if(clarifyText)return sense(clarifyText);
  const scope=i?.roles?evidenceRequest(query,i,norm):norm;
  const evidenceMatch=(a,b)=>[a,b].every(source=>new RegExp('(?:^| )('+source+')').test(scope));
@@ -1018,7 +1031,7 @@ async function resolveQuery(query,d,get,collection=''){
    return {rows:combined.filter((r,j)=>combined.findIndex(t=>t[2]===r[2])===j),
            why:'Inspect the method and its limits. A procedure alone supplies no independent outcome.'};
  }
- const offer=i&&competingReading(subject,i,clarify(subject,i,true));
+ const offer=decision||(i&&competingReading(subject,i,clarify(subject,i,true)));
  if(offer){
    const suggestion=await sense(offer);
    return {...suggestion,rows:[...rows,...suggestion.rows.filter(r=>!rows.some(t=>t[2]===r[2]))]};
