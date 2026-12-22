@@ -11,7 +11,7 @@
     ]
   },
   "runtime": {
-    "intro": "No runtime record here establishes all those measurements. For the same workload and deployment, collect",
+    "intro": "No runtime comparison across conditions follows from unrelated traces. For the same workload and deployment, collect",
     "end": "Keep failed requests in the record.",
     "facets": [
       ["(?:maximum|peak|resident) (?:device |gpu |host )?(?:memory|ram|vram)|vram usage", "peak memory use"],
@@ -26,7 +26,7 @@
     ]
   },
   "participant": {
-    "intro": "No participant records here establish that combined outcome. For the same people, record",
+    "intro": "No participant estimate of the combined outcome follows from separate totals. For the same people, record",
     "end": "Report the full starting group and who dropped out.",
     "facets": [
       ["(?:another|other|unfamiliar|different|unseen|fresh|novel|new) (?:[a-z]+ )?(?:task|problem|test|setting|example|domain|exercise|case|assignment|question)s?|transfer(?:red)?|generaliz[a-z]*", "performance on a new task, separate from the practice score"],

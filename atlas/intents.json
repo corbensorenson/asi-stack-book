@@ -12,13 +12,13 @@
       "participant",
       "participant|enrolled|respondent|interviewee|supervisor|staff|reviewer|shopper|worker|people|volunteer|attendee",
       "survey|interview|asked them|say about|reported feeling|experience of|observed time|time .* took|how often did|how long did|reaction time|self report|retention score",
-      "No participant observation establishes the requested behavior or response. A scenario can specify actions and timing without anyone performing them."
+      "No participant behavior or response follows from a scripted action. A scenario can specify actions and timing without anyone performing them."
     ],
     [
       "runtime",
       "physical|instrumented|production |in the field|in service|device |on site|real (machine|hardware|equipment|vehicle|robot|device|gantry|plant)",
       "meter|sensor|telemetry|measured|instrument reading|device confirm|physical .*show|production log|motion|distance|location|tracking record|deletion record",
-      "No runtime record here establishes that physical event. A simulated transition or a logged intention cannot establish what happened at a device."
+      "No runtime confirmation of a physical event follows from a command. Check the device trace after the command."
     ],
     [
       "universal",
@@ -30,37 +30,37 @@
       "runtime",
       "deployed|in production|real world|field trial|live service|real users",
       "how often|rate of|rejects|succeeds|fails|how frequently|frequency|how many times|failure rate|observed failures|what percentage|measured rate",
-      "No runtime observation establishes the frequency of that event in deployment. A finite example or simulated case supplies no real-world rate."
+      "No runtime frequency in deployment follows from one case. Count observed events and all eligible exposures."
     ],
     [
       "participant",
       "staff|reader|pupil|student|operator|engineer|commuter|visitor|passenger|reviewer|controller|employee|worker|volunteer|learner|programmer|human|user|rider|participant|audience|person|subjects|people|practitioner|team|class|traveller|traveler|paying customer|pupil|guest|clerk|drivers|technician|manager|professionals|attendee|caregiver|cohort",
       "in person|volunteer|what percentage|interview|survey|rating|fatigue|stress|hours later|months? later|enrol|actually (finished|participat|tried|attended)|how many (actual|real)|observed improvement|real staff|cohort|responses from|drop out|sign up|self report|what share|how often did|how many minutes did|how long did|actually took|people report|what did .*say|how did .*feel|in class|what percent|first attempt|actual (users|clerks|staff)|measur.*(stress|score|people)|participant feedback|real operators|how many .*attend",
-      "No participant data here measures that outcome. Exercise cases and simulated reviewers provide no observations of the actual people involved."
+      "No participant outcome follows from a simulated review. Check the decisions and outcomes of the people involved."
     ],
     [
       "runtime",
       "joule|kilowatt|dollar|electricity|watt|runtime|cpu time|gpu time|wall clock|measured throughput|milliseconds|cash cost|electric bill|power draw|on my hardware",
       "how (many|much|long)|observed|did |what (did|was|were|were the)|exact|measur|actually|show the|real cost|during|used|deployed|production",
-      "No matched runtime measurement establishes the requested cost, elapsed time or resource usage. The reported exercise uses stipulated units or a different setup."
+      "No runtime cost, elapsed time or resource usage follows from stipulated units. Compare matched runs and account for failures."
     ],
     [
       "runtime",
       "hardware|gpu|cpu|service|workload|model|laptop|production|device|server|local|actual",
       "measured latency|measured speed|real (latency|time|cost|speedup)|observed (speed|latency|throughput)|p (50|95|99)|tokens per|tokens a second|wall clock|milliseconds|energy consumption|measured throughput",
-      "No runtime measurement is available for that particular model, device and workload. A matched timing run would need the same input lengths, concurrency, engine and precision."
+      "No runtime measurement for that model, device and workload follows from a hardware specification. A matched timing run would need the same input lengths, concurrency, engine and precision."
     ],
     [
       "runtime",
       "elapsed|optimizer|learner|workflow|train|model|candidate|selected",
       "hours of|actually (training|updating)|how (long|many hours) .*train|minutes of (training|actual)|optimizer time",
-      "No runtime breakdown attributes that elapsed time to parameter updates of the evaluated learner. Wall time for an outer workflow and optimizer step counts cannot supply it."
+      "No runtime breakdown of time spent on parameter updates follows from the elapsed total. Wall time for an outer workflow and optimizer step counts cannot supply it."
     ],
     [
       "participant",
       "people|reader|learner|engineer|operator|staff|reviewer|user|worker|teacher|student|rider|employee|human|visitor|novice|participant|volunteer|researcher|crew|audience|trainee|commuter|passenger|dispatcher|developer|professionals|class|classroom",
       "how many actual|how many human|observed rate|what (fraction|proportion|percentage|share)|what was the (mean|median|average)|how many.*(finished|took part|hired|recruited|enrolled)|questionnaire|interview|survey|tiring|felt|fatigue|reported feeling|dropout|did real|learned more|participant results|how many real",
-      "No participant measurement for that population and outcome is supplied. Measure the outcome for the specified people and report the full eligible population. An illustrative count cannot supply that rate."
+      "No participant estimate for that population and outcome follows from an illustrative count. Measure the outcome for the specified people and report the full eligible population. An illustrative count cannot supply that rate."
     ],
     [
       "replication",
@@ -72,7 +72,7 @@
       "runtime",
       "rider|passenger|dispatch|booking|transfer|payment|operator|service|robot|op 7|ls 07|last shift",
       "actually (board|reach|receiv|deliver|charg|pay|arriv|pick|use|travel|took|rode)|real (payment|customer|transfer|passenger|pickup)|field measur|live log|live record|my account|real world observation",
-      "No runtime observation establishes that real-world outcome. A simulated decision, grant or sent request leaves the actual delivery or payment unconfirmed."
+      "No runtime confirmation of delivery or payment follows from sending the request. Check the receiver or settlement record."
     ],
     [
       "replication",
@@ -90,25 +90,25 @@
       "runtime",
       "rider|passenger|train|appointment|refund|buyer|receiver",
       "actually (board|arrive|reached|travelled|picked up|receive the money|went through)",
-      "No real-world runtime observation confirms that outcome. A simulated dispatch or receipt leaves actual delivery unmeasured."
+      "No runtime confirmation of delivery follows from a simulated dispatch. Check the actual delivery receipt."
     ],
     [
       "runtime",
       "production|deployed|real (service|routing|cluster)|live |actual (cluster|deployment)|customer incidents|rollout|my (station|endpoint|device|cluster|running|deployment|application|transaction|production|service|card|machine|hardware|account)|right now|currently running|live system|on the job|real world (deployment|system)|real (station|network|rail|robot|transit|booking|train|bank|hospital|account|transaction|deployment|installation|payment)|in the field|field (test|trial|deployment)|in practice on|my (computer|bank|phone|laptop)|actual (production|service|hardware|station|robot)|telemetry|electricity|data cent|in the wild|currently deployed|on site|on hardware|field deployment|real installation|real deployment|real hardware|your own|instrumented|after deployment|in service|observed in|real traffic|employee time|actual users|labor cost|operational|real (users|orders|customers|deployment|organization|vehicle|computer|hardware)|my (device|account|gpu)|live (bank|server|endpoint|traffic|payments)|on my |running service|data center|deploying|observed field|rode|training time|hours of|minutes of|agency|actual operation|clock time|deployed systems|real (factory|warehouse|plant|workplace|fleet|system|company|incident|patient)",
       "measur|real|actual|prevent|save|price|time( |$)|pass|reject|memory|incidents|cost|operat|usage|happen|observ|test|confirm|whether|serving|enforc|running|detect|did it|which version|allocate|status|moved|charged|deduct|deployment|speed|crash|telemetry|distance|electricity|rider|service|times|observed|actually|run|failure|stopp|accident|how many|field|works|happened|tickets|paid|benefit|rate|did |handled|watt|transaction|received|rate of|stopping|deduplication|latency|cash|tps|watts|measurement|median|cpu|temperature|timestamp|prove|p 95|p 99|milliseconds|throughput|seconds|minutes|saved|dollars|money|deployed|waiting|time|in practice|transfer|receipt|reached|resolved|refund|stopped|current|uptime|customer|payment|request|benchmarked|events|actually (board|reach|ride|train|pay|charg|arriv|travell|spen|updat)|spent|exact time|minutes spent|what happened in real|delivered in real|real outcome|runtime|hours spent|clock time",
-      "No live deployment or runtime measurement for this request is available. A simulation cannot confirm a real event, cost or safety outcome. Check the actual receiver or operator record."
+      "No live deployment or runtime measurement follows from a simulation. Check the actual receiver or operator record."
     ],
     [
       "participant",
       "graduate|classroom|participant|real people|human trial|human study|human reviewer|learner|operators|pupil|real staff|real team|real support|paid maintenance|employees|agents|employer|researchers |readers |real dispatcher|actual passenger|travell|volunteer|actual staff|real student|cohort|human subject|actual user|real user|survey|people|student( |s |$)|human |reader |reviewers|riders|passengers|developers|programmers|classmates|trainees|practitioners|workers|subjects|participants|users|respondents|adopters|class |graduates|visitor|trainee|engineers|readership|novice|undergraduate|school|respondent|educator|teach(ers|ing)|class of|students|audience|pupils|trained staff|practitioner|employee|finishers|alumni|reader( |$)|personal experience|voluntary|visitors|real (reviewer|operator|participant|people|student|cohort)|trial participants|users of|people who|schoolchildren|attendees|study group|surveyed|enrolled|test subjects|beginner|actual (user|reader)|learners|professionals|reader|human|novices|classes|pilot group|apprentice|engineer|newcomer|beginners|first time reader|human pilot|real (people|workers|customers|subjects)|new readers|human operators|end users|trained team|attendee|commuter|real desk|staff|classroom|enrolled|professionals|volunteers|users of the|non expert|newcomers|audience|actual passenger|real human|testers|workshop|attendee|trainee|manager",
       "better|result|controlled test|trial|gain|benefit|score|impact|effect|performance|faster|month|unaided|improv|mistake|fraction|quicker|percent|finished|outcome|study|real world|transfer|fewer|error|retain|learn|productivity|success|more likely|evidence|measur|pass rate|prove|effective|rate the|regain|practi|after using|personally|tired|prefer|understand|survey|proportion|interview|how many real|how many paid|how many actual|real people|learned|successfully|felt|easier|difficulty|stress|satisfaction|report|shown|productive|found it|enjoy|took|save time|completed|taught|impression|liked|remembered|perceiv|overloaded|confident|tested on|actually use|actually did|participated|responded|how many of|took part|found the|success rate|count of|completion|can do|independent(ly)? solve|efficacy|compared with|graduate|compared to|studied|longer|dropout|retention|rating|accuracy|more often|successful|observed|change in|tried|useful|remember|understood|after reading|rate of|count|did they|were able|achiev|difference in|surveyed|practice effect|how many (learners|people|students|readers|operators|participants)|ever |retained|how often|improvement|more accurate|measurable|went on|succeed|demonstrat|finish|average|mean time|median|how long|what (fraction|share|proportion|percentage)|questionnaire|scores|got right|got the|before seeing|months|weeks|ever|quiz|passed|measured|master|perform|use the book|how many (humans|students|operators|readers|participants|reviewers)|experiment|did |percentage|minutes|feedback|after practicing|after training|did better|time saved|learning gain|evaluation|compare to|how many actual|how many real|number of actual|tiring|tired|workload|percent|how long|felt|mood|ease of use|completion|unassisted|without help|learned|reported|more often|less often|improved|accuracy gain|transfer rate|a week|months|did .* (reduce|increase|improve|change)|followed through",
-      "No measured participant benefit or transfer to real operators is established here. A practice result cannot tell us how learners performed on an independent task."
+      "No participant benefit on a new task follows from a practice result. Test transfer on an independent task."
     ],
     [
       "runtime",
       "device|gpu|laptop|desktop|phone|hardware|workstation|on my|my rig|my server|server|mac( |$)|macbook|accelerator|production|inference|serving|deployed|actual|measured|observed|cloud|real|gemma|qwen|on (a|an|our|your|this)|nvidia|apple|l40|a 100|h 100|m 4|m 5|m 6|tpu|cpu|raspberry|chip|empirical|memory benchmark|this machine|on (the|a|my|their|your)|benchmark numbers|per second|profiling|handset|browser|processor|hardware|mobile|on my|production|hosted|device|computer|workstation|system|laptop|server|observed|deployment",
       "latency|milliseconds|throughput|speed|fastest|tokens per second|benchmark|measured time|run faster|wall time|faster|tokens a second|tokens s|tokens per|p 99|benchmark speed|per second|request time|ms per|frames per|time to first|memory usage|allocat|peak memory|vram|seconds|watts|power draw|energy|response time|observed cost|real time|peak ram|tok s|tok per|wall clock|time per token|token rate|power consumption|tokens sec|watt|joule|ttft|speedup|cost per token|ram use|speed up|seconds per|decode speed|time to|gpu hours|gigabytes per|benchmarked|j per|utilization|how fast|how long.*take|real time|watts|watts per|cost per|peak memory|milliseconds|load time|p50|token rate",
-      "No matched runtime evidence for that hardware. Cache arithmetic does not predict elapsed time."
+      "No matched runtime timing for that hardware follows from cache arithmetic. Check elapsed time against a baseline on the same device."
     ],
     [
       "replication",
@@ -120,7 +120,7 @@
       "runtime",
       "my (payment|transaction|booking|transfer|order)|today s",
       "did .* (go through|arrive|reach|succeed|fail|clear|happen|post|settle|complete|process|charge)|actually|whether|account balance|money moved|what happened|was .* (charged|paid|committed)|went through|deduct|how many times",
-      "No live runtime observation here establishes what happened to your request. Check the receiver’s authoritative record before retrying."
+      "No live runtime outcome follows from the absence of an acknowledgement. Check the receiver’s authoritative record before retrying."
     ]
   ],
   "families": [
@@ -1101,8 +1101,8 @@
   },
   "bounded": "(paired|matched|same) (case|item|row|record|example|task|pair)|in (the|this) (paired|worked|invented|reported|published|saved|table|toy|sample)|top (one|1)|\\b[0-9]+ (of|out of|instead of) [0-9]+|shared (case|item)|fixed (panel|sample|checkpoint)|reported (comparison|run|result)|compression (result|test|example)|tested (config|run|case)|every (member|completion|answer|candidate|item|sample) (in|of) |is (that|this|one .*?) enough (to|for)|would .* (let|allow|permit) |does .* (accuracy|score|result) (prove|show|mean|establish)|what does .* (need|require|mean)|in (?:a |the |this )?(?:[a-z]+ )?simulation (?:which|what|who|how does|why)|synthetic (?:test|question|multiple choice|reply|response)|(?:misses|false alarms|false positives) per (?:hundred|thousand)|(?:divide|ratio of) .* (?:estimate|infer|calculate)",
   "scope": {
-    "participant": "No participant record here establishes that outcome in the requested population.",
-    "runtime": "No runtime trace here establishes that measurement for the specified deployment.",
+    "participant": "No participant estimate for the requested population follows from an example alone.",
+    "runtime": "No runtime estimate for that deployment follows from a design alone.",
     "universal": "No universal guarantee follows from a particular example, benchmark or conditional proof."
   },
   "senseForms": {

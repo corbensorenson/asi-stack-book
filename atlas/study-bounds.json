@@ -46,5 +46,14 @@
    "No runtime estimate of the effect of switching modes alone follows from these two GPU energy measurements. Each total uses that workload’s token count and measured joules per token. The task mix also changed. Compare modes on identical questions at the same batch size and count energy per accepted answer."],
   ["unit-23#reader-b390-decode-qualification",
    ["b ?390(?: |$)", "multi user|users|streams|aggregate|shared|sharing|concurrent|combined", "slowest|fastest|worst|minimum|maximum|per user|each (?:user|stream)|individual"],
-   "No runtime rate for an individual stream follows from combined throughput. The total divided by the number of users gives a mean over the same interval. Measure each stream over that window to find the slowest or fastest."]
+   "No runtime rate for an individual stream follows from combined throughput. The total divided by the number of users gives a mean over the same interval. Measure each stream over that window to find the slowest or fastest."],
+  ["unit-16#who-can-diagnose-the-next-failure",
+   ["trio(?: |$)|skill formation", "quiz|python|score|retention|learning|transfer"],
+   "No participant estimate of later transfer follows from an immediate quiz. In the Trio study the group with AI access averaged 4.15 fewer points out of 27. Test later unaided diagnosis separately."],
+  ["unit-23#which-memory-saving-can-fund-another-job",
+   ["co ?mix ?kv(?: |$)", "memory|device|peak|cache|headroom|gib|allocat"],
+   "No runtime guarantee of spare capacity for a second job follows from the cache saving. In the reported Qwen3-32B run cache peak fell from 14.64 to 9.94 GiB and total device peak from 79.26 to 74.43 GiB. Check available memory when the other job runs."],
+  ["unit-19#translate-a-prompt-cache-between-models",
+   ["bridge ?kv(?: |$)", "handoff|speed|faster|timing|a ?40|simulat|measur|accelerat|latency|serving"],
+   "No runtime speedup on the 70B setup follows from the A40 measurement. BridgeKV measured a 3.0× speedup for 8B to 1B against all-large on one A40. The 70B serving comparison was simulated."]
 ]

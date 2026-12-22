@@ -42,6 +42,12 @@ PAIRS = [
      'How does a token count affect GPU energy?', 'task mix'),
     ('Did each stream match the maximum rate when concurrent users shared the B390?',
      'What did the combined throughput test on the B390 report?', 'individual stream'),
+    ('Did the skill formation study measure transfer after the Trio quiz?',
+     'How do I design an unaided Python quiz?', '4.15 fewer'),
+    ('What headroom does CoMixKV guarantee on the device?',
+     'What is mixed precision?', '74.43 GiB'),
+    ('Was the BridgeKV serving speedup measured for the larger pair?',
+     'Which decoder chooses the words?', 'simulated'),
 ]
 
 
