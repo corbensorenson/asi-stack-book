@@ -170,7 +170,12 @@ def build_report(theorem_rows: list[TheoremRecord] | None = None) -> tuple[str, 
         theorem_counts[theorem.module_path][theorem.depth_class] += 1
         theorem_names_by_module[theorem.module_path].append(theorem)
 
-    all_module_paths = sorted(set(target_counts) | set(theorem_counts))
+    scanned = {rel(path) for path in LEAN_DIR.glob("*.lean") if path.is_file()}
+    all_module_paths = sorted(set(target_counts) | scanned | set(theorem_counts))
+    absent = set(target_counts) - scanned
+    for row in manifest_rows:
+        if row["module_path"] in absent and row["status"] == "implemented":
+            errors.append(f"implemented proof has no module: {row['module_path']}")
     missing_safety = sorted(path for path in SAFETY_CRITICAL_MODULES if path not in all_module_paths)
     for path in missing_safety:
         errors.append(f"Safety-critical Lean module {path} is missing from the depth scan.")
@@ -196,7 +201,11 @@ def build_report(theorem_rows: list[TheoremRecord] | None = None) -> tuple[str, 
         direct_count = counts.get("direct_or_projection", 0)
         derived_count = counts.get("derived_or_decomposed", 0)
         unknown_count = counts.get("unknown_or_mixed", 0)
-        if path in SAFETY_CRITICAL_MODULES and direct_count:
+        if not (ROOT / path).is_file():
+            treatment = "planned target, module absent" if target_counts.get(path) else "module absent"
+        elif not sum(counts.values()):
+            treatment = "source present, zero classified theorems"
+        elif path in SAFETY_CRITICAL_MODULES and direct_count:
             treatment = "v1-blocking: upgrade or keep explicitly classified as projection-only traceability"
         elif direct_count and derived_count == 0:
             treatment = "traceability hook unless adequacy review narrows claim"
@@ -246,7 +255,9 @@ def build_report(theorem_rows: list[TheoremRecord] | None = None) -> tuple[str, 
     safety_counts = Counter(theorem.depth_class for theorem in safety_theorems)
     summary_rows = [
         f"| Proof targets in manifest | {len(manifest_rows)} |",
-        f"| Lean modules scanned | {len(all_module_paths)} |",
+        f"| Lean modules scanned | {len(scanned)} |",
+        f"| Planned module paths without a file | {len(absent)} |",
+        f"| Source modules with no classified theorem | {len(scanned - set(theorem_counts))} |",
         f"| Theorem declarations classified | {len(theorem_rows)} |",
         f"| Direct/projection-style theorem declarations | {summary_counts.get('direct_or_projection', 0)} |",
         f"| Derived/decomposed theorem declarations | {summary_counts.get('derived_or_decomposed', 0)} |",
@@ -270,6 +281,13 @@ This report classifies Lean theorem bodies by proof-shape depth so the book can 
 `direct_or_projection` means the theorem body uses only direct introduction, exact, assumption, or reflexivity-style steps by this classifier. Those theorems may still be useful repository traceability, but they must not be presented as broad safety proofs unless the chapter claim is scoped to the assumed predicate or record field being projected.
 
 `derived_or_decomposed` means the body uses at least one structural proof step such as unfolding, case analysis, rewriting, branching, contradiction handling, or a comparable decomposition tactic. This is stronger than direct projection, but it is still only as good as the formal model being checked.
+
+This scan counts source files separately from planned paths. Compilation
+requires the separate Lean audit. A source file can contain definitions
+without a theorem. For an example of a caller obligation, see the
+[recovery receipt](proof_adequacy_review.md). Matching an operation
+does not identify its object. Even an eligible observation needs an
+atomic check and consumption of its serial at the write.
 
 ## Summary
 

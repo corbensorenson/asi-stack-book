@@ -32,6 +32,34 @@ instructions before reading them. Can it still get every final stop
 right? What changes if passengers ask for each stop along the way?
 [Check the limit on the same training journeys](../inference/attention-and-state.qmd#does-order-matter).
 
+## Same ticket, different decision {#ticket-bridge}
+
+The seven stops wrap around. A rider starts at 2 and moves east three
+times. Predict the ticket. Would hiding every word except valid tickets
+fix a machine whose favorite answer is `@3`?
+
+<details>
+<summary>Follow the weights and then the serving rule</summary>
+
+The arithmetic rival returns `@5`. On the original 27 journeys, supervised
+fine-tuning after pretraining changed the weights. It gave 27 legal
+tickets per seed but only 5, 2 and 6 correct destinations at seeds 13,
+37 and 73. At seed 13 that leaves 22 wrong. The archive records the
+training stage and scores. It does not contain a checkpoint to load.
+
+The [station comparison](../inference/experimental-inference.qmd#journey-capstone)
+uses a **new seed-13 fit on a different split**. Keep that fit fixed and
+restrict decoding to tickets. The score stays at 8/27 because the top
+choice was already a ticket. Arithmetic got 27/27. Only the serving
+choice changed within this pair. Comparing five to eight mixes two fits
+and two splits.
+
+</details>
+
+**Transfer.** If the top answer were prose and the second choice `@5`,
+masking prose could help this rider. Check the rank of the correct ticket
+before paying for another training run.
+
 ## Choose your route {#course-map}
 
 **Pretraining** asks the model to predict what comes next in a route.
@@ -93,7 +121,7 @@ of 27 previously unseen journeys. The two measures need not agree.
 ## Run the journey lab {#journey-lab}
 
 [Download both course labs and the ticket comparison](../experiments/course_lab/course-lab-v1.zip)
-(1.57 MB, version 1) · [SHA-256](../experiments/course_lab/course-lab-v1.sha256)
+(1.58 MB, version 1) · [SHA-256](../experiments/course_lab/course-lab-v1.sha256)
 
 Compare the download with the checksum, unzip it and run
 `python3 -ISB check.py` beside `inventory.json` using Python 3.12.

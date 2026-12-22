@@ -661,3 +661,10 @@ For Chapter 34, `scripts/reproduce_reflexive.py` compares the author
 package with a fresh execution. Keep the comparison receipt in the
 source note. A different release requires review of its manifest and code
 before running. Private data and scratch executions stay outside the book.
+
+The course download builder in `scripts/course_lab.py` packages
+`experiments/course_lab/workshop.py`, the actual receipt rule and
+replacement writer. Regenerate `experiments/course_lab/retry.csv`
+with the workshop's `table` command. Check the receiver assumptions
+and `tests/test_recovery_receipts.py` before rebuilding the ZIP. Keep
+historical effect counts and the public teaching grid out of fresh trials.

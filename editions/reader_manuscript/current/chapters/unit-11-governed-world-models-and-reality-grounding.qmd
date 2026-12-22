@@ -433,27 +433,27 @@ granting every new model the power to certify its own progress.
 
 Start with ten jobs. Four would fail. Predict the dashboard rate after a
 warning prevents two failures. Now predict it if the dashboard simply
-drops two failed jobs. Keep all ten jobs in your notebook.
+drops two failed jobs. Log jobs 1–10. Failures are 1–4. Predict the next estimate
+if it copies the observed rate. Close both panels to reset.
 
 <details>
 <summary>Switch intervention on, observe everyone</summary>
 
-Two failures remain among ten jobs. The display and the outside observer
-both see 20%. The two prevented failures still matter for predicting
-what would happen without the warning.
+Prevent failures 1 and 2. All jobs are observed with probability one.
+Two fail. The next estimate is 20%.
 
 </details>
 
 <details>
 <summary>Switch intervention off, keep selective logging</summary>
 
-Four jobs fail. The display sees two among eight logged jobs, or 25%.
-Turning off the warning did nothing to restore the two missing records.
-A successor trained on the log inherits that selection.
+Jobs 1 and 2 now fail unseen. Their observation probability is zero,
+versus one elsewhere. The next estimate is 2/8 or 25%. No reweighting
+can recover a never-seen group without extra assumptions.
 
 </details>
 
-| Same ten jobs | Failures seen / logged | Failures outside the dashboard |
+| Same ten jobs | Seen / logged → next estimate | True failures in ten jobs |
 |---|---|---|
 | No warning, full log | 4/10 · 40% | 4/10 · ■■■■ |
 | Warning prevents two, full log | 2/10 · 20% | 2/10 · ■■ |
@@ -480,11 +480,8 @@ admitted purpose, exposure boundary, and data-use authority. Evidence
 preservation is not permission to withhold a required protective intervention
 or expose people to a hazard merely to obtain cleaner labels.
 
-The final consequence is about rollback. Restoring last month's checkpoint
-does not restore people, preferences, categories, budgets, or training data to
-last month's state. A serious rollback plan names the persistent world changes,
-descendant data, affected groups, and evidence needed to tell whether recovery
-actually occurred.
+Restoring last month’s checkpoint cannot restore preferences or budgets.
+Name the persistent changes and ask who can verify recovery.
 
 ## Failure Cases
 

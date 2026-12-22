@@ -84,3 +84,26 @@ class ProofPremises(unittest.TestCase):
                     changed = deepcopy(event)
                     changed["packet"][field] += 1
                     self.assertEqual(artifact.apply_event(deepcopy(prior), changed), (prior, refusal))
+
+
+class ProofDepthCases(unittest.TestCase):
+    def test_planned_empty_and_present_have_distinct_labels(self):
+        import sys
+        from pathlib import Path
+        from unittest.mock import patch
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+        import validate_proof_depth as depth
+        rows = depth.classify_theorems()
+        present = rows[0].module_path
+        missing = "lean/AsiStackProofs/AdjudicatedPersistence.lean"
+        report, errors = depth.build_report(rows)
+        self.assertFalse(errors)
+        line = lambda text, path: next(r for r in text.splitlines() if r.startswith(f"| `{path}` |"))
+        self.assertIn("module absent", line(report, missing))
+        self.assertNotIn("module absent", line(report, present))
+        empty, _ = depth.build_report([row for row in rows if row.module_path != present])
+        self.assertIn("zero classified theorems", line(empty, present))
+        manifest = depth.load_manifest_rows()
+        next(r for r in manifest if r["module_path"] == missing)["status"] = "implemented"
+        with patch.object(depth, "load_manifest_rows", return_value=manifest):
+            self.assertTrue(any("implemented proof has no module" in e for e in depth.build_report(rows)[1]))

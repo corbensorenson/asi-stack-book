@@ -8,12 +8,21 @@ This report classifies Lean theorem bodies by proof-shape depth so the book can 
 
 `derived_or_decomposed` means the body uses at least one structural proof step such as unfolding, case analysis, rewriting, branching, contradiction handling, or a comparable decomposition tactic. This is stronger than direct projection, but it is still only as good as the formal model being checked.
 
+This scan counts source files separately from planned paths. Compilation
+requires the separate Lean audit. A source file can contain definitions
+without a theorem. For an example of a caller obligation, see the
+[recovery receipt](proof_adequacy_review.md). Matching an operation
+does not identify its object. Even an eligible observation needs an
+atomic check and consumption of its serial at the write.
+
 ## Summary
 
 | Metric | Value |
 |---|---:|
 | Proof targets in manifest | 344 |
-| Lean modules scanned | 135 |
+| Lean modules scanned | 130 |
+| Planned module paths without a file | 5 |
+| Source modules with no classified theorem | 0 |
 | Theorem declarations classified | 3153 |
 | Direct/projection-style theorem declarations | 447 |
 | Derived/decomposed theorem declarations | 1978 |
@@ -52,7 +61,7 @@ Safety-critical modules with direct/projection-style theorem declarations must h
 
 | Lean module | Chapters | Proof targets | Theorems | Direct/projection | Derived/decomposed | Unknown/mixed | Suggested treatment |
 |---|---|---:|---:|---:|---:|---:|---|
-| `lean/AsiStackProofs/AdjudicatedPersistence.lean` | adjudicated-persistence-and-the-adaptive-commit-boundary | 5 | 0 | 0 | 0 | 0 | derived/decomposed by classifier |
+| `lean/AsiStackProofs/AdjudicatedPersistence.lean` | adjudicated-persistence-and-the-adaptive-commit-boundary | 5 | 0 | 0 | 0 | 0 | planned target, module absent |
 | `lean/AsiStackProofs/AdversarialEvaluation.lean` | unmapped | 0 | 8 | 0 | 8 | 0 | derived/decomposed by classifier |
 | `lean/AsiStackProofs/AdversarialEvaluationRefinement.lean` | adversarial-evaluation-sandbagging-and-training-time-deception | 8 | 12 | 8 | 3 | 1 | mixed: preserve limitation prose and prioritize projection replacements |
 | `lean/AsiStackProofs/AdversarialModelSecurity.lean` | adversarial-machine-learning-and-model-attack-surface | 1 | 28 | 13 | 11 | 4 | mixed: preserve limitation prose and prioritize projection replacements |
@@ -72,7 +81,7 @@ Safety-critical modules with direct/projection-style theorem declarations must h
 | `lean/AsiStackProofs/ClaimLedgerRefinement.lean` | claim-ledgers-and-belief-revision | 4 | 27 | 0 | 15 | 12 | manual review |
 | `lean/AsiStackProofs/CognitiveCompilation.lean` | unmapped | 0 | 12 | 0 | 12 | 0 | derived/decomposed by classifier |
 | `lean/AsiStackProofs/CognitiveCompilationRefinement.lean` | cognitive-compilation-and-semantic-ir | 3 | 33 | 2 | 22 | 9 | mixed: preserve limitation prose and prioritize projection replacements |
-| `lean/AsiStackProofs/CognitiveMethodQualification.lean` | cognitive-method-transfer-and-qualification | 2 | 0 | 0 | 0 | 0 | derived/decomposed by classifier |
+| `lean/AsiStackProofs/CognitiveMethodQualification.lean` | cognitive-method-transfer-and-qualification | 2 | 0 | 0 | 0 | 0 | planned target, module absent |
 | `lean/AsiStackProofs/CoilAttentionMemory.lean` | coil-attention-cyclic-memory-and-recurrence-contracts | 3 | 34 | 4 | 26 | 4 | mixed: preserve limitation prose and prioritize projection replacements |
 | `lean/AsiStackProofs/CommandContracts.lean` | unmapped | 0 | 5 | 0 | 5 | 0 | derived/decomposed by classifier |
 | `lean/AsiStackProofs/CommandSemanticRefinement.lean` | intent-to-execution-contracts | 3 | 12 | 0 | 3 | 9 | manual review |
@@ -119,7 +128,7 @@ Safety-critical modules with direct/projection-style theorem declarations must h
 | `lean/AsiStackProofs/IntentToExecution.lean` | intent-to-execution-contracts | 2 | 9 | 0 | 9 | 0 | derived/decomposed by classifier |
 | `lean/AsiStackProofs/InterStackProtocols.lean` | inter-stack-protocols-identity-and-economic-exchange | 9 | 25 | 0 | 15 | 10 | manual review |
 | `lean/AsiStackProofs/LearnedObjectiveIntegrity.lean` | inner-alignment-mesa-optimization-and-learned-objective-integrity | 2 | 34 | 7 | 23 | 4 | mixed: preserve limitation prose and prioritize projection replacements |
-| `lean/AsiStackProofs/LearningComputeTopology.lean` | learning-compute-topology-and-adaptive-process-architecture | 2 | 0 | 0 | 0 | 0 | derived/decomposed by classifier |
+| `lean/AsiStackProofs/LearningComputeTopology.lean` | learning-compute-topology-and-adaptive-process-architecture | 2 | 0 | 0 | 0 | 0 | planned target, module absent |
 | `lean/AsiStackProofs/LearningTheoryForecastReview.lean` | learning-theory-generalization-and-scaling-science | 1 | 38 | 17 | 16 | 5 | mixed: preserve limitation prose and prioritize projection replacements |
 | `lean/AsiStackProofs/LivingBook.lean` | living-book-methodology | 4 | 39 | 2 | 33 | 4 | mixed: preserve limitation prose and prioritize projection replacements |
 | `lean/AsiStackProofs/MilitaryInteractionReview.lean` | military-ai-autonomous-weapons-and-strategic-stability | 1 | 24 | 1 | 19 | 4 | mixed: preserve limitation prose and prioritize projection replacements |
@@ -149,7 +158,7 @@ Safety-critical modules with direct/projection-style theorem declarations must h
 | `lean/AsiStackProofs/ReadinessGates.lean` | unmapped | 0 | 11 | 0 | 11 | 0 | derived/decomposed by classifier |
 | `lean/AsiStackProofs/ReadinessRefinement.lean` | readiness-gates-residual-escrow-and-quarantine | 3 | 24 | 13 | 10 | 1 | mixed: preserve limitation prose and prioritize projection replacements |
 | `lean/AsiStackProofs/ReferenceArchitecture.lean` | unmapped | 0 | 5 | 0 | 5 | 0 | derived/decomposed by classifier |
-| `lean/AsiStackProofs/ReflexiveModelWorldSystems.lean` | reflexive-model-world-systems | 2 | 0 | 0 | 0 | 0 | derived/decomposed by classifier |
+| `lean/AsiStackProofs/ReflexiveModelWorldSystems.lean` | reflexive-model-world-systems | 2 | 0 | 0 | 0 | 0 | planned target, module absent |
 | `lean/AsiStackProofs/RelationalDimensionCompiler.lean` | relational-dimension-compilation-and-polyadic-cognition | 1 | 42 | 14 | 19 | 9 | mixed: preserve limitation prose and prioritize projection replacements |
 | `lean/AsiStackProofs/ReplaceableCognitiveSubstrates.lean` | replaceable-cognitive-substrates-beyond-transformer-monoculture | 1 | 23 | 0 | 16 | 7 | manual review |
 | `lean/AsiStackProofs/Replacement.lean` | capability-replacement-and-rollback | 6 | 60 | 8 | 49 | 3 | mixed: preserve limitation prose and prioritize projection replacements |
@@ -186,7 +195,7 @@ Safety-critical modules with direct/projection-style theorem declarations must h
 | `lean/AsiStackProofs/VirtualContextABI.lean` | unmapped | 0 | 11 | 0 | 11 | 0 | derived/decomposed by classifier |
 | `lean/AsiStackProofs/VirtualContextRefinement.lean` | virtual-context-abi | 3 | 39 | 5 | 17 | 17 | mixed: preserve limitation prose and prioritize projection replacements |
 | `lean/AsiStackProofs/WhiteBoxEvidence.lean` | white-box-evidence-interpretability-and-activation-governance | 2 | 36 | 4 | 27 | 5 | mixed: preserve limitation prose and prioritize projection replacements |
-| `lean/AsiStackProofs/WorkSurfaceTransitions.lean` | ai-work-surfaces-agent-harnesses-and-organizational-absorption | 3 | 0 | 0 | 0 | 0 | derived/decomposed by classifier |
+| `lean/AsiStackProofs/WorkSurfaceTransitions.lean` | ai-work-surfaces-agent-harnesses-and-organizational-absorption | 3 | 0 | 0 | 0 | 0 | planned target, module absent |
 
 ## Theorem Classification
 
