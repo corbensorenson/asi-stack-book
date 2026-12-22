@@ -33,10 +33,19 @@ def inspect(folder,expected):
     return receipt
 
 
+def adapter_snapshot(revision):
+    require(git('rev-parse','HEAD')==revision and not git('status','--porcelain'),'Uncommitted or stale adapter')
+    return {p:identity(f) for p,f in files(HERE) if '__pycache__' not in p and not p.endswith('.pyc')}
+
+
+def confirm_inputs(revision,inputs):
+    require(adapter_snapshot(revision)==inputs,'Adapter inputs changed during the build')
+
+
 def build(a):
     require(not a.out.exists(),'Select a new candidate directory')
     require(not sys.flags.optimize,'Assertions required')
-    require(git('rev-parse','HEAD')==a.adapter and not git('status','--porcelain'),'Uncommitted or stale adapter')
+    inputs=adapter_snapshot(a.adapter)
     require(git('merge-base',a.book,a.adapter)==a.book,'Book is not an ancestor')
     meta=a.bundle/'tested-site-bundle.json'
     require(identity(meta)==a.pin,'Book manifest digest mismatch')
@@ -57,10 +66,11 @@ def build(a):
     edge.worker(store,stage,store,False)
     descriptor=dict(schema='atlas-local/1',book=a.book,adapter=a.adapter,book_pin=a.pin,source_tree=manifest['site']['tree_sha256'],
        baseline=identity(a.baseline/'explore/manifest.json'),previous=identity(a.history/'explore/manifest.json'),clean=True,counts=counts,frontend=read(site/'explore/release.json')['frontend'],
-       inputs={p:identity(f) for p,f in files(HERE) if '__pycache__' not in p and not p.endswith('.pyc')},
+       inputs=inputs,
        environment=dict(python=platform.python_version(),node=subprocess.check_output(['node','-v'],text=True).strip(),system=platform.system()),
        worker=identity(stage/'dist/server/index.js'),directory=identity(store/'edition.json'),objects=directory['blocks'],
        manifest=directory['id'],audience='local',eligible_for_deployment=False,ci=None,provenance='Local render of verified merge. No hosted release.')
+    confirm_inputs(a.adapter,inputs)
     save(a.out/'candidate.json',descriptor)
     print('Verified local input. Descriptor',identity(a.out/'candidate.json'))
 
