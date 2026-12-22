@@ -1,4 +1,12 @@
 {
+  "fieldPopulation": "customers?|passengers?|clients?|subscribers?|external copies|downloads?|end users?|visitors?|recipients?",
+  "fieldOutcome": "failed|refunded|paid back|reimbursed|charged|deleted|erased|vanished|disappeared|recalled|recovered|could still access",
+  "memoryGauge": "peak|high water|maximum resident|resident set",
+  "memoryScreen": "ram|vram|memory|resident bytes|allocation|allocated|residency",
+  "capacityRule": "automatically|inevitably|guarantee[a-z]*|always|unconditionally",
+  "capacityUse": "coexist[a-z]*|concurrent[a-z]*|at the same time|simultaneous[a-z]*|in parallel|fit (?:another|an extra|more)",
+  "practiceAction": "practice|practices|practicing|practising|rehearse|rehearsing|drills?",
+  "recommendation": "should (?:we|i)|do (?:we|i) need to|ought (?:we|i) to",
   "followThrough": "follow through|followed through|carried out|acted on|actually checked|kept their promise",
   "exposure": "possible shortcuts?|all shortcuts?|every shortcut|every loophole|possible loopholes?|all blind spots",
   "customerLoad": "concurrent|simultaneous|paying customers|live traffic",

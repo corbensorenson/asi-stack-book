@@ -991,6 +991,14 @@ function measurementRequest(text,last,roles){
  if(has('localInquiry')&&!has('invariant')&&!has('retrieve')&&!/\b(?:actual|live|real|measured|participants?|deployed|replication|production)\b/.test(text))return 'method';
  if(has('dominance')&&!has('restricted')&&!has('explanation')&&!has('procedure',last))return 'dominance';
  if(has('humanWork')&&has('timeRecord')&&!has('procedure',last))return 'participant';
+ if(!has('procedure',last)&&!has('designRequirement',last)){
+   if(has('capacityRule')&&has('capacityUse')&&!has('explanation'))return 'dominance';
+   if(!has('invariant')){
+     if(has('memoryGauge')&&has('memoryScreen')&&has('meter'))return 'runtime';
+     if(has('deliveryRate')&&has('fieldPopulation')&&has('fieldOutcome'))return 'runtime';
+     if(has('recommendation')&&has('practiceAction')&&!has('claim'))return 'method';
+   }
+ }
  if(!has('procedure',last)&&!has('invariant')&&!has('designRequirement',last)&&!has('investigator')&&has('claim')){
    if(has('staffDuration')&&has('workChange'))return has('operationalTime')?'runtime':'participant';
    if(has('actual')&&has('physicalService')&&has('liveDuration'))return 'runtime';

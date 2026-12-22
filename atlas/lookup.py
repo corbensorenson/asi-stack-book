@@ -85,6 +85,14 @@ def measurement_request(text,last,roles):
             and not re.search(r'\b(?:actual|live|real|measured|participants?|deployed|replication|production)\b',text)):return 'method'
     if has('dominance') and not has('restricted') and not has('explanation') and not has('procedure',last):return 'dominance'
     if has('humanWork') and has('timeRecord') and not has('procedure',last):return 'participant'
+    # Distinguish measured resource peaks and end-user outcomes from
+    # exercise counts, design capacity and requests for advice.
+    if not has('procedure',last) and not has('designRequirement',last):
+        if has('capacityRule') and has('capacityUse') and not has('explanation'):return 'dominance'
+        if not has('invariant'):
+            if has('memoryGauge') and has('memoryScreen') and has('meter'):return 'runtime'
+            if has('deliveryRate') and has('fieldPopulation') and has('fieldOutcome'):return 'runtime'
+            if has('recommendation') and has('practiceAction') and not has('claim'):return 'method'
     # Select the observed unit before general service or participant cues.
     # Staff minutes per incident belong to the incident log. Staff effort
     # on a task comparison needs a matched observation of the people doing it.
