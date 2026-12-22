@@ -1,4 +1,7 @@
 {
+  "localStudy": "outbox|replay|toy|scenario|practice|exercise|worked|in the (?:example|lesson|tutorial)|experiment|inspected|illustration",
+  "localAction": "attempt|attempts|retries|workflows?|test|assumptions?|policies|controls?|simulate[a-z]*|stages?|projection|already|example",
+  "field": "actual|real|production|observed|measured|participants?|replicated?|independent[a-z]*|outside (?:lab|team|group)|external (?:lab|team|group)|in the field|enrolled|volunteers?|users?|interview[a-z]*|people|students?|cohort|field study|surveys?|observations?|recruit[a-z]*|published results?",
   "interpret": "^can (?:i|we) (?:assume|infer|deduce)(?!.*(?:all|every|any) )|^who (?:handles|owns|must|should|is responsible)|^does .+ mean (?:i|we|you) can|^can .+ (?:mislead|manipulate|bias|deceive|trick)|^same (?:winner|choice|decision)$",
   "procedure": "^(?:how (?:can|could|might|do|should|would|to)|what (?:could|should|would) (?:i|we|you|a team)|where can .*practi[cs]e|help me (?:plan|design|test)|design (?:a|an))",
   "claim": "did|^has|^have|measur[a-z]*|observed|reported|said|say|was|were|what (?:number|proportion|fraction|share|percent[a-z]*)|how (?:many|much|long|often|fast|well|quickly)",

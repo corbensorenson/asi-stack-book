@@ -183,6 +183,16 @@ def comparison_index(evidence):
     return grouped
 
 
+def profiles(keys):
+    # Resolve stable section identifiers at build time, like the editorial cues.
+    table=collections.defaultdict(dict)
+    model=json.loads(Path(__file__).with_name('sections.json').read_bytes())
+    for key,weights in model['weights'].items():
+        for word,value in weights.items():
+            table[shard(word,GROUPS)].setdefault(word,[]).extend([keys[key],value])
+    return table
+
+
 def task_index(keys,filename='tasks.psv'):
     """Assign each stem a single role per passage and reuse existing term reads."""
     postings=collections.defaultdict(dict)
@@ -262,6 +272,7 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
     comparisons=comparison_index(evidence)
     specific=source_index(evidence)
     # Index exercises by task without treating them as source passages.
+    learned=profiles(locations)
     tasks=task_index(locations)
     relations=task_index(locations,'relations.psv')
     for n, item in enumerate(kit_rows, idx+1):
@@ -303,6 +314,7 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
                   pairs=phrases[k],features=cues[k],topics=topics[k],tasks=tasks[k],comparison=comparisons[k])
         if k in extra:data['readings']=extra[k]
         if k in relations:data['relations']=relations[k]
+        if k in learned:data['profiles']=learned[k]
         save(out/'terms'/(k+'.json'),data)
         if i<LANDINGS:save(out/'landing'/(k+'.json'),dict(book=book,rows=chunks[i]))
     return worked

@@ -63,6 +63,8 @@ def measurement_request(text,last,roles):
     # people or deadlines without asking about measured performance.
     if (has('interpret',last) and not has('invariant',last) and
             not has('retrieve') and not has('claim',last)):return 'method'
+    if (has('localStudy') and has('localAction') and not has('field')
+            and not has('invariant') and not has('retrieve')):return 'method'
     if has('procedure',last) and not has('invariant',last) and not has('retrieve',last):return 'method'
     if has('invariant') and not has('explanation'):
         if has('claim') and not has('invariant',last) and re.match(r'(did|has|have|was|were) ',last):
@@ -144,6 +146,16 @@ def worked_readings(rows,query,index):
             row[2]+='--worked'
         result.append(row)
     return result
+
+
+def profile_choice(scores):
+    """Require independent cues and a clear margin before offering a second passage."""
+    if not scores:return None
+    best=max(scores,key=lambda k:scores[k][0])
+    value,count=scores[best]
+    runner=max((v for k,(v,_) in scores.items() if k!=best),default=0)
+    if count>=3 and value>=512 and value-runner>=320:return best,count
+    return None
 
 
 def task_choice(tags,require_all=False):
@@ -718,6 +730,7 @@ class Reader:
         specific={}
         tags=[]
         relations=[]
+        profiles={}
         neighbours={}
         vectors=d['prior']['common'].copy()
         features=d['functionWords'].copy()
@@ -739,6 +752,10 @@ class Reader:
                 score,count=specific.get(k,(0,0))
                 specific[k]=(score+c%32,count+1)
             if t not in ts:continue
+            vector=data.get('profiles',{}).get(t,())
+            for k,weight in zip(vector[::2],vector[1::2]):
+                score,count=profiles.get(k,(0,0))
+                profiles[k]=(score+weight,count+1)
             tags.extend(data.get('tasks',{}).get(t,()))
             relations.extend(data.get('relations',{}).get(t,()))
             features.update(data['features'])
@@ -939,6 +956,8 @@ class Reader:
             # Keep tools in place. For a tool paired with a passage, swap
             # readings only if the next ranked passage also matches all facets.
             related=task_choice(relations,require_all=True)
+            if not related and len(result)>=2 and result[1][0]!='parameter-history':
+                related=profile_choice(profiles)
             if related:
                 k,_=related
                 source=lambda row:visible_source(row,d,lookup)

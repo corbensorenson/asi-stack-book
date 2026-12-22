@@ -40,16 +40,20 @@ def build(source,output,retag=False):
         assert index['termBuckets']==lexicon.GROUPS
         postings=lexicon.task_index(records)
         relations=lexicon.task_index(records,'relations.psv')
+        learned=lexicon.profiles(records)
         for p in (out/'terms').glob('*.json'):
             row=json.loads(p.read_bytes())
             updated=postings.pop(p.stem,{})
             relation=relations.pop(p.stem,{})
-            if row['tasks']!=updated or row.get('relations',{})!=relation:
+            profile=learned.pop(p.stem,{})
+            if row['tasks']!=updated or row.get('relations',{})!=relation or row.get('profiles',{})!=profile:
+                if profile:row['profiles']=profile
+                else:row.pop('profiles',None)
                 row['tasks']=updated
                 if relation:row['relations']=relation
                 else:row.pop('relations',None)
                 save(p,row)
-        assert not postings and not relations
+        assert not postings and not relations and not learned
     index['passageCount']=len(keys)
     index['passageRank']=json.loads((ATLAS/'passage-rank.json').read_bytes())
     index['intents']['roles']=json.loads((ATLAS/'measurement.json').read_bytes())

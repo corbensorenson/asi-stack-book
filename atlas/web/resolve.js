@@ -189,6 +189,14 @@ function workedReadings(rows,query,index){
    const item=row.slice();item[2]+='--worked';return item;
  });
 }
+function profileChoice(scores){
+ let top=0,runner=0,best,count;
+ for(const [k,[value,n]] of scores){
+   if(value>top){runner=top;top=value;best=k;count=n}
+   else runner=Math.max(value,runner);
+ }
+ if(count>=3&&top>=512&&top-runner>=320)return [best,count];
+}
 function taskChoice(tags,requireAll=false){
  const counts=new Map();
  for(const tag of tags){
@@ -330,7 +338,7 @@ async function rank(q,d,get,ok,lead,raw=q){
  const selected=[...new Set(content)].slice(0,12);
  const extra=[...new Set(words.filter(w=>(w.length===2||/^\d+$/.test(w))&&!d.stop.includes(w)&&!d.shortStop.includes(w)&&!selected.includes(w)))];
  const termsToRead=selected.concat(extra.slice(0,Math.min(2,12-selected.length)));
- const specific=new Map(),readings=new Map(),tags=[],relations=[];
+ const specific=new Map(),readings=new Map(),tags=[],relations=[],profiles=new Map();
  const posts=await Promise.all(termsToRead.map(t=>get('terms/'+bucket(t,d.termBuckets)+'.json')));
  const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
  const scores=new Map(),sections=new Map(),blocks=new Map(),local=new Map();
@@ -352,6 +360,14 @@ async function rank(q,d,get,ok,lead,raw=q){
      specific.set(k,[value+c%32,count+1]);
    }
    if(j>=selected.length)return;
+   const profile=posts[j].profiles;
+   if(profile&&Object.hasOwn(profile,t)){
+     const vector=profile[t];
+     for(let i=0;i<vector.length;i+=2){
+       const k=vector[i],[score,n]=profiles.get(k)||[0,0];
+       profiles.set(k,[score+vector[i+1],n+1]);
+     }
+   }
    const roles=posts[j].tasks;
    if(roles&&Object.hasOwn(roles,t))tags.push(...roles[t]);
    const related=posts[j].relations;
@@ -753,7 +769,8 @@ async function rank(q,d,get,ok,lead,raw=q){
        if(ok(reading))result.splice(slot,0,reading);
      }
    }
-   const related=taskChoice(relations,true);
+   const related=taskChoice(relations,true)||
+     (result[1]&&result[1][0]!=='parameter-history'&&profileChoice(profiles));
    if(related){
      const [k]=related;
      const source=row=>visibleSource(row,d,located);
@@ -874,6 +891,7 @@ function measurementRequest(text,last,roles){
  if(last.startsWith('please '))last=text;
  const has=(role,s=text)=>new RegExp('(?:^| )('+roles[role]+')(?= |$)').test(s);
  if(has('interpret',last)&&!has('invariant',last)&&!has('retrieve')&&!has('claim',last))return 'method';
+ if(has('localStudy')&&has('localAction')&&!has('field')&&!has('invariant')&&!has('retrieve'))return 'method';
  if(has('procedure',last)&&!has('invariant',last)&&!has('retrieve',last))return 'method';
  if(has('invariant')&&!has('explanation')){
    if(has('claim')&&!has('invariant',last)&&/^(did|has|have|was|were) /.test(last))return;
