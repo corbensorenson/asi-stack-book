@@ -3,12 +3,13 @@
     ["concurrent|parallel|simultaneous|at once|race", "write|executor|commit|process|worker", "p5-local-multi-process-reference-slice"],
     ["rail|booking|ticket|train(?:s| |$)", "renumb|shuffl|booking|cancell|clerks?", "booking-practice"],
     ["reproduc|replicat|outsider|external|independen|someone else|another team", "setup|checkout|install|instructions?|machine|environment|laptop|dependenc|files?|package", "unit-26#a-fresh-checkout-test"],
-    ["reproduc|replicat", "bytes|agreement|same result|conditions|design|protocol|plan |criteria", "reproducibility-and-replication"],
+    ["reproduc|replicat|independent repeat", "bytes|agreement|same result|conditions|design|protocol|plan |criteria", "reproducibility-and-replication"],
     ["ratings?|reviewers?", "video|trust|ratings?|people", "what-did-the-reviewer-actually-verify"],
     ["planted|obvious|positive control|canary", "review|perform|mistake|error", "positive-controls-and-rescue-ladder"],
     ["export|signed|signature", "proof|theorem|authori|owner", "unit-15#who-has-to-approve-the-export"]
   ],
   "runtime": [
+    ["inspectors?|reviewers?|auditors?|qualified (?:staff|people)|manual review", "throughput|capacity|queue|workload|maximum|upper limit|backlog", "unit-15#verification-bandwidth-is-qualified-capacity"],
     ["training|trained|optimizer|cca", "loss|elapsed|duration|how long|steps?", "unit-20#reader-checkpoint-ancestry"],
     ["gateway|caller|receiver|status requests?", "traffic|bytes?|payload|requests?|operator|staff|status read", "receiver-break-even"],
     ["kv|key value|key and value", "memory|storage|capacity|footprint|bytes?|allocator", "kv-bytes"],

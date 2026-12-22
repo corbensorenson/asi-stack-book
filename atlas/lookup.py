@@ -72,6 +72,15 @@ def task_choice(tags):
     return offers[0][1:]
 
 
+def visible_source(row,index,lookup):
+    """Return the actual section shown, including an expanded guide reading."""
+    if row[3]=='Guide' and '#reading-' in row[2]:
+        pos=int(row[2].split('#reading-')[1])
+        group=next(i for i,(_,_,r) in enumerate(index['guides']) if r[0]==row[0])
+        return index['members'][group][pos-1]
+    return lookup.get(row[2],index['shortcuts'].get(row[0],index['essays'].get(row[0])))
+
+
 def task_slot(rows,source,n,activity):
     # Keep the leading result. Protect requested artifacts, focused readings
     # and corresponding sections in different editions.
@@ -110,6 +119,22 @@ def phrase_matches(tokens,entries):
                 wanted.remove(other)
             start+=size*3
     return scores
+
+
+def reading_request(query,rules):
+    """Set aside a reading recommendation, never an event or a scope constraint."""
+    if not rules:return query
+    pair=re.split(r'(?<=[.!])\s+',query,maxsplit=1)
+    if len(pair)!=2:return query
+    first,request=pair
+    if not re.fullmatch(r"[A-Za-z '’]+[.!]",first):return query
+    lead=words(first)
+    advice=re.match(rules['advice'],lead)
+    if not advice or re.search(rules['keep'],lead):return query
+    if not re.fullmatch(rules['reading'],lead[advice.end():]):return query
+    subject=words(request)
+    if len(subject.split())<5 or re.search(rules['dependent'],subject):return query
+    return request
 
 
 def question_subject(query,intent,full):
@@ -296,7 +321,13 @@ class Reader:
         k=('s'+shard(path,PIN['sectionBuckets']) if path.startswith('agent/sections/')
            else shard(path,PIN['buckets']))
         index=self.read('explore/integrity/'+k+'.json',PIN['pins'][k])
-        return self.read(path,index['entries'].get(path))
+        key=path
+        if 'folders' in PIN and not path.startswith('agent/sections/'):
+            folder,_,base=path.rpartition('/')
+            if not base.endswith('.json') or folder not in PIN['folders']:
+                raise ValueError('Resource outside edition')
+            key=str(PIN['folders'].index(folder))+'/'+base[:-5]
+        return self.read(path,index['entries'].get(key))
     def rank(self,q,d,lead):
         """Combine cue pairs with capped BM25 postings. Reserve a second angle."""
         def stem(w):
@@ -576,8 +607,15 @@ class Reader:
             choice=task_choice(tags)
             if choice:
                 k,n=choice
+                visible=[visible_source(row,d,lookup) for row in result[:2]]
+                if k in visible:return result
                 source=landing(k)
                 slot=task_slot(result,source,n,activity)
+                # A few everyday words should not displace a more specific
+                # passage, even if the result opens inside a guide.
+                if slot==1 and len(visible)>1 and n<6:
+                    incumbent=specific.get(visible[1],(0,0))[0]
+                    if incumbent>=28 and incumbent>specific.get(k,(0,0))[0]:slot=2
                 if slot is not None:result.insert(slot,source)
             return result
         rows=choose(hits)
@@ -649,6 +687,8 @@ class Reader:
         if re.fullmatch(r'\S*[:/#]\S*',q):return [],'No such identifier in this edition.'
         d=self.get('explore/seek.json')
         i=d['intents']
+        request=reading_request(q,i.get('referral'))
+        if request!=q:return self.search(request)
         t=" ".join(i.get("variants",{}).get(w,w) for w in words(q).split())
         token=re.sub(r'^(tell me about|what about|explain|help with|show me|how about|what is|which|i need help with) (the )?','',t)
         if token in i['clarify']:return clarify(token)

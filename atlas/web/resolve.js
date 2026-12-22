@@ -68,6 +68,17 @@ function clarify(norm,i,offer=false){
  if(subject&&words.length<=11&&remaining.size<=(noun?2:1)&&!/\d/.test(norm)&&
     (noun||new Set(topics.filter(w=>!broad.has(w))).size<=1))return subject;
 }
+function readingRequest(query,rules){
+ if(!rules)return query;
+ const pair=query.match(/^([A-Za-z '’]+[.!])\s+([\s\S]+)$/);
+ if(!pair)return query;
+ const lead=key(pair[1]),advice=lead.match(new RegExp(rules.advice));
+ if(!advice||new RegExp(rules.keep).test(lead))return query;
+ if(!new RegExp(rules.reading).test(lead.slice(advice[0].length)))return query;
+ const subject=key(pair[2]);
+ if(subject.split(' ').length<5||new RegExp(rules.dependent).test(subject))return query;
+ return pair[2];
+}
 function questionSubject(query,i,full){
  const parts=query.split(/[.?!]\s+/);
  if(parts.length===1)return full;
@@ -158,6 +169,14 @@ function taskChoice(tags){
  offers.sort((a,b)=>b[0]-a[0]);
  if(!offers.length||offers[0][0]===offers[1]?.[0])return;
  return offers[0].slice(1);
+}
+function visibleSource(row,index,located){
+ if(row[3]==='Guide'&&row[2].includes('#reading-')){
+   const pos=Number(row[2].split('#reading-')[1]);
+   const group=index.guides.findIndex(([,,r])=>r[0]===row[0]);
+   return index.members[group][pos-1];
+ }
+ return located.get(row[2])??index.shortcuts[row[0]]??index.essays[row[0]];
 }
 function taskSlot(rows,source,n,activity){
  if(rows.slice(0,2).some(r=>r[2]===source[2]))return;
@@ -536,9 +555,16 @@ async function rank(q,d,get,ok,lead){
    })));
    const choice=taskChoice(tags);
    if(choice){
-     const [k,n]=choice,source=await landing(k);
+     const [k,n]=choice;
+     const visible=result.slice(0,2).map(r=>visibleSource(r,d,located));
+     if(visible.includes(k))return result;
+     const source=await landing(k);
      const activity=d.selection.activity.split(' ').some(w=>words.includes(w));
-     const slot=taskSlot(result,source,n,activity);
+     let slot=taskSlot(result,source,n,activity);
+     if(slot===1&&visible.length>1&&n<6){
+       const incumbent=specific.get(visible[1])?.[0]||0;
+       if(incumbent>=28&&incumbent>(specific.get(k)?.[0]||0))slot=2;
+     }
      if(slot!==undefined&&ok(source))result.splice(slot,0,source);
    }
    return result;
@@ -605,6 +631,8 @@ async function resolveQuery(query,d,get,collection=''){
  }
  if(explicit)return {rows:[],gap:'No such identifier in this edition. Check the ID or reopen the original edition.'};
 
+ const request=readingRequest(query,i?.referral);
+ if(request!==query)return resolveQuery(request,d,get,collection);
  const matches=(a,b)=>[a,b].every(source=>new RegExp('(?:^| )('+source+')').test(norm));
  const question=norm.replace(/^(tell me about|what about|explain|help with|show me|how about|what is|which|i need help with) (the )?/,'');
  if(i&&Object.hasOwn(i.clarify,question))return sense(question);
@@ -687,5 +715,11 @@ async function verifiedRead(path,revision,read) {
  const k=path.startsWith('agent/sections/')?'s'+bucket(path,trustedEdition.sectionBuckets)
                                           :bucket(path,trustedEdition.buckets);
  const d=await checked('explore/integrity/'+k+'.json',trustedEdition.pins[k]);
- return checked(path,d.entries[path]);
+ let name=path;
+ if(trustedEdition.folders&&!path.startsWith('agent/sections/')){
+   const split=path.lastIndexOf('/'),folder=trustedEdition.folders.indexOf(path.slice(0,split));
+   if(folder<0||!path.endsWith('.json'))throw Error('Resource outside edition');
+   name=folder+'/'+path.slice(split+1,-5);
+ }
+ return checked(path,Object.hasOwn(d.entries,name)?d.entries[name]:undefined);
 }

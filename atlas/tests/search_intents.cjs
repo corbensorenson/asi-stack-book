@@ -12,6 +12,8 @@ assert.equal(new URL(base).hostname,'127.0.0.1');
    await p.goto(base+'explore/search/');
    assert.equal(await p.locator('#question').getAttribute('maxlength'),'320');
    const cases=[
+    ['A colleague suggested reading the memory section. Did a different lab replicate the training result?',/^No independent replication/,false],
+    ['Someone suggested the architecture chapter. What if we change the agent memory again?',/durable knowledge.*context window/,true],
     ['Our lab knows how to repeat the run. Did anyone independently verify this result?',/^No independent replication/,false],
     ['We can replay it. How would we design a replication study?',/^Inspect the method/,true],
     ['The server made the reservation and then the network went down. Can we resend the same request?',/reply|delivery|acknowledg/i,true],
