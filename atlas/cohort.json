@@ -1,0 +1,85 @@
+{
+  "ask": "how many|how often|how long|what (?:fraction|percentage|proportion|share|was|were|part|rate)|did|were|was|observed|measured",
+  "people": "novices?|beginners?|readers?|participants?|learners?|pupils?|students?|trainees?|volunteers?|users?|operators?(?! route| manual| guide| model| training)|staff|maintainers?|people|employees?|workers?|engineers?|reviewers?|graders?|editors?|technicians?|dispatchers?|clinicians?|nurses?|teachers?|auditors?|inspectors?|judges?|managers?|adults?|developers?|programmers?|professionals?|respondents?",
+  "exclude": "simulated (?:people|students|participants|users|reviewers)|synthetic (?:users|learners)|model as|model users per|per second|predicted|we should|should we|would|could we|can we|how to|what if|suppose|how should|how do|design a|plan a|estimate how|how might|independently (?:replicated?|repeated?)|false alarms?|while (?:keeping|preserving)|without (?:losing|missing|rejecting)|fraction of (?:errors|defects|faults)|what (?:did|do) .* say|said|surveyed|interviewed|self reported|confidence|satisfaction|tiring|stressful|easier|faster|slower|harder|more difficult|how much time|percentage of (?:the )?(?:faults|errors)|before and after|before vs after|per minute|(?:model|system|agent|script|bot|classifier|machine) (?:spotted|detect(?:ed)?|catch|caught|solve(?:d)?|finish(?:ed)?|flagged|pass(?:ed)?|found|identify|identified)|(?:automated|machine|model) reviewers?|how many (?:bugs|errors|defects|faults|mistakes)",
+  "events": [
+    [
+      "attrition",
+      "dropout|dropouts|drop out|dropped out|quit|withdrew|attrition|abandoned the (?:class|course|lesson|training|exercise)",
+      "No participant dropout rate is established here. Count withdrawals among all assigned learners in each arm by the same cutoff. Separate unresolved follow-up from confirmed withdrawal."
+    ],
+    [
+      "reversal",
+      "changed? (?:their |his |her )?(?:minds?|decisions?|votes?|verdicts?|choices?|recommendations?|judgments?|answers?)|reversed? (?:their |a )?(?:votes?|decisions?|choices?)|switched? (?:from|to)|changed? (?:their )?position",
+      "No participant reversal count is established here. Pair each person's unaided original choice with the decision after the intervention on the same case. Count switches in both directions, including people who switched to a wrong answer."
+    ],
+    [
+      "effort",
+      "how many (?:person |staff |work )?(?:minutes|hours|seconds)|time (?:spent|working|needed)|how long did .* spend",
+      "No participant work time is established here. Record active start and stop times for each person on the task through verified completion. Sum person-time separately from elapsed delay and report unfinished work."
+    ],
+    [
+      "elapsed",
+      "how long did .* take|how many (?:minutes|hours|seconds) did .* take",
+      "No participant completion time is established here. Time each person from the same start to the completed task or decision. Report the distribution, mean and unfinished attempts separately."
+    ],
+    [
+      "detection",
+      "spot(?:ted)?|catch|caught|detect(?:ed)?|noticed|notice (?:a|an|the|that)|recogniz(?:e|ed)|flagged|identif(?:y|ied) (?:the |a |an )?(?:mistake|flaw|error|defect|shortcut|fault|bug|problem)",
+      "No participant detection rate is established here. Count distinct people who correctly flagged the specific fault among all reviewers shown it. Verify responses against the fault independently and report false alarms."
+    ],
+    [
+      "retention",
+      "retain(?:ed)?|forget|forgot|remember(?:ed)?|lose|lost|loss|decline|decay|deteriorat(?:e|ed|ion)|remain(?:ed)?|still (?:able|know|manage|perform)",
+      "No participant skill retention estimate is established here. Compare the same people's independently graded performance at baseline and follow-up on equivalent tasks. Measure individual score changes. Report missing participants and any intervening practice."
+    ],
+    [
+      "performance",
+      "recover(?:ed)?|restor(?:e|ed)|solv(?:e|ed)|diagnos(?:e|ed)|fix(?:ed)?|finish(?:ed)?|complet(?:e|ed)|pass(?:ed)?|succeed(?:ed)?|answer(?:ed)?|perform(?:ed)?|correctly|accuracy",
+      "No participant success count is established here. Define success independently and score each person's first response and final result separately. Report both counts among everyone assigned, including noncompletions."
+    ]
+  ],
+  "conditions": [
+    [
+      "delay",
+      "later|after (?:a |an |one |two |three |four |six |[0-9]+ )?(?:days?|weeks?|months?|years?)|(?:days?|weeks?|months?|years?) (?:after|on)|at follow up|follow up (?:test|assessment)|delayed|next (?:shift|term|week|month|year)",
+      "Retest the original cohort at the stated interval. An immediate score cannot establish delayed performance."
+    ],
+    [
+      "alone",
+      "without (?:(?:a|any) )?(?:assistance|help|hints?|coaching|prompts?|peeking|looking|seeing|being shown|the (?:assistant|tool|model|guide))|unaided|unassisted|on their own|independently of|by themselves|no hints?",
+      "Record first-attempt performance unaided and separate any later help."
+    ],
+    [
+      "before",
+      "before|prior to",
+      "Timestamp the response and count it only before the specified event. Later recognition is ineligible."
+    ],
+    [
+      "limit",
+      "within|under (?:a|one|two|three|four|five|ten|[0-9]+)|by the deadline",
+      "Use a common start and the stated deadline. Report late and missing responses separately."
+    ],
+    [
+      "first",
+      "first time|first exposure|novices?|beginners?|newcomers|first (?:attempt|try|pass)",
+      "Check prior exposure and separate novices from returning participants."
+    ],
+    [
+      "pair",
+      "with a partner|in (?:teams|pairs|groups)|paired (?:with|versus)|versus solo",
+      "Separate group and solo attempts. Account for shared outcomes within a team."
+    ],
+    [
+      "comparison",
+      "versus|compared (?:to|with)|than|relative to|instead of|control group|improve(?:d)?|more often",
+      "Compare the assigned groups on matched tasks and exposure. Check how people were allocated before attributing a difference to the intervention."
+    ],
+    [
+      "new",
+      "unseen|new (?:tasks?|cases?|datasets?|problems?|items?|projects?)|unfamiliar|fresh (?:tasks?|cases?|items?)",
+      "Use genuinely unseen items and check for overlap with practice material."
+    ]
+  ],
+  "interval": "(?:[1-9][0-9]{0,2}|a|one|two|three|four|five|six|seven|eight|nine|ten|twelve) (?:days?|weeks?|months?|years?)"
+}

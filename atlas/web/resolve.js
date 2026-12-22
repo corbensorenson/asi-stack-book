@@ -1056,6 +1056,27 @@ function evidenceRequest(query,intent,full){
  if(/\b(?:it|its|they|them|that|those|this|these|there|same|such|instead|above|former|latter)\b/.test(tail))return full;
  return request.split(' ').map(w=>Object.hasOwn(intent.variants,w)?intent.variants[w]:w).join(' ');
 }
+function cohortNotice(text,policy){
+ if(!policy)return;
+ const hit=p=>new RegExp('(?:^| )('+p+')(?= |$)').test(text);
+ if(!hit(policy.ask)||!hit(policy.people)||hit(policy.exclude))return;
+ const events=policy.events.filter(([,p])=>hit(p));
+ if(!events.length||events.slice(1).some(([k])=>k!=='performance'))return;
+ const [event,,notice]=events[0];
+ const conditions=new Map(policy.conditions.filter(([,p])=>hit(p)).map(([k,,s])=>[k,s]));
+ if(event==='retention'&&!hit('skills?|knowledge|ability|abilities|proficiency|competence|memory|training'))return;
+ if(event==='reversal'&&!hit('changed? (?:their )?minds?|after|following|once|upon'))return;
+ if(event==='effort'&&hit('saves?|saved|faster|slower|waiting|reduced?|extra|savings'))return;
+ if(['performance','detection'].includes(event)&&!conditions.size)return;
+ if(event==='performance'&&hit('how long|how much|time to|faster|slower|first (?:try|attempt)|working alone'))return;
+ if(event==='effort')conditions.delete('before');
+ if(conditions.has('delay')||event==='retention'){
+   const intervals=[...text.matchAll(new RegExp('(?:^| )('+policy.interval+')(?= |$)','g'))];
+   if(event==='retention')conditions.delete('delay');
+   if(intervals.length===1)conditions.set('delay','Use a follow-up interval of '+intervals[0][1]+'. Immediate scores cannot establish delayed performance.');
+ }
+ return [notice,...conditions.values()].join(' ');
+}
 function designNotice(text,design,reason,direct){
  if(!design)return reason;
  const fits=tests=>tests.every(t=>new RegExp('(?:^| )('+t+')(?= |$)').test(text));
@@ -1470,7 +1491,7 @@ async function resolveQuery(query,d,get,collection=''){
    const joint=studyFrame(query,reasons.joint?.frame)||measurementPlan(query,reasons.joint?.plan)||jointEvidence(scope,last,reasons.joint);
    const specific=(followup&&outcome(last))||outcome(scope);
    const direct=['participantStudy','runtimeTrace','generalClaim'].includes(purpose)&&limits[0]!=='replication';
-   const reason=joint||designNotice(direct||followup?last:scope,reasons.design,specific,direct);
+   const reason=joint||cohortNotice(last,reasons.design?.cohort)||designNotice(direct||followup?last:scope,reasons.design,specific,direct);
    const details=reasons.details.filter(([pattern])=>evidenceMatch(pattern,'.')).slice(0,2).map(r=>r[1]);
    let rows=reasons.related.filter(([a,b,row])=>evidenceMatch(a,b)&&ok(row)).map(r=>r[2]);
    if(/where do i try|can i practice|can i try/.test(norm)&&lead('notice-budget'))rows.unshift(lead('notice-budget'));

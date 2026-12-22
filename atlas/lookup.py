@@ -50,6 +50,31 @@ def evidence_request(query,intent,full):
     return ' '.join(intent['variants'].get(w,w) for w in request.split())
 
 
+def cohort_notice(text,policy):
+    """Combine only compatible human outcomes and actual sampling conditions."""
+    if not policy:return
+    def hit(pattern):
+        return re.search(r'(?:^| )('+pattern+r')(?= |$)',text)
+    if not hit(policy['ask']) or not hit(policy['people']) or hit(policy['exclude']):return
+    events=[(k,s) for k,p,s in policy['events'] if hit(p)]
+    if not events:return
+    event,notice=events[0]
+    if any(k!='performance' for k,_ in events[1:]):return
+    conditions={k:s for k,p,s in policy['conditions'] if hit(p)}
+    if event=='retention' and not hit('skills?|knowledge|ability|abilities|proficiency|competence|memory|training'):return
+    if event=='reversal' and not hit('changed? (?:their )?minds?|after|following|once|upon'):return
+    if event=='effort' and hit('saves?|saved|faster|slower|waiting|reduced?|extra|savings'):return
+    if event in ('performance','detection') and not conditions:return
+    if event=='performance' and hit('how long|how much|time to|faster|slower|first (?:try|attempt)|working alone'):return
+    if event=='effort':conditions.pop('before',None)
+    if 'delay' in conditions or event=='retention':
+        intervals=re.findall(r'(?:^| )('+policy['interval']+r')(?= |$)',text)
+        if event=='retention':conditions.pop('delay',None)
+        if len(intervals)==1:
+            conditions['delay']='Use a follow-up interval of '+intervals[0]+'. Immediate scores cannot establish delayed performance.'
+    return ' '.join([notice,*conditions.values()])
+
+
 def design_notice(text, design, reason, direct):
     """Keep a specific source limit. Otherwise join the observation to its conditions."""
     if not design:return reason
@@ -1822,7 +1847,8 @@ class Reader:
             reason=reason or outcome(scope)
             focus=last if last!=scope and re.match(r'(how|what|which|did|was|were|where|has|have) ',last) else scope
             direct=purpose in ('participantStudy','runtimeTrace','generalClaim') and label!='replication'
-            reason=joint or design_notice(last if direct else focus,evidence.get('design'),reason,direct)
+            cohort=cohort_notice(last,evidence.get('design',{}).get('cohort'))
+            reason=joint or cohort or design_notice(last if direct else focus,evidence.get('design'),reason,direct)
             if not reason:
                 details=[s for pattern,s in evidence['details'] if evidence_match(pattern,'.')]
                 reason=' '.join([why]+details[:2])

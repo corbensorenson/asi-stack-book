@@ -311,6 +311,12 @@ def install(src,out,volumes,book,page,read,save):
                 raise ValueError('Incomplete measurement operation')
     joint['replication']['plan']=plan
     designs=read(HERE/'evidence-designs.json')
+    cohort=read(HERE/'cohort.json')
+    for slot in ('events','conditions'):
+        for key,pattern,notice in cohort[slot]:
+            if not key or not notice or re.compile(pattern).match(''):
+                raise ValueError('Incomplete cohort measurement')
+    designs['participant']['cohort']=cohort
     for slot in ('observables','conditions','comparisons'):
         for tests,action in joint['replication'][slot]:
             if not tests or not action or any(re.compile(p).match('') for p in tests):
