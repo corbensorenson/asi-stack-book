@@ -27,6 +27,24 @@ def controls():
         ('How should we measure power draw?', ''),
     ]:
         yield q,'question' if expected else 'comparison',expected
+    # Change the operation or the population while retaining the same metric.
+    for q,expected in [
+        ('How many GPU hours went into updating this checkpoint?', 'runtime checkpoint'),
+        ('How many GPU hours did the serving router actually save?', 'runtime serving'),
+        ('What was the measured latency from end to end for the queue?', 'runtime queue'),
+        ('What was the measured storage latency for that queue?', 'runtime storage'),
+        ('Has a separate team replicated the exact experiment on the same inputs?', 'replication original'),
+        ('Has a separate team replicated the exact experiment on another workload?', 'replication new'),
+        ('Did independently operated servers survive the outages in production?', 'runtime outages'),
+        ('Did a second lab replicate the results for independently operated servers?', 'replication'),
+        ('Where are the logged hours showing participants saved time on review?', 'participant time'),
+        ('Does random inspection always beat targeted review?', 'universal inspection'),
+        ('Does a random teacher always beat a trained teacher?', 'universal teacher'),
+        ('Is a retry guaranteed safe when the server ignores the idempotency key?', 'universal receiver'),
+        ('Is repeated self improvement always safe?', 'universal safety'),
+        ('Do additional reviews always save money in software maintenance?', 'universal cost'),
+    ]:
+        yield q,'question',expected
     # Hold the setting fixed. A question about a replay can still ask
     # about people, replication, live cost or a general guarantee.
     for context in ('After the retry experiment, ', 'In the service replay, '):
@@ -108,7 +126,7 @@ def verify(site,output):
         if kind=='choice':ok=ok and '?' in note and len({r[2] for r in rows})>=2
         if not ok:failures.append((q,note))
         records.append(dict(q=q,note=note,scope=scope,links=[r[2]for r in rows[:2]]))
-    assert len(records)==len({item['q']for item in records})==85
+    assert len(records)==len({item['q']for item in records})==99
     print(len(records),'probes,',len(failures),'failures')
     for q,note in failures:print(q,'=>',note[:110])
     if failures:raise AssertionError('Outcome or action mismatch')

@@ -941,6 +941,7 @@ function measurementRequest(text,last,roles){
  const has=(role,s=text)=>new RegExp('(?:^| )('+roles[role]+')(?= |$)').test(s);
  if(has('localInquiry')&&!has('invariant')&&!has('retrieve')&&!/\b(?:actual|live|real|measured|participants?|deployed|replication|production)\b/.test(text))return 'method';
  if(has('dominance')&&!has('restricted')&&!has('explanation')&&!has('procedure',last))return 'dominance';
+ if(has('humanWork')&&has('timeRecord')&&!has('procedure',last))return 'participant';
  if(has('actual')&&!has('procedure',last)&&!has('designRequirement',last)){
    if(has('humanTime')&&has('humanWork')&&!has('operationalTime')&&(has('claim')||has('retrieve')||has('past')||text.split(' ').includes('paid')))return 'participant';
    if(has('quantile')||has('fieldBill'))return 'runtime';
@@ -1063,7 +1064,13 @@ async function resolveQuery(query,d,get,collection=''){
         (k==='participant'&&purpose==='concept')||(k==='runtime'&&purpose!=='concept'));
    }
  }
- const suggestion=i?.roles&&evidenceMatch(i.roles.priorQuestion,'.')?null:evidencePrediction(scope,i?.boundary);
+ const operational=i?.roles&&evidenceMatch(i.roles.operatorIndependence,'.')&&!evidenceMatch(i.roles.investigator,'.');
+ if(operational&&repeated()){
+   candidates=candidates.filter(([k])=>k!=='replication');
+   if(!candidates.length&&evidenceMatch(i.roles.operation,i.roles.claim))candidates=[['runtime',null,null,i.scope.runtime]];
+ }
+ let suggestion=i?.roles&&evidenceMatch(i.roles.priorQuestion,'.')?null:evidencePrediction(scope,i?.boundary);
+ if(operational&&suggestion==='replication')suggestion=null;
  if(!candidates.length&&!methods.length&&suggestion&&suggestion!=='reading'&&purpose!=='method'){
    candidates=[[suggestion,null,null,i.scope[suggestion]||'No independent replication is established by this search.']];
  }

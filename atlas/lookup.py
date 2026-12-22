@@ -84,6 +84,7 @@ def measurement_request(text,last,roles):
     if (has('localInquiry') and not has('invariant') and not has('retrieve')
             and not re.search(r'\b(?:actual|live|real|measured|participants?|deployed|replication|production)\b',text)):return 'method'
     if has('dominance') and not has('restricted') and not has('explanation') and not has('procedure',last):return 'dominance'
+    if has('humanWork') and has('timeRecord') and not has('procedure',last):return 'participant'
     if has('actual') and not has('procedure',last) and not has('designRequirement',last):
         if has('humanTime') and has('humanWork') and not has('operationalTime') and (has('claim') or has('retrieve') or has('past') or 'paid' in text.split()):return 'participant'
         if has('quantile') or has('fieldBill'):return 'runtime'
@@ -1291,7 +1292,12 @@ class Reader:
                         if k=='replication' or (k=='universal' and purpose!='condition')
                         or (k=='participant' and purpose=='concept')
                         or (k=='runtime' and purpose!='concept')]
+        operational=roles and evidence_match(roles['operatorIndependence'],'.') and not evidence_match(roles['investigator'],'.')
+        if operational and any(k=='replication' for k,_ in limits):
+            limits=[(k,v) for k,v in limits if k!='replication']
+            if not limits and evidence_match(roles['operation'],roles['claim']):limits=[('runtime',i['scope']['runtime'])]
         suggestion=evidence_prediction(scope,i.get('boundary'))
+        if operational and suggestion=='replication':suggestion=None
         if roles and evidence_match(roles['priorQuestion'],'.'):suggestion=None
         if not limits and not methods and suggestion and suggestion!='reading' and purpose!='method':
             limits=[(suggestion,i['scope'].get(suggestion,'No independent replication is established by this search.'))]
