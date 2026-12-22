@@ -15,6 +15,10 @@ def check(root):
             assert text not in seen and client['shard'](text, 2048) == f'{bucket:02x}'
             assert len({r[0] for r in rows}) == len(rows) > 0
             seen.add(text)
+            for opening,closing in [('“','”'),('"','"')]:
+                if len(text)>318: continue
+                found,notice=reader.search(opening+text+closing)
+                assert found==rows and 'Question in the text' in notice, (text,notice)
             for key, _, url, *_ in rows:
                 packet = reader.get('agent/sections/' + key.replace('#', '/') + '.json')
                 assert packet['url'].endswith(url) and text in client['fold'](packet['text'])

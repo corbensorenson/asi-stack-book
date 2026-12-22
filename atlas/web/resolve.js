@@ -432,7 +432,20 @@ async function resolveQuery(query,d,get,collection=''){
    const [gap,choices]=(await get('senses/'+group+'.json')).entries[word];
    return {gap,rows:choices.filter(ok),why:'Clarify'};
  }
+ const ok=r=>!collection||r[3]===collection||collection==='Passage'&&r[3]==='Evidence passage';
  const [work,version]=reference(query);
+ if(query.length>2&&['""','“”'].includes(query[0]+query.at(-1))){
+   const literal=foldId(query.slice(1,-1));
+   if(literal.endsWith('?')&&literal.split(' ').length>=5){
+     const table=(await get('addresses/'+bucket(literal,2048)+'.json')).questions;
+     const quoted=table?.[literal];
+     if(quoted?.length){
+       const rows=quoted.filter(ok);
+       return {rows,change:!rows.length,why:'Question in the text. This locates the wording. Check the passage for evidence.',
+               gap:rows.length?'':'This passage is outside the selected collection.'};
+     }
+   }
+ }
  let all=await addresses(work,get);
  const phrase=simple(query);
  if(!all.length&&!explicit&&phrase.split(' ').length<=5&&foldId(query)!==phrase)all=await addresses(phrase,get);
@@ -440,7 +453,6 @@ async function resolveQuery(query,d,get,collection=''){
    const word=phrase.split(' ').find(x=>x.length>3);
    if(word)all=(await addresses('~'+word,get)).filter(r=>(' '+simple(r[1])+' ').includes(' '+phrase+' '));
  }
- const ok=r=>!collection||r[3]===collection||collection==='Passage'&&r[3]==='Evidence passage';
  if(all.length){
    const rows=all.filter(ok);
    if(version&&rows.length&&!rows.every(r=>r[4].split(/[, ]/).includes(version)))return {rows,gap:'Edition mismatch. '+version+' is not documented as reviewed. Related work only.',why:'Work match only'};

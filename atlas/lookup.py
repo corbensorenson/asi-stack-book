@@ -467,6 +467,14 @@ class Reader:
             if slot is None:return None
             text,links=self.get(f'explore/senses/{slot}.json')['entries'][k]
             return links,text
+        # Paired quotation marks ask for a location. Preserve a nested
+        # quotation mark if it belongs to the indexed question itself.
+        if (q[0],q[-1]) in [('"','"'),('“','”')] and len(q)>2:
+            literal=fold(q[1:-1])
+            if literal.endswith('?') and len(literal.split())>=5:
+                table=self.get('explore/addresses/'+shard(literal,2048)+'.json')['questions']
+                if literal in table:
+                    return table[literal],'Question in the text. This locates the wording. Check the passage for evidence.'
         rows=address(work)
         phrase=simple(q)
         if not rows and len(phrase.split())<=5 and not re.fullmatch(r'\S*[:/#]\S*',q):
