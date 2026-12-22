@@ -29,6 +29,12 @@ def check(root):
         for _, _, row in evidence['related']:
             assert reader.open(row)['heading'] == row[1]
         assert all(reason.startswith('No ') for _, reason in evidence['outcomes'])
+        if label in ('runtime', 'participant'):
+            # An intent match cannot establish that a linked study lacks a
+            # measurement. Require a premise or an explicit design condition.
+            for _, reason in evidence['outcomes']:
+                first = reason.partition('.')[0]
+                assert ' follows from ' in first or ' without ' in first, first
     for quote in ['What crosses the boundary, and who may pass it on?',
                   '“What crosses the boundary, and who may pass it on?”']:
         rows, note = reader.search(quote)
