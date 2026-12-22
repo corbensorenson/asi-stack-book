@@ -5,7 +5,7 @@ key|activity:booking guide:authorization activity:memory guide:grading guide:ret
 attention|activity:memory guide:capacity
 train|activity:newcomer guide:gradient guide:takeover
 training learning|guide:training guide:alignment guide:learning guide:takeover
-transfer|guide:access unseen-journeys guide:effects guide:takeover
+transfer|guide:access unseen-journeys guide:effects guide:takeover guide:recall
 booking reservation|guide:booking activity:reply activity:dispatch
 withdraw withdrawal|guide:takeover guide:authorization guide:recall
 release|guide:recall guide:authorization guide:review guide:effects
@@ -13,12 +13,12 @@ review|guide:publication activity:review guide:grading guide:authorization guide
 proof verification|guide:proof guide:witness guide:grading guide:capacity
 authority permission approval|guide:authorization guide:notice guide:recall guide:revision
 query|guide:retrieval guide:measurement activity:memory
-revision correction update|guide:revision guide:gradient guide:review guide:revision-plan
-weight|guide:gradient guide:estimates guide:remedy
+revision update|guide:revision guide:gradient guide:review guide:revision-plan
+weight|guide:gradient guide:estimates guide:remedy guide:evidence
 loss|guide:gradient guide:remedy guide:grading
 cost budget capacity|guide:measurement guide:training activity:memory guide:capacity
 recovery rollback|guide:restart guide:revision guide:continuity guide:remedy guide:revision-cost
-receiver receipt|guide:effects guide:remedy guide:replay
+receiver|guide:effects guide:remedy guide:replay
 replay repeat replication|guide:replay guide:evidence guide:effects
 evaluation score accuracy|guide:grading guide:alignment selector-menu guide:estimates
 test trial|guide:replay guide:estimates guide:workshop
@@ -64,3 +64,25 @@ drift|guide:experiments guide:revision guide:takeover
 reset|guide:restart guide:forgetting guide:continuity
 fallback|guide:replacement guide:takeover selector-menu
 prediction|guide:alignment guide:agency guide:evidence
+receipt|guide:effects guide:proof guide:replay guide:remedy
+head|activity:memory guide:gradient selector-menu
+lease|guide:authorization guide:effects guide:retrieval
+token|guide:training guide:authorization activity:memory
+correction|guide:revision guide:review guide:remedy guide:replacement
+coverage|guide:grading guide:capacity guide:proof
+channel|guide:alignment guide:representation guide:effects
+path|guide:start guide:plan guide:branches
+bound|guide:proof guide:estimates guide:capacity
+block|guide:representation activity:memory guide:authorization
+pool|selector-menu guide:capacity guide:measurement
+mask|guide:representation guide:gradient guide:authorization
+sample|guide:training guide:experiments guide:review
+window|activity:memory guide:authorization guide:measurement
+commit|guide:replay guide:effects guide:experiments
+gradient|guide:gradient guide:training guide:learning
+buffer|guide:training guide:capacity guide:authorization
+objective|guide:gradient guide:plan guide:grading
+unit|guide:start guide:measurement guide:estimates
+grounding|guide:evidence guide:measurement guide:effects
+temperature|guide:training guide:estimates guide:measurement
+order|guide:plan guide:training guide:effects

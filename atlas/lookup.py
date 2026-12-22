@@ -323,13 +323,22 @@ class Reader:
             if a in ('a','an','the','my','our') and b in topics and not set(terms)-{b}-broad:
                 target=b
         if target and not set(terms)-{target}-broad:return clarify(target)
+        # A lightly qualified noun may have two live readings. Keep the
+        # ranked passages in that case and offer a choice alongside them.
+        # Explicit evidence boundaries, addresses and models take priority.
+        nouns=[b for a,b in zip(terms,terms[1:]) if a in ('a','an','the','my','our','this','that') and b in topics]
+        subject=next(iter(nouns),target)
+        residual=set(terms)-broad-{subject}
+        offer=(subject if subject and len(terms)<=11 and len(residual)<=(2 if nouns else 1) and
+               not any(re.search(r'\d',w) for w in terms) and
+               (nouns or len(set(focus))<=1) else None)
         matches=lambda a,b:all(re.search('(?:^| )('+s+')',t) for s in (a,b))
         quick={r[0]:r for r in d['quick']}
         # The source may be a simulation while the requested result is an
         # observed service metric. Identify the measurement before excluding
         # conceptual or hypothetical questions.
         observed=next((k for k,pattern in i['observations'].items()
-                       if matches(pattern,'how (many|much|long|often)|observed|measured|did |what (fraction|share|percentage|rate|was|were)')),None)
+                       if matches(pattern,'how (many|much|long|often)|observed|measured|did |what (fraction|share|percentage|rate|was|were)|show me|give (the|me)|pull (the|up)|provide')),None)
         def exception(label):
             if label==observed:return False
             pattern=i.get('exceptions',{}).get(label)
@@ -375,6 +384,10 @@ class Reader:
         lead=[r for r,_ in found] or [quick[k] for k in dict.fromkeys(ids) if k in quick]
         if nonmodel:lead=[r for r in lead if r[0]!='parameter-history']
         results=self.rank(t,d,lead)
+        if offer:
+            choices,reason=clarify(offer)
+            combined=results+choices
+            return [r for j,r in enumerate(combined) if r[2] not in [p[2] for p in combined[:j]]],reason
         if results:
             return [r for j,r in enumerate(results) if r[2] not in [p[2] for p in results[:j]]],found[0][1] if found and results[0][2]==found[0][0][2] else 'Related passage · topic or text match'
         if not ids:

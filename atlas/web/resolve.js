@@ -41,7 +41,7 @@ function reference(q){
  const m=q.match(/^(?:arxiv:\s*|https?:\/\/(?:www\.)?arxiv\.org\/(?:abs|pdf)\/)?(\d{4}\.\d{4,5})(v\d+)?(?:\.pdf)?(?:[#?].*)?$/i);
  return m?[m[1],m[2]?.toLowerCase()]:[q.replace(/^(https?:\/\/(dx\.)?doi\.org\/|doi:\s*)/i,'')];
 }
-function clarify(norm,i){
+function clarify(norm,i,offer=false){
  const broad=new Set(i.broad.split(' '));
  const words=norm.split(' ').map(w=>w.endsWith('s')&&Object.hasOwn(i.clarify,w.slice(0,-1))?w.slice(0,-1):w);
  const topics=words.filter(x=>Object.hasOwn(i.clarify,x));
@@ -51,7 +51,13 @@ function clarify(norm,i){
    if(['a','an','the','my','our'].includes(words[j-1])&&topics.includes(b)&&
       words.every(w=>w===b||broad.has(w)))k=b;
  }
- if(k&&words.every(w=>w===k||broad.has(w)))return k;
+ if(!offer)return k&&words.every(w=>w===k||broad.has(w))?k:undefined;
+ // Offer competing senses without suppressing lightly qualified matches.
+ const noun=words.find((w,j)=>j&&['a','an','the','my','our','this','that'].includes(words[j-1])&&topics.includes(w));
+ const subject=noun||k;
+ const remaining=new Set(words.filter(w=>w!==subject&&!broad.has(w)));
+ if(subject&&words.length<=11&&remaining.size<=(noun?2:1)&&!/\d/.test(norm)&&
+    (noun||new Set(topics.filter(w=>!broad.has(w))).size<=1))return subject;
 }
 function companion(q,d,stem,vectors){
  const p=d.prior;
@@ -295,7 +301,7 @@ async function resolveQuery(query,d,get,collection=''){
  const clarifyText=i&&clarify(norm,i);
  if(clarifyText)return sense(clarifyText);
  const observed=Object.entries(i?.observations||{}).find(([,pattern])=>
-   matches(pattern,'how (many|much|long|often)|observed|measured|did |what (fraction|share|percentage|rate|was|were)'))?.[0];
+   matches(pattern,'how (many|much|long|often)|observed|measured|did |what (fraction|share|percentage|rate|was|were)|show me|give (the|me)|pull (the|up)|provide'))?.[0];
  const except=label=>label!==observed&&i?.exceptions?.[label]&&new RegExp('(?:^| )(?:'+i.exceptions[label]+')').test(norm);
  const priority=label=>label===observed?-1:label==='replication'||matches(i.prefer[label],'.')?i.ordering.indexOf(label):10;
  const limits=i?.limits.filter(([label,a,b])=>matches(a,b)&&!except(label)).sort(([a],[b])=>priority(a)-priority(b))[0];
@@ -315,6 +321,11 @@ async function resolveQuery(query,d,get,collection=''){
  const ids=choices.length?choices.map(r=>r[3]):targets;
  const leads=ids.filter(k=>k!=='parameter-history'||!except('model')||except('model-name')).map(lead).filter(Boolean);
  const rows=(await rank(norm,d,get,ok,leads)).filter((r,j,a)=>a.findIndex(t=>t[2]===r[2])===j);
+ const offer=i&&clarify(norm,i,true);
+ if(offer){
+   const suggestion=await sense(offer);
+   return {...suggestion,rows:[...rows,...suggestion.rows.filter(r=>!rows.some(t=>t[2]===r[2]))]};
+ }
  if(rows.length)return {rows,why:choices.length&&lead(choices[0][3])?.[2]===rows[0][2]?choices[0][4]:'Related passage · topic or text match'};
  return {rows:await lexical(query,get,ok),why:'Shared terms in the chapter question or title'};
 }
