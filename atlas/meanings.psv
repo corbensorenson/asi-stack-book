@@ -8,22 +8,22 @@ training learning|guide:training guide:alignment guide:learning guide:takeover
 transfer|guide:access unseen-journeys guide:effects guide:takeover
 booking reservation|guide:booking activity:reply activity:dispatch
 withdraw withdrawal|guide:takeover guide:authorization guide:recall
-release|guide:recall guide:authorization guide:review
+release|guide:recall guide:authorization guide:review guide:effects
 review|guide:publication activity:review guide:grading guide:authorization guide:remedy
-proof verification|guide:proof guide:effects guide:grading guide:capacity
-authority permission approval|guide:authorization guide:notice guide:recall
+proof verification|guide:proof guide:witness guide:grading guide:capacity
+authority permission approval|guide:authorization guide:notice guide:recall guide:revision
 query|guide:retrieval guide:measurement activity:memory
 revision correction update|guide:revision guide:gradient guide:review guide:revision-plan
 weight|guide:gradient guide:estimates guide:remedy
 loss|guide:gradient guide:remedy guide:grading
 cost budget capacity|guide:measurement guide:training activity:memory guide:capacity
-recovery rollback|guide:restart guide:revision guide:continuity guide:remedy
+recovery rollback|guide:restart guide:revision guide:continuity guide:remedy guide:revision-cost
 receiver receipt|guide:effects guide:remedy guide:replay
 replay repeat replication|guide:replay guide:evidence guide:effects
 evaluation score accuracy|guide:grading guide:alignment selector-menu guide:estimates
 test trial|guide:replay guide:estimates guide:workshop
-model checkpoint|activity:compare guide:training guide:plan guide:takeover
-feedback teacher reward|guide:alignment guide:labels guide:revision-plan guide:takeover
+model checkpoint|activity:compare guide:training guide:plan guide:takeover guide:replacement
+feedback teacher reward|guide:alignment guide:labels guide:revision-plan guide:takeover guide:agency
 oversight control|guide:review guide:authorization guide:evidence
 branch plan|guide:plan guide:revision-plan guide:evidence guide:training
 run|guide:training guide:plan guide:replay
@@ -51,3 +51,16 @@ search|guide:retrieval guide:plan
 alignment|guide:alignment guide:training
 dispatch|guide:authorization activity:dispatch guide:plan
 gate|selector-menu guide:authorization guide:evidence
+transferability|guide:learning guide:evidence activity:memory
+timeout|guide:effects guide:capacity guide:experiments
+join|guide:branches guide:witness guide:effects
+distribution|guide:experiments guide:training guide:recall
+resolution|guide:effects guide:witness guide:revision
+consistency|guide:estimates guide:revision guide:proof
+monitor|guide:review guide:capacity guide:agency
+chain|guide:branches guide:restart guide:evidence
+confidence|guide:grading guide:estimates guide:evidence
+drift|guide:experiments guide:revision guide:takeover
+reset|guide:restart guide:forgetting guide:continuity
+fallback|guide:replacement guide:takeover selector-menu
+prediction|guide:alignment guide:agency guide:evidence
