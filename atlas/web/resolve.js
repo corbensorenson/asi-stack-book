@@ -58,7 +58,7 @@ async function rank(q,d,get,ok){
    if(x.length&&y.length&&n>=2&&ok(row))hints.push([n+1/(a.length+b.length),row]);
  }
  hints.sort((a,b)=>b[0]-a[0]);
- if(hints.length)return hints.slice(0,3).map(x=>x[1]);
+ if(hints.length)return hints.map(x=>x[1]).filter((r,j,a)=>a.findIndex(t=>t[2]===r[2])===j).slice(0,3);
  const scores=new Map();
  const selected=[...new Set(words.filter(w=>w.length>2&&!d.stop.includes(w)).map(stem))].slice(0,6);
  const posts=await Promise.all(selected.map(t=>get('terms/'+bucket(t)+'.json')));
@@ -119,7 +119,7 @@ async function resolveQuery(query,d,get,collection=''){
  if(models.length)return {rows:models,why:'Checkpoint family'};
  const {gap,targets=[]}=investigate(query,d);
  let rows=targets.map(k=>d.quick.find(x=>x[0]===k&&ok(x))).filter(Boolean);
- if(ranked.length&&!gap)return {rows:rows.length?[rows[0],...ranked,...rows.slice(1)]:ranked,why:'Related passage · topic or text match'};
+ if(ranked.length&&!gap)return {rows:(rows.length?[rows[0],...ranked,...rows.slice(1)]:ranked).filter((r,j,a)=>a.findIndex(t=>t[2]===r[2])===j),why:'Related passage · topic or text match'};
  if(!rows.length&&!gap){
    rows=await lexical(query,get,ok);
    if(rows.length)return {rows,why:'Shared terms in the chapter question or title'};

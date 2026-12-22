@@ -37,7 +37,7 @@
      if(passage?.edition===revision||oldRevision===revision&&records.get(r.id)?.source===r.source)msg($('original'),'a','Open citation').href=r.source;
      else msg($('original'),'span','Saved excerpt · '+oldRevision.slice(0,9)+' · '+r.source);
      const changes=current?[r.source!==current.source&&'source',r.state!==current.state&&'support or decision',r.finding!==current.finding&&'data or interpretation'].filter(Boolean):[];
-     $('now').textContent=!current?'Historical subject unavailable in this edition.':changes.length?'Changed '+changes.join(', ')+' · '+current.finding:'No recorded change in source, support or result. ';
+     $('now').textContent=passage?.schema==='passage/1'?'Passage context only. Inspect the source and its limitations before drawing a conclusion.':!current?'Historical subject unavailable in this edition.':changes.length?'Changed '+changes.join(', ')+' · '+current.finding:'No recorded change in source, support or result. ';
      if(current)msg($('now'),'a',' Current reading').href='/explore/frontier/#'+current.id;
      $('selected').textContent=selected?(verified?[...selected.pair,selected.tokens+' tokens',selected.retention].join(' · '):'Historical comparison retained. Cannot verify with this calculator.'):'No comparison attached.';
      $('include').disabled=!verified;
@@ -189,7 +189,9 @@
      $('apply').hidden=false;status('Verified one assumption change.');
    });
    $('apply').onclick=run(()=>pending&&save(true,pending));
-   note.hidden=false;
+   // Keep fields unavailable while an asynchronous restore can still write to them.
+   note.hidden=true;
+   let ready=true;
    try{
      rows=await store.load()||[];
      status('Local only.');
@@ -198,10 +200,10 @@
    }catch{status('Storage or original data unavailable. Use recovery or export your draft before leaving.')}
    render();
    const from=new URLSearchParams(location.search).get('from')==='passage';
-   if(!from)await open(rows.at(-1));
    const id=new URLSearchParams(location.search).get('id');
+   if(!from&&!id)await open(rows.at(-1));
    if(!from&&id&&records.has(id)){await open();$('subject').value=id;fields[0].value=records.get(id).claim;summary()}
-   else if(id)status('Unknown record. Select a source.');
+   else if(id){ready=false;status('Unknown record. Return to the research frontier and choose a source.')}
    if(from){
      try{
        const c=await citations.resolve(location.hash);
@@ -213,10 +215,11 @@
          status('New passage draft. Save to keep your answer on this device.');
        }
      }catch{
-       note.hidden=true;$('packet').disabled=true;$('preview').textContent='';
+       ready=false;$('packet').disabled=true;$('preview').textContent='';
        status('Passage unavailable. Return to the original edition. Existing notes retained.');
      }
    }
+   note.hidden=!ready;
    const sync=async()=>{
      try{
        const next=await store.load()||[];

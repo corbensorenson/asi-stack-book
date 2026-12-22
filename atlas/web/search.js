@@ -29,7 +29,7 @@
      const d=await get('seek.json');if(seq!==run)return;
      const {gap,rows:selected,why,change}=await resolveQuery(query,d,get,kind.value);
      if(seq!==run)return;
-     state.textContent=gap||(selected.length?why+'. Check the evidence label before citing.':'No matching record in this edition. Try a title or explicit ID.');
+     state.textContent=gap||(selected.length?why.replace(/\.$/,'')+'. Check the evidence label before citing.':'No matching record in this edition. Try a title or explicit ID.');
      if(change){
        const b=document.createElement('button');b.textContent='Search all collections';
        b.onclick=()=>{kind.value='';form.requestSubmit()};state.append(' ',b);

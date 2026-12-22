@@ -112,7 +112,8 @@ class Reader:
         ids.extend(pairs(d['rules'],terms))
         if ranked:
             lead=[quick[k] for k in dict.fromkeys(ids)]
-            return lead[:1]+ranked+lead[1:],'Related passage · topic or text match'
+            results=lead[:1]+ranked+lead[1:]
+            return [r for j,r in enumerate(results) if r[2] not in [p[2] for p in results[:j]]],'Related passage · topic or text match'
         if not ids:
             terms={x for x in simple(q).split() if len(x)>3}-set('that this what when where which from have does with would about should could there then will their into show need they than your some more make were book'.split())
             if terms:
