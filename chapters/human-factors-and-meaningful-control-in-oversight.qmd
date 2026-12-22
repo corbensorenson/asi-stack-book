@@ -31,6 +31,23 @@ open_evidence_gaps:
 
 A click after both marks records an acknowledgment. In the [oversight example](#worked-oversight-episode-approval-arrives-after-control-has-vanished), treating that click as approval would give the reviewer credit for a choice they never had.
 
+## Did the reviewer get better or just more willing to ring? {#alarm-threshold}
+
+Imagine 100 faulty orders and 100 sound ones, read twice. Count a flag on a fault as a hit and a flag on a sound order as a false alarm.
+
+| Rule | Hits | False alarms | Missed faults |
+|:--|--:|--:|--:|
+| Careful flag | 50% | 16% | 50 |
+| Flag on doubt | 84% | 50% | 16 |
+
+Under the equal-variance normal signal model, convert rates to normal quantiles. The .16, .50 and .84 quantiles are about −1, 0 and 1. Sensitivity $d'=z(H)-z(F)$ stays near one. Criterion $c=-(z(H)+z(F))/2$ moves from about +0.5 to −0.5. The same evidence could generate both rows.
+
+<details><summary>A timer and an automatic suggestion were both added. Which caused the change?</summary>
+
+Cross short and long deadlines with suggestions visible and hidden on matched orders. Count late interventions separately. Test reliance on automation by comparing misses when a suggestion was wrong to misses on that same item unaided. A late correct objection may have zero practical value.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

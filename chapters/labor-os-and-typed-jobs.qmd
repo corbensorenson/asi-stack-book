@@ -34,6 +34,20 @@ with its acknowledgment delayed. Sending it again can create two
 deliveries for one request. The [worked job](#worked-job-lifecycle-output-exists-acknowledgment-does-not) closes after a
 check of the file contents and acknowledgment of that exact version.
 
+## Can replaying a job deliver it twice? {#receiver-replay}
+
+Use a durable workflow as the ordinary rival. Record scheduling, attempts and the last known result. Restart from history. As the [Temporal activity guide](https://docs.temporal.io/activity-definition) explains, repeating a non-idempotent activity can duplicate an effect. Successful history replay cannot force an outside service to deduplicate it.
+
+At tick one an accurate lookup finds no delivery for R. The original can commit through tick two. Issue a fresh request at 1.5 and both may land. Wait and reconcile R, or retry the same binding under a receiver guarantee covering that interval. A read at tick one had the right answer to the wrong question.
+
+We [tested the next choice](https://github.com/corbensorenson/asi-stack-book/tree/main/experiments/decision_studies#e2-result--keep-a-deterministic-binding-check) in 240 paired simulations. One local model made 28 correct bound decisions with structured fields and nine with grouped text. Fields also produced five unauthorized writes and one duplicate in the simulation. An ordinary rule supplied with the right binding made all 240 decisions correctly, half of them justified noncompletions. The rule had a lookup advantage.
+
+<details><summary>Both formats describe R. Can the worker pick the target itself?</summary>
+
+Keep target selection and current permission in a deterministic check. The layout comparison missed the practical threshold and harm guard. It tested reading and selection on generated cases, with no live service.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

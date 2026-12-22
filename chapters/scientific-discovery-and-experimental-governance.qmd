@@ -27,6 +27,18 @@ open_evidence_gaps:
 
 Attempt 22 was null. Attempt 23 was inconclusive. A report of three attempts with these three outcomes preserves a distinction that disappears if the last two are both called failures.
 
+## Is 21 a trial count or a name? {#how-many-looks}
+
+Open the [attempt register](#worked-attempt-ledger-positive-null-and-inconclusive-stay-together). It contains **three** authored attempts numbered 21, 22 and 23. We have no basis here for adding twenty unseen trials. Nor should we call an inconclusive result a measured zero.
+
+Suppose instead that a team plans 21 independent null tests at .05 and stops at its first win. The chance of at least one false win is $1-.95^{21}$, about 66%. For three such tests it is about 14%. A preallocated .05/21 per test bounds the family error by .05 even with dependence, provided each test is individually valid. Optional peeking inside each test can break that premise.
+
+<details><summary>A comparison ties. Has the research failed?</summary>
+
+In the [scoped Git exercise](../products/evidence-registry/study-scoped-git.html#run-git-retrospective), the tie on measured outcomes removed the reason to buy more bookkeeping for this repair. Keep the cheaper process. Test an independent handoff next. That operational decision needs neither a universal equivalence claim nor a search for a winning cutoff.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

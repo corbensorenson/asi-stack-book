@@ -22,6 +22,18 @@ open_evidence_gaps:
 
 In the [authored comparison](#worked-uplift-collision-equal-totals-opposite-risk-questions), the first gain includes a change in task completion for beginners. In the second, task completion stays the same. The totals match because the scoring rule allows a change elsewhere to contribute to the sum.
 
+## Who improved when the sorter arrived? {#paired-uplift}
+
+Give twelve cards to the same desk twice. In this illustration it sorts seven correctly both times, gets three more with suggestions, loses one it once got right and misses one both times. Assistance scores 10/12 against 8/12 alone. The gain comes from $3-1=2$ cards. With the four changed cards equally likely to swing either way independently under a null, the two-sided probability of a split at least this uneven is $2(1+4)/16=0.625$.
+
+Three wins could all involve one familiar label. Rotate the order, change label families and compare against an equally timed desk with an ordinary lookup sheet. Report errors and time alongside the net score. [HELM, evaluation design](https://arxiv.org/pdf/2211.09110) makes the scenario and metric separate choices. That distinction prevents a category score from standing in for a measurement of people using help.
+
+<details><summary>What if the lookup sheet already scores ten?</summary>
+
+There is no net advantage at that score. Check which cards changed. The same total can hide new losses on the costliest category. This calculation says nothing about capability in sensitive domains.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

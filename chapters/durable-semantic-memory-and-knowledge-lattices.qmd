@@ -31,6 +31,26 @@ open_evidence_gaps:
 
 In the [migration example](#worked-revision-a-lossy-ontology-migration-reaches-its-consumers), set aside results that depend on the loss until you can check what they used. Being able to find a record again says little about what the move preserved.
 
+## When does one version check pay? {#validate-or-expire}
+
+Read at ticks 0 through 4. The dependency versions are A, A, B, B, B. Cache one answer. An entry filled at zero with lifetime three can still be reused at two. That is precisely when the dependency changes.
+
+| Rule | Full reads | Metadata checks | Stale uses |
+|:--|--:|--:|--:|
+| Lifetime three | 2 | 0 | 1 |
+| Check current version first | 2 | 4 | 0 |
+| Always refresh | 5 | 0 | 0 |
+
+The example uses Python's single-entry LRU cache. Call a read ten units and a check one. At budget 25, validation fits for 24 and beats expiry when the stale use costs more than four. If checks cost eight, refresh wins 50 to 52, and both exceed that budget.
+
+<details><summary>What if the version names only the primary document?</summary>
+
+Validation can miss a changed dependency just like the clock. [HTTP caching, sections 4.2 and 4.3](https://www.rfc-editor.org/rfc/rfc9111.html#section-4.2) separates freshness from validation. For derived answers include all relevant versions or recompute from current inputs. Neither establishes the underlying facts.
+
+</details>
+
+[Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 38`.
+
 ## Chapter status
 
 | Field | Value |

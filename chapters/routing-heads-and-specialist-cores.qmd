@@ -78,6 +78,18 @@ which copy the customer meant. Ask which copy, then check what the
 customer actually received. Count the time spent on unanswered requests
 too.
 
+## Would you buy a perfect selector? {#price-the-router}
+
+Take the 32 finished-answer rows above. Even a free oracle can rescue at most two beyond the best fixed 21. At ten units per extra correct answer that leaves twenty units for all selection, at most 0.625 per request. A selector costing one per request cannot pay on that menu at those prices.
+
+A cascade can spend selectively. On the cases it escalates let $p$ be the probability of fixing an error and $q$ the probability of breaking a good answer. If a correct answer is worth $v$ units, pay extra cost $c$ only when $(p-q)v>c$ at matched obligations.
+
+<details><summary>Escalate five cases for three each, fix two and spoil one?</summary>
+
+The gross gain is ten. The bill is fifteen. Keep the fixed policy. If none are spoiled the same bill buys twenty. Estimate those conditional rates on new cases selected by the actual router. The hindsight ceiling cannot tell a router where to spend.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

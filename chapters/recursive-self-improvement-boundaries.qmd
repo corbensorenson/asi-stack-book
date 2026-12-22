@@ -45,6 +45,25 @@ In the [routing example](#worked-self-change-the-canary-passes-the-monitor-is-st
 Early success justifies continuing within the agreed limits. Expanding now
 would quietly shorten the test.
 
+## Can faster improvement make the system worse? {#one-tick-late}
+
+A toy team can add or remove effort $x_t$ to aim at ten units. Use
+
+$$x_{t+1}=\min(C,x_t+g(10-x_{t-d})).$$
+
+With no delay and the cap inactive the error multiplies by $1-g$ each tick. It shrinks exactly when $0<g<2$. A gain of 2.2 reverses its sign and multiplies its magnitude by 1.2 near the target. With one tick of delay the characteristic equation becomes $r^2-r+g=0$. At $g=1$ both roots have magnitude one.
+
+| From zero, including earlier history | Path |
+|:--|:--|
+| Gain one, current | 0, 10, 10, 10, 10, 10, 10 |
+| Gain one, delayed | 0, 10, 20, 20, 10, 0, 0 |
+| Half gain, current | 0, 5, 7.5, 8.75, 9.375, 9.6875, 9.84375 |
+| Gain one, cap seven | 0, 7, 7, 7, 7, 7, 7 |
+
+Slow updates approach ten more closely by tick five than the delayed aggressive rule. When seven is the ceiling, fix capacity or revise the target. More feedback cannot buy those three units. This toy assumes continuous effort and an upper cap only. It models no measured path to future intelligence.
+
+[Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 27`.
+
 ## Chapter status
 
 | Field | Value |

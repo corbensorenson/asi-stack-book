@@ -50,6 +50,22 @@ even if a later inspection finds a faulty reading.
 [Reconstruct the order of events](#worked-reconciliation-the-imagined-aisle-is-clear-the-sensor-sees-a-pallet)
 before deciding what to repair.
 
+## Two perfect fits predict opposite results {#two-worlds}
+
+A library gives reminders $T=1$ to readers with a long wait $X=1$. Let $Y$ indicate that a reader returns. Observe $(X,T,Y)=(0,0,0)$ twice and $(1,1,1)$ twice. Fit the average return in each reminder group. The prediction is zero without the reminder and one with it.
+
+Potential outcomes ask what each person would do under either choice. We see only $Y(T)$. In world A, $Y(0)=Y(1)=X$. In world B, $Y(0)=0$ and $Y(1)=1$. Both generate every row. The average causal effect $E[Y(1)-Y(0)]$ is zero in A and one in B.
+
+**Reverse the allocation.** The same fitted rule misses four of four in A and none in B. An even larger sample with the old allocation could leave that ambiguity intact.
+
+<details><summary>What would identify the effect?</summary>
+
+Within each wait group randomly offer reminders to some readers and omit them for others in a suitable voluntary study. Compare assigned groups with complete follow-up, consistent delivery and no spillovers. If readers share reminders, the experiment needs a different unit. [What if even observation depends on deployment?](reflexive-model-world-systems.qmd#missing-group)
+
+</details>
+
+[Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 33`.
+
 ## Chapter status
 
 | Field | Value |

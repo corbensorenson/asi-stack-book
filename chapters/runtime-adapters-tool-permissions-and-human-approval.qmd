@@ -55,6 +55,27 @@ poses a different problem. The first write may already have committed.
 [Follow the request through the adapter](#grant-to-effect-runtime)
 before deciding whether another attempt is appropriate.
 
+## Watch both files when one write is allowed {#check-a-handle}
+
+Run the [local gateway](../reader/quickstart.html#scoped-writer). Start with fare 4 in object 301 and seat 9 in 302. The worker may propose fare 5. The receiver decides again at the write. The ordinary register and the explicit receipt consumer shared these outcomes.
+
+| Change just this condition | Fare after | Seat after | Decision |
+|:--|--:|--:|:--|
+| Current grant and matching receipt | 5 | 9 | Close after a read |
+| Object outside the grant | 4 | 9 | Refuse |
+| Receipt names another object | 4 | 9 | Refuse |
+| Serial already used | 4 | 9 | Refuse |
+| Grant expires while waiting | 4 | 9 | Refuse |
+| Journal entry missing after commit | 5 | 9 | Hold |
+
+Interrupting the writer between two local operations exposes a gap that checking a proposal alone cannot close.
+
+<details><summary>What if the approved price itself was wrong?</summary>
+
+A current grant can authorize a bad price. Compare the requested outcome separately. The [recorded P4 result](evidence-states-and-claim-discipline.qmd#withdraw-inference) cannot endorse this policy. The table concerns these local files alone.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

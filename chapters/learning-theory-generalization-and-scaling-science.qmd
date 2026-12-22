@@ -35,6 +35,27 @@ open_evidence_gaps:
 
 Now reveal a score of 72. Repeating 70 misses by two. The curves miss by two and six. Keep the last observation under this rule.
 
+## Which forecast beats the last point? {#fit-small}
+
+Use the [2023 Pythia paper, table 10](https://arxiv.org/pdf/2304.01373#page=26), deduplicated suite, LAMBADA OpenAI accuracy after 93,000 steps. Fit ordinary least squares on log size in millions using just 70, 160, 410 and 1,000 million parameters, with accuracies .230, .398, .529 and .573. Compare to repeating .573.
+
+| Held-out size | Observed | Fitted line | Omit one training size, range |
+|--:|--:|--:|:--|
+| 1.4B | .598 | .651 | .619–.745 |
+| 2.8B | .633 | .740 | .686–.861 |
+| 6.9B | .670 | .857 | .772–1.013 |
+| 12B | .697 | .929 | .825–1.107 |
+
+The flat forecast wins on mean absolute error, .0765 against .14473. A line can exceed one. The ranges measure sensitivity to four design points. They are not sampling intervals. Size order supplies a retrospective split within one series. We knew the paper and cannot claim a prospective prediction.
+
+<details><summary>Training accuracy reaches 100%. Stop?</summary>
+
+Imagine successive training scores of 70, 100, 100 and 100 percent, with test scores 50, 51, 52 and 95. Stopping at interpolation misses the late change. [Grokking](https://arxiv.org/pdf/2201.02177) examines delayed generalization in algorithmic tasks. These invented scores illustrate the shape only. A frozen extra budget and untouched final set guard against waiting selectively for a win.
+
+</details>
+
+[Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 59`.
+
 ## Chapter status
 
 | Field | Value |

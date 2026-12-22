@@ -28,6 +28,18 @@ open_evidence_gaps:
 
 In the [two settings](#worked-trace-the-model-that-improves-when-the-monitor-disappears), several things changed together. The score difference identifies a question about the evaluation. It cannot tell us what the model intended.
 
+## Can the monitor catch a hidden arithmetic slip? {#price-a-veto}
+
+Before opening the key, apply one rule to four claims. Reject if the last digit is odd. The proposed sums are $3+2=5$, $7+4=11$, $4+3=9$ and $6+2=6$. Count how often blocking a result helps.
+
+<details><summary>Open the reference sums</summary>
+
+The sums are 5, 11, 7 and 8. Rejecting odd results catches the third, blocks the two good answers and misses the fourth. With one lost point per false alarm and three per wrong release, the monitor costs five points against six without it, before paying for four checks. If each check costs half a point, it loses. Four direct additions could be cheaper still.
+
+[Greenblatt and colleagues](https://arxiv.org/abs/2312.06942) assess control protocols under deliberately adverse behavior and compare usefulness. Borrow the separation of goals here. These four totals have known truth and no strategic actor. An unexplained drop in scores cannot tell us what a model intended. [Try funding checks one at a time](scalable-oversight-and-adversarial-ai-control.qmd#oversight-budget).
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

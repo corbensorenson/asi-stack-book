@@ -40,6 +40,22 @@ the review and ask what the build actually carried forward. An indirect
 relationship is a reason to investigate. It leaves the contents of the
 delivered copy to be established.
 
+## Where is the retired runtime still working? {#retiring-a-runtime}
+
+[Python 2 reached its community sunset in 2020](https://www.python.org/doc/sunset-python-2/). Retirement of maintenance and retirement of use are different events. Try this invented inventory.
+
+* The editor requires a library that declares Python 3.
+* A build image containing Python 2 generates a static help page for the editor.
+* A scheduler still launches an older copy of the editor. Its runtime has never been inspected.
+
+A dependency walk from the current editor finds one library. Following the build record adds the image. Neither proves that a running Python 2 process served the page. The page might be plain text. Check the scheduler's actual version and the runtime used for a representative request.
+
+<details><summary>The new build is clean. Sign off?</summary>
+
+Only on that build. If the schedule is disabled and old processes drained, retain that observation with its time and scope. If the generator alone remains, replace it for future builds without misreporting a live dependency. One request cannot clear the other workers.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

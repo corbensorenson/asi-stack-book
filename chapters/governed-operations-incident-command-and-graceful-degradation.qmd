@@ -34,6 +34,18 @@ which requests were delivered before the restart. If the queue is empty
 and the duplicate is a stale display, repeating delivery would make
 the problem worse. [Consider what a correction can restore](#depth-sagas-1987).
 
+## How much of the incident fits in one trace? {#spans-and-effects}
+
+Put a trace identifier on the customer request and a span identifier on each piece of work. Propagate the parent link as in [W3C Trace Context, section 3.2](https://www.w3.org/TR/trace-context/#traceparent-header). Suppose a send ends at 10 ms and a status sample starts at 13 ms. Each clock may be off by 3 ms. The true gap could range from −3 to +9 ms. A parent link can associate both records while the sample still predates completion. If both read the same stale row, neither detects a missing delivery.
+
+In [54 simulated cells](../products/evidence-registry/study-consumer-readback.html#run-consumer-delivery), the log closed 27 correctly, 18 wrongly and left nine open. Target readback with a transaction gave 12, zero and 42. If the error budget permits at most one wrong closure on that grid, the log fails. A second budget of at most ten unresolved would reject both. Three extra queries and 662 extra written bytes were only part of the price.
+
+<details><summary>When does incident timing end?</summary>
+
+[GitHub's October 2018 account](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) describes 43 seconds of interrupted connectivity and 24 hours 11 minutes of service degradation. Time the initiating event, recovery and customer repair separately. That incident illustrates why durations differ. It supplies no field estimate for the simulation.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

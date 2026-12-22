@@ -9,6 +9,8 @@ Thursday’s [customer request](unit-01-asi-is-a-stack-not-a-model.qmd) still fa
 
 <details><summary>Compare your release note</summary>
 
+The customer is still seeing an error. A successful update describes what ran. Only the customer check can settle this incident. Keep the next release off that path while the cause remains open.
+
 **Hold.** The service owner should replay the customer request with both defaults under identical downstream settings. Reopen after explaining the failure and checking compatibility. In the [nine-change exercise](#nine-changes), an undeclared cache write was restored but a README change left residue. Quarantine that result. Neither exercise tested the customer’s service.
 
 </details>

@@ -45,6 +45,27 @@ The campaign recorded zero storage erasures. A backup can be exactly where
 you expect it after a successful restore and still contain a record you
 meant to remove.
 
+## Did deleting a row change the classifier? {#remove-a-point}
+
+Fit a one-dimensional nearest-centroid classifier. The synthetic class-zero observations are 0 and 2. Class one has 6, 8 and 19. Break ties toward zero. Delete 19 and compare six untouched probes, ordered 1, 3, 4, 5, 7, 9.
+
+| Method | Centers | Ones predicted | Differences from retraining |
+|:--|:--|--:|--:|
+| Original | 1, 11 | 2 | 1 |
+| Delete source alone | 1, 11 | 2 | 1 |
+| Refit remaining four | 1, 7 | 3 | 0 |
+| Subtract from sum and count | 1, 7 | 3 | 0 |
+
+The decision boundary shifts from six to four. Five changes sides. Subtraction works because $(3×11-19)/2=7$ and these centers determine this entire classifier.
+
+<details><summary>Could a sample miss the change?</summary>
+
+Omit the probe at five and all four methods agree on what remains. Test disagreement can refute equivalence. Here the algebra establishes equivalence of the repaired predictor to this refit. It says nothing about logs, backups or deletion in a neural model.
+
+</details>
+
+[Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 82`.
+
 ## Chapter status
 
 | Field | Value |

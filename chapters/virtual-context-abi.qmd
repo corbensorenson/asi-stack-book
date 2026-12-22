@@ -73,6 +73,26 @@ are selected. If it arrived and vanished in the answer, changing the
 search alone could leave the same mistake in place. Try the
 [nine-entry cache trace](#cache-block-trace) to see why.
 
+## Which seven words are worth retrieving? {#friday}
+
+Ask when B closes on Friday. The complete source reads “A remained open until noon. B closed at ten except on Friday.” Compare the same reader, which returns unknown when it sees the exception.
+
+| Packet | Words read | Extra lookups | Answer |
+|:--|--:|--:|:--|
+| Both sentences | 12 | 0 | Unknown |
+| Drop the last three words | 9 | 0 | Ten |
+| Retrieve just the second sentence | 7 | 1 | Unknown |
+
+At one unit per word, retrieval must cost less than five units to beat the full text. We counted whitespace-delimited words. A model tokenizer would charge differently. The two correct answers preserve uncertainty. Neither recovers the missing Friday hour.
+
+<details><summary>Now ask about A. Still retrieve the second sentence?</summary>
+
+Switch sentences, or keep both if a second lookup costs more than the saving. If both index and summary inherit the same truncated original, making the packet longer cannot recover Friday. [Compare a real layout change on one local model](https://github.com/corbensorenson/asi-stack-book/tree/main/experiments/decision_studies#e2-result--keep-a-deterministic-binding-check).
+
+</details>
+
+[Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 37`.
+
 ## Chapter status
 
 | Field | Value |

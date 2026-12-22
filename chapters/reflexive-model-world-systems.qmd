@@ -29,6 +29,18 @@ which events enter the log. [Inspect the evidence history](#worked-trace-from-ba
 For a lower-stakes comparison, ask what a click on the first article in
 a ranked list reveals about a reader’s preference.
 
+## What if nobody can file the complaint? {#missing-group}
+
+Take the [same ten jobs](#visibility-test) under two logging rules. Four fail. With feedback off, count all four. With feedback on, a warning hides two failures, giving 2/8. No repairs took place. A policy that learns a 25% failure rate can keep reproducing a selected record indefinitely.
+
+Now audit each of the two hidden jobs with probability one half, independent of its outcome. Reuse a fixed draw of .3 and .8 respectively in both policies. Under selective logging, only the first qualifies for the audit. Give that failure weight two. The estimate $(2+2)/10=40$% matches truth this time. Drawing .8 twice gives 20%. The estimator needs a known population size, positive known inclusion probabilities and a reliable outcome when sampled.
+
+<details><summary>Why not audit only complaints?</summary>
+
+A group with no way to complain stays invisible. Sample from the job list. With no audit you can still bound failures between two and four out of ten if the eight measured outcomes are trustworthy. Recovering the current rate would still leave the untreated rate open.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

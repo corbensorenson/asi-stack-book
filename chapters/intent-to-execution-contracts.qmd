@@ -39,6 +39,25 @@ handoff can separate those actions. The observation that decides the test is
 whether the stale write took effect and whether a valid earlier write stays
 visible after revocation. [Compare the grant-ordering outcomes](../products/evidence-registry/study-scoped-git.html#run-authority-commit-ordering)
 
+## What can the sender actually promise? {#late-effect}
+
+The [P4 correction](evidence-states-and-claim-discipline.qmd#withdraw-inference) removes a shortcut. Agreement with a grader that supplied the decision cannot tell us what an authorized worker would choose. Use a delivery trace instead.
+
+| Tick | Sender | Destination |
+|--:|:--|:--|
+| 0 | Save change and outgoing request together | No entry |
+| 1 | Acknowledgment missing | Read sees nothing |
+| 2 | Waiting owner still responsible | Original arrives |
+| 4 | Reconcile by operation | One matching change |
+
+In this example a **transactional outbox** makes the request durable with the local change. A dispatcher can still deliver twice. A **stable key** helps only if the receiver binds it to the same payload and excludes repeats atomically for the whole retry period. **Compensation** is a new authorized change. It can restore the balance while leaving a duplicate notification visible.
+
+<details><summary>At tick one, do you owe the user a fresh attempt?</summary>
+
+If the receiver promises no exclusion, keep the case open through reconciliation. A new key bypasses even a working duplicate check. A second attempt could reflect uncertainty, a policy defect or a deliberate choice. Its existence cannot identify intent. [Walk the receiver timeline](integrated-reference-architecture.qmd#retry-effect-check).
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

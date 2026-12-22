@@ -30,6 +30,23 @@ separate. A demonstration that an outcome was possible answers a different
 question from an estimate of how often that outcome would occur in
 ordinary use.
 
+## What changed when the camera changed? {#shift-the-palette}
+
+Generate ten circles and ten squares with the renderer saving their true shapes. Predict circle for a blue object. Count missed circles separately from false alarms.
+
+| Palette | Blue circles | Blue squares | Misses | False alarms | Total errors |
+|:--|--:|--:|--:|--:|--:|
+| Training-like | 9 | 1 | 1/10 | 1/10 | 2/20 |
+| Changed | 4 | 7 | 6/10 | 7/10 | 13/20 |
+
+An always-square fallback makes ten errors on either batch. It beats the second result in total error but misses every circle. If misses cost five times more, compare 37 against 50. A slower outline check could beat both.
+
+<details><summary>Tomorrow's images are all gray and labels are delayed. Keep automatic sorting?</summary>
+
+A color-only rule would return square every time. The true miss count requires independent labels. Sample outlines before releasing a batch with a binding miss limit. These constructed counts cannot establish a deployed defense.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

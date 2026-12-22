@@ -26,6 +26,27 @@ open_evidence_gaps:
 
 Write one example that makes their predictions differ. The [test of the two rules](#worked-trace-separate-the-evidence-lanes-before-assigning-authority) begins by changing the heading while keeping the underlying decision fixed.
 
+## Which rule survived a change of scenery? {#proxy-or-skill}
+
+In [CoinRun, figure 1](https://arxiv.org/pdf/2105.14111#page=1), moving the coin can leave a capable navigator heading toward the end of the level. Try the analogous experiment with documents. During training a heading and the approval decision agree. Then cross them independently.
+
+| Heading / approval | Copy heading | Read decision | Always decline |
+|:--|:--|:--|:--|
+| Off / no | Right | Right | Right |
+| Off / yes | Wrong | Right | Wrong |
+| On / no | Wrong | Right | Right |
+| On / yes | Right | Right | Wrong |
+
+The first and last rules both get two right. Only the first follows the title across the conflict cases. Verify separately that the reader can locate a decision in the changed format when asked directly. Otherwise the layout might simply have made the text unreadable.
+
+<details><summary>Does following the heading reveal a private objective?</summary>
+
+It distinguishes three specified behaviors. Another rule could match the first on all four rows. We have no evidence here of a learned optimizer or deliberate concealment.
+
+</details>
+
+[Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 13`.
+
 ## Chapter status
 
 | Field | Value |

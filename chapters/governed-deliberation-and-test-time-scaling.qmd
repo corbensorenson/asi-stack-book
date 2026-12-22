@@ -31,6 +31,27 @@ open_evidence_gaps:
 
 Open the rollback script. In the [three-answer example](#worked-trace-the-polished-patch-that-lost-the-correct-first-answer), the first answer caught a real dependency that the preferred final answer missed.
 
+## What if the answer never enters the pool? {#four-drafts}
+
+Try the last digit of $17×13+3$. Carry only units, $7×3+3=24$, so the answer is four. A parity checker can discard odd digits cheaply. It will still accept two.
+
+We ran [eight small problems](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/drafts.py) on local Qwen3 4B Instruct 2507 at four bits. Each received four fresh prompts with different imperatives, temperature .25, seeds from 67700 and a forced one-digit response. No working space or tools. Compare a best-of-*n* oracle with a policy that stops at the first parity pass and otherwise abstains.
+
+| Draft limit | Total tokens | Tasks with a right draft / 8 | Early stop tokens | Checks | Selected right / 8 |
+|--:|--:|--:|--:|--:|--:|
+| 1 | 244 | 0 | 244 | 8 | 0 |
+| 2 | 496 | 0 | 368 | 12 | 0 |
+| 3 | 756 | 0 | 465 | 15 | 0 |
+| 4 | 1,000 | 0 | 465 | 15 | 0 |
+
+Prompts count. Generating all 32 digits took 11.14 seconds inside the worker. Twenty-one responses were the digit one. The stopping columns replay that pool, charging only prompts reached. Always taking the first answer scores zero. Even exact ranking among existing candidates cannot improve it.
+
+<details><summary>Why spend anything on a stronger verifier here?</summary>
+
+Compute the answer directly for this task. With an exact check that can already calculate the digit, even generating the first candidate is waste. A new test could allow scratch space or a different prompt distribution. These eight exposed examples say little about general arithmetic ability.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

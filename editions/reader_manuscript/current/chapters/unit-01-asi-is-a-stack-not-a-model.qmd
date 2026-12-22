@@ -12,6 +12,8 @@ assistant. Every test in the repository passes. On Thursday, a downstream
 service fails. It relied on a default the upgrade changed, and its test ran
 in another repository. This is a hypothetical incident.
 
+Reverting the source can leave a customer on the broken release. Replay the failing request at the customer's end. A successful retry there still leaves other services untested.
+
 A second service is scheduled for the same upgrade. Would you ship it
 today? Name the evidence that would change your mind.
 

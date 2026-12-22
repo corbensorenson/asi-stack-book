@@ -28,6 +28,24 @@ open_evidence_gaps:
 
 In the [worked comparison](#worked-allocation-counterexample-identical-local-permission-opposite-concentration), the first allocation crosses the stated limit. A list of individual permissions cannot distinguish the two outcomes.
 
+## Who wants to move when everybody waits? {#supplier-game}
+
+Four users pick a provider without consulting each other. A takes one tick per current user, so each of $a$ customers waits $a$. B charges four ticks regardless of load. Every order is authorized. Total waiting is $a^2+4(4-a)$.
+
+| Users on A | 0 | 1 | 2 | 3 | 4 |
+|:--|--:|--:|--:|--:|--:|
+| Total ticks | 16 | 13 | 12 | 13 | 16 |
+
+All on A is a weak equilibrium. No user can improve alone by switching to B. Splitting evenly saves four ticks overall, but either B customer could move to A and save a tick privately. Charging a one-tick toll on A when a third user arrives removes that strict incentive. Collection costs matter.
+
+<details><summary>Does buying from both remove the common failure?</summary>
+
+Two contracts may still depend on one provider upstream. Check that dependency separately. This routing game has no outages, switching delay or hidden queues.
+
+</details>
+
+[Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 52`.
+
 ## Chapter status
 
 | Field | Value |

@@ -30,6 +30,25 @@ open_evidence_gaps:
 
 In the [review exercise](#worked-trace-a-selectively-reported-update), compare the full evaluation available to the proposer with the material the critic received. A second opinion on a selection can repeat the first reviewer's omission.
 
+## Which second opinion buys anything? {#oversight-budget}
+
+A clerk checks small sums exactly. For sums of ten or more she can check only odd versus even. The claim $8+5=11$ slips through since 11 and 13 are both odd. A second clerk using the same rule agrees. Spend full additions on the first large sums in the queue.
+
+| Full additions allowed | Correct released | Wrong released | Held |
+|--:|--:|--:|--:|
+| 0 | 3 | 1 | 2 |
+| 1 | 3 | 1 | 2 |
+| 2 | 3 | 0 | 3 |
+| 3 | 3 | 0 | 3 |
+
+The first check revisits $6+7=12$, already flagged. The second changes a decision. Simply use a calculator on all six if cheaper. A veto that also holds two good totals costs two opportunities. Price those against one avoided error.
+
+* **Debate** lets a challenger show the missing two. [A multi-task comparison](https://arxiv.org/abs/2407.04622) found an advantage over randomly assigned consultancy. Performance against direct answers varied by task.
+* **Weak supervision** trains a learner on fallible labels. [Burns and colleagues](https://arxiv.org/abs/2312.09390) test the trained student separately. Training on the clerk's answers could preserve the parity error.
+* **Monitoring** checks a proposed answer. **Deferral** sends the task to someone else to solve. [Learning when to defer](https://proceedings.mlr.press/v119/mozannar20b.html) makes the substitute's errors part of the choice. The table uses checks at decision time. No one learned a new skill.
+
+[Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 8`.
+
 ## Chapter status
 
 | Field | Value |

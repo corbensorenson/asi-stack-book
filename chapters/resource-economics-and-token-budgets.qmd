@@ -93,6 +93,20 @@ cannot hide the difference. The 115.2 figure is a sensitivity threshold.
 A deployment comparison would measure repair frequency, repair cost, final
 acceptance, and review time. [Worked comparison](#worked-cost-comparison-the-cheapest-route-is-not-the-economical-route) · [Status and evidence history](#chapter-status)
 
+## When do sixty units buy a cheaper answer? {#price-correct}
+
+Count one independently checked, accepted, **correct** result per request. Suppose a batch costs 10 to start, 20 for ten attempts, 6 for three retries and 8 for review. Two wrong closures cost 5 each to correct. Two cases unresolved at the cutoff each reserve 3 for later work. Total $10+20+6+8+10+6=60$. Of eight accepted results only six count. The price is ten each. A route costing 100 for ten correct results ties on price and serves four more people.
+
+Keep total spend at 60 to isolate the denominator. At five correct, price is 12. At seven it is about 8.57. At zero it is undefined. Try the same calculation in the Reader. The slider varies successful outcomes at fixed cost. If an extra success needs another paid review, add that to the numerator first.
+
+<details><summary>Would seven successes justify a switch?</summary>
+
+At 70 for seven it is a price tie again. Compare unresolved obligations, wrong closures and any hard limits first. An average price cannot excuse one prohibited effect.
+
+</details>
+
+{{< include ../editions/reader_manuscript/current/_price.qmd >}}
+
 ## Chapter status
 
 | Field | Value |

@@ -101,6 +101,18 @@ configuration test and branch history suffice, use them and assign a recovery
 owner. Follow the repair below to find the first handoff that would require a
 different design. [Scoped Git replay](../products/evidence-registry/study-scoped-git.html#run-git-retrospective)
 
+## What did restoring the file undo? {#after-repair}
+
+Try the [scoped writer](../reader/quickstart.html#scoped-writer). For the authorized restore path, 301 goes from fare 4 to 5 and back to 4. Object 302 stays at seat 9. One read and a 16-byte journal record the effect before restoration in each implementation. For the interrupted path the fare reaches 5 but the record is absent. Both readers check twice and hold for an operator.
+
+A clean final file is compatible with two different pasts. An approved temporary change may have ended normally. An unapproved change may have been repaired after someone saw it. Preserve the event and check who could have consumed the intermediate value. A reader who sees only the final fare cannot distinguish those histories.
+
+<details><summary>Do all nine historical cases become successes after replay?</summary>
+
+No. Keep the historical mixed outcomes below. This new local implementation can refuse a mismatched write before it happens. It cannot retract a delivered copy or remove old failures from another study. Keep a named owner for residue outside the restored file.
+
+</details>
+
 ## What scales first {#what-scales-first}
 
 The book uses ASI as a stress case for a system whose ability to propose and

@@ -41,6 +41,18 @@ responsibilities the book calls a stack. They can live in one process.
 
 **Which change earned its cost?** A read adds information. An index organizes what you have. A gate enforces a rule. Test them separately. A perfect gate can enforce the wrong rule.
 
+## Would a more capable worker change the answer? {#price-a-handoff}
+
+By **artificial superintelligence** I mean a system that reliably outperforms expert human teams across a broad range of unfamiliar intellectual work under explicit limits on time, resources and information. Winning one contest falls short. Treat this breadth as a stress assumption. Today's handoffs are already testable.
+
+For the two-file repair, suppose the diff, acceptance check and restoration test take four minutes together. Add two minutes to issue and check receipts. Those receipts must save more than two minutes of expected recovery per repair. A branch history that already reconstructs the change wins at these prices.
+
+<details><summary>A second owner takes over without the first branch. Buy receipts?</summary>
+
+If one handoff in four takes twelve extra minutes and the new route removes that delay, three minutes saved beats two spent. A shared branch that takes thirty seconds to arrange and prevents the same loss would beat both. If nobody can observe restoration, neither an extra receipt nor a faster author settles the outcome. The prices are examples. The local comparison measured work products.
+
+</details>
+
 {{< include ../editions/reader_manuscript/current/generated/research-studies.qmd >}}
 
 One way to make the ASI stress case testable is to turn up the rate of proposed

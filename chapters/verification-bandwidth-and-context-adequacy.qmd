@@ -46,6 +46,21 @@ Before paying for another reading, test whether a better retriever can put a com
 [Back to the agent builder path](../appendices/research-experiment-templates.qmd#path-agent-builder)
 
 ::: {.asi-human-only}
+
+## Which mistakes survive both readers? {#second-look}
+
+Give two reviewers the same twenty faulty sums. Each misses two. Put their slips on the desk. If the same two rows appear on both slips, two escape. If the slips are disjoint, zero escape. Multiplying miss rates predicts 0.2 escapes in expectation under independent errors. It cannot tell you which slips you have. The HELM example below asks a further question about *which wrong answer* both chose.
+
+A third check costing one unit per sum costs twenty. Against two shared misses it pays if each prevented release is worth more than ten and the check catches both without losing good sums. Against disjoint misses it adds no catch.
+
+In [our digit-function pilot](https://github.com/corbensorenson/asi-stack-book/tree/main/experiments/decision_studies#e1-result--check-the-function-directly), first reviewers approved nine defective and four sound edits. A fresh same-family review and a different-family review each explicitly caught the **same two** defects. They actually released five and six bad edits respectively. Other decisions were invalid. Each withheld a different good edit. A proposed test that fails the reference cannot count as detection.
+
+<details><summary>Pay for a different model?</summary>
+
+For this tiny domain compare each edit with the reference on all ten inputs. That costs 130 comparisons for the thirteen approvals. The pilot cannot resolve a modest improvement on other code. Verify the reference before using it to overrule a reviewer.
+
+</details>
+
 ## Human Reading Path
 
 **Concrete lens.** The context-size baseline calls a large packet adequate. The verification contract requires the exact negative, contradiction, boundary, counterexample, and transfer checks for the claim.

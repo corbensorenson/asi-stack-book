@@ -50,6 +50,25 @@ two services that share a database will fail independently. For that
 question, follow both observations back to their sources and vary
 which source is available. [Compare the receiver paths](../products/evidence-registry/study-crossed-receiver.html#run-receiver-availability).
 
+## Which question could change your next decision? {#try-one-change}
+
+Start with a failure you can see. Save [starter.py](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/starter.py) in an empty folder. Use Python 3.10 or later. Run `python3 -ISB starter.py` and again with `--regression`. Choose one row with `--rank 1` through `--rank 10`. The inputs are tiny authored, exposed fixtures inside `measure`. Edit `choose`. Keep the cases and scoring code fixed.
+
+| Rank and input | Ordinary result and cost | Regression | Try next and change advice if… |
+|:--|:--|:--|:--|
+| 1. Four commit and visibility schedules | Wait to tick five. Four safe outcomes, zero duplicates, 20 ticks total | Early retry costs four ticks and duplicates twice | Poll adaptively. Save time without losing a resolution or duplicating a write |
+| 2. Three interleaved edits, two lookups | Group by target. Two right, no stale action in eight operations | Ignoring revocation gives one stale action | Add a fourth edit. Reuse an index only if current decisions survive cheaper lookup |
+| 3. Three object reads | Byte equality verifies one, closes one falsely and leaves one open | Always accept closes two falsely | Require identity. Eliminate false closure and retain the good one |
+| 4. Two editions of the same public claim | Lookup by edition and ID gets both right in two queries | Taking first loses one | Reverse the input. Keep a simpler lookup only if both effective answers survive |
+| 5. Ten arrivals, two slots per tick | FIFO gives four late, zero urgent wait, 20 waiting ticks | Reverse order delays the urgent job four ticks | Move urgency to the tail. Reorder if delay falls without more overruns |
+| 6. Four digit edits | Visible check catches one, loses zero good edits in four calls | Reject all catches two and loses two | Charge a second example. Pay if it catches the other error and preserves both good edits |
+| 7. One opening notice | 17 bytes retain Tuesday's exception | Four bytes lose it | Move the exception. Switch if the same budget preserves both answers |
+| 8. Three pairs of views | Compare fields. One of two omissions detected, no independent read | Trusting both misses both | Buy a source read if it catches the shared omission cheaply |
+| 9. Ten possible failures | Eight reads give .25 against .40 truth. Two missing | One read estimates 1 | Randomize visibility. Prefer a lower error across new schedules at equal cost |
+| 10. Three restart pairs | Two fields compared. One mismatch caught, one apparent match diverges on step two | One field misses both divergences | Add the pending value and charge storage. Require both future actions to agree |
+
+**Try rank three first if you have five minutes.** Compare wanted and actual identities as well as bytes. A refusal leaves someone responsible. Count that cost too. Replay the broken choice to check your scorer still notices it. These are exercises. A fresh research comparison needs unseen inputs, a frozen budget and a rival that can win. See [the research questions](#problem) before generalizing.
+
 ## Chapter status
 
 | Field | Value |

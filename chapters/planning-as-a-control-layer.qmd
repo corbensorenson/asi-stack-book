@@ -35,6 +35,26 @@ publication without changing a single byte. A corrected source file
 changes the decision because the old build no longer represents the
 requested work. [Trace the failed dependency](#worked-replan-a-dependency-fails-after-dispatch).
 
+## Which parts of a plan can survive a failed test? {#repair-plan}
+
+Draw two paths. Input → compile → test → publish. License → publish. The first test stops early, then a retry works. The license is still current. Count one call per attempted step.
+
+| Plan | Calls already made | Calls after failure |
+|:--|:--|:--|
+| Start over | Input, compile, test, license | All five |
+| Repair from the test | Same four | Test, publish |
+| Input changed | Same four | Input, compile, test, publish |
+
+The simulated workflow engine marks a step done only on success. It reuses that marker while dependencies remain current. A planner that computes the downstream closure of changed inputs saves one call against restarting in the last row. An ordinary workflow with the same dependency graph can do the same work.
+
+<details><summary>The license also depends on the new input. Still eight calls?</summary>
+
+Add that edge. The repair expands to all five steps for nine calls overall. Checking the graph costs extra. Neither plan can infer from a local marker whether a lost publish reply concealed an external effect.
+
+</details>
+
+[Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 32`.
+
 ## Chapter status
 
 | Field | Value |
