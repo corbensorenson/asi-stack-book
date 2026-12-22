@@ -17,6 +17,25 @@ def shard(s,mod=256):
 def words(s):
     return ' '.join(re.findall(r'\d+(?:\.\d+)?|[^\W\d_]+',fold(s)))
 
+def measurement_request(text,last,roles):
+    """Distinguish the outcome being requested from a person or service in an example."""
+    def has(role,clause=text):
+        return re.search(r'(?:^| )('+roles[role]+r')(?= |$)',clause) is not None
+    if has('procedure',last) and not has('invariant',last) and not has('retrieve',last):return 'method'
+    if has('invariant') and not has('explanation'):
+        if has('claim') and not has('invariant',last) and re.match(r'(did|has|have|was|were) ',last):
+            return None
+        return 'general'
+    if has('conditional') and has('scenario') and not has('outside'):return 'condition'
+    if (has('scenario') or has('experiment')) and not has('outside'):return 'example'
+    if has('claim'):
+        if has('experience') and has('experienceMetric'):return 'participant'
+        if has('service') and has('operation') and not has('behavior'):return 'runtime'
+        if has('population') and has('behavior'):return 'participant'
+    if has('concept') and not has('claim') and not has('device'):return 'concept'
+    return None
+
+
 def companion(q,d,stem,vectors):
     """A learned topic prior can offer context, never change an exact record."""
     prior=d['prior']
@@ -760,12 +779,27 @@ class Reader:
             study=self.get('explore/senses/evidence-methods.json')
             methods=[row for a,b,row in study['related'] if matches(a,b)]
             limits=[]
+        roles=i.get('roles')
+        if roles:
+            purpose=measurement_request(t,last,roles)
+            if purpose=='method':
+                limits=[]
+            elif purpose=='general' and any(k=='universal' for k,_ in limits):
+                limits=[pair for pair in limits if pair[0]=='universal']
+            elif purpose in ('participant','runtime') and not any(k=='replication' for k,_ in limits):
+                limits=[(purpose,i['scope'][purpose])]
+            elif purpose in ('example','concept','condition') and not observed:
+                limits=[(k,v) for k,v in limits
+                        if k=='replication' or (k=='universal' and purpose!='condition')
+                        or (k=='participant' and purpose=='concept')
+                        or (k=='runtime' and purpose!='concept')]
         if limits:
             def priority(label):
                 if label==observed:return -1
                 return i['ordering'].index(label) if label=='replication' or matches(i['prefer'][label],'.') else 10
             label,why=min(limits,key=lambda pair:priority(pair[0]))
             evidence=self.get(f'explore/senses/evidence-{label}.json')
+            if isinstance(why,int):why=evidence['reasons'][why]
             # Require both the mechanism and the requested outcome for
             # conclusions that would otherwise apply to a neighboring task.
             reason=next((s for pattern,s in evidence['outcomes']

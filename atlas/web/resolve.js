@@ -594,6 +594,23 @@ async function lexical(query,get,ok){
  const hits=(await get('topics.json')).rows.filter(ok).map(row=>[row,[...new Set(row[6].split(' '))].filter(t=>terms.has(t)).length]);
  return hits.filter(x=>x[1]>=Math.min(2,terms.size)).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0].slice(0,6));
 }
+// Keep the requested outcome distinct from the participants of a worked example.
+function measurementRequest(text,last,roles){
+ const has=(role,s=text)=>new RegExp('(?:^| )('+roles[role]+')(?= |$)').test(s);
+ if(has('procedure',last)&&!has('invariant',last)&&!has('retrieve',last))return 'method';
+ if(has('invariant')&&!has('explanation')){
+   if(has('claim')&&!has('invariant',last)&&/^(did|has|have|was|were) /.test(last))return;
+   return 'general';
+ }
+ if(has('conditional')&&has('scenario')&&!has('outside'))return 'condition';
+ if((has('scenario')||has('experiment'))&&!has('outside'))return 'example';
+ if(has('claim')){
+   if(has('experience')&&has('experienceMetric'))return 'participant';
+   if(has('service')&&has('operation')&&!has('behavior'))return 'runtime';
+   if(has('population')&&has('behavior'))return 'participant';
+ }
+ if(has('concept')&&!has('claim')&&!has('device'))return 'concept';
+}
 async function resolveQuery(query,d,get,collection=''){
  const i=d.intents,norm=key(query).split(' ').map(w=>i?.variants&&Object.hasOwn(i.variants,w)?i.variants[w]:w).join(' ');
  const explicit=/^[^\s]+(?:#|:|\/)[^\s]*$/u.test(query);
@@ -650,17 +667,31 @@ async function resolveQuery(query,d,get,collection=''){
    return new RegExp('(?:^| )(?:'+pattern+')').test(independent?last:norm);
  };
  const priority=label=>label===observed?-1:label==='replication'||matches(i.prefer[label],'.')?i.ordering.indexOf(label):10;
- let limits=i?.limits.filter(([label,a,b])=>matches(a,b)&&!except(label,a,b)).sort(([a],[b])=>priority(a)-priority(b))[0];
+ let candidates=i?.limits.filter(([label,a,b])=>matches(a,b)&&!except(label,a,b))||[];
+ const repeated=()=>candidates.some(r=>r[0]==='replication');
  const m=i?.measurement;
  const requested=m&&matches(m.ask,'.')&&!matches(m.design,'.')&&m.fields.find(([,subject,metric])=>matches(subject,metric))?.[0];
- if(requested&&limits?.[0]!=='replication')limits=[requested,null,null,i.scope[requested]];
- else if(!requested&&!observed&&i?.bounded&&matches(i.bounded,'.')&&limits?.[0]!=='replication')limits=undefined;
+ if(requested&&!repeated())candidates=[[requested,null,null,i.scope[requested]]];
+ else if(!requested&&!observed&&i?.bounded&&matches(i.bounded,'.'))candidates=candidates.filter(r=>r[0]==='replication');
  let methods=[];
- if((limits||m&&matches(m.design,m.protocol))&&!requested&&!observed&&m?.study.some(([a,b])=>matches(a,b))){
+ if((candidates.length||m&&matches(m.design,m.protocol))&&!requested&&!observed&&m?.study.some(([a,b])=>matches(a,b))){
    const study=await get('senses/evidence-methods.json');
    methods=study.related.filter(([a,b,row])=>matches(a,b)&&ok(row)).map(r=>r[2]);
-   limits=undefined;
+   candidates=[];
  }
+ if(i?.roles){
+   const purpose=measurementRequest(norm,last,i.roles);
+   if(purpose==='method')candidates=[];
+   else if(purpose==='general'&&candidates.some(r=>r[0]==='universal')){
+     candidates=candidates.filter(r=>r[0]==='universal');
+   }else if((purpose==='participant'||purpose==='runtime')&&!repeated()){
+     candidates=[[purpose,null,null,i.scope[purpose]]];
+   }else if((purpose==='example'||purpose==='concept'||purpose==='condition')&&!observed){
+     candidates=candidates.filter(([k])=>k==='replication'||(k==='universal'&&purpose!=='condition')||
+        (k==='participant'&&purpose==='concept')||(k==='runtime'&&purpose!=='concept'));
+   }
+ }
+ const limits=candidates.sort(([a],[b])=>priority(a)-priority(b))[0];
  const choices=[...(i?.families||[]),...(i?.topics||[]).map(([a,b,k,why])=>['topic',a,b,k,why])].filter(([label,a,b])=>matches(a,b)&&(!['architecture','model reference'].includes(label)||!except('model')||except('model-name')))||[];
  const lead=(target)=>d.quick.find(r=>r[0]===target&&ok(r));
  if(limits){
@@ -670,7 +701,8 @@ async function resolveQuery(query,d,get,collection=''){
    const details=reasons.details.filter(([pattern])=>matches(pattern,'.')).slice(0,2).map(r=>r[1]);
    const rows=reasons.related.filter(([a,b,row])=>matches(a,b)&&ok(row)).map(r=>r[2]);
    if(/where do i try|can i practice|can i try/.test(norm)&&lead('notice-budget'))rows.unshift(lead('notice-budget'));
-   const gap=(reason||[limits[3],...details].join(' '))+(rows.length?' Related reading only.':'');
+   const intro=typeof limits[3]==='number'?reasons.reasons[limits[3]]:limits[3];
+   const gap=(reason||[intro,...details].join(' '))+(rows.length?' Related reading only.':'');
    return {gap,rows,why:limits[0]};
  }
  const quotation=foldId(query.replace(/^[“”"]+|[“”"]+$/gu,''));

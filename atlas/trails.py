@@ -222,7 +222,16 @@ def install(src,out,volumes,book,page,read,save):
     # Only a request for missing evidence needs the detailed explanations.
     outcomes=read(HERE/'outcomes.json')
     related=read(HERE/'related.json')
-    explanations=index['intents'].pop('details')
+    # Subjects and outcomes select a boundary. Fetch the explanation only
+    # for the selected class, keeping the other notices out of ordinary search.
+    policy=index['intents']
+    policy['roles']=read(HERE/'measurement.json')
+    language=collections.defaultdict(list)
+    for rule in policy['limits']:
+        group=language[rule[0]]
+        group.append(rule[3])
+        rule[3]=len(group)-1
+    explanations=policy.pop('details')
     explanations['methods']=[]
     outcomes['methods']=[]
     for label,details in explanations.items():
@@ -234,7 +243,7 @@ def install(src,out,volumes,book,page,read,save):
             links.append([subject,metric,[v['id']+'#'+s['anchor'],s['heading'],
                           '/'+v['path']+'#'+s['anchor'],'Passage',v['title'],'passage']])
         save(out/'senses'/f'evidence-{label}.json',
-             dict(book=book,details=details,outcomes=outcomes[label],related=links))
+             dict(book=book,details=details,outcomes=outcomes[label],related=links,reasons=language[label]))
     glossary=index['intents']['clarify']
     # The notebook, library and agent instructions are tools, not book
     # passages. Allow direct follow-up without adding a synthetic document.
