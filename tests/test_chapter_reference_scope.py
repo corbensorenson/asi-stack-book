@@ -251,7 +251,7 @@ class EditorialComparisonTests(unittest.TestCase):
 
         owners = review.editorial_review()["chapters"]
         covered = set()
-        for path, commit, count in ((six.OUT, six.PACKET_COMMIT, 8), (later.OUTPUT, later.PACKET_COMMIT, 25)):
+        for path, commit, count in ((six.OUT, six.PACKET_COMMIT, 8), (later.OUTPUT, later.PACKET_COMMIT, 27)):
             packet = json.loads(path.read_bytes())
             changed_count = 0
             for row in packet["chapter_reviews"]:

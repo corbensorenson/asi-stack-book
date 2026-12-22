@@ -64,4 +64,3 @@ class FeaturePackets(unittest.TestCase):
         ):
             with patch.object(torch, "load", side_effect=malformed), self.assertRaises(ValueError):
                 self.c.load_features(path, report, rows)
-

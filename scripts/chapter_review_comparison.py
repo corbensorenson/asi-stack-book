@@ -144,7 +144,7 @@ PATH_READINGS = {
 
 
 # Successors to the independently pinned input at 9f8d339b7. Each entry
-# covers the additional lesson only and confers no new empirical support.
+# covers a lesson and any moved implementation conditions and confers no new empirical support.
 TEACHING_READINGS = {
     # dangerous-capability-domains-and-misuse-uplift
     "a7eebd614408f82aea2cdd2334d83c60401c7bf4169482d56cab4c73b6771e16": (
@@ -340,6 +340,23 @@ def editorial_review() -> dict:
             if successor := TEACHING_READINGS.get(item["chapter_sha256"]):
                 item["chapter_sha256"], reason = successor
                 item["reading"] += " December 22. " + reason
+    # Compare the complete sections, including the prerequisites moved
+    # under Interfaces. The initial packet and its judgments stay fixed.
+    chapters = review["chapters"]
+    for owner, section, condition in (
+        ("perception-sensor-fusion-and-observation-trust", "channel-hypotheses-missingness",
+         "The observation contract still limits which derived claims can update a controller."),
+        ("embodied-agency-real-time-control-and-physical-safety", "barrier-shield-interlock",
+         "The control lease still binds execution to the specific plant."),
+    ):
+        chapters[owner]["changed_sections"].append(section)
+        chapters[owner]["reading"] += " Conditions moved into Interfaces. " + condition
+    chapters["privacy-data-rights-and-information-flow-governance"]["reading"] += (
+        " Read the condensed core together with Interfaces. Parties still include"
+        " the affected group and the record still requires categories, sources and jurisdiction.")
+    chapters["white-box-evidence-interpretability-and-activation-governance"]["reading"] += (
+        " The core states the typed evidence requirement. Interfaces keeps checkpoint,"
+        " tokenizer, population and evaluator bindings. A feature alone cannot license action.")
     return review
 
 

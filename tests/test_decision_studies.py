@@ -7,14 +7,24 @@ import sqlite3
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 SOURCE = Path(__file__).resolve().parents[1]/"experiments/decision_studies"
-sys.path.insert(0,str(SOURCE))
-import handoff
-import lessons
-import receiver
-import review
-from score import paired, sealed, upper
+# Keep generic names such as score local to these tests. Other
+# experiments have different observers and must work in either order.
+names = ("handoff", "lessons", "receiver", "review", "score")
+prior = {name: sys.modules.pop(name) for name in names if name in sys.modules}
+try:
+    with patch.object(sys, "path", [str(SOURCE), *sys.path]):
+        import handoff
+        import lessons
+        import receiver
+        import review
+        from score import paired, sealed, upper
+finally:
+    for name in names:
+        sys.modules.pop(name, None)
+    sys.modules.update(prior)
 
 
 def call(trial, letter):
