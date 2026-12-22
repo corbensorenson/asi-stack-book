@@ -188,7 +188,8 @@ function workedReadings(rows,query,index,allowed=()=>true){
    const match=pattern=>new RegExp('(?:^| )('+pattern+')(?= |$)').test(query);
    if(!match(comparison.exclude)&&comparison.requires.every(match)){
      rows=rows.filter(r=>r[2]!==comparison.row[2]);
-     rows.splice(1-rows.findIndex(r=>r[0]===comparison.essay),0,comparison.row);
+     const [essay]=rows.splice(rows.findIndex(r=>r[0]===comparison.essay),1);
+     rows.unshift(essay,comparison.row);
    }
  }
  return rows.map(row=>{

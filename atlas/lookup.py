@@ -196,7 +196,8 @@ def worked_readings(rows,query,index):
         if not match(comparison['exclude']) and all(map(match,comparison['requires'])):
             rows=[r for r in rows if r[2]!=comparison['row'][2]]
             slot=next(j for j,r in enumerate(rows[:2]) if r[0]==comparison['essay'])
-            rows.insert(1-slot,comparison['row'])
+            essay=rows.pop(slot)
+            rows[:0]=[essay,comparison['row']]
     result=[]
     for row in rows:
         if (row[3] in ('Passage','Activity') and '#' in row[2] and
