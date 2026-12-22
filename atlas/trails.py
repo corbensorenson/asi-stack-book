@@ -80,6 +80,28 @@ def decision_links(glossary, alternatives, sections):
             alternatives[term]=list({r[2]:r for r in old[:2]+rows+old[2:]}.values())
 
 
+def reader_choices(policy, alternatives, sections):
+    """Compile a pair of possible actions with the evidence for each.
+
+    The normal action resolver still requires two cues and declines ties.
+    Keep only the cue words in the initial index. The two labels and their
+    section links travel together in the existing glossary shards.
+    """
+    glossary=policy['clarify']
+    for line in (HERE/'reader-choices.psv').read_text().splitlines()[1:]:
+        term,objects,actions,left,first,right,second=line.split('|')
+        if term in glossary or not term.strip() or first==second or not left or not right or left==right:
+            raise ValueError('Invalid reader choice '+term)
+        rows=[]
+        for source in (first,second):
+            [(v,s)]=sections[source]
+            url='/'+v['path']+'#'+s['anchor']
+            rows.append([source,s['heading'],url,'Passage',v['title'],'passage'])
+        glossary[term]='Do you need to '+left+' or '+right+'?'
+        alternatives[term]=rows
+        policy['ambiguity']['actions'].append([term,objects,actions])
+
+
 def article_body(page):
     """Exclude the explorer's data export and code after the closing article."""
     articles=re.findall(r'<article\b[^>]*>(.*?)</article>',page,re.S|re.I)
@@ -337,6 +359,7 @@ def install(src,out,volumes,book,page,read,save):
             alternatives[word]=choices
     examples(glossary,alternatives,sections)
     decision_links(glossary,alternatives,sections)
+    reader_choices(policy,alternatives,sections)
     # Two signals are required. An overlapping word cannot do both jobs.
     for sense,objects,actions in policy['ambiguity']['actions']:
         a,b=set(objects.split()),set(actions.split())

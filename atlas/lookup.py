@@ -89,6 +89,10 @@ def measurement_request(text,last,roles):
         if has('operationalChoice') and has('resourceGrant'):return 'method'
     if not has('procedure',last) and not has('designRequirement',last):
         if has('reviewQueue') and has('reviewDelay') and has('past'):return 'participant'
+        if has('observedShare') and has('latentOutcome') and has('detection'):return 'runtime'
+        if has('economicOutcome') and has('fieldOrganization') and has('past'):return 'runtime'
+        if (has('absoluteOutcome') and has('extrapolate') and has('systemProperty')
+                and not has('explanation') and not has('localCondition')):return 'dominance'
         if has('past') and has('billingPeriod') and has('serviceCharge'):return 'runtime'
         if has('past') and has('beneficiary') and has('settled'):return 'participant'
         if has('unbounded') and has('dependable') and not has('restricted'):return 'dominance'
@@ -420,11 +424,32 @@ def decision_sense(text,intent):
     if len(words)>16 or re.search(r'\d',text):return None
     cues=intent['ambiguity']
     specific=words-set((intent['broad']+' '+cues['light']).split())
-    choices=set()
-    for sense,objects,actions in cues.get('actions',()):
-        a,b=words.intersection(objects.split()),words.intersection(actions.split())
-        if a and b and len(specific-a-b)<=1:choices.add(sense)
-    return next(iter(choices)) if len(choices)==1 else None
+    # Literal cues take precedence. A past tense or plural can supply a
+    # missing cue, but one word must never fill both roles.
+    def forms(word):
+        yield word
+        if len(word)<5:return
+        if word.endswith(('ies','ied')):yield word[:-3]+'y'
+        if word.endswith('s'):yield word[:-1]
+        for suffix in ('ed','ing'):
+            if word.endswith(suffix):
+                root=word[:-len(suffix)]
+                yield root
+                yield root+'e'
+    for inflect in (False,True):
+        if inflect and len(words)>10:break
+        vocabulary={}
+        for w in words:
+            for form in forms(w) if inflect else (w,):
+                vocabulary.setdefault(form,set()).add(w)
+        choices=set()
+        for sense,objects,actions in cues.get('actions',()):
+            a=set().union(*(vocabulary.get(k,()) for k in objects.split()))
+            if not a:continue
+            b=set().union(*(vocabulary.get(k,()) for k in actions.split()))
+            if b and len(a|b)>1 and len(specific-a-b)<=1:choices.add(sense)
+        if choices:return next(iter(choices)) if len(choices)==1 else None
+    return None
 
 
 def competing_reading(text, intent, fallback):

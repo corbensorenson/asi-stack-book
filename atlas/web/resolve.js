@@ -118,12 +118,34 @@ function decisionSense(text,i){
  const words=new Set(text.split(' '));
  if(words.size>16||/\d/.test(text))return;
  const cues=i.ambiguity,light=new Set((i.broad+' '+cues.light).split(' '));
- const specific=[...words].filter(w=>!light.has(w)),choices=new Set();
- for(const [sense,objects,actions] of cues.actions||[]){
-   const a=objects.split(' ').filter(w=>words.has(w)),b=actions.split(' ').filter(w=>words.has(w));
-   if(a.length&&b.length&&specific.filter(w=>!a.includes(w)&&!b.includes(w)).length<=1)choices.add(sense);
+ const specific=[...words].filter(w=>!light.has(w));
+ for(const inflect of [false,true]){
+   if(inflect&&words.size>10)break;
+   const vocabulary=new Map(),choices=new Set();
+   for(const w of words){
+     const forms=[w];
+     if(inflect&&w.length>=5){
+       if(w.endsWith('ies')||w.endsWith('ied'))forms.push(w.slice(0,-3)+'y');
+       if(w.endsWith('s'))forms.push(w.slice(0,-1));
+       for(const suffix of ['ed','ing'])if(w.endsWith(suffix)){
+         const root=w.slice(0,-suffix.length);
+         forms.push(root,root+'e');
+       }
+     }
+     for(const form of forms){
+       if(!vocabulary.has(form))vocabulary.set(form,[]);
+       vocabulary.get(form).push(w);
+     }
+   }
+   const matching=terms=>terms.split(' ').flatMap(k=>vocabulary.get(k)||[]);
+   for(const [sense,objects,actions] of cues.actions||[]){
+     const a=matching(objects);
+     if(!a.length)continue;
+     const b=matching(actions),used=new Set([...a,...b]);
+     if(b.length&&used.size>1&&specific.filter(w=>!used.has(w)).length<=1)choices.add(sense);
+   }
+   if(choices.size)return choices.size===1?[...choices][0]:undefined;
  }
- if(choices.size===1)return [...choices][0];
 }
 function competingReading(norm,i,fallback){
  const raw=norm.split(' ');
@@ -1044,6 +1066,10 @@ function measurementRequest(text,last,roles){
  }
  if(!has('procedure',last)&&!has('designRequirement',last)){
    if(has('reviewQueue')&&has('reviewDelay')&&has('past'))return 'participant';
+   if(has('observedShare')&&has('latentOutcome')&&has('detection'))return 'runtime';
+   if(has('economicOutcome')&&has('fieldOrganization')&&has('past'))return 'runtime';
+   if(has('absoluteOutcome')&&has('extrapolate')&&has('systemProperty')&&
+      !has('explanation')&&!has('localCondition'))return 'dominance';
    if(has('past')&&has('billingPeriod')&&has('serviceCharge'))return 'runtime';
    if(has('past')&&has('beneficiary')&&has('settled'))return 'participant';
    if(has('unbounded')&&has('dependable')&&!has('restricted'))return 'dominance';
