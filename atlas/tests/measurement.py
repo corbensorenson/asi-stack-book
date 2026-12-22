@@ -20,9 +20,18 @@ def cases(site):
             yield dict(q=q,scope=purpose,note=note,links=[r[2] for r in rows[:2]])
 
 
+    # Keep the incident fixed. The governing metric changes the evidence required.
+    for row in csv.DictReader(Path(__file__).with_name('measurement_scope.psv').open(),delimiter='|'):
+        q=row['request']
+        rows,note=client.search(q)
+        assert note.startswith('No ') and row['category'] in note,(q,note)
+        assert row['required'] in note and row['unrelated'] not in note,(q,note)
+        yield dict(q=q,scope='question',note=note,links=[r[2] for r in rows[:2]])
+
+
 if __name__=='__main__':
     records=list(cases(Path(sys.argv[1])))
-    assert len({r['q'] for r in records})==len(records)==48
+    assert len({r['q'] for r in records})==len(records)==63
     if len(sys.argv)>2:
         Path(sys.argv[2]).write_text(json.dumps(records,ensure_ascii=False))
-    print('24 measurement and design pairs passed locally.')
+    print('24 measurement and design pairs and 15 scope contrasts passed locally.')

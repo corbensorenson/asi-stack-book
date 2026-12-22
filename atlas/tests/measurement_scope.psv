@@ -1,0 +1,16 @@
+category|request|required|unrelated
+participant|How many volunteers completed the installation exercise?|completion count|delayed
+participant|How long did volunteers take to complete the installation exercise?|timings|completion count
+participant|How well did volunteers who completed the installation exercise do a month later?|delayed|completion count
+participant|What was the learning gain for volunteers who completed the installation exercise?|learning gain|completion count
+participant|Did real visitors find the new directory easier to use?|ease|completion
+participant|How many visitors to the workshop changed their answers after reading the new source?|decisions|ease
+runtime|How long was the outage in production?|outage|operator time
+runtime|How many minutes of operator time did the new policy save per outage in production?|operator time|outage log
+runtime|What did that outage in production cost in cloud dollars?|bill|outage log
+runtime|How many duplicate charges did the new receiver prevent in production?|counterfactual|outage
+runtime|What is the measured duplicate charge rate in production?|settlement|outage
+replication|Has an outside lab replicated this result with a newly developed implementation?|implementation|new sample
+replication|Has an outside lab replicated this result with a newly assembled dataset?|dataset|implementation
+universal|Does a theorem guarantee every adapter checks permissions correctly?|refine|physical
+universal|Does a theorem guarantee every physical stop succeeds even with a different adapter?|physical|authorization
