@@ -608,7 +608,9 @@ class Reader:
             if choice:
                 k,n=choice
                 visible=[visible_source(row,d,lookup) for row in result[:2]]
-                if k in visible:return result
+                # Keep a strong direct section link ahead of its guide.
+                # Never displace the first result or an unrelated reading.
+                if k in visible and (visible[0]==k or n<5 or result[1][3]!='Guide'):return result
                 source=landing(k)
                 slot=task_slot(result,source,n,activity)
                 # A few everyday words should not displace a more specific

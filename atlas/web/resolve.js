@@ -557,7 +557,7 @@ async function rank(q,d,get,ok,lead){
    if(choice){
      const [k,n]=choice;
      const visible=result.slice(0,2).map(r=>visibleSource(r,d,located));
-     if(visible.includes(k))return result;
+     if(visible.includes(k)&&(visible[0]===k||n<5||result[1][3]!=='Guide'))return result;
      const source=await landing(k);
      const activity=d.selection.activity.split(' ').some(w=>words.includes(w));
      let slot=taskSlot(result,source,n,activity);
