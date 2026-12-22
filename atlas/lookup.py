@@ -126,7 +126,7 @@ class Reader:
         model=bool(re.search(r'\b(qwen|gemma|deepseek|ouro|huginn|mamba|rwkv|mla|deltanet)\b',q))
         use_essay=essay and (model or (lead and lead[0][0]=='parameter-history'))
         compare=bool(re.search(r'\b(layer|layers|parameter|parameters|attention|gemma|qwen|deepseek|mamba|expert|experts|moe|loop|depth|width|ouro|huginn|embedding)\b',q))
-        content=[stem(w) for w in q.split() if len(w)>2 and w not in d['stop']]
+        content=[stem(w) for w in q.split() if (len(w)>2 or (len(w)==2 and w.isdigit())) and w not in d['stop']]
         ts=list(dict.fromkeys(content))[:12]
         neighbours={}
         vectors=d['prior']['common'].copy()
@@ -223,6 +223,14 @@ class Reader:
         for row in rows:
             if not pair or pair[0][2]!=row[2]:pair.append(row)
             if len(pair)==2:break
+        # If a broad topic rule and an independently retrieved section both
+        # fit, keep the section reachable. A guide may otherwise hide the
+        # strongest lexical result behind a generic exercise.
+        direct=candidates[0][1] if candidates else None
+        conflict=(preferred and direct and direct[3]=='Passage' and
+                  direct[2]!=pair[0][2] and candidates[0][0]>=4)
+        if conflict and preferred[0][0]=='parameter-history':
+            return [direct]+preferred+rows
         if (not pair or pair[0][0] in ('parameter-history','five-paths') or
             len(pair)>1 and pair[1][3] in ('Kit','Activity','Essay') or
             any(v[0]>=3 for v in prox.values())):
@@ -236,6 +244,8 @@ class Reader:
             value+=sum(a*b for a,b in zip(relevance,(.45,.3,.2)))
             if value>weight:
                 choice=guide_row;weight=value
+        if choice and conflict and candidates[0][0]>weight:
+            return [direct,pair[0],choice]+rows
         return pair[:1]+[choice]+rows if choice else rows
     def search(self,q):
         q=q.strip()
@@ -330,7 +340,7 @@ class Reader:
         if nonmodel:lead=[r for r in lead if r[0]!='parameter-history']
         results=self.rank(t,d,lead)
         if results:
-            return [r for j,r in enumerate(results) if r[2] not in [p[2] for p in results[:j]]],found[0][1] if found else 'Related passage · topic or text match'
+            return [r for j,r in enumerate(results) if r[2] not in [p[2] for p in results[:j]]],found[0][1] if found and results[0][2]==found[0][0][2] else 'Related passage · topic or text match'
         if not ids:
             terms={x for x in simple(q).split() if len(x)>3}-set('that this what when where which from have does with would about should could there then will their into show need they than your some more make were book'.split())
             if terms:

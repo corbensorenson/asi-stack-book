@@ -22,7 +22,7 @@ def stem(word):
     return re.sub(r'(?:ing|ed|s|e)$','',word.rstrip('s'))
 
 def terms(text):
-    return [stem(w) for w in re.findall(r'[^\W_]+',unicodedata.normalize('NFKD',text.lower())) if w not in STOP and len(w)>2]
+    return [stem(w) for w in re.findall(r'\d+(?:\.\d+)?|[^\W\d_]+',unicodedata.normalize('NFKD',text.lower())) if w not in STOP and (len(w)>2 or (len(w)==2 and w.isdigit()))]
 
 def encode(n):
     return DIGITS[n//64]+DIGITS[n%64]

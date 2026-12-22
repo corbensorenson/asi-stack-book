@@ -128,7 +128,7 @@ async function rank(q,d,get,ok,lead){
  const guides=cues('guides'),essay=cues('architecture');
  const model=/\b(qwen|gemma|deepseek|ouro|huginn|mamba|rwkv|mla|deltanet)\b/.test(q);
  const useEssay=essay.length&&(model||lead[0]?.[0]==='parameter-history');
- const content=words.filter(w=>w.length>2&&!d.stop.includes(w)).map(stem);
+ const content=words.filter(w=>(w.length>2||/^\d{2}$/.test(w))&&!d.stop.includes(w)).map(stem);
  const selected=[...new Set(content)].slice(0,12);
  const posts=await Promise.all(selected.map(t=>get('terms/'+bucket(t,2048)+'.json')));
  const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
@@ -212,6 +212,10 @@ async function rank(q,d,get,ok,lead){
    return [...preferred,...hits.slice(0,1),...guide.slice(0,1),...hits.slice(1),...lead,...guide.slice(1)];
  }
  const rows=await choose(),first=rows[0],second=rows.find(r=>r[2]!==first?.[2]);
+ const direct=candidates[0]?.[1];
+ const conflict=preferred.length&&direct?.[3]==='Passage'&&direct[2]!==first?.[2]&&candidates[0][0]>=4;
+ if(conflict&&preferred[0][0]==='parameter-history')
+   return [direct,...preferred,...rows];
  if(!first||['parameter-history','five-paths'].includes(first[0])||
     ['Kit','Activity','Essay'].includes(second?.[3])||[...prox.values()].some(v=>v[0]>=3))return rows;
  const lexical=new Map(guides.map(([s,r])=>[r[0],s]));
@@ -223,6 +227,7 @@ async function rank(q,d,get,ok,lead){
        [.45,.3,.2].reduce((s,x,j)=>s+x*(relevance[j]||0),0);
    if(value>weight){choice=row;weight=value}
  });
+ if(choice&&conflict&&candidates[0][0]>weight)return [direct,first,choice,...rows];
  return choice?[first,choice,...rows]:rows;
 }
 async function lexical(query,get,ok){
@@ -281,7 +286,7 @@ async function resolveQuery(query,d,get,collection=''){
  const ids=choices.length?choices.map(r=>r[3]):targets;
  const leads=ids.filter(k=>k!=='parameter-history'||!except('model')||except('model-name')).map(lead).filter(Boolean);
  const rows=(await rank(norm,d,get,ok,leads)).filter((r,j,a)=>a.findIndex(t=>t[2]===r[2])===j);
- if(rows.length)return {rows,why:choices[0]?.[4]||'Related passage · topic or text match'};
+ if(rows.length)return {rows,why:choices.length&&lead(choices[0][3])?.[2]===rows[0][2]?choices[0][4]:'Related passage · topic or text match'};
  return {rows:await lexical(query,get,ok),why:'Shared terms in the chapter question or title'};
 }
 async function verifiedRead(path,revision,read) {
