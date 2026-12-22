@@ -133,6 +133,7 @@ def pack_rules(s):
     while i<len(s):
         start=0;length=0
         for j in reversed(prefix[s[i:i+6]]):
+            if j+6>i:continue
             n=6
             while n<69 and j+n<i and i+n<len(s) and s[j+n]==s[i+n]:n+=1
             if n>length:start,length=j,n
