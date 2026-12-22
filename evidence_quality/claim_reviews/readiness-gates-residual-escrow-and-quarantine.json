@@ -213,10 +213,6 @@
     }
   },
   "prose_candidate_dispositions": {
-    "readiness-gates-residual-escrow-and-quarantine.prose.cefdd10399ca": {
-      "state": "nonmaterial_explanation",
-      "rationale": "Explicit deployed-gate and prevalence limitation narrows inference from the bounded fixture."
-    },
     "readiness-gates-residual-escrow-and-quarantine.prose.1832ca7d388a": {
       "state": "historical_or_source_report",
       "rationale": "Reports exact sacrificial Campaign 4 values rather than creating an independent readiness claim."
@@ -550,6 +546,10 @@
     "readiness-gates-residual-escrow-and-quarantine.prose.d7be445ad328": {
       "state": "nonmaterial_explanation",
       "rationale": "Later observations cannot fill the missing period in this feed scenario."
+    },
+    "readiness-gates-residual-escrow-and-quarantine.prose.4fa5e815d10c": {
+      "state": "editorial_or_question",
+      "rationale": "Expected regression targets in a dependency-selection exercise."
     }
   },
   "prose_review_lineage": [
@@ -708,6 +708,18 @@
       "replacement_candidate_ids": [
         "readiness-gates-residual-escrow-and-quarantine.prose.5da184c207d6"
       ]
+    },
+    {
+      "retired_candidate_id": "readiness-gates-residual-escrow-and-quarantine.prose.cefdd10399ca",
+      "retired_source": "chapters/readiness-gates-residual-escrow-and-quarantine.qmd:707",
+      "retired_sentence": "It does not calibrate a deployed gate, establish prevalence, prove residual",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Explicit deployed-gate and prevalence limitation narrows inference from the bounded fixture."
+      },
+      "retirement_reason": "The historical admission exercise does not show the freshness mechanism worked. The current decision separates that question.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-22"
     }
   ],
   "non_claims": [

@@ -1477,9 +1477,7 @@ result, hardware transfer, or promoted generation mode.
 | `ext_scaling_dllms_2026` | Diffusion language-model evaluation by speed-quality tradeoffs rather than perplexity alone. | No diffusion scaling law, checkpoint, code release, sampling schedule, or speed-quality result has been independently inspected or reproduced here. |
 | `ext_recurrent_transformer_2026` | Layerwise recurrent KV memory, exact tiling, effective-depth/width tradeoffs, cache pressure, and standard autoregressive decoding cost as a current recurrent comparator. | Metadata-first source note only; small-model and asymptotic results are not reproduced and do not establish useful end-to-end speed, quality, recurrent-state correctness, or transfer. |
 
-## Source crosswalk
-
-### Evidence by family {#family-status}
+## Evidence by family {#family-status}
 
 | Family | Repository scope |
 |:--|:--|
@@ -1496,8 +1494,7 @@ result, hardware transfer, or promoted generation mode.
 | State-space or recurrent alternatives | Source-noted external literature; no local test |
 | KV-cache and serving-layer accelerators | Source-noted external literature; no local test |
 
-### Source assignments
-
+## Source crosswalk
 
 | Source ID | Planned use | Readiness |
 |---|---|---|

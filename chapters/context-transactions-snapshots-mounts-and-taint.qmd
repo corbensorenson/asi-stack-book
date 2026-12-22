@@ -46,9 +46,11 @@ open_evidence_gaps:
 
 The [rollback exercise](#worked-rollback-the-context-restores-the-email-remains-sent) leaves the delivered message outside the restored state. Report the local repair and keep the delivery assigned to someone who can follow it up.
 
-## How did four passengers take two seats? {#last-two-seats}
+## How did six passengers take four seats? {#last-two-seats}
 
-Two transactions see two spare seats in the same starting snapshot. Each inserts a reservation for two passengers under a different booking number. With only a check for conflicts on the written rows, both inserts can survive. The capacity predicate is now false. No serial execution of the two transactions with the same check could accept both.
+Run the capacity check again after the first reservation. A serial decision sees the updated count. That protection ends at the transaction boundary. A message that already left has a separate lifecycle.
+
+Two transactions see four spare seats in the same starting snapshot. Each inserts a reservation for three passengers under a different booking number. With only a check for conflicts on the written rows, both inserts can survive. The capacity predicate is now false. No serial execution of the two transactions with the same check could accept both.
 
 [PostgreSQL's isolation chapter](https://www.postgresql.org/docs/current/transaction-iso.html) distinguishes its Repeatable Read snapshot from Serializable execution, where a transaction can fail and require retry. A locked shared capacity row can also force the decision through one place.
 

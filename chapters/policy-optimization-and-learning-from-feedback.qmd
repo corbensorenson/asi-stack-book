@@ -676,22 +676,19 @@ trained checkpoint remains a realization; it becomes qualified only after the
 policy chapter's target evaluations, retained-capability checks, causal probes,
 authority review, effect-complete rollback, and monitoring obligations pass.
 
-## Source crosswalk
-
-### Evidence by family {#family-status}
+## Evidence by family {#family-status}
 
 | Family | Repository scope |
 |:--|:--|
-| Foundational policy gradients | Source-noted via `ext_reinforce_style_rlhf_2024` and `ext_remax_2023`; no local trainer |
-| Trust-region and clipped online RL | Source-noted via `ext_trpo_2015`, `ext_ppo_2017`, `ext_dapo_2025`, and `ext_gspo_2025`; no local online RL run |
+| Foundational policy gradients | Source-noted via `ext_reinforce_style_rlhf_2024` and `ext_remax_2023` for published algorithms. The teaching trainer illustrates one small policy update |
+| Trust-region and clipped online RL | Source-noted via `ext_trpo_2015`, `ext_ppo_2017`, `ext_dapo_2025`, and `ext_gspo_2025`. See the separate [course policy run](../training/reinforcement-learning-and-reasoning.qmd#sampled-tickets) |
 | Zeroth-order and evolution strategies | Source-noted via `ext_openai_es_2017` and `ext_eggroll_hyperscale_es_2026`; no local ES run |
-| Offline preference optimization | Source-noted via `ext_dpo_2023`, `ext_ipo_preference_2023`, `ext_orpo_2024`, `ext_kto_2024`, and `ext_simpo_2024`; no local preference baseline The [local ticket comparison](#reward-versus-tickets) covers DPO only. |
+| Offline preference optimization | Source-noted via `ext_dpo_2023`, `ext_ipo_preference_2023`, `ext_orpo_2024`, `ext_kto_2024`, and `ext_simpo_2024`. The [local ticket comparison](#reward-versus-tickets) covers DPO only. |
 | Verifier-based RL / RLVR | Source-noted via `ext_longrlvr_2026`; process-reward sources beyond this remain queued |
 | Reasoning-budget and latency-aware RL | Source-noted via `ext_deepseek_r1_2025`, `ext_s_grpo_2025`, and `ext_rlhf_limitations_2023`; no local reasoning-budget run |
 | Control-policy RL | Planned ASI Stack experiments |
 
-### Source assignments
-
+## Source crosswalk
 
 | Source ID | Title | Layer | Planned use | Readiness |
 |---|---|---|---|---|

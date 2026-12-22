@@ -425,16 +425,6 @@
       "rationale": "Clarifies that Appendix C is a reader-facing mapping.",
       "target_atom_id": null
     },
-    "cognitive-compilation-and-semantic-ir.prose.4cde95ba70ee": {
-      "state": "duplicate_of_atom",
-      "rationale": "Exact opening fragment of the core claim.",
-      "target_atom_id": "cognitive-compilation-and-semantic-ir.core"
-    },
-    "cognitive-compilation-and-semantic-ir.prose.c66d18d27552": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates the current evidence ceiling and argument state.",
-      "target_atom_id": "cognitive-compilation-and-semantic-ir.minimum.001"
-    },
     "cognitive-compilation-and-semantic-ir.prose.3bb82406fe87": {
       "state": "nonmaterial_explanation",
       "rationale": "Completes a source-mapping limitation sentence.",
@@ -814,6 +804,16 @@
     "cognitive-compilation-and-semantic-ir.prose.597b85cc4601": {
       "state": "nonmaterial_explanation",
       "rationale": "Applies the existing obligation check to a deleted link. It offers no compiler result."
+    },
+    "cognitive-compilation-and-semantic-ir.prose.e4cf4669a793": {
+      "state": "duplicate_of_atom",
+      "rationale": "The core compilation proposition owns the requirement to check the actual target independently.",
+      "target_atom_id": "cognitive-compilation-and-semantic-ir.core"
+    },
+    "cognitive-compilation-and-semantic-ir.prose.1c513322700f": {
+      "state": "duplicate_of_atom",
+      "rationale": "The core compilation proposition owns the requirement to check the actual target independently.",
+      "target_atom_id": "cognitive-compilation-and-semantic-ir.core"
     }
   },
   "non_claims": [
@@ -947,6 +947,38 @@
       "replacement_candidate_ids": [
         "cognitive-compilation-and-semantic-ir.prose.597b85cc4601"
       ]
+    },
+    {
+      "retired_candidate_id": "cognitive-compilation-and-semantic-ir.prose.4cde95ba70ee",
+      "retired_source": "chapters/cognitive-compilation-and-semantic-ir.qmd:159",
+      "retired_sentence": "Cognitive Compilation should own a versioned, consumer- and target-relative",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Exact opening fragment of the core claim.",
+        "target_atom_id": "cognitive-compilation-and-semantic-ir.core"
+      },
+      "retirement_reason": "Restored the full compilation requirement and qualified the name-dependent QCSA comparisons.",
+      "replacement_candidate_ids": [
+        "cognitive-compilation-and-semantic-ir.prose.e4cf4669a793",
+        "cognitive-compilation-and-semantic-ir.prose.1c513322700f"
+      ],
+      "recorded_on": "2026-12-22"
+    },
+    {
+      "retired_candidate_id": "cognitive-compilation-and-semantic-ir.prose.c66d18d27552",
+      "retired_source": "chapters/cognitive-compilation-and-semantic-ir.qmd:177",
+      "retired_sentence": "The claim remains at `argument`: the current evidence establishes exact",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates the current evidence ceiling and argument state.",
+        "target_atom_id": "cognitive-compilation-and-semantic-ir.minimum.001"
+      },
+      "retirement_reason": "Restored the full compilation requirement and qualified the name-dependent QCSA comparisons.",
+      "replacement_candidate_ids": [
+        "cognitive-compilation-and-semantic-ir.prose.e4cf4669a793",
+        "cognitive-compilation-and-semantic-ir.prose.1c513322700f"
+      ],
+      "recorded_on": "2026-12-22"
     }
   ]
 }

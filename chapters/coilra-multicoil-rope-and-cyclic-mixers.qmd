@@ -28,6 +28,8 @@ The [recorded counts](#worked-receipt-to-refusal-trace-the-128-channel-block-cyc
 
 ## Why does moving both positions leave the score alone? {#relative-turn}
 
+Move both tokens together. Their relative angle stays fixed because the common rotation cancels. The identity concerns one score with fixed vectors, so it leaves performance at longer lengths open.
+
 Rotate a two-coordinate query by angle $m\theta$ and its key by $n\theta$. Call the ordinary planar rotation matrix $R$. Its transpose reverses the angle. The dot product is
 
 $$(R(m\theta)q)^T R(n\theta)k=q^T R((n-m)\theta)k.$$

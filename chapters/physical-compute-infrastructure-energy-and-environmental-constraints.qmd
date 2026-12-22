@@ -34,6 +34,8 @@ The [capacity example](#worked-capacity-edge-two-workloads-consume-every-declare
 
 ## How many watt-hours bought a correct answer? {#meter-a-result}
 
+Account for the meter's boundary. Device energy alone leaves cooling and power conversion outside the calculation. They enter only with a broader measurement or an explicit estimate.
+
 [An inference energy model](https://arxiv.org/abs/2509.20241) estimates a median .34 Wh per query and an interquartile range .18–.67 Wh for models above 200 billion parameters under its H100 assumptions. That is a modeled distribution over query workloads. A laptop run needs its own meter.
 
 Copy this worksheet and change any input. Count repeated calls in $N$, energy per call in $e$, other energy in $F$ and distinct accepted correct results in $K$. Divide $(Ne+F)$ by $K$. Avoid counting cooling twice if the estimate already includes it.

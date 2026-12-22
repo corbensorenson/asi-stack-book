@@ -5,7 +5,7 @@
   "semantic_sweep": {
     "reviewed_source": "chapters/virtual-context-abi.qmd",
     "structured_atoms_reviewed": 75,
-    "prose_candidates_adjudicated": 77,
+    "prose_candidates_adjudicated": 79,
     "unowned_material_claims": 0,
     "review_note": "Re-reviewed the complete chapter through the 2026-07-31 P6.10 paper and connector-source mining expansion. Every newly scanned sentence is covered by an exact section digest and bounded existing claim ownership, or classified as status text or a non-independent line-wrap fragment. Source-reported results remain source reports. No new support atom, efficacy inference, evidence transition, release decision, or publication claim was introduced. The 2026-08-09 P7.1c pass then re-reviewed every new reader claim, operational rule, concrete lens, worked-scene proposition, line-wrap fragment, and explicit inference limit is bound to the current chapter and digest-bound editorial packet. Complete propositions map to existing reviewed atoms; fixture reports and fragments remain separately classified. No support-state, evidence, release, SOTA, AGI, or ASI promotion is introduced. The completed EM2 publication-composition additions were re-reviewed; every scanner delta is a line-wrapped ownership or non-inference clause, and the composition adds no new material or support-bearing claim. November 2 chapter-coverage audit reviewed the added secondary-owner explanation and its selected-source limits. New scanner fragments restate existing contracts or report the source taxonomy; core/support and local outcomes are unchanged. This scoped review is not a fresh whole-chapter or source-method qualification. The 2026-11-13 scoped review covers the new clustering or vector-codebook passage and its scanner fragments. Reported timings retain the external protocol and the release-note arithmetic is illustrative. December 11, 2026. The release example separates an omitted source from an omitted fact in the answer. The change leaves support and evidence ownership intact. December 11, 2026. The worked block table distinguishes token placement from the omitted restriction. The change leaves support and evidence ownership intact. December 11, 2026. A missing exception motivates checking the local refresh rule against the optional expiry field. The technical claim retains its previous support. December 11, 2026. The historical lookup now demonstrates why a later question needs the interval behind an answer. The earlier claim and its support remain unchanged. Reviewed the closing example and next decision on 2026-12-12. The missing restriction illustrates how selection and generation failures differ. Reviewed the comparison and evidence limits on 2026-12-13. An ambiguous release illustrates how to choose a recovery for each cause of missing context. Prior fixture results and the evidence limit remain. December 19, 2026. Reviewed the changed candidate lines against their examples and retained the existing claim boundaries."
   },
@@ -493,11 +493,6 @@
       "rationale": "Bounded statement about the OS-style comparator family.",
       "target_atom_id": null
     },
-    "virtual-context-abi.prose.f9e075f32903": {
-      "state": "duplicate_of_atom",
-      "rationale": "Opening fragment of the distinct core owner.",
-      "target_atom_id": "virtual-context-abi.core"
-    },
     "virtual-context-abi.prose.1436f51199c3": {
       "state": "duplicate_of_atom",
       "rationale": "Completes the current evidence ceiling.",
@@ -785,6 +780,19 @@
     "virtual-context-abi.prose.b5a6280e4244": {
       "state": "nonmaterial_explanation",
       "rationale": "The example accounts for the wasted block in the resource bill."
+    },
+    "virtual-context-abi.prose.d1c8eccacb99": {
+      "state": "nonmaterial_explanation",
+      "rationale": "Cost and lost-information consequences of the twelve-word opening-hours example."
+    },
+    "virtual-context-abi.prose.75bde6b6614d": {
+      "state": "nonmaterial_explanation",
+      "rationale": "Cost and lost-information consequences of the twelve-word opening-hours example."
+    },
+    "virtual-context-abi.prose.99fa25480c60": {
+      "state": "duplicate_of_atom",
+      "rationale": "The request and materialization scope is unchanged. Admission still does not imply truth or usefulness.",
+      "target_atom_id": "virtual-context-abi.core"
     }
   },
   "non_claims": [
@@ -899,6 +907,21 @@
       "replacement_candidate_ids": [
         "virtual-context-abi.prose.642063ae220f"
       ]
+    },
+    {
+      "retired_candidate_id": "virtual-context-abi.prose.f9e075f32903",
+      "retired_source": "chapters/virtual-context-abi.qmd:188",
+      "retired_sentence": "Virtual Context ABI should own the static, versioned, consumer- and",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Opening fragment of the distinct core owner.",
+        "target_atom_id": "virtual-context-abi.core"
+      },
+      "retirement_reason": "The adjacent policy limits now travel with the request definition, including the explicit limit on truth.",
+      "replacement_candidate_ids": [
+        "virtual-context-abi.prose.99fa25480c60"
+      ],
+      "recorded_on": "2026-12-22"
     }
   ]
 }

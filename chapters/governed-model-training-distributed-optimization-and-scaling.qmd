@@ -62,6 +62,8 @@ update to agree. The [training course](../training/guide.qmd) starts with one we
 
 ## Can the same weights take a different next step? {#tomorrows-step}
 
+A checkpoint can restore every weight and still give the wrong update. Past gradients survive in momentum. Compare the next step with an uninterrupted run using the same input.
+
 Resume at $w=2$, velocity four. Update $v\gets .9v+g$, then $w\gets w-.1v$. With gradient one the restored velocity gives 1.54 for the next weight. Resetting velocity gives 1.90. [Derive the memory term](../training/training-recipes-and-optimization.qmd#optimizer-memory).
 
 | Restore choice | First | Second | Third |

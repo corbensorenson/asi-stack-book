@@ -24,6 +24,8 @@ The [synthetic case](#worked-trace-a-stale-control-result-and-an-unresolved-defe
 
 ## Which assumption breaks the release argument? {#break-the-case}
 
+Two reports from the same failing feed can defeat the independence assumption. Reopen the affected goal and ask for a separate observation. Unrelated goals still need their own evidence.
+
 Use a textual [Goal Structuring Notation](https://www.scsc.uk/gsn-standard) case. A goal states a claim, a strategy explains the split and a solution points to evidence.
 
 * **G1**. The clean local run may close the fare update.

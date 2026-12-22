@@ -492,21 +492,6 @@
       "rationale": "Restates the insufficiency of partial comparator families.",
       "target_atom_id": "planning-as-a-control-layer.insufficiency.001"
     },
-    "planning-as-a-control-layer.prose.c373f26e86cc": {
-      "state": "duplicate_of_atom",
-      "rationale": "Exact core-claim opening.",
-      "target_atom_id": "planning-as-a-control-layer.core"
-    },
-    "planning-as-a-control-layer.prose.bd59da3cff9c": {
-      "state": "duplicate_of_atom",
-      "rationale": "Exact core dispatch and replan consequence.",
-      "target_atom_id": "planning-as-a-control-layer.core"
-    },
-    "planning-as-a-control-layer.prose.4340e5b6ce91": {
-      "state": "duplicate_of_atom",
-      "rationale": "Exact core non-authority boundary.",
-      "target_atom_id": "planning-as-a-control-layer.core"
-    },
     "planning-as-a-control-layer.prose.878414f95350": {
       "state": "duplicate_of_atom",
       "rationale": "Restates acyclicity as necessary but insufficient.",
@@ -703,6 +688,21 @@
     "planning-as-a-control-layer.prose.d50bf815a567": {
       "state": "nonmaterial_explanation",
       "rationale": "The worked update explicitly withholds any convergence conclusion."
+    },
+    "planning-as-a-control-layer.prose.5ea177b547c5": {
+      "state": "duplicate_of_atom",
+      "rationale": "These are the canonical planning conditions including dispatch preconditions and abstention.",
+      "target_atom_id": "planning-as-a-control-layer.core"
+    },
+    "planning-as-a-control-layer.prose.25a2e31c5d8f": {
+      "state": "duplicate_of_atom",
+      "rationale": "These are the canonical planning conditions including dispatch preconditions and abstention.",
+      "target_atom_id": "planning-as-a-control-layer.core"
+    },
+    "planning-as-a-control-layer.prose.2a1aa63d412b": {
+      "state": "duplicate_of_atom",
+      "rationale": "These are the canonical planning conditions including dispatch preconditions and abstention.",
+      "target_atom_id": "planning-as-a-control-layer.core"
     }
   },
   "non_claims": [
@@ -1237,6 +1237,57 @@
       "recorded_on": "2026-12-12",
       "retired_source": "chapters/planning-as-a-control-layer.qmd:861",
       "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "planning-as-a-control-layer.prose.c373f26e86cc",
+      "retired_source": "chapters/planning-as-a-control-layer.qmd:161",
+      "retired_sentence": "Planning as a Control Layer should own a versioned, consumer-relative plan",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Exact core-claim opening.",
+        "target_atom_id": "planning-as-a-control-layer.core"
+      },
+      "retirement_reason": "Grouped the complete dependency, feasibility and authority conditions in the core.",
+      "replacement_candidate_ids": [
+        "planning-as-a-control-layer.prose.5ea177b547c5",
+        "planning-as-a-control-layer.prose.25a2e31c5d8f",
+        "planning-as-a-control-layer.prose.2a1aa63d412b"
+      ],
+      "recorded_on": "2026-12-22"
+    },
+    {
+      "retired_candidate_id": "planning-as-a-control-layer.prose.bd59da3cff9c",
+      "retired_source": "chapters/planning-as-a-control-layer.qmd:172",
+      "retired_sentence": "request lowering and dispatch, and every feedback-driven change must preserve",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Exact core dispatch and replan consequence.",
+        "target_atom_id": "planning-as-a-control-layer.core"
+      },
+      "retirement_reason": "Grouped the complete dependency, feasibility and authority conditions in the core.",
+      "replacement_candidate_ids": [
+        "planning-as-a-control-layer.prose.5ea177b547c5",
+        "planning-as-a-control-layer.prose.25a2e31c5d8f",
+        "planning-as-a-control-layer.prose.2a1aa63d412b"
+      ],
+      "recorded_on": "2026-12-22"
+    },
+    {
+      "retired_candidate_id": "planning-as-a-control-layer.prose.4340e5b6ce91",
+      "retired_source": "chapters/planning-as-a-control-layer.qmd:175",
+      "retired_sentence": "effect, validate its own predictions, or prove that a decomposition is useful,",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Exact core non-authority boundary.",
+        "target_atom_id": "planning-as-a-control-layer.core"
+      },
+      "retirement_reason": "Grouped the complete dependency, feasibility and authority conditions in the core.",
+      "replacement_candidate_ids": [
+        "planning-as-a-control-layer.prose.5ea177b547c5",
+        "planning-as-a-control-layer.prose.25a2e31c5d8f",
+        "planning-as-a-control-layer.prose.2a1aa63d412b"
+      ],
+      "recorded_on": "2026-12-22"
     }
   ]
 }

@@ -5,7 +5,7 @@
   "semantic_sweep": {
     "reviewed_source": "chapters/stable-capability-fields.qmd",
     "structured_atoms_reviewed": 54,
-    "prose_candidates_adjudicated": 59,
+    "prose_candidates_adjudicated": 68,
     "unowned_material_claims": 0,
     "review_note": "Re-reviewed the complete chapter through the 2026-08-02 SCF lifecycle proof refinement. The new proof-summary sentence is a nonmaterial explanation of two existing formal-target atoms; every other scanned sentence remains covered by bounded existing ownership or status/non-claim classification. No new support atom, efficacy inference, evidence transition, release decision, or publication claim was introduced. The 2026-08-09 P7.1c pass then re-reviewed every new reader claim, operational rule, concrete lens, worked-scene proposition, line-wrap fragment, and explicit inference limit is bound to the current chapter and digest-bound editorial packet. Complete propositions map to existing reviewed atoms; fixture reports and fragments remain separately classified. No support-state, evidence, release, SOTA, AGI, or ASI promotion is introduced. The 2026-08-11 Assurance-Shift source integration was re-reviewed against the current chapter; new material propositions map to existing owners and retain the paper's conceptual evidence ceiling. The November 22 manuscript review reconciled changed prose fragments, scoped fixture and source reports, and restated controls to the current chapter written for the living book. The prior dispositions of removed scanner sentences are retained in the lineage. Claim support and stable atom identities retain their recorded scope. December 11, 2026. Contrast the shared missed referral with four new record-change errors. Both panels are authored cases. No support change. December 11, 2026. Corrected the attribution of the fourth coverage dimension against section 4.3 of the author paper. Distinguished invariants from the separate section 7.2 interface test. No observed execution or qualification follows. Reviewed the closing example and next decision on 2026-12-12. The example names the permitted trial, an inventory change that can invalidate it and the fallback. Reviewed the interface questions on 2026-12-12. Grouped existing interface fields by the questions they help answer. These prompts make no new factual claims. December 14, 2026. The shared error on copy-09 illustrates why the schema alone leaves equivalence open."
   },
@@ -640,11 +640,6 @@
       "rationale": "Question-form elaboration of the behavioral-refinement admission mechanism.",
       "target_atom_id": "stable-capability-fields.mechanism.004"
     },
-    "stable-capability-fields.prose.32a142bf850f": {
-      "state": "duplicate_of_atom",
-      "rationale": "Inline labeled duplicate of the manifest-owned core atom.",
-      "target_atom_id": "stable-capability-fields.core"
-    },
     "stable-capability-fields.prose.dedde71e13e4": {
       "state": "duplicate_of_atom",
       "rationale": "Core non-claim and finite-evidence ceiling.",
@@ -854,6 +849,50 @@
     "stable-capability-fields.prose.e6e5dde8b2fc": {
       "state": "editorial_or_question",
       "rationale": "Prompts the reader to specify which uses a comparison covers."
+    },
+    "stable-capability-fields.prose.2e4683baefa4": {
+      "state": "nonmaterial_explanation",
+      "rationale": "Substitution example and measurement setup clarify what the existing consumer contract protects."
+    },
+    "stable-capability-fields.prose.4fad4985dee5": {
+      "state": "nonmaterial_explanation",
+      "rationale": "Substitution example and measurement setup clarify what the existing consumer contract protects."
+    },
+    "stable-capability-fields.prose.76397ba6e2d6": {
+      "state": "nonmaterial_explanation",
+      "rationale": "Substitution example and measurement setup clarify what the existing consumer contract protects."
+    },
+    "stable-capability-fields.prose.0bf694eef3cd": {
+      "state": "nonmaterial_explanation",
+      "rationale": "The uncertainty calculation conditions on hypothetical independent draws from the public-copy population."
+    },
+    "stable-capability-fields.prose.de07b6944743": {
+      "state": "duplicate_of_atom",
+      "rationale": "The field specification already binds a version to a consumer and limits what that record can show.",
+      "target_atom_id": "stable-capability-fields.core"
+    },
+    "stable-capability-fields.prose.ff7c9e6ebb2b": {
+      "state": "duplicate_of_atom",
+      "rationale": "The field specification already binds a version to a consumer and limits what that record can show.",
+      "target_atom_id": "stable-capability-fields.core"
+    },
+    "stable-capability-fields.prose.70f31dfb7d0f": {
+      "state": "duplicate_of_atom",
+      "rationale": "The field specification already binds a version to a consumer and limits what that record can show.",
+      "target_atom_id": "stable-capability-fields.core"
+    },
+    "stable-capability-fields.prose.159afc6cb5c0": {
+      "state": "nonmaterial_explanation",
+      "rationale": "A name match and local recovery leave the behavioral and production comparisons unresolved."
+    },
+    "stable-capability-fields.prose.f404e5f5a20c": {
+      "state": "nonmaterial_explanation",
+      "rationale": "A name match and local recovery leave the behavioral and production comparisons unresolved."
+    },
+    "stable-capability-fields.prose.77372af56269": {
+      "state": "duplicate_of_atom",
+      "rationale": "The field specification already binds a version to a consumer and limits what that record can show.",
+      "target_atom_id": "stable-capability-fields.core"
     }
   },
   "non_claims": [
@@ -986,6 +1025,24 @@
         "stable-capability-fields.prose.23243c40c961",
         "stable-capability-fields.prose.e6e5dde8b2fc"
       ]
+    },
+    {
+      "retired_candidate_id": "stable-capability-fields.prose.32a142bf850f",
+      "retired_source": "chapters/stable-capability-fields.qmd:133",
+      "retired_sentence": "[stable-capability-fields.core, label: Design rationale, support: argument] A Stable Capability Field should be a versioned, consumer-relative substitution contract binding observable semantics, authority, exact implementation and environment identity, qualification and evaluator lineage, lifecycle and incident state, preserved regressions, state movement, and effect-complete rollback duties.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Inline labeled duplicate of the manifest-owned core atom.",
+        "target_atom_id": "stable-capability-fields.core"
+      },
+      "retirement_reason": "Restored the complete consumer-relative field text in the core and retained the earlier qualification in Interfaces.",
+      "replacement_candidate_ids": [
+        "stable-capability-fields.prose.de07b6944743",
+        "stable-capability-fields.prose.ff7c9e6ebb2b",
+        "stable-capability-fields.prose.70f31dfb7d0f",
+        "stable-capability-fields.prose.77372af56269"
+      ],
+      "recorded_on": "2026-12-22"
     }
   ]
 }

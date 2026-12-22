@@ -143,6 +143,136 @@ PATH_READINGS = {
 }
 
 
+# Successors to the independently pinned input at 9f8d339b7. Each entry
+# covers the additional lesson only and confers no new empirical support.
+TEACHING_READINGS = {
+    # dangerous-capability-domains-and-misuse-uplift
+    "a7eebd614408f82aea2cdd2334d83c60401c7bf4169482d56cab4c73b6771e16": (
+        "a4736e068b962b1c882f7f0a6865b48134a63913d94c69b30d66f9374ca255ca",
+        "Net change uses the four switched labels. Sorting precision does not estimate sensitive uplift."),
+    # military-ai-autonomous-weapons-and-strategic-stability
+    "61d1f1705d73eca8e75ad1274fe8a42f89e069a90f27354a4c63bcce0fe20a56": (
+        "783c042cdc986307237058b459eb49aafcff4f64a3f324ebedbbec684d39c54e",
+        "The fictional print deadline separates a timely veto from redress. Neither institutional source times this office."),
+    # human-factors-and-meaningful-control-in-oversight
+    "2332f717f7984b6c6bc4dab5fd6fa2e1711cb6945ae492bcfe5b4307e89fbcff": (
+        "a5b1f1338a106428a79af79acdaab9239ec25e1ed600472a5a877882550960dd",
+        "Moving the criterion can raise both rates at almost unchanged sensitivity. Automation and the timer still need separate comparisons."),
+    # human-ai-communication-persuasion-and-epistemic-security
+    "67d50690009199f18e0e23b53a0e2e9f64ba17f2c11945299fb0cbe685b13574": (
+        "1ad0e8fe622d4cd3850117b69ad9016ed559ebe63b4da9005b079b876e8b521b",
+        "Agreement odds and untied wins describe debates. A voluntary refusal test remains a proposal."),
+    # inner-alignment-mesa-optimization-and-learned-objective-integrity
+    "d142479242723343b7c4de3fe77840bf1bef28c9cff3b578e6926699f9bffb95": (
+        "c52f14424786aa91c71be0360ea4f9337415b4a9cb6abf3c7749c59334716e18",
+        "The heading and unreadable alternatives tie in accuracy but disagree on the crossed inputs. No private goal is inferred."),
+    # governed-objective-formation-value-learning-and-goal-integrity
+    "073a44b8b9649aaa1e227830b4d8d0bab5b5253600a3417165a69ac437433aa2": (
+        "b166a75e03feae90fba2a036b797502f8b2b25624ff90de97edf15032c744bf4",
+        "The option calculation prices review before the lease ends. A preference score conveys no new permission."),
+    # institutions-international-coordination-and-public-legitimacy
+    "c94fe45cc6b6848df5bed528973a811ac5f379ab912451aabf35ad8d325d50f2": (
+        "c22fb377d28008240ee4d4eedc4cb6e8237b6d65374ef63b261ec661097bb55e",
+        "Inspection, confidential reporting and corrective powers belong to different institutions. The recount rule is fictional."),
+    # societal-resilience-and-misuse-defense
+    "da421968ca21bd2181002afaa024243731185debc11f08311569ffc03d68fafe": (
+        "cda00fd9e248a318185d137ccc983bb39419a01811bd076e2100fa6b37d252fc",
+        "Service continuity, dated software remediation and compensation remain distinct in the company account."),
+    # adversarial-machine-learning-and-model-attack-surface
+    "9fc1753b8d2040ae7fc5923ad10eb1e56f0ff39ae259a45183ee8b186bcc5d97": (
+        "67289b5cd94ffa4a45c9ac099a45dc007ffe359cc356ab9b64028faeaec2d3d3",
+        "The palette example counts misses separately from false alarms, without claiming a live defense."),
+    # privacy-data-rights-and-information-flow-governance
+    "9afd4169defdd29b075a249e4356d68ff2684839dfdd2cc3b641660fdfe5030b": (
+        "a0d856d131f29d47553133f14d6c470ac7a697621cfedc39531c4f1a9c22f066",
+        "A probability ratio and an estimator's change on deletion answer separate questions. Neither records erasure."),
+    # confidential-and-verifiable-ai-computation
+    "1011d754bc530d4ef8cc62c0cfb5572d59bab2beecb4c568f9be2aa16255fd49": (
+        "15b38fcfd61a3745b26232fab6af93cf5278b7faa726c17648b3061d9ed6ebfc",
+        "Environment measurement, summation proof and recomputation all leave the eleventh row unsettled."),
+    # open-weight-release-and-post-release-control
+    "be60b3cb61ecad81337eedd93791eacf3738147b7b3ddd349bdd2f76e8ae4974": (
+        "91e5cde17ea26253a77e44006afabf731c46a464a9807277214ebd20d462cd2d",
+        "Disabling a link ends access through that route. The example tracks the outstanding downloaded copy separately."),
+    # autonomous-replication-proliferation-and-containment
+    "ea00de72d8ab81abc239a2b95d0590c968914906226762b99ee0453cc0a9f68d": (
+        "044fddc1340ed26e780a42d6185834513af1eb5db6e2c0e45e30136ca80a3fee",
+        "The aggregate benchmark and an approved archive do not establish independently continued service."),
+    # perception-sensor-fusion-and-observation-trust
+    "96195289305aecdce353e8e108ef72c139937deec9eb6194f4935bf472e87481": (
+        "2a59a3cbd18f92447ed9fe2308080d7848b0976cf441f2d44d1639e08d23294a",
+        "Averaging divides only the private contribution. The calculation assumes centered independent components."),
+    # governed-world-models-and-reality-grounding
+    "05df03f1348852497986213f9fa60832103992eff52b3f88d06ff7fb039adbd8": (
+        "f720e26ccefcc19c91b19be4398100553ac6ccc7c31cb68233516c8b1f6f0d53",
+        "Both causal worlds fit the same four rows. Their reversal predictions split and neither identifies an actual intervention effect."),
+    # durable-semantic-memory-and-knowledge-lattices
+    "7bde2b05d599c1d6d9c6555fc3054472f69bc195b0ddd9fbccbd3b0f64d9664b": (
+        "cba7c9467b4e783d689a51d3b7bdbf5b3fd713fe32422c0024496edbd1a8556f",
+        "The version check spends four probes to avoid one stale use. Its assumption about complete dependencies is explicit."),
+    # human-ai-organizations-delegation-and-accountability
+    "6c6d6b5ffb71a94d9207916a0cbf1a00c71dd26393d7fa34fa39f09e131364f7": (
+        "6f47936f7b39c4e234273ba7453fbbd8d840ee8bd4ea6fd37ceec38891ba710b",
+        "The fare dispute motivates separating a public correction from a purchase remedy without generalizing the ruling."),
+    # human-ai-symbiosis-neurotechnology-and-cognitive-sovereignty
+    "b0e33f5aa9b86526e391ea5b9c4c670bcc95d40cc1b20aff771b78d003fbb3a1": (
+        "235adc386f6e1049eee4142353f883944ba077f4fe34358309ec1884d35d5614",
+        "The team improves on one member and loses to the stronger one. The meta-analysis uses standardized effects."),
+    # ai-deployment-transition-distribution-and-human-agency
+    "1f4f10265727650c375a521e500b0b57e4f019dbbfa681e48f8d0caf6ca6df3d": (
+        "1f5cffe287188611f76ca6071d9868bd28839b613e013e5d59a03773cfd4076b",
+        "The labor-hour example charges transferred review. Employment exposure is kept separate from measured productivity."),
+    # embodied-agency-real-time-control-and-physical-safety
+    "1234e15bd78a0cffa7cc0e1ea5a293af5764680a34815ecb1723026b6b839a39": (
+        "aa184d364d7ff3769c4f5a976c89bc0ca785598f2de0053cf09e7ee5395cbb92",
+        "The phase calculation holds crossover fixed and approximates sample delay. It certifies no physical controller."),
+    # multi-agent-dynamics-collective-intelligence-and-systemic-risk
+    "21af6622bf198d67b9522788bd74348b626306ed1036b1e2713012cab73404f0": (
+        "5f5fb25c0d068278bd27db1291e95a1c117e66faa9c644d3ab61440a87070d90",
+        "The congestion game separates private incentives, total wait and shared infrastructure. No outage probabilities were measured."),
+    # relational-dimension-compilation-and-polyadic-cognition
+    "b9479da7fbf830a8d0ca6f743eca8b26aa805ac997f3e3dbc212e83809e6a66f": (
+        "a8b11dc8a9b7973d05204a0e7359a3ad7519f812360e18e747f85de596d39916",
+        "Matching pair counts lose parity on the displayed triples. A simpler bit is sufficient for this family."),
+    # governed-model-training-distributed-optimization-and-scaling
+    "01b1f49e2587c9dff28552056cbd5bb809117d1d8bf13f25b5a1e98155b82b4c": (
+        "5af779789b4003b19cf9d9aa92375f6796c75c868ff14d5fa515fc5011b25bc0",
+        "Restarts diverge on velocity, input cursor and random sign. The three steps are a scalar exercise only."),
+    # learning-theory-generalization-and-scaling-science
+    "758391adbee1ae655e1fe04c6e14a8b2cfe7f9b1b732a34550b682e0af830f26": (
+        "604b32d4b36b73044362c965edb2077329a7572629478c3e80becee16f407141",
+        "The flat forecast wins the retrospective split. Omission sensitivity is distinct from a confidence interval."),
+    # physical-compute-infrastructure-energy-and-environmental-constraints
+    "333b620e1ba5e8dd056447a4bcd3941ef98d704668e459f7d130230c500230a7": (
+        "96c18366ae7fbeed805a3ba976025d63e841d18d741dda1d8de2dd42b23fbbe1",
+        "The worksheet varies published modeled energy rates and a hypothetical success denominator, without local energy claims."),
+    # executable-specifications-and-lean-proof-envelope
+    "09c3c644f35e55ba612796db9c8e1b8fcf1d9d9647514416eb90cd549147c19f": (
+        "a7fcde477c34ff7fb46a72711e45bdb16e8aa6da2f5faa309547a47a9ea52a91",
+        "The observed-object change separates a proof about flags from a scoped receipt. The 128 combinations leave the interruption gap open."),
+    # white-box-evidence-interpretability-and-activation-governance
+    "89fba14a690ba425da6ac09ef244c593b61c23712bbdd624d4911f41b7a3284a": (
+        "29f6e44dba433118ad4f7437fa4f852a021608e6d9096fcf4a284f90beaf9a31",
+        "Reading a redundant color coordinate and intervening on it lead to different conclusions. The held-out renderer shift is constructed."),
+    # content-authenticity-watermarking-and-synthetic-media-integrity
+    "6eb4b8888bbbe1aaba3495535e9317ba41186449c227a2adb76ff0fc3c8abb68": (
+        "0b5850017283e6a22ce3fc94be151ce22f5c58a1ba918f7f4f5e5c056cd8baa3",
+        "The detector calculation changes prevalence at approximately equal rates. No performance estimate transfers to a live stream."),
+    # governed-operations-incident-command-and-graceful-degradation
+    "6f8329198b662bfbeace2f0b8c5d20299857bd008103c864d4530e99d92d32f3": (
+        "b5137beb7d101d5e0813f2f381b567c6fdd60a36ed6e7291ade5e8d2def27bd0",
+        "Timestamp intervals can overlap even with a trace link. The incident account and the delivery simulation remain distinct."),
+    # data-engines-continual-learning-and-unlearning
+    "3d3059d3321fd3aa5e7ff362dd5ab8a5734e0f1aac9eabd5e595aa87fcd3bbf8": (
+        "b9ac1a079931533d597b53cdf93b1cc0f6006c3b35dcec0a0869b5cc53f7d16f",
+        "Subtraction matches both fitted centers on the synthetic data. Matching just a subset of predictions would be weaker."),
+    # scientific-discovery-and-experimental-governance
+    "3fc2818d6f9d3136da91e13563ceb6fdd6504135e61a0b81bf6ad4f39a827ccb": (
+        "c8c47086132362591c11ca4529ea61729e108e272b06e94a042b003fffadaaa5",
+        "The register contains three authored cases. The 21-look calculation has separate hypothetical independence assumptions."),
+}
+
+
 def editorial_review() -> dict:
     raw = REVIEW.read_bytes()
     if hashlib.sha256(raw).hexdigest() != REVIEW_SHA256:
@@ -207,6 +337,9 @@ def editorial_review() -> dict:
             if successor := PATH_READINGS.get(item["chapter_sha256"]):
                 item["chapter_sha256"], reason = successor
                 item["reading"] += " December 20. " + reason
+            if successor := TEACHING_READINGS.get(item["chapter_sha256"]):
+                item["chapter_sha256"], reason = successor
+                item["reading"] += " December 22. " + reason
     return review
 
 

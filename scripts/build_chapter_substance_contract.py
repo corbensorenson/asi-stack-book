@@ -1065,6 +1065,10 @@ def section_review(chapter_id: str) -> dict | None:
                             "Compared with 9dc787ac7. Shaw et al. Table 1 supplies a parity rule through "
                             "initialization. Table 3 separates model cost and prediction. The proposed "
                             "fourth condition adds no observation or new generalization claim."])
+    from chapter_review_comparison import TEACHING_READINGS
+    if decision and (update := TEACHING_READINGS.get(decision["reviewed_sha256"])):
+        decision = dict(decision, reviewed_sha256=update[0], reviewed_date="2026-12-22",
+                        review_basis=[*decision["review_basis"], update[1]])
     return decision
 
 
