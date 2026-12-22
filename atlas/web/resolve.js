@@ -995,6 +995,8 @@ function measurementRequest(text,last,roles){
    if(has('capacityRule')&&has('capacityUse')&&!has('explanation'))return 'dominance';
    if(!has('invariant')){
      if(has('memoryGauge')&&has('memoryScreen')&&has('meter'))return 'runtime';
+     if(has('actual')&&has('visibility')&&has('persistentWrite')&&has('deliveryRate'))return 'runtime';
+     if(has('elapsedWork')&&has('computeStep')&&has('runScope')&&has('claim'))return 'runtime';
      if(has('deliveryRate')&&has('fieldPopulation')&&has('fieldOutcome'))return 'runtime';
      if(has('recommendation')&&has('practiceAction')&&!has('claim'))return 'method';
    }

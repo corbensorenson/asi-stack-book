@@ -275,7 +275,7 @@
     "order": "Do you mean the order of training examples, inspection order, dependencies in a plan or the status of a purchase?",
     "test": "By “test”, do you mean an exercise you can replay, a fresh holdout for transfer, leakage between training and test splits, answer labels leaking into a selector or a check before an action is allowed?",
     "plan": "By “plan”, do you mean a sequence of actions, a reusable procedure, an experiment design or a training schedule?",
-    "checkpoint": "By “checkpoint”, do you mean model parameters and architecture, the training step and optimizer state, a service rollback version or a release gate?",
+    "checkpoint": "By “checkpoint”, do you mean model parameters and architecture, resuming the training step with optimizer and sampler state, qualifying a replacement model for service, a service rollback version or a release gate?",
     "loss": "Is this a training objective, a regression after rewriting, the cost of a wrong decision or measured harm that might omit people who never got service?",
     "change": "By “change”, do you mean a weight update, a correction in memory, a version rollback or compensation for an external effect?",
     "pass": "By “pass”, do you mean credit for a correct answer, a second human review, a forward pass through a network or an extra application of a shared block?",
@@ -409,7 +409,7 @@
     "measure": "Do you want to measure training loss, service latency, evaluation accuracy or the effects of human oversight?",
     "error": "Is this a wrong answer, a mistaken reference label, statistical uncertainty or a failed external request?",
     "simulator": "By “simulator”, do you mean a learned world model, a practice exercise or the evidence limit of a simulation?",
-    "branch": "Do you mean an alternative plan to join, concurrent writes to shared memory or isolated edits to context, a training path from a checkpoint or a version of code in Git?",
+    "branch": "Do you mean an alternative plan to keep at a join, a Git branch holding the history of a compensating change, concurrent writes to shared memory or isolated edits to context, a training path from a checkpoint or a version of code in Git?",
     "signature": "Do you mean human sign-off on a decision, a tool’s input contract or a software release signature?",
     "deadline": "By “deadline”, do you mean a service response time, time for human intervention or a limit on planning and search?",
     "reader": "By “reader”, do you mean the short book edition, a participant in a study or the retrieval model that reads a memory?",
@@ -1153,6 +1153,9 @@
       "connectors": "a an the this that these those by for is are was do does can could would should will i we you me us my our am m re ve getting get find lost here there about s to of in on it kind type what which why how where when people someone they say says saying use using used book text chapter exactly just still quite really please bit little again briefly unsure uncertain haven t sure sorry struggling trying help different way ways and actually with called as think thinking plain language words simple"
     },
     "actions": [
+      ["routing", "router routers routing", "sending send sends distribute distributes splitting split dispatches destinations"],
+      ["checkpoint", "checkpoint checkpoints", "switch replace swap change matching match compatible"],
+      ["branch", "branch branches", "retain keep preserve after archive delete discard"],
       ["signature", "signature signatures signatory", "whose who needs needed requires required permission decides approve signs lets proceed authorize allows authorization approval"],
       ["practice", "practice practicing practising rehearse rehearsing", "continue keep still deploy deployment deployed"],
       ["selection", "selector picker router", "see sees visible knows access available observe inspect"],

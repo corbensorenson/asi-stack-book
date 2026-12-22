@@ -91,6 +91,8 @@ def measurement_request(text,last,roles):
         if has('capacityRule') and has('capacityUse') and not has('explanation'):return 'dominance'
         if not has('invariant'):
             if has('memoryGauge') and has('memoryScreen') and has('meter'):return 'runtime'
+            if has('actual') and has('visibility') and has('persistentWrite') and has('deliveryRate'):return 'runtime'
+            if has('elapsedWork') and has('computeStep') and has('runScope') and has('claim'):return 'runtime'
             if has('deliveryRate') and has('fieldPopulation') and has('fieldOutcome'):return 'runtime'
             if has('recommendation') and has('practiceAction') and not has('claim'):return 'method'
     # Select the observed unit before general service or participant cues.

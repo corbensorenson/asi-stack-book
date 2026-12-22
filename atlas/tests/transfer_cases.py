@@ -16,7 +16,17 @@ def test(site, out):
                             scope='question' if '?' in note or note.startswith('No ') else 'comparison'))
         return links, note
 
+    def visible(link):
+        path, sep, number = link.partition('#reading-')
+        if sep and path.startswith('/explore/guides/'):
+            guide = site / (path.strip('/') + '.json')
+            return json.loads(guide.read_bytes())['sources'][int(number)-1]['url']
+        return link
+
     for query, anchor in [
+        ('Changing another passenger alters my ticket. Which label goes with each start?', 'broken-batch'),
+        ('Which graph dependency demands capacity before work can start?', 'dependencies-have-types'),
+        ('Can the optimizer extend the budget ceiling when training loss improves?', 'training-authority-expires'),
         ('Where does the station vocabulary encode an output ticket number?', 'ticket-ids'),
         ('Can different detour variants of my journey leak across a split?', 'journey-split'),
         ('What part of the platform photo should I crop to maximize the reward?', 'crop-choice'),
@@ -25,10 +35,18 @@ def test(site, out):
         ('How do constrained ticket decoders handle a wrong but valid destination?', 'journey-capstone'),
     ]:
         links, note = ask(query)
-        assert any('#' + anchor in link for link in links), (query, links)
+        assert any('#' + anchor in visible(link) for link in links), (query, links)
         assert not note.startswith('No '), note
 
     for query, expected in [
+        ('What fraction of real writes became visible only after ten seconds?', ('No runtime', 'commit')),
+        ('How many downloaded copies were erased?', ('No runtime', 'removed')),
+        ('What was the measured token rate for each active user?', ('No runtime', 'per user')),
+        ('Was there an independent confirmation of the Answerability Atlas result?', ('No independent', 'advancement')),
+        ('Does the fastest schedule guarantee safety?', ('No universal', 'critical path')),
+        ('Can I keep both branches?', ('join', 'compensating')),
+        ('What needs to match if I swap checkpoints?', ('optimizer', 'replacement')),
+        ('Why does the router split the work?', ('tokens', 'request')),
         ('Whose signature do we need for this?', ('owner', 'independent reviewer')),
         ('Should I keep rehearsing once deployed?', ('human skills', 'learner')),
         ('How many paying customers got refunded?', ('No runtime', 'refund')),

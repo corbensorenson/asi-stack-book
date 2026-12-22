@@ -1,5 +1,8 @@
 {
   "runtime": [
+    [["writes?|commit|receiver|replica|transaction", "visible|visibility|propagat|showed up|became readable"], "No runtime distribution of write visibility is established. Pair each commit with the first read that observes it, keep unseen writes in the denominator and report the observation window. Authored traces cannot supply a field rate."],
+    [["token rate|tokens? per user|generation rate|decode rate"], "No runtime measurement establishes the sustained token rate per user. Time each active stream under the stated load. A roofline gives a ceiling and aggregate throughput can hide a slow stream."],
+    [["outer|workflow|end to end|pipeline", "optimizer|updating|learner|parameter update"], "No runtime record apportions elapsed workflow time to updates of the evaluated learner. Time its optimizer steps separately and trace the selected checkpoint through export, reload and evaluation."],
     [["peak|high water|resident", "host|cpu |system ram|main memory"], "No runtime measurement establishes peak host RAM. Record resident bytes on the host throughout loading and serving, including temporary buffers and shared pages. Parameter counts and device allocation describe different quantities."],
     [["refun|reimburs|paid back"], "No runtime records establish a refund rate or amount. Match settled refunds to eligible purchases. A booking decision in an exercise supplies no evidence that a passenger received money."],
     [["external|download|recipient|copies|public", "delet|eras|vanish|disappear|recall"], "No runtime count establishes how many external copies were removed. Disabling the original link leaves downloaded copies unobserved. Count known recipients and verify deletion separately."],
@@ -59,6 +62,7 @@
     ["production (?:incident|outage|error|failure)|outage (?:probability|rate|frequency)|failure frequency|production frequency", "No runtime observation gives a production frequency. A designed mix of failures sets the case counts. Use an incident log and a denominator of real requests or exposure time."]
   ],
   "participant": [
+    [["publication|publish|editor|acceptance|accept or reject", "reviewer|referral|price"], "No participant count establishes how many reviewers changed a publication decision. Record each verdict before and after the referral, including unchanged verdicts. A worked price comparison supplies no observed behavior."],
     [["saw|exposed|encountered|viewed|visited", "page|link|url|revision|site|broken|fault"], "No participant exposure count is available. Link each visit to the revision served during the fault and distinguish viewing the page from seeing the defect. A repair replay supplies neither observation."],
     [["fast|quick|speed|long|timing|time to|minutes|seconds", "take over|took over|takeover|handover|hand off|handoff"], "No participant timings establish how fast people took over. Compare elapsed time from loss of assistance to correct unaided recovery under each condition. Include people who never finished."],
     [["refun|reimburs|paid back"], "No participant data establish which passengers received refunds. The invented booking exercise models a decision. A refund rate needs settled payments matched to eligible passengers."],
@@ -107,6 +111,7 @@
     ["unaided|without (?:assistance|help|the assistant)", "No participant data show what people accomplished unaided. Record each attempt before help becomes available and count everyone assigned the task."]
   ],
   "replication": [
+    [["atlas(?: |$)", "answerability|phase (?:three|3)|advancement", "advancement|confirmation|confirmatory"], "No independent confirmation estimate is available for the Answerability Atlas study. The development result missed the advancement criteria. Confirmation never ran, so even an estimate of zero would misstate the evidence."],
     [["checkpoint|loss curve|weights|training pack", "link|inherit|ancestry|contribut|parent|upstream|carried"], "No independent replication connects that training loss to the evaluated weights. Verify the parent checkpoint, reload the export and swap only the upstream weights while holding examples and selection fixed."],
     [["score|grading|credit|scorer", "model|run|answer|output"], "No independent replication confirms those scorer credits. Replaying stored responses checks the scorer. A separate team must also generate and score its own responses under the same item and format rules."],
     [["live|operating|production|in service", "operator|provider|service|workflow|reliab"], "No independent replication establishes reliability in live service. Local replay can check a procedure. An independent operator needs field observations of final effects, including failures and unresolved cases."],
@@ -125,6 +130,7 @@
     ["simulat|experiment|trial|benchmark|exercise|test|study|replay|repeat|replicat|rerun|reproduc|independent", "No independent replication of that comparison is documented here. Check for a separate team's execution record, the inputs and comparison conditions, and its own measurements. An author’s replay cannot supply those observations."]
   ],
   "universal": [
+    [["path|schedule|planning|graph|dispatch", "short|fast|early|critical|duration", "safe|safety|risk"], "No universal safety ordering follows from completion time. A critical path can omit the time to detect a failure and execute a fallback. Even a human escalation step needs a timely observation and enough time to act."],
     [["mask|constrain|forbid|illegal|invalid|disallow", "token|decod|output|vocabulary"], "No universal accuracy gain follows from restricting the output. A wrong but legal token can remain the winner after all invalid tokens are masked. Compare final answers under the same grading rule."],
     [["coexist|concurrent|same time|parallel|simultaneous|fit another", "cache|memory|allocat|resident|model"], "No universal capacity guarantee follows. Smaller cache storage may still leave too little device memory for the other model, its workspace and both sets of live requests. Check concurrent peaks against usable capacity."],
     [["replicat|reproduc|replay", "grade|grading|score|benchmark|policy"], "No universal improvement follows from replay. Repetition can preserve leaked grades or a biased comparison. Freeze the policy before revealing independent grades and test fresh cases under matched budgets."],

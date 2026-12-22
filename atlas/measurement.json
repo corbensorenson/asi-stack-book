@@ -1,5 +1,10 @@
 {
-  "fieldPopulation": "customers?|passengers?|clients?|subscribers?|external copies|downloads?|end users?|visitors?|recipients?",
+  "visibility": "visible|visibility|propagat[a-z]*|showed up|appeared|became readable|could be read",
+  "persistentWrite": "commits?|receivers?|writes?|replicas?|transactions?",
+  "elapsedWork": "minutes?|hours?|duration|wall clock|elapsed time",
+  "computeStep": "optimizer steps?|parameter updates?|updating|training the (?:model|learner|candidate)",
+  "runScope": "workflow|outer|pipeline|end to end|whole run",
+  "fieldPopulation": "customers?|passengers?|clients?|subscribers?|external copies|downloaded (?:[a-z]+ )?copies|downloads?|end users?|visitors?|recipients?",
   "fieldOutcome": "failed|refunded|paid back|reimbursed|charged|deleted|erased|vanished|disappeared|recalled|recovered|could still access",
   "memoryGauge": "peak|high water|maximum resident|resident set",
   "memoryScreen": "ram|vram|memory|resident bytes|allocation|allocated|residency",
