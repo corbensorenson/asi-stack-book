@@ -56,6 +56,35 @@ def feature_matches(index,terms,features):
     return [sorted(group,key=lambda x:-x[0]) for group in groups]
 
 
+def task_choice(tags):
+    """A subject and decision need independent support. Abstain on a tie."""
+    counts={}
+    for tag in tags:
+        k,role=divmod(tag,3)
+        counts.setdefault(k,[0,0,0])[role]+=1
+    offers=[]
+    for k,(subject,decision,context) in counts.items():
+        n=subject+decision+context
+        if subject and decision and n>=3:
+            offers.append((2*n+int(context>0)+int(decision>1),k,n))
+    offers.sort(reverse=True)
+    if not offers or len(offers)>1 and offers[0][0]==offers[1][0]:return None
+    return offers[0][1:]
+
+
+def task_slot(rows,source,n,activity):
+    # Keep the leading result. Protect requested artifacts, focused readings
+    # and corresponding sections in different editions.
+    if any(r[2]==source[2] for r in rows[:2]):return None
+    if len(rows)<2:return len(rows)
+    second=rows[1]
+    fragment=second[2].partition('#')[2]
+    if (n<4 or activity and n<5 or second[0] in ('guide:receiver','guide:effects') or second[3] in ('Activity','Kit') or
+        fragment.startswith('reading-') and n<5 or fragment and fragment==source[2].partition('#')[2]):
+        return 2
+    return 1
+
+
 def phrase_matches(tokens,entries):
     """Return the number and strength of adjacent word pairs in each passage."""
     digits='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
@@ -296,6 +325,7 @@ class Reader:
         # carry a short technical name or quantity that BM25 filtered out.
         extra=list(dict.fromkeys(w for w in q.split() if (len(w)==2 or w.isdigit()) and w not in d['stop'] and w not in d['shortStop'] and w not in ts))
         specific={}
+        tags=[]
         neighbours={}
         vectors=d['prior']['common'].copy()
         features=d['functionWords'].copy()
@@ -310,6 +340,7 @@ class Reader:
                 score,count=specific.get(k,(0,0))
                 specific[k]=(score+c%32,count+1)
             if t not in ts:continue
+            tags.extend(data.get('tasks',{}).get(t,()))
             features.update(data['features'])
             if t in data['topics']:vectors[t]=data['topics'][t]
             code=data['entries'].get(t,'')
@@ -541,7 +572,14 @@ class Reader:
                 pair=[result[0],next(r for r in result if r[2]!=result[0][2])]
                 pair[slot]=landing(k)
                 result=pair+result
-            return self.match_sources(result,d,lookup,specific,preferred,activity,landing)
+            result=self.match_sources(result,d,lookup,specific,preferred,activity,landing)
+            choice=task_choice(tags)
+            if choice:
+                k,n=choice
+                source=landing(k)
+                slot=task_slot(result,source,n,activity)
+                if slot is not None:result.insert(slot,source)
+            return result
         rows=choose(hits)
         pair=[]
         for row in rows:
@@ -650,12 +688,19 @@ class Reader:
         # conceptual or hypothetical questions.
         observed=next((k for k,pattern in i['observations'].items()
                        if matches(pattern,'how (many|much|long|often)|observed|measured|did |what (fraction|share|percentage|rate|was|were)|show me|give (the|me)|pull (the|up)|provide')),None)
-        def exception(label):
+        # Apply method qualifiers in the clause asking about replication.
+        # A preamble about how to run code need not qualify a later request
+        # for an independent observation. Require both cues in that request.
+        last=words(re.split(r'[.?!]\s+',q)[-1])
+        def exception(label,a=None,b=None):
             if label==observed:return False
             pattern=i.get('exceptions',{}).get(label)
+            if (label=='replication' and pattern and re.match(r'(did|has|have|was|were) ',last)
+                and all(re.search('(?:^| )('+s+')',last) for s in (a,b))):
+                return re.search('(?:^| )(?:'+pattern+')',last)
             return pattern and re.search('(?:^| )(?:'+pattern+')',t)
         nonmodel=exception('model') and not exception('model-name')
-        limits=[(label,why) for label,a,b,why in i['limits'] if matches(a,b) and not exception(label)]
+        limits=[(label,why) for label,a,b,why in i['limits'] if matches(a,b) and not exception(label,a,b)]
         # Require an outcome, a subject and a request for observation together.
         # A bounded comparison can still have a useful local result.
         m=i['measurement']
@@ -669,7 +714,7 @@ class Reader:
         # A method, an implementation detail and an observed effect can
         # share a vocabulary. Prefer the procedure only without a measurement.
         methods=[]
-        if limits and not requested and not observed and any(matches(a,b) for a,b in m['study']):
+        if (limits or matches(m['design'],m['protocol'])) and not requested and not observed and any(matches(a,b) for a,b in m['study']):
             study=self.get('explore/senses/evidence-methods.json')
             methods=[row for a,b,row in study['related'] if matches(a,b)]
             limits=[]

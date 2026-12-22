@@ -142,6 +142,32 @@ function featureMatches(index,terms,posts){
  }
  return groups.map(group=>group.sort((a,b)=>b[0]-a[0]));
 }
+// Keep each stem in one role per passage. A topic alone is insufficient.
+function taskChoice(tags){
+ const counts=new Map();
+ for(const tag of tags){
+   const k=Math.floor(tag/3);
+   if(!counts.has(k))counts.set(k,[0,0,0]);
+   counts.get(k)[tag%3]++;
+ }
+ const offers=[];
+ for(const [k,[subject,decision,context]] of counts){
+   const n=subject+decision+context;
+   if(subject&&decision&&n>=3)offers.push([2*n+Number(context>0)+Number(decision>1),k,n]);
+ }
+ offers.sort((a,b)=>b[0]-a[0]);
+ if(!offers.length||offers[0][0]===offers[1]?.[0])return;
+ return offers[0].slice(1);
+}
+function taskSlot(rows,source,n,activity){
+ if(rows.slice(0,2).some(r=>r[2]===source[2]))return;
+ if(rows.length<2)return rows.length;
+ const second=rows[1],fragment=second[2].split('#')[1]||'';
+ if(n<4||activity&&n<5||['guide:receiver','guide:effects'].includes(second[0])||['Activity','Kit'].includes(second[3])||
+    fragment.startsWith('reading-')&&n<5||fragment&&fragment===source[2].split('#')[1])return 2;
+ return 1;
+}
+
 function phraseMatches(content,entries,digits){
  const number=(code,p)=>(digits.indexOf(code[p])*64+digits.indexOf(code[p+1]))*64+digits.indexOf(code[p+2]);
  const scores=new Map();
@@ -193,7 +219,7 @@ async function rank(q,d,get,ok,lead){
  const selected=[...new Set(content)].slice(0,12);
  const extra=[...new Set(words.filter(w=>(w.length===2||/^\d+$/.test(w))&&!d.stop.includes(w)&&!d.shortStop.includes(w)&&!selected.includes(w)))];
  const termsToRead=selected.concat(extra.slice(0,Math.min(2,12-selected.length)));
- const specific=new Map();
+ const specific=new Map(),tags=[];
  const posts=await Promise.all(termsToRead.map(t=>get('terms/'+bucket(t,d.termBuckets)+'.json')));
  const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
  const scores=new Map(),sections=new Map(),blocks=new Map(),local=new Map();
@@ -207,6 +233,8 @@ async function rank(q,d,get,ok,lead){
      specific.set(k,[value+c%32,count+1]);
    }
    if(j>=selected.length)return;
+   const roles=posts[j].tasks;
+   if(roles&&Object.hasOwn(roles,t))tags.push(...roles[t]);
    const code=Object.hasOwn(entries,t)?entries[t]:'';
    const original=Object.hasOwn(source,t)?source[t]:'';
    const passage=Object.hasOwn(parts,t)?parts[t]:'';
@@ -483,7 +511,7 @@ async function rank(q,d,get,ok,lead){
    }
    const selected=await nearby(related(await original(rows)));
    const companionIds=new Set(selected.slice(0,2).filter(r=>r[3]==='Passage').map(r=>passageIds.get(r[2])));
-   return matchSources(await balance(selected.map(r=>{
+   const result=await matchSources(await balance(selected.map(r=>{
      if(r[3]!=='Guide'||['guide:effects','guide:receiver'].includes(r[0]))return r;
      const i=d.guides.findIndex(([,,v])=>v[0]===r[0]);
      const scores=d.members[i].map(k=>ranked.get(k)||0),best=Math.max(...scores);
@@ -506,6 +534,14 @@ async function rank(q,d,get,ok,lead){
      next[4]='Start with passage '+n+'. '+next[4];
      return next;
    })));
+   const choice=taskChoice(tags);
+   if(choice){
+     const [k,n]=choice,source=await landing(k);
+     const activity=d.selection.activity.split(' ').some(w=>words.includes(w));
+     const slot=taskSlot(result,source,n,activity);
+     if(slot!==undefined&&ok(source))result.splice(slot,0,source);
+   }
+   return result;
  }
  const rows=await choose(),first=rows[0],second=rows.find(r=>r[2]!==first?.[2]);
  const direct=candidates[0]?.[1];
@@ -577,15 +613,22 @@ async function resolveQuery(query,d,get,collection=''){
  if(clarifyText)return sense(clarifyText);
  const observed=Object.entries(i?.observations||{}).find(([,pattern])=>
    matches(pattern,'how (many|much|long|often)|observed|measured|did |what (fraction|share|percentage|rate|was|were)|show me|give (the|me)|pull (the|up)|provide'))?.[0];
- const except=label=>label!==observed&&i?.exceptions?.[label]&&new RegExp('(?:^| )(?:'+i.exceptions[label]+')').test(norm);
+ const last=key(query.split(/[.?!]\s+/).at(-1));
+ const except=(label,a,b)=>{
+   const pattern=i?.exceptions?.[label];
+   if(!pattern||label===observed)return false;
+   const independent=label==='replication'&&/^(did|has|have|was|were) /.test(last)&&
+     [a,b].every(s=>new RegExp('(?:^| )('+s+')').test(last));
+   return new RegExp('(?:^| )(?:'+pattern+')').test(independent?last:norm);
+ };
  const priority=label=>label===observed?-1:label==='replication'||matches(i.prefer[label],'.')?i.ordering.indexOf(label):10;
- let limits=i?.limits.filter(([label,a,b])=>matches(a,b)&&!except(label)).sort(([a],[b])=>priority(a)-priority(b))[0];
+ let limits=i?.limits.filter(([label,a,b])=>matches(a,b)&&!except(label,a,b)).sort(([a],[b])=>priority(a)-priority(b))[0];
  const m=i?.measurement;
  const requested=m&&matches(m.ask,'.')&&!matches(m.design,'.')&&m.fields.find(([,subject,metric])=>matches(subject,metric))?.[0];
  if(requested&&limits?.[0]!=='replication')limits=[requested,null,null,i.scope[requested]];
  else if(!requested&&!observed&&i?.bounded&&matches(i.bounded,'.')&&limits?.[0]!=='replication')limits=undefined;
  let methods=[];
- if(limits&&!requested&&!observed&&m?.study.some(([a,b])=>matches(a,b))){
+ if((limits||m&&matches(m.design,m.protocol))&&!requested&&!observed&&m?.study.some(([a,b])=>matches(a,b))){
    const study=await get('senses/evidence-methods.json');
    methods=study.related.filter(([a,b,row])=>matches(a,b)&&ok(row)).map(r=>r[2]);
    limits=undefined;

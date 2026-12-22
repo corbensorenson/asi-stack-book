@@ -147,6 +147,26 @@ def source_index(documents):
     return result
 
 
+def task_index(evidence):
+    """Assign each stem a single role per passage and reuse existing term reads."""
+    keys={row[0]:idx for idx,row,_,_ in evidence}
+    postings=collections.defaultdict(dict)
+    seen=set()
+    for line in Path(__file__).with_name('tasks.psv').read_text().splitlines()[1:]:
+        key,*facets=line.split('|')
+        if key in seen or key not in keys or len(facets)!=3:raise ValueError('Invalid task '+key)
+        seen.add(key)
+        used=set()
+        for role,facet in enumerate(facets):
+            tokens=set(terms(facet))-used
+            if not tokens:raise ValueError('Empty task facet '+key)
+            used.update(tokens)
+            for token in sorted(tokens):
+                bucket=postings[shard(token,GROUPS)]
+                bucket.setdefault(token,[]).append(3*keys[key]+role)
+    return postings
+
+
 def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
     postings=collections.defaultdict(list)
     sections=collections.defaultdict(list)
@@ -194,6 +214,7 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
             tf=k/(k+1.2*(.4+.6*n/380))
             postings[t].append((.6+.7*tf+.2*(t in title),idx))
     specific=source_index(evidence)
+    tasks=task_index(evidence)
     for n, item in enumerate(kit_rows, idx+1):
         chunks[n%LANDINGS].append(kit_row(item))
     groups=collections.defaultdict(dict)
@@ -227,5 +248,5 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
         topics[shard(term,GROUPS)][term]=vector
     for i in range(GROUPS):
         k=f'{i:02x}'
-        save(out/'terms'/(k+'.json'),dict(book=book,entries=groups[k],sections=sources[k],specific=specific[k],blocks=local[k],pairs=phrases[k],features=cues[k],topics=topics[k]))
+        save(out/'terms'/(k+'.json'),dict(book=book,entries=groups[k],sections=sources[k],specific=specific[k],blocks=local[k],pairs=phrases[k],features=cues[k],topics=topics[k],tasks=tasks[k]))
         if i<LANDINGS:save(out/'landing'/(k+'.json'),dict(book=book,rows=chunks[i]))
