@@ -1,4 +1,7 @@
 {
+  "followThrough": "follow through|followed through|carried out|acted on|actually checked|kept their promise",
+  "exposure": "possible shortcuts?|all shortcuts?|every shortcut|every loophole|possible loopholes?|all blind spots",
+  "customerLoad": "concurrent|simultaneous|paying customers|live traffic",
   "studyQuery": "did|were|was|in the study|measured|results?|retained|withdrawal|qualified|trial|reported|reviewed|observed|published|how (?:often|close)|which (?:method|group|policy|arm)",
   "restricted": "(?:in|on|from) (?:the|these|this|our|those) (?:same |fixed |listed |tested )?(?:panel|example|trial|exercise|study|run|table|list|cases|chart)|(?:if|when|provided|assuming|given|unless|subject to) .+",
   "localInquiry": "what (?:exactly )?did .+(?:test|check) (?:do|check|verify|cover)|(?:both |two )?(?:agents|branches|workers) .+ independently|(?:which|what) .+ meets? (?:both |the )?(?:[0-9]+ )?(?:gib|mib|mb|gb|memory|latency|budget)|what (?:must|has to|needs to) (?:go|be) (?:in|into|included|recorded)|(?:gemma|llama|qwen|mistral|deepseek)(?: [0-9]+)? (?:and |versus )?(?:gemma|llama|qwen|mistral|deepseek)? ?(?:reviewers?|judges?)",

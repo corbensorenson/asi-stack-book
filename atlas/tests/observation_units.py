@@ -6,6 +6,20 @@ import sys
 
 
 def probes():
+    yield 'Does any audit identify every possible shortcut?', 'universal', 'detection'
+    yield 'Does an adapter always leave routing probabilities unchanged?', 'universal', 'route'
+    yield 'Is any code length threshold optimal for every rewriting task?', 'universal', 'rewrite'
+    yield 'Was peak allocation measured on the actual device?', 'runtime', 'memory'
+    yield 'What was p99 including queueing with concurrent users?', 'runtime', 'queue'
+    yield 'How much did shipping in batches save per hour after deployment?', 'runtime', 'bill'
+    yield 'Did our operators follow through on their stated intentions?', 'participant', 'later task'
+    yield 'What fraction of appeals restored access for real users?', 'participant', 'restored'
+    yield 'How long did human judges take to decide the real disputes?', 'participant', 'decision'
+    yield 'What is the p95 in the simulation with simultaneous arrivals?', '', ''
+    yield 'How does the simulated queue estimate p95 with concurrent arrivals?', '', ''
+    yield 'Did the workflow follow through on the pending write?', '', ''
+    yield 'How do we measure p99 latency with concurrent requests?', '', ''
+    yield 'How can I choose a minimum length for generated code?', '', ''
     for noun in ('engineer', 'maintainer', 'technician'):
         yield f'How many minutes of {noun} effort did a second check save per repair?', 'participant', 'effort'
         yield f'How many {noun} hours did this save per outage in production?', 'runtime', 'staff time'

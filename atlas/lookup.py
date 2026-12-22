@@ -99,6 +99,12 @@ def measurement_request(text,last,roles):
         if has('quantile') or has('fieldBill'):return 'runtime'
     # A stipulated guarantee is an input to a decision. A promise that a
     # policy always succeeds is a different claim, even in the same sentence.
+    if not has('procedure',last) and not has('designRequirement',last):
+        if has('invariant') and has('exposure'):return 'dominance'
+        if has('claim') and has('humanWork') and has('followThrough') and not has('invariant'):return 'participant'
+        if has('quantile') and has('customerLoad') and not has('invariant'):
+            if has('experiment') and not has('outside'):return 'method'
+            return 'runtime'
     if has('rateObservation') and not has('procedure',last) and not has('invariant'):return 'runtime'
     if (has('contractPremise') and not has('absoluteClaim') and not has('retrieve')
             and not has('field') and not has('meter')):return 'method'

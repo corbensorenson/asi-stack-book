@@ -1000,6 +1000,11 @@ function measurementRequest(text,last,roles){
    if(has('humanTime')&&has('humanWork')&&!has('operationalTime')&&(has('claim')||has('retrieve')||has('past')||text.split(' ').includes('paid')))return 'participant';
    if(has('quantile')||has('fieldBill'))return 'runtime';
  }
+ if(!has('procedure',last)&&!has('designRequirement',last)){
+   if(has('invariant')&&has('exposure'))return 'dominance';
+   if(has('claim')&&has('humanWork')&&has('followThrough')&&!has('invariant'))return 'participant';
+   if(has('quantile')&&has('customerLoad')&&!has('invariant'))return has('experiment')&&!has('outside')?'method':'runtime';
+ }
  if(has('rateObservation')&&!has('procedure',last)&&!has('invariant'))return 'runtime';
  if(has('contractPremise')&&!has('absoluteClaim')&&!has('retrieve')&&!has('field')&&!has('meter'))return 'method';
  if(has('meter')&&has('physicalQuantity')&&!has('procedure',last))return 'runtime';
