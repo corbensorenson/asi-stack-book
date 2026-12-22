@@ -302,6 +302,19 @@ def install(src,out,volumes,book,page,read,save):
         save(out/'senses'/f'evidence-{label}.json',
              dict(book=book,details=details,outcomes=outcomes[label],related=links,reasons=language[label],
                   **({'joint':joint[label]} if label in joint else {})))
+    # Bind each unsupported extrapolation to the passage describing the
+    # narrower observation. Keep the full explanations off ordinary requests.
+    bounds=[]
+    policy['studyBounds']=[]
+    for key,conditions,notice in read(HERE/'study-bounds.json'):
+        [(volume,section)]=sections[key]
+        if len(conditions)<2 or not notice.startswith('No ') or any(re.compile(c).match('') for c in conditions):
+            raise ValueError('Invalid study boundary '+key)
+        url='/'+volume['path']+'#'+section['anchor']
+        row=[key,section['heading'],url,'Passage',volume['title'],'passage']
+        policy['studyBounds'].append(conditions)
+        bounds.append([row,notice])
+    save(out/'senses/studies.json',dict(book=book,entries=bounds))
     glossary=index['intents']['clarify']
     # The notebook, library and agent instructions are tools, not book
     # passages. Allow direct follow-up without adding a synthetic document.

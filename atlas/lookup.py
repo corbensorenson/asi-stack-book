@@ -1482,6 +1482,16 @@ class Reader:
                         if k=='replication' or (k=='universal' and purpose!='condition')
                         or (k=='participant' and purpose=='concept')
                         or (k=='runtime' and purpose!='concept')]
+        # A reader can ask for a result beyond a particular study. Prefer
+        # the study's scope to a generic warning only on a unique match.
+        # Preserve design questions and requests for independent replication.
+        if (not methods and not any(k=='replication' for k,_ in limits)
+                and not re.search(r'^(?:where|design|plan|how (?:can|should|do|could|would) (?:i|we|you)|help me) ',last)):
+            studies=[j for j,conditions in enumerate(i.get('studyBounds',()))
+                     if all(re.search('(?:^| )('+p+')',t) for p in conditions)]
+            if len(studies)==1:
+                row,reason=self.get('explore/senses/studies.json')['entries'][studies[0]]
+                return [row],reason+' Related reading only.'
         operational=roles and evidence_match(roles['operatorIndependence'],'.') and not evidence_match(roles['investigator'],'.')
         if operational and any(k=='replication' for k,_ in limits):
             limits=[(k,v) for k,v in limits if k!='replication']

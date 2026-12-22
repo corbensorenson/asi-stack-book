@@ -1205,6 +1205,14 @@ async function resolveQuery(query,d,get,collection=''){
         (k==='participant'&&purpose==='concept')||(k==='runtime'&&purpose!=='concept'));
    }
  }
+ if(!methods.length&&!repeated()&&!/^(?:where|design|plan|how (?:can|should|do|could|would) (?:i|we|you)|help me) /.test(last)){
+   const studies=(i?.studyBounds||[]).flatMap((conditions,j)=>
+     conditions.every(p=>new RegExp('(?:^| )('+p+')').test(norm))?[j]:[]);
+   if(studies.length===1){
+     const [row,reason]=(await get('senses/studies.json')).entries[studies[0]];
+     if(ok(row))return {rows:[row],gap:reason+' Related reading only.',why:'study'};
+   }
+ }
  const operational=i?.roles&&evidenceMatch(i.roles.operatorIndependence,'.')&&!evidenceMatch(i.roles.investigator,'.');
  if(operational&&repeated()){
    candidates=candidates.filter(([k])=>k!=='replication');
