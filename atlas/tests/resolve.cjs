@@ -17,6 +17,10 @@ const call=async(name,args)=>{
 const volumes=load('agent/sections.json').volumes;
 const ids=new Map(volumes.flatMap(v=>v.sections.map(s=>[v.id+'#'+s.anchor,'/'+v.path+'#'+s.anchor])));
 const rows=load('explore/directory.json').rows.concat(load('explore/seek.json').quick.filter(r=>r[3]==='Model'));
+// A reviewed claim retains its graph node as a typed alias. Check both
+// endpoints against the original directory ID, without relaxing any other URL.
+const reviews=new Map(load('explore/reviews.json').records.filter(r=>r.graph).map(r=>['claim:'+r.id,r]));
+report.reviewAliases=[];
 const errors=report.failures;
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE});
@@ -37,9 +41,24 @@ const errors=report.failures;
       }}finally{history.pushState=push}
       return links;
     },group.map(r=>r[0]));
-    for(const [j,[id,title,url,k]] of group.entries()){
+    for(const [j,[id,title,original,k]] of group.entries()){
       report.counts[k]=(report.counts[k]||0)+1;
       try{
+        let url=original;
+        const reviewed=reviews.get(id);
+        if(reviewed){
+          assert.equal(k,'Claim');
+          assert.equal(reviewed.graph,original);
+          const graph=new URL(original,base);
+          assert.equal(graph.pathname,'/products/evidence-registry/knowledge-graph/');
+          assert.equal(graph.searchParams.get('node'),id);
+          assert.ok(fs.existsSync(root+graph.pathname+'index.html'));
+          url='/products/evidence-registry/claim-citations.html#review-'+id.slice(6);
+          assert.equal(reviewed.source,url);
+          const alias=await call('search',{query:original});
+          assert.equal(alias.record[0].id,id);
+          assert.equal(alias.record[0].url,url);
+        }
         assert.equal(result[j],url);
         const lead=(await call('search',{query:id})).record[0];
         assert.equal(lead.url,url);assert.equal(lead.edition,book);
@@ -48,6 +67,14 @@ const errors=report.failures;
         if(ids.has(id)){assert.equal(ids.get(id),url);seen.add(id);assert.ok(answer.record.excerpt)}
         if(id.startsWith('evidence_passage:'))assert.equal(answer.record.node.id,id);
         if(id.startsWith('claim:'))assert.equal(answer.record.id,id);
+        if(reviewed){
+          assert.equal(lead.id,id);
+          assert.equal(lead.follow.name,'inspect_claim');
+          assert.equal(answer.record.graph,original);
+          assert.equal(answer.record.source,url);
+          assert.equal(answer.record.event,reviewed.event);
+          report.reviewAliases.push(id);
+        }
         report.followed++;
         const u=new URL(url,base),file=u.pathname.slice(1)+(u.pathname.endsWith('/')?'index.html':'');
         assert.ok(fs.existsSync(root+'/'+file),file);
@@ -55,9 +82,10 @@ const errors=report.failures;
           if(!docs.has(file))docs.set(file,new Set(await p.evaluate(html=>Array.from(new DOMParser().parseFromString(html,'text/html').querySelectorAll('[id]'),el=>el.id),text(file))));
           assert.ok(docs.get(file).has(decodeURIComponent(u.hash.slice(1))),url);report.anchors++;
         }
-      }catch(e){errors.push({id,url,error:e.message.slice(0,300)})}
+      }catch(e){errors.push({id,url:original,error:e.message.slice(0,300)})}
     }
   }
+  assert.deepEqual(report.reviewAliases.sort(),[...reviews.keys()].sort());
   report.bookIds=seen.size;report.expected=ids.size;
   for(const id of ids.keys())if(!seen.has(id))errors.push({id,reason:'missing heading'});
   for(const query of ['unknown:notice-skill','unit-19#gone','google/gemma-4-12B-typo']){
