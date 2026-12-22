@@ -74,6 +74,24 @@ def design_notice(text, design, reason, direct):
     return ' '.join(s for s in (design['intro'],outcome,condition) if s)
 
 
+def subject_boundary(text,last,roles):
+    """An ambiguous actor needs a matching outcome and a corroboration request."""
+    if not roles or 'studySubjects' not in roles:return
+    def find(pattern,s):
+        return re.search('(?:^| )('+pattern+')(?= |$)',s)
+    if not find(roles['externalCheck'],last):return
+    if re.search(r'^(?:how (?:should|can|would|could|do) (?:i|we)|design|plan|suppose|what if) ',last):return
+    hits=[r for r in roles['studySubjects'] if find(r['subject'],text)
+          and find(r['outcome'],text) and find(r['question'],last) and not find(r['exclude'],text)]
+    if len(hits)!=1:return
+    rule=hits[0]
+    parts=[rule['reason']]
+    for pattern,advice in rule['conditions']:
+        match=find(pattern,last)
+        if match:parts.append(advice.replace('{}',match[1]))
+    return ' '.join(parts)
+
+
 def study_frame(query,frame):
     """Keep only complete, bounded measurement spans from a reported claim."""
     if not frame:return
@@ -1699,6 +1717,9 @@ class Reader:
                 if label==observed:return -1
                 return i['ordering'].index(label) if label=='replication' or evidence_match(i['prefer'][label],'.') else 10
             label,why=min(limits,key=lambda pair:priority(pair[0]))
+            if label in ('participant','runtime','replication'):
+                boundary=subject_boundary(t,last,roles)
+                if boundary:return [],boundary
             evidence=self.get(f'explore/senses/evidence-{label}.json')
             if isinstance(why,int):why=evidence['reasons'][why]
             # Require both the mechanism and the requested outcome for

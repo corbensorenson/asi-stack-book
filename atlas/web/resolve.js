@@ -1049,6 +1049,20 @@ function designNotice(text,design,reason,direct){
  const condition=match('conditions');
  return [design.intro,outcome,condition].filter(Boolean).join(' ');
 }
+function subjectBoundary(text,last,roles){
+ if(!roles?.studySubjects)return null;
+ const find=(pattern,s)=>new RegExp('(?:^| )('+pattern+')(?= |$)').exec(s);
+ if(!find(roles.externalCheck,last)||/^(?:how (?:should|can|would|could|do) (?:i|we)|design|plan|suppose|what if) /.test(last))return null;
+ const hits=roles.studySubjects.filter(r=>find(r.subject,text)&&find(r.outcome,text)&&find(r.question,last)&&!find(r.exclude,text));
+ if(hits.length!==1)return null;
+ const parts=[hits[0].reason];
+ for(const [pattern,advice] of hits[0].conditions){
+   const match=find(pattern,last);
+   if(match)parts.push(advice.replace('{}',match[1]));
+ }
+ return parts.join(' ');
+}
+
 function studyFrame(query,frame){
  if(!frame)return;
  const raw=query.normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ').replaceAll('×','x').replaceAll('’',"'");
@@ -1380,6 +1394,10 @@ async function resolveQuery(query,d,get,collection=''){
  const choices=[...(i?.families||[]),...(i?.topics||[]).map(([a,b,k,why])=>['topic',a,b,k,why])].filter(([label,a,b])=>matches(a,b)&&(!['architecture','model reference'].includes(label)||!except('model')||except('model-name')))||[];
  const lead=(target)=>d.quick.find(r=>r[0]===target&&ok(r));
  if(limits){
+   if(['participant','runtime','replication'].includes(limits[0])){
+     const gap=subjectBoundary(norm,last,i.roles);
+     if(gap)return {gap,rows:[],why:'replication'};
+   }
    const reasons=await get('senses/evidence-'+limits[0]+'.json');
    const outcome=clause=>reasons.outcomes.find(([pattern])=>
      [pattern].flat().every(p=>new RegExp('(?:^| )('+p+')').test(clause)))?.[1];

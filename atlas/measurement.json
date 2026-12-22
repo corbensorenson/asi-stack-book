@@ -160,5 +160,46 @@
   "liveDuration": "how long|how many (?:seconds|minutes|hours|days)|uptime|time (?:in service|to recover)|how (?:far|fast)",
   "deliveryPopulation": "(?:production|deployed|live|public|operational) (?:[a-z]+ )?(?:mirrors?|replicas?|sites?|servers?|endpoints?|installations?|clients?|devices?|subscribers?)",
   "deliveryRate": "(?:what|which) (?:fraction|share|proportion|percentage|percent)|how many|how often",
-  "delivered": "served|delivered|received|returned|installed|fetched|propagated|updated|reached|distributed"
+  "delivered": "served|delivered|received|returned|installed|fetched|propagated|updated|reached|distributed",
+  "externalCheck": "independent(?:ly)?|external|outside|(?:other|another|separate|different) (?:research )?(?:groups?|teams?|sites?|labs?|studies|institutions?|schools?|clusters?)",
+  "studySubjects": [
+    {
+      "subject": "students?|pupils?|trainees?|classrooms?|schoolchildren|human learners?",
+      "outcome": "quizzes|quiz|exams?|assessment scores?|test scores?|post tests?|score gains?",
+      "question": "gain|gains|score|scores|improvement|learning|retention|transfer|quiz|exams?|students?|pupils?",
+      "exclude": "models?|checkpoints?|optimizer|machines?|servers?|processors?|workers?|nodes?|clusters?|gpus?",
+      "reason": "No independent study here establishes the gain in student performance. Compare changes from each student’s starting score against a matched comparison group and account for missing follow-ups.",
+      "conditions": [
+        [
+          "(?:[0-9]{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|twelve) (?:days?|weeks?|months?|years?)",
+          "Measure again at the requested delay of {}."
+        ],
+        [
+          "unseen|unfamiliar|never seen|new questions|new items|fresh problems",
+          "Use previously unseen questions and keep scores on repeated items separate."
+        ]
+      ]
+    },
+    {
+      "subject": "distributed (?:training|jobs?|runs?|computing)|compute (?:clusters?|nodes?)|training (?:workers?|nodes?)|gpu clusters?|checkpointing|cluster nodes?",
+      "outcome": "recovery|recover(?:ed|ing)?|restor(?:e|ed|ation)|failover|restart(?:ed)?|resum(?:ed|ption)",
+      "question": "recovery|recover(?:ed|ing)?|failover|restart(?:ed)?|resum(?:ed|ption)|outage|downtime",
+      "exclude": "human|people|operators?|employees?|engineers?|technicians?|participants?|students?|staff|labor|shifts?",
+      "reason": "No independent timing here establishes recovery of the distributed job. At each site, time from the failure to the first verified resumption of useful work. Count runs that never resume.",
+      "conditions": [
+        [
+          "(?:[0-9]{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|twelve) (?:workers?|nodes?|processes|replicas?|servers?|gpus?)",
+          "Match the failure size of {}."
+        ],
+        [
+          "together|simultaneous(?:ly)?|at once|at the same time|concurrent(?:ly)?",
+          "Reproduce concurrent failures separately from sequential ones."
+        ],
+        [
+          "during checkpointing|while (?:saving|writing) (?:a |the )?checkpoint|mid checkpoint",
+          "Inject the fault during a checkpoint write and verify the restored state."
+        ]
+      ]
+    }
+  ]
 }
