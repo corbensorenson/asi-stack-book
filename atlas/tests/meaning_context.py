@@ -44,6 +44,19 @@ def test(site, output):
                       'I am confused about the term {}.'):
             note = record(frame.format(term))
             assert '?' in note and all(w in note.lower() for w in words), (term, note)
+    for q, pair in [
+        ('Should we exclude certain tokens?', ('training loss', 'decoder')),
+        ('Can I repeat those samples?', ('training', 'holdout')),
+        ('How many queries remain?', ('retrieve', 'retries')),
+        ('What might a checker overlook?', ('machine judge', 'verifiers')),
+        ('Which order matters here?', ('notices', 'revocation')),
+        ('How can we test what it remembers?', ('records', 'weights')),
+        ('Which correction?', ('downstream', 'release notes')),
+        ('What about selection?', ('specialist', 'rewrite')),
+        ('Explain the grant.', ('write', 'source'))
+    ]:
+        note = record(q)
+        assert '?' in note and all(t in note.lower() for t in pair), (q, note)
     for q, anchor in [
         ('Does the Qwen2 output table count twice if the word embeddings are tied?', 'from-a-matrix'),
         ('How is the 35B Qwen parameter total affected by MTP?', 'what-exactly'),
