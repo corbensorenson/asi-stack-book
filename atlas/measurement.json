@@ -4,13 +4,13 @@
   "population": "actual|enrolled|human|paid|real|students?|volunteers?|workshop|participants?|(?:working|experienced|professional) (?:dispatchers?|operators?|programmers?)|people (?:assigned|trained)|study (?:group|participants?)",
   "behavior": "accura[a-z]*|changed? (?:their |the )?(?:minds?|decisions?|votes?|answers?)|complet[a-z]*|correctly|deadline|decided|defended|detect[a-z]*|easier|expect[a-z]*|fair[a-z]*|felt|finish[a-z]*|improve[a-z]*|notice[a-z]*|prefer[a-z]*|predict(?:ed)?|remember[a-z]*|reversed?|satisf[a-z]*|stress[a-z]*|time (?:limit|ran out)|underst[a-z]*|workload|overwhelm[a-z]*|take over|took over|handover|without (?:the |an? )?(?:assistant|system|tool|model)|unaided|mistakes?|retain(?:ed|ing)?|on their own",
   "experience": "actual|in the field|real|reported|feel|felt|found|find|judge[a-z]*|survey[a-z]*",
-  "experienceMetric": "fair|fairness|unfair|satisf[a-z]*|stress[a-z]*|overwhelm[a-z]*|workload",
+  "experienceMetric": "fair|fairness|unfair|satisf[a-z]*|stress[a-z]*|overwhelm[a-z]*|workload|fatigue|exhaustion|burnout|mental effort|cognitive load|mental workload",
   "service": "charged?|charges|cloud|deployed|deployment|live|production|provider|real|server|service|subscribers?|gateway|staff|operators?|engineers?",
   "operation": "billed|charged? (?:twice|again)|duplicate (?:charges?|payments?)|downtime|interruptions?|outages?|cloud bill|pay (?:the|our|my)|stale|outdated|old (?:versions?|copies)|(?:operator|staff|employee|engineer|reviewer) (?:minutes?|hours?|time)",
   "invariant": "guarantee[a-z]*|always|never|regardless|universal[a-z]*|without exception|every possible|all possible|every future|every new|every conceivable",
   "explanation": "why (?:can t|doesn t|isn t|does not|do not)|why (?:a |the )?guarantee fails|counterexample|show (?:me )?a failure",
   "experiment": "illustrative|imaginary|synthetic|invented|toy|hypothetical|pencil|worked example|shortcut|simulat[a-z]*",
-  "outside": "actual|human|real|live|measured|deployed|field|reported|production|volunteers?|participants?|enrolled|graduates?|students?|readers?|study participants|measur[a-z]*|recruited|enrolled|interviewed|surveyed|observed",
+  "outside": "actual|human|real|live|measured|deployed|in the field|field (?:trial|test|study|data|result)[a-z]*|reported|production|volunteers?|participants?|enrolled|graduates?|students?|readers?|study participants|measur[a-z]*|recruited|enrolled|interviewed|surveyed|observed",
   "scenario": "^if|suppose|given|in the example|in this example|where should|what if|is it possible|even if|what happens|why|does that mean|after one step",
   "device": "device|cpu|gpu|vram|latency|hardware|machine|production|running|memory|server|phone|deployed|elapsed|throughput|speed|seconds?|milliseconds?|tokens per|bytes?|power|energy|dollars?",
   "concept": "independent|different|same|shared",
@@ -22,5 +22,9 @@
   "counterfactual": "^would .+ if",
   "partial": "^if .+ (?:what|which) (?:range|bounds?) .+ (?:compatible|possible|consistent)",
   "mechanism": "(?:memori[sz]|compos|generali[sz])[a-z]*",
-  "learner": "learner|classifier|predictor|solver|model"
+  "learner": "learner|classifier|predictor|solver|model",
+  "actor": "reviewers?|assessors?|maintainers?|participants?|people|users?|readers?|inspectors?|workers?|engineers?|operators?|staff|dispatchers?",
+  "past": "^did|were|was|found|reported|observed|measured|did (?:the|a|an|our|this|that)|how (?:much|many|often|long)",
+  "decision": "should (?:i|we|the|a|an)|what (?:could|should|would)|which (?:action|decision|record|option)",
+  "activeTime": "time (?:[a-z]+ ){1,5}spent|(?:minutes?|hours?|seconds?) (?:[a-z]+ ){1,5}(?:spent|needed|took)"
 }
