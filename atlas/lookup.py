@@ -341,6 +341,7 @@ def comparison_reading(rows,d,raw,terms,postings,alphabet):
     second=next((r for r in rows if r[2]!=rows[0][2]),None)
     if not second:return rows
     pair=[rows[0],second]
+    destinations={r[2] for r in pair}
     essays=[r for r in pair if r[3]=='Essay']
     charts=[r for r in pair if r[3]=='Activity' and '/architecture/' in r[2]]
     summaries=[r for r in pair if r[2].endswith(('#parameter-history','#parameter-history-reader'))]
@@ -351,11 +352,11 @@ def comparison_reading(rows,d,raw,terms,postings,alphabet):
     if re.search(r'\b(plot|chart|graph|sliders?|adjust|vary|interactively|filter|toggle|drag|axes|horizontal|vertical)\b',q):
         name=next((k for rule,k in d['prior']['charts'] if re.search(rule,q)),None)
         control=next((r for r in d['activitiesIndex'] if r[0]=='activity:'+str(name)),None)
-        if control and control not in pair:return [control,(essays or summaries or pair)[0]]+rows
+        if control and control[2] not in destinations:return [control,(essays or summaries or pair)[0]]+rows
         if control:return rows
     if re.search(r'\b(source|sources|data|citation|citations|provenance)\b',q) and re.search(r'\b(reuse|cite|trace|origin|timeline|diagram|diagrams)\b',q):
         evidence=next(r for _,_,r in d['architecture'] if r[0]=='architecture:reading-and-reusing-the-evidence')
-        if evidence not in pair:return [pair[0],evidence]+rows
+        if evidence[2] not in destinations:return [pair[0],evidence]+rows
     if not terms.intersection(d.get('modelFamilies',[])) or not postings:return rows
     if not essays and not charts and len(summaries)<2:return rows
     if len(charts)==1 and charts[0][2].endswith('#catalog'):return rows
@@ -384,7 +385,7 @@ def comparison_reading(rows,d,raw,terms,postings,alphabet):
     total,count=scores[j]
     if j>=len(d['architecture']) or count<4 or total<(60 if mixed else 100):return rows
     passage=d['architecture'][j][2]
-    if passage in pair:return rows
+    if passage[2] in destinations:return rows
     if essays:return [essays[0],passage]+rows
     if charts:pair[1 if pair[0]==charts[0] else 0]=passage
     else:pair[1]=passage

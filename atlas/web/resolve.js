@@ -215,6 +215,9 @@ function comparisonReading(rows,d,raw,terms,posts,alphabet,ok){
  const first=rows[0],second=rows.find(r=>r[2]!==first[2]);
  if(!second)return rows;
  const pair=[first,second];
+ // A lexical landing and a directory entry can represent the same
+ // destination in two independently decoded payloads.
+ const offered=row=>pair.some(other=>other[2]===row[2]);
  const essays=pair.filter(r=>r[3]==='Essay');
  const charts=pair.filter(r=>r[3]==='Activity'&&r[2].includes('/architecture/'));
  const summaries=pair.filter(r=>/#parameter-history(?:-reader)?$/.test(r[2]));
@@ -223,12 +226,12 @@ function comparisonReading(rows,d,raw,terms,posts,alphabet,ok){
  if(/\b(plot|chart|graph|sliders?|adjust|vary|interactively|filter|toggle|drag|axes|horizontal|vertical)\b/.test(q)){
    const name=d.prior.charts.find(([pattern])=>new RegExp(pattern).test(q))?.[1];
    const control=d.activitiesIndex.find(r=>r[0]==='activity:'+name);
-   if(control&&ok(control)&&!pair.includes(control))return [control,essays[0]||summaries[0]||first,...rows];
+   if(control&&ok(control)&&!offered(control))return [control,essays[0]||summaries[0]||first,...rows];
    if(control)return rows;
  }
  if(/\b(source|sources|data|citation|citations|provenance)\b/.test(q)&&/\b(reuse|cite|trace|origin|timeline|diagram|diagrams)\b/.test(q)){
    const source=reading('reading-and-reusing-the-evidence');
-   if(source&&ok(source)&&!pair.includes(source))return [first,source,...rows];
+   if(source&&ok(source)&&!offered(source))return [first,source,...rows];
  }
  if(!d.modelFamilies?.some(t=>terms.has(t)))return rows;
  if(!essays.length&&!charts.length&&summaries.length<2)return rows;
@@ -257,7 +260,7 @@ function comparisonReading(rows,d,raw,terms,posts,alphabet,ok){
  const [j,[total,n]]=[...scores].sort((a,b)=>b[1][0]-a[1][0]||b[1][1]-a[1][1]||a[0]-b[0])[0];
  if(j>=d.architecture.length||n<4||total<(mixed.length?60:100))return rows;
  const passage=d.architecture[j][2];
- if(!ok(passage)||pair.includes(passage))return rows;
+ if(!ok(passage)||offered(passage))return rows;
  if(essays.length)return [essays[0],passage,...rows];
  pair[charts.length&&charts[0]!==first?0:1]=passage;
  return pair.concat(rows);
