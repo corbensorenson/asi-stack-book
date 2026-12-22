@@ -1,8 +1,8 @@
 """December 19 review. Preserve the original reader integration packets.
 
 December 22. Rechecked the four chapter successors from 9f8d339b7.
-The new exercises concern confounding, review timing, partial recovery
-and steering controls. Their illustrative numbers change no measured result.
+The new exercises concern confounding, alarm thresholds, trace coverage
+and redundant predictors. Their illustrative numbers change no measured result.
 
 December 20. The paired dispatch and recovery prompts and return link change no source,
 formalization or reviewer disposition in the two governed chapters.
