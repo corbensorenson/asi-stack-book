@@ -54,7 +54,10 @@ async function verify(name){
      await page.waitForFunction(()=>document.querySelector('#question').value==='Shaw');
      assert.equal(page.url(),address+'#q=Shaw');
      assert.ok(attempts.length>start);
-     assert.ok(attempts.slice(start).every(x=>x.startsWith('/explore/')&&x.endsWith('.json')));
+     // A new result can activate another local font or refresh the tab icon.
+     const dynamic=attempts.slice(start).filter(x=>x!=='/explore/stack.svg'&&!/^\/explore\/fonts\/[a-z0-9-]+\.woff2$/i.test(x));
+     assert.ok(dynamic.some(x=>x.endsWith('.json')));
+     assert.deepEqual(dynamic.filter(x=>!x.startsWith('/explore/')||!x.endsWith('.json')),[]);
      await page.close();
    }
    assert.deepEqual(issues,[]);
