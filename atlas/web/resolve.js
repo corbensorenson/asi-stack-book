@@ -1059,12 +1059,17 @@ function repeatMeasurements(text,policy){
  const contrast=hits(policy.contrast);
  if(!conditions.length&&!contrast)return;
  const parts=[policy.boundary,...outcomes.slice(0,2)];
- if(contrast)parts.push(policy.difference);
+ if(contrast)parts.push(select(policy.comparisons)[0]||policy.difference);
  return [...parts,...conditions.slice(0,2)].join(' ');
 }
 function jointEvidence(scope,last,policy){
- if(last!==scope&&/^(?:how|what|which|did|was|were|where|has|have) /.test(last))scope=last;
- if(policy?.observables)scope=scope.replace(/\bexcluding (?=(?:[a-z]+ ){0,2}(?:overlap|duplicates|contaminat|leakage))/g,'filtering ');
+ const reference=policy?.observables&&/\b(?:that|this|those|these|same) (?:result|finding|claim|effect|advantage|bound|outcome|difference)\b/.test(last);
+ if(!reference&&last!==scope&&/^(?:how|what|which|did|was|were|where|has|have) /.test(last))scope=last;
+ if(policy?.observables){
+   scope=scope.replace(/\b(?:rather than|instead of) .*?(?=\b(?:on|using|at|under|with|when|for) |$)/g,'').trim();
+   scope=scope.replace(/\bonly (?=[0-9]|one |two |three |four |five |six |seven |eight |nine |ten )/g,'');
+   scope=scope.replace(/\bexcluding (?=(?:[a-z]+ ){0,2}(?:overlap|duplicates|contaminat|leakage))/g,'filtering ');
+ }
  if(!policy||/\b(?:not|rather than|except|excluding|instead of|only|without (?:a |an )?(?:new|fresh|separate|different|changing))\b/.test(scope))return;
  if(/\b(?:who|that) (?:had |already )?(?:completed|finished)\b/.test(scope))return;
  scope=scope.replace(/\bto (?:finish|complete)\b/g,'');
@@ -1102,6 +1107,8 @@ function measurementRequest(text,last,roles){
  }
  if(!has('procedure',last)&&!has('designRequirement',last)){
    const asked=key=>has(key,last);
+   if(asked('originQuestion')&&asked('externalEvaluator')&&has('observedContrast')&&
+      !asked('designOnly')&&!asked('methodFrame'))return 'externalStudy';
    if(asked('reportedStudy')&&!asked('methodFrame')&&
       asked('elsewhere')&&asked('researchers')&&asked('repeatStudy'))return 'externalStudy';
    if(asked('sweeping')&&asked('inference')&&!asked('localCondition'))return 'generalClaim';

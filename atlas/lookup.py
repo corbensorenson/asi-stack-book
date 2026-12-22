@@ -88,7 +88,7 @@ def repeat_measurements(text,policy):
     # Retain the existing source-specific notice for an unqualified metric.
     if not conditions and not contrast:return
     parts=[policy['boundary'], *outcomes[:2]]
-    if contrast:parts.append(policy['difference'])
+    if contrast:parts.append(next(iter(select(policy['comparisons'])),policy['difference']))
     return ' '.join(parts+conditions[:2])
 
 
@@ -96,9 +96,13 @@ def joint_evidence(scope,last,policy):
     """Explain a conjunction only when the reader asks for multiple conditions."""
     if not policy:return None
     # Keep a stated baseline out of an independent follow-up request.
-    if last!=scope and re.match(r'(?:how|what|which|did|was|were|where|has|have) ',last):
+    reference='observables' in policy and re.search(r'\b(?:that|this|those|these|same) (?:result|finding|claim|effect|advantage|bound|outcome|difference)\b',last)
+    if not reference and last!=scope and re.match(r'(?:how|what|which|did|was|were|where|has|have) ',last):
         scope=last
     if 'observables' in policy:
+        # Do not use a rejected alternative as the requested outcome.
+        scope=re.sub(r'\b(?:rather than|instead of) .*?(?=\b(?:on|using|at|under|with|when|for) |$)','',scope).strip()
+        scope=re.sub(r'\bonly (?=[0-9]|one |two |three |four |five |six |seven |eight |nine |ten )','',scope)
         scope=re.sub(r'\bexcluding (?=(?:[a-z]+ ){0,2}(?:overlap|duplicates|contaminat|leakage))','filtering ',scope)
     if re.search(r'\b(?:not|rather than|except|excluding|instead of|only|without (?:a |an )?(?:new|fresh|separate|different|changing))\b',scope):
         return None
@@ -156,6 +160,10 @@ def measurement_request(text,last,roles):
         # Ask which unit was observed in the request itself. A setup can
         # mention a different experiment, person or machine.
         def asked(key):return has(key,last)
+        # A reader may ask who else observed an effect without naming a
+        # replication. An outside user or a second vote is insufficient.
+        if (asked('originQuestion') and asked('externalEvaluator') and has('observedContrast')
+                and not asked('designOnly') and not asked('methodFrame')):return 'externalStudy'
         if (asked('reportedStudy') and not asked('methodFrame') and
                 asked('elsewhere') and asked('researchers') and asked('repeatStudy')):return 'externalStudy'
         if asked('sweeping') and asked('inference') and not asked('localCondition'):return 'generalClaim'
