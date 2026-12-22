@@ -149,6 +149,8 @@ def build(src, dest, manifest, history=None, baseline=None):
     pages(src,out,nodes,ui,models,volumes)
     import citation
     citation.install(src,out,save,BOOK,ui)
+    import train
+    train.install(out,BOOK,ui)
     addresses.install(out,save,BOOK)
     for file in out.rglob('*.html'):
         content=file.read_text()
@@ -181,6 +183,8 @@ def enhance(p,doc,ui,src,nodes):
     if '<details>' in doc:
         from disclosures import Disclosures
         doc=Disclosures(doc).bind(doc)
+    if p=='reader/first-lesson.html':
+        doc=doc.replace('<p>A flexible ticket says', '<p><a href="/explore/train/">Predict the outcome in the interactive puzzle</a> before reading the rules.</p><p>A flexible ticket says',1)
     doc=reader.augment(src,p,doc,BOOK)
     head=f'<meta name="book-revision" content="{BOOK}"><meta name="atlas-build" content="{ui}"><link rel="stylesheet" href="/explore/book.css"><link rel="stylesheet" href="/explore/menu.css"><script defer src="/explore/book.js"></script>'
     if 'rel="canonical"' not in doc: head+=f'<link rel="canonical" href="{PUBLIC+p}">'

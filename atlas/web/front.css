@@ -64,3 +64,46 @@
 }
 @media(max-width:22rem){.u-cta a{width:100%}}
 @media print{.u-cta,.u-stack,.u-end{display:none}.u-cover{color:black;background:white}}
+
+/* One booking, two decisions. */
+.trip{width:min(90%,46rem);margin:clamp(2rem,5vw,4.3rem) auto;overflow-wrap:anywhere}
+.trip [hidden]{display:none!important}
+.trip h1{font-size:clamp(2rem,4.8vw,3.7rem);line-height:1.06}
+.trip h2{font-size:clamp(1.5rem,3vw,2rem);margin:1.4em 0 .6em}
+.trip p{margin:1em 0}
+.trip #premise{font-size:clamp(1rem,2vw,1.2rem);color:var(--u-muted)}
+.ticket{margin-top:1.65rem;display:grid;grid-template-columns:45% 1fr;background:var(--u-ink);color:var(--u-page);border-radius:.9rem;position:relative}
+.ticket>div{padding:1.1rem 1.4rem;line-height:1.45;align-content:center}
+.ticket>div+div{border-left:1px dashed var(--u-page)}
+.ticket span{display:block;font:500 .83rem StackData,monospace;letter-spacing:.085em;text-transform:uppercase;margin-bottom:.45rem}
+.ticket strong{display:block;font-size:1.2rem;letter-spacing:-.025em}
+.board{width:100%;font-size:1rem;text-align:left;border-collapse:collapse;margin:1.3rem 0 1.5rem;font-variant-numeric:tabular-nums}
+.board caption{text-align:left;font-weight:680;font-size:1.17rem;margin-bottom:.35rem}
+.board :is(td,th){border-bottom:1px solid var(--u-line);padding:.55em .65em}
+.board thead th{color:var(--u-muted);font-weight:520;font-size:.91em}
+.board .booked{background:var(--u-wash);color:var(--u-link);font-weight:620}
+.board .miss{font-weight:680;border-left:3px solid #cf5828}
+.trip form,.trip details{border:1px solid var(--u-line);padding:clamp(.9rem,3vw,1.6rem);border-radius:.9rem}
+.trip label,.trip button,.trip input,.trip summary{cursor:pointer;font:inherit}
+.trip summary{font-weight:650}
+.trip :is(button,input,textarea){box-sizing:border-box;max-width:100%;font:inherit;color:inherit;border:1px solid var(--u-muted);border-radius:.5rem;padding:.55em .86em;min-height:44px;background:var(--u-page)}
+.trip button{font-weight:600}
+.trip .run{background:var(--u-press);color:white;border-color:var(--u-press)}
+.trip button:hover{box-shadow:0 2px 6px #215bee30;text-decoration:underline;text-underline-offset:.2em}
+.trip button:disabled{opacity:.7;cursor:default}
+.trip .trip-input,.trip-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.trip .trip-input label,.trip legend{font-weight:640}
+.trip #label{width:6rem;font:550 1.12rem StackData,monospace}
+.trip small{font-size:.9rem;color:var(--u-muted)}
+.trip fieldset{border:0;padding:0;margin:1.3rem 0;min-width:0}
+.trip fieldset label{display:inline-flex;align-items:center;min-height:44px;gap:.55rem;margin-right:1.25rem}
+.trip [type=radio]{margin:0;width:1.16rem;height:1.16rem;min-height:0;accent-color:var(--u-press)}
+.trip #outcomes{scroll-margin-top:2rem}
+.trip :is(#why,[role=status]:not(:empty)){border-left:3px solid var(--u-link);padding:1em;background:var(--u-wash)}
+.trip textarea{width:100%}
+.trip code{font:1em StackData,monospace}
+@media(max-width:35rem){
+ .ticket{display:block}.ticket>div+div{border:0;border-top:1px dashed var(--u-page)}
+ .ticket>div{padding:.8rem 1rem}.ticket span{font-size:.76rem}
+ .board{font-size:.91rem}.board :is(td,th){padding:.5em .22em}
+}

@@ -11,7 +11,7 @@ LINKS = (
     ("Compare", "/architecture/", ("architecture/", "explore/gemma/")),
     ("For agents", "/explore/agents/", ("explore/agents/",)),
 )
-TRAIN = "/reader/first-lesson.html#train-puzzle"
+TRAIN = "/explore/train/"
 GIT = "/products/evidence-registry/study-scoped-git.html#run-git-retrospective"
 CORRECTION = "/products/evidence-registry/claim-citations.html#governed-usefulness.held-out-local-policy-effect"
 REFLEX = "/chapters/reflexive-model-world-systems.html#visibility-test"
