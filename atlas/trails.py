@@ -55,6 +55,31 @@ def examples(glossary, alternatives, sections):
         alternatives[word]=rows+alternatives.get(word,[])
 
 
+def decision_links(glossary, alternatives, sections):
+    """Keep contrastive questions independent of example order and ranking weights."""
+    assigned=set()
+    for line in (HERE/'decisions.psv').read_text().splitlines()[1:]:
+        terms,prompt,targets=line.split('|')
+        links={}
+        for key in targets.split():
+            [(v,s)]=sections[key]
+            url='/'+v['path']+'#'+s['anchor']
+            links[url]=[key,s['heading'],url,'Passage',v['title'],'passage']
+        if len(links)<2 or len(links)!=len(targets.split()) or not prompt.endswith('?'):
+            raise ValueError('Incomplete choice for '+terms)
+        for term in terms.split():
+            if term not in glossary or term in assigned:
+                raise ValueError('Invalid decision term '+term)
+            assigned.add(term)
+            glossary[term]=prompt
+            # Preserve both existing leads. Give each extra action a visible
+            # destination even if the original list fills the results page.
+            old=alternatives[term]
+            by_url={r[2]:r for r in old}
+            rows=[by_url.get(url,row) for url,row in links.items()]
+            alternatives[term]=list({r[2]:r for r in old[:2]+rows+old[2:]}.values())
+
+
 def install(src,out,volumes,book,page,read,save):
     index=read(out/'seek.json')
     sections=collections.defaultdict(list)
@@ -265,6 +290,7 @@ def install(src,out,volumes,book,page,read,save):
                 raise ValueError('Unknown or duplicate sense '+word)
             alternatives[word]=choices
     examples(glossary,alternatives,sections)
+    decision_links(glossary,alternatives,sections)
     for word in glossary:
         urls=[r[2]for r in alternatives.get(word,[])]
         if len(urls)<2 or len(set(urls))!=len(urls):

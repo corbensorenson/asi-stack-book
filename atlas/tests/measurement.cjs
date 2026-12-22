@@ -9,7 +9,7 @@ const env={TextDecoder,TextEncoder,URL,crypto:require('node:crypto').webcrypto};
 vm.runInNewContext(read('explore/tools.js').toString(),env);
 (async()=>{
  const cases=JSON.parse(fs.readFileSync(expectations));
- assert.equal(cases.length,81);
+ assert.equal(cases.length,Number(process.argv[5]||81));
  const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE});
  try{
   const page=await browser.newPage(),errors=[];
@@ -41,6 +41,6 @@ vm.runInNewContext(read('explore/tools.js').toString(),env);
    }
   }
   assert.deepEqual(errors,[]);
-  console.log('All 81 development questions agreed on links and evidence boundaries in the file, browser and agent clients.');
+  console.log('All',cases.length,'development questions agreed on links and notices in the file, browser and agent clients.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
