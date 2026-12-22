@@ -47,6 +47,10 @@ def verify(root):
     ]:
         _, note = reader.search(question)
         assert note.startswith('No ') and expected in note, (question,note)
+    for request in ['Have you measured latency on my own computer?',
+                    'Did another team run the parity training experiment independently?']:
+        links,note=reader.search(request)
+        assert not links and note.startswith('No '), (request,links,note)
     results,note=reader.search('How much staff time did the caller save by reducing gateway requests?')
     assert note.startswith('No runtime') and 'operator time' in note, note
     assert results[0][2].endswith('#receiver-break-even')

@@ -15,6 +15,16 @@ async function follow(query){
  assert.equal(r.record.id,first.id);assert.ok(r.record.url&&r.record.kind&&r.record.provenance&&r.limit);return r.record;
 }
 (async()=>{
+ for(let j=0;j<2;j++){
+   const files=new Set();
+   let bytes=0;
+   const result=await invoke('search',{query:'Where would a new experiment need to record the training cost?'},null,file=>{
+     assert.ok(!files.has(file),file);files.add(file);
+     const data=read(file);bytes+=data.byteLength;return data;
+   });
+   assert.ok(files.has('explore/seek.json'));
+   assert.equal(result.bytes,bytes);assert.equal(result.requests,files.size);
+ }
  const rows=load('explore/directory.json').rows;
  for(const type of ['Claim','Proof','Case','Study','Run','Source','Evidence passage','Paper']){
    const r=rows.find(x=>type==='Evidence passage'?x[0].startsWith('evidence_passage:'):x[3]===type);

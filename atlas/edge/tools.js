@@ -26,8 +26,14 @@ async function research(name,args,book,read){
   if((name!=='search'||args.revision!==undefined)&&args.revision!==book)throw Error('Revision mismatch');
   if(!/^[0-9a-f]{40}$/.test(book))throw Error('Revision mismatch');
   let bytes=0,requests=0;
-  const get=path=>verifiedRead(path,book,async file=>{
-    const data=await read(file);bytes+=data.byteLength;requests++;return data;
+  // A query may revisit a bucket for a title, a quote and a follow-up
+  // match. Share its read within this call only. Verify every use.
+  const reads=new Map();
+  const get=path=>verifiedRead(path,book,file=>{
+    if(!reads.has(file))reads.set(file,Promise.resolve(read(file)).then(data=>{
+      bytes+=data.byteLength;requests++;return data;
+    }));
+    return reads.get(file);
   });
   const local=path=>get('explore/'+path);
   const answer=(source,record,limit,next)=>({revision:book,source,record,limit,next,bytes,requests});
