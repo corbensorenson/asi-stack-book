@@ -199,6 +199,16 @@ def phrase_matches(tokens,entries):
     return scores
 
 
+def named_reading(query,pattern):
+    """Only a full title or alias may complete the request."""
+    if not pattern:return ''
+    m=re.fullmatch(pattern,fold(query).rstrip('?!').strip())
+    if not m:return ''
+    name=m[1].strip(' “"”')
+    if len(name.split())>=2 and not re.search(r'[?#:]',name):return name
+    return ''
+
+
 def reading_request(query,rules):
     """Set aside a reading recommendation, never an event or a scope constraint."""
     if not rules:return query
@@ -1138,6 +1148,14 @@ class Reader:
         if quotation.endswith('?') and len(quotation.split())>=5:
             table=self.get('explore/addresses/'+shard(quotation,2048)+'.json')['questions']
             if quotation in table:return table[quotation],'Question in the text. Read the surrounding passage.'
+        if not methods:
+            name=named_reading(q,d.get('namedReading'))
+            if name:
+                hits=address(name)
+                table=self.get('explore/addresses/'+shard(name,2048)+'.json')
+                more=table.get('readings',{}).get(name,[])
+                if hits and (more or all(r[3] in ('Passage','Evidence passage','Source','Essay','Guide','Paper') for r in hits)):
+                    return hits+[r for r in more if all(v[2]!=r[2] for v in hits)],'Named reading. Check the passage and its stated limits.'
         found=[(quick[k],why) for label,a,b,k,why in i['families'] if matches(a,b) and k in quick and not (nonmodel and label in ('architecture','model reference'))]
         found.extend((quick[k],why) for a,b,k,why in i['topics'] if matches(a,b))
         compact=t.replace(' ','')

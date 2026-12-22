@@ -90,10 +90,12 @@ def install(out,save,book):
                 if row not in matches:matches.append(row)
     graph=json.load(gzip.open(out.parent/'products/evidence-registry/knowledge-graph/graph.json.gz'))
     import readings
-    readings.addresses(out.parent,buckets,put,{r['id']:r for r in graph['nodes']})
+    related=readings.addresses(out.parent,buckets,put,{r['id']:r for r in graph['nodes']})
     for i in range(2048):
         key=f'{i:02x}'
-        save(out/'addresses'/(key+'.json'),dict(book=book,schema='addresses/1',entries=buckets[key],questions=questions[key]))
+        data=dict(book=book,schema='addresses/1',entries=buckets[key],questions=questions[key])
+        if key in related:data['readings']=related[key]
+        save(out/'addresses'/(key+'.json'),data)
     save(out/'address-index.json',dict(book=book,schema='addresses/1',buckets=2048,rows=len(data),quick=len(quick)))
     relations=collections.defaultdict(list)
     for edge in graph['edges']:

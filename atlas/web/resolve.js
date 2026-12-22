@@ -962,6 +962,21 @@ async function resolveQuery(query,d,get,collection=''){
    const rows=table?.[quotation]?.filter(ok);
    if(rows?.length)return {rows,why:'Question in the text. Read the surrounding passage.'};
  }
+ // Match the complete name only after checking the evidence boundary.
+ if(!methods.length&&d.namedReading){
+   const mention=foldId(query).replace(/[?!]+$/,'').trim().match(new RegExp(d.namedReading));
+   const name=mention?.[1].replace(/^[ “"”]+|[ “"”]+$/gu,'');
+   if(name?.includes(' ')&&!/[?#:]/.test(name)){
+     const items=await addresses(name,get);
+     const extra=(await get('addresses/'+bucket(name,2048)+'.json')).readings;
+     const more=extra&&Object.hasOwn(extra,name)?extra[name]:[];
+     if(items.length&&(more.length||items.every(r=>['Passage','Evidence passage','Source','Essay','Guide','Paper'].includes(r[3])))){
+       const selected=items.concat(more.filter(r=>!items.some(v=>v[2]===r[2]))).filter(ok);
+       return {rows:selected,change:!selected.length,why:'Named reading. Check the passage and its stated limits.',
+               gap:selected.length?'':'This reading is outside the selected collection.'};
+     }
+   }
+ }
  const v=key(query),compact=v.replaceAll(' ','');
  const models=d.quick.filter(r=>r[3]==='Model'&&ok(r)&&(['gemma','qwen','deepseek','huginn','ouro'].includes(compact)&&key(r[1]).startsWith(compact)||[r[1],r[0],r[1].replace(/-(pt|it|instruct|base)$/i,'')].some(t=>key(t).replaceAll(' ','')===compact)||
   /^(qwen|gemma|deepseekv)\d+(\.\d+)?$/.test(compact)&&key(r[1]).startsWith(v+' ')));

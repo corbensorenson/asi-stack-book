@@ -38,9 +38,15 @@ def addresses(site,buckets,put,graph):
             # A lone topic or number needs the usual disambiguation.
             if len(title.split())>=2 and re.search('[a-zA-Z]',title):
                 groups[fold(title)].append(row)
+    # A source title can also name a worked comparison. Keep the original
+    # address as-is and carry the comparison only for a reading request.
+    related=collections.defaultdict(dict)
     for name,rows in groups.items():
         if not buckets[shard(name,2048)].get(name):
             for row in rows:put(name,row)
+        else:
+            related[shard(name,2048)][name]=rows
+    return related
 
 
 def postings(site,chunks,frequency):

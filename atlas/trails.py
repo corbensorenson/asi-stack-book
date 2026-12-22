@@ -336,4 +336,10 @@ def install(src,out,volumes,book,page,read,save):
     index['selection']=read(HERE/'selection.json')
     index['passageCount']=sum(len(v['sections']) for v in volumes)
     index['passageRank']=read(HERE/'passage-rank.json')
+    index['namedReading']=(
+        '^(?:(?:please|can you|could you|would you) )?(?:where (?:can i |do i |should i |could i )?(?:read|learn|find|look|see)(?: more)?(?: about| on| up)?'
+        '|where (?:does|do) (?:the (?:book|authors?)|you) (?:cover|discuss|explain)'
+        '|(?:i (?:want|need|would like) to )?(?:find|locate|open|explain|describe|look up|read about|tell me about|show me|point me to|help me (?:find|understand))'
+        '|what (?:is|are)|what about)(?: (?:a |an |the )?(?:passage|section|discussion|introduction|explanation|summary|reading|'
+        'limits?|limitations?|scope|caveats?|assumptions?) (?:of|on|to|for|about|behind))? (.+)$')
     save(out/'seek.json',index)
