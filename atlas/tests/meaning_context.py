@@ -17,6 +17,14 @@ def test(site, output):
                              scope='question' if note.startswith('No ') or '?' in note else 'comparison'))
         return note
 
+    # A valid question mark can still hide the loss of a formerly offered sense.
+    for name in ('development', 'review', 'fresh', 'questions'):
+        path = Path(__file__).with_name(name+'.psv')
+        for line in path.read_text().splitlines()[1:]:
+            group, q, wanted = line.split('|')
+            if group == 'ambiguous':
+                note = record(q)
+                assert '?' in note and wanted in note.lower(), (q, wanted, note)
     for term in intent['clarify']:
         canonical = intent['senseForms'].get(term, term)
         for frame in ('What do people mean by {} here?', 'Could someone explain {} to us?',
@@ -30,7 +38,7 @@ def test(site, output):
     for term, words in {
         'replay': ('run', 'training examples'), 'recovery': ('service', 'checkpoint'),
         'release': ('software', 'verdict'), 'revise': ('belief', 'plan'),
-        'routing': ('tokens', 'request'), 'cost': ('compute', 'wrong')
+        'routing': ('tokens', 'request'), 'cost': ('training', 'serving', 'compute', 'wrong', 'retries')
     }.items():
         for frame in ('Could someone explain {} to us?', 'What do people mean by {} here?',
                       'I am confused about the term {}.'):
