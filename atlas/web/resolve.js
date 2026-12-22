@@ -1049,6 +1049,52 @@ function designNotice(text,design,reason,direct){
  const condition=match('conditions');
  return [design.intro,outcome,condition].filter(Boolean).join(' ');
 }
+function studyFrame(query,frame){
+ if(!frame)return;
+ const raw=query.normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ').replaceAll('×','x').replaceAll('’',"'");
+ const test=(name,text)=>new RegExp(frame[name]).test(text);
+ if(test('unsafe',raw)||test('reject',raw))return;
+ const parts=raw.split(/[.!?] +/);
+ if(parts.length>2)return;
+ const allowed=new Set(frame.vocabulary.split(' '));
+ const match=(kind,text)=>new RegExp('(?:^| )('+frame[kind]+')(?= |$)').test(text);
+ const clean=t=>(t.match(new RegExp(frame.token,'g'))||[]).join(' ');
+ const number=new RegExp('^(?:'+frame.number+')$');
+ const safe=s=>s.split(' ').every(w=>allowed.has(w)||w.endsWith("'s")&&allowed.has(w.slice(0,-2))||
+   w.endsWith('s')&&allowed.has(w.slice(0,-1))||number.test(w));
+ const lead=clean(parts[0]),request=clean(parts.at(-1));
+ const linked=parts.length===2&&!raw.includes('? ')&&match('pointer',request)&&!test('newTopic',request);
+ const focus=(linked||parts.length===2&&test('locate',request))&&match('signal',lead)?lead:request;
+ let effect;
+ if(focus===lead&&linked&&!test('attribution',lead)){
+   effect=focus.replace(new RegExp(frame.prefix),'');
+ }else{
+   const m=focus.match(new RegExp(frame.claim));
+   if(m)effect=m[1];
+   else if(test('opening',focus))effect=focus.split(' ').slice(2).join(' ');
+   else return;
+ }
+ let clause=focus!==request&&linked&&!test('short',request)?request:effect;
+ const divider=effect.match(new RegExp(frame.interruption));
+ if(divider){
+   clause=effect.slice(divider.index+divider[0].length);
+   effect=effect.slice(0,divider.index);
+ }
+ let bounds;
+ for(const m of clause.matchAll(new RegExp('\\b(?:'+frame.condition+') ','g'))){
+   const tail=clause.slice(m.index),n=tail.split(' ').length;
+   if(n>=3&&n<=24&&safe(tail)&&(clause!==effect||match('signal',effect.slice(0,m.index).trim()))){
+     bounds=tail;
+     if(clause===effect)effect=effect.slice(0,m.index).trim();
+     break;
+   }
+ }
+ const tokens=effect.split(' ');
+ if(!bounds||!match('signal',effect)||!safe(effect)||!test('amount',effect)||
+   tokens.length<2||tokens.length>15||['a','the','of','at','or','on','with','by','to','per'].includes(tokens.at(-1)))return;
+ const action=frame.actions.find(([p])=>new RegExp('(?:^| )('+p+')(?= |$)').test(effect))?.[1]||frame.default;
+ return frame.template.replace('{effect}',effect).replace('{bounds}',bounds).replace('{action}',action);
+}
 function repeatMeasurements(text,policy){
  const hits=p=>new RegExp('(?:^| )('+p+')(?= |$)').test(text);
  const select=rows=>rows.filter(([tests])=>tests.every(hits)).map(([,action])=>action);
@@ -1338,7 +1384,7 @@ async function resolveQuery(query,d,get,collection=''){
    const outcome=clause=>reasons.outcomes.find(([pattern])=>
      [pattern].flat().every(p=>new RegExp('(?:^| )('+p+')').test(clause)))?.[1];
    const followup=last!==scope&&/^(how|what|which|did|was|were|where|has|have) /.test(last);
-   const joint=jointEvidence(scope,last,reasons.joint);
+   const joint=studyFrame(query,reasons.joint?.frame)||jointEvidence(scope,last,reasons.joint);
    const specific=(followup&&outcome(last))||outcome(scope);
    const direct=['participantStudy','runtimeTrace','generalClaim'].includes(purpose)&&limits[0]!=='replication';
    const reason=joint||designNotice(direct||followup?last:scope,reasons.design,specific,direct);

@@ -300,6 +300,10 @@ def install(src,out,volumes,book,page,read,save):
     # Only a request for missing evidence needs the detailed explanations.
     outcomes=read(HERE/'outcomes.json')
     joint=read(HERE/'joint-evidence.json')
+    frame=read(HERE/'study-frame.json')
+    for pattern in [frame[k] for k in ('pointer','signal','condition')]+[p for p,_ in frame['actions']]:
+        if re.compile(pattern).match(''):raise ValueError('Empty frame selector')
+    joint['replication']['frame']=frame
     designs=read(HERE/'evidence-designs.json')
     for slot in ('observables','conditions','comparisons'):
         for tests,action in joint['replication'][slot]:

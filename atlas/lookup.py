@@ -74,6 +74,63 @@ def design_notice(text, design, reason, direct):
     return ' '.join(s for s in (design['intro'],outcome,condition) if s)
 
 
+def study_frame(query,frame):
+    """Keep only complete, bounded measurement spans from a reported claim."""
+    if not frame:return
+    raw=fold(query).replace('×','x').replace('’',"'")
+    if re.search(frame['unsafe'],raw):return
+    if re.search(frame['reject'],raw):return
+    parts=re.split(r'[.!?] +',raw)
+    if len(parts)>2:return
+    allowed=set(frame['vocabulary'].split())
+    def match(kind,text):
+        return re.search(r'(?:^| )('+frame[kind]+r')(?= |$)',text)
+    def clean(t):
+        return ' '.join(re.findall(frame['token'],t))
+    def safe(s):
+        return all(w in allowed or w.endswith("'s") and w[:-2] in allowed or w.endswith('s') and w[:-1] in allowed or
+                   re.fullmatch(frame['number'],w) for w in s.split())
+    lead=clean(parts[0])
+    request=clean(parts[-1])
+    # A follow-up may supply a new outcome. Do not import the setup
+    # unless the follow-up actually refers back to it.
+    linked=(len(parts)==2 and not re.search(r'\? ',raw) and match('pointer',request)
+            and not re.search(frame['newTopic'],request))
+    focus=lead if linked and match('signal',lead) else request
+    if len(parts)==2 and re.match(frame['locate'],request):
+        if match('signal',lead):focus=lead
+    # Strip attribution, never an embedded condition or a negation.
+    if focus==lead and linked and not re.search(frame['attribution'],lead):
+        effect=re.sub(frame['prefix'],'',focus)
+    else:
+        m=re.search(frame['claim'],focus)
+        if m:effect=m[1]
+        elif re.match(frame['opening'],focus):effect=focus.split(' ',2)[2]
+        else:return
+    # Split off attribution between a measurement and its conditions.
+    # Keep a complete qualifier through the end of the request.
+    clause=request if focus!=request and linked and not re.match(frame['short'],request) else effect
+    divider=re.search(frame['interruption'],effect)
+    if divider:
+        clause=effect[divider.end():]
+        effect=effect[:divider.start()]
+    bounds=None
+    for m in re.finditer(r'\b(?:'+frame['condition']+r') ',clause):
+        tail=clause[m.start():]
+        if (3<=len(tail.split())<=24 and safe(tail) and
+            (clause!=effect or match('signal',effect[:m.start()].strip()))):
+            bounds=tail
+            if clause==effect:effect=effect[:m.start()].strip()
+            break
+    if not bounds or not match('signal',effect) or not safe(effect):return
+    if not re.search(frame['amount'],effect):return
+    if not 2<=len(effect.split())<=15:return
+    if effect.split()[-1] in ('a','the','of','at','or','on','with','by','to','per'):return
+    action=next((advice for pattern,advice in frame['actions']
+                 if re.search(r'(?:^| )('+pattern+r')(?= |$)',effect)),frame['default'])
+    return frame['template'].replace('{effect}',effect).replace('{bounds}',bounds).replace('{action}',action)
+
+
 def repeat_measurements(text,policy):
     """Compose an independent check from observable, contrast and study design."""
     def hits(pattern):
@@ -1652,7 +1709,8 @@ class Reader:
                 for pattern,text in evidence['outcomes']:
                     terms=pattern if isinstance(pattern,list) else [pattern]
                     if all(re.search('(?:^| )('+p+')',clause) for p in terms):return text
-            joint=joint_evidence(scope,last,evidence.get('joint'))
+            frame=study_frame(q,evidence.get('joint',{}).get('frame'))
+            joint=frame or joint_evidence(scope,last,evidence.get('joint'))
             reason=joint
             if not reason and scope!=last and re.match(r'(how|what|which|did|was|were|where|has|have) ',last):
                 reason=outcome(last)
