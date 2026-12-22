@@ -107,3 +107,10 @@
  .ticket>div{padding:.8rem 1rem}.ticket span{font-size:.76rem}
  .board{font-size:.91rem}.board :is(td,th){padding:.5em .22em}
 }
+.u-verdict .u-limit{padding:1rem 1.3rem;background:var(--u-wash);border-left:4px solid var(--u-link);font-size:1.17rem}
+.u-counts,.u-decisions{padding:0;list-style:none}
+.u-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;border-block:1px solid var(--u-line);padding-block:1rem;line-height:1.3}
+.u-counts b{display:block;font-size:2rem;color:var(--u-link)}
+.u-decisions li{padding:.9rem 0;border-bottom:1px solid var(--u-line)}
+.u-decisions span{display:inline-block;width:7.5rem;font:500 .85rem StackData,monospace}
+@media print{.u-verdict details:not([open])>*:not(summary){display:none}.u-verdict{margin:0}}

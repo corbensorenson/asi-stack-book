@@ -1,7 +1,7 @@
 """Project an approved, fully tested book onto the private Sites installation."""
 import argparse, hashlib, html, json, mimetypes, os, re, shutil, subprocess, sys
 from pathlib import Path
-import front
+import front, decisions
 import edition, addresses, reader, discover, collections_site, research, augment
 from urllib.parse import urlsplit, unquote, urlencode
 
@@ -133,7 +133,7 @@ def build(src, dest, manifest, history=None, baseline=None):
             # Keep canonical source references and archives. Rebase only live navigation.
             doc=re.sub(r'''(<(?:a|area)\b[^>]*?\bhref=["'])'''+re.escape(PUBLIC),r'\g<1>/',doc,flags=re.I)
             if not re.search('http-equiv="refresh"',doc,re.I):
-                doc=enhance(p,doc,ui,src,nodes)
+                doc=decisions.annotate(p,enhance(p,doc,ui,src,nodes))
             data=doc.encode()
         for key in (p,'latest/'+p):
             target=dest/key
@@ -152,6 +152,7 @@ def build(src, dest, manifest, history=None, baseline=None):
     import train
     train.install(out,BOOK,ui)
     addresses.install(out,save,BOOK)
+    decisions.install(out,BOOK,ui)
     for file in out.rglob('*.html'):
         content=file.read_text()
         if '<link rel="canonical"' not in content:

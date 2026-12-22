@@ -57,3 +57,5 @@ body:has(.u-bar) #quarto-sidebar{top:0!important}
 }
 @media(max-width:22rem){#atlas-bar .u-brand img{display:none}}
 @media print{#atlas-bar.u-bar,.u-skip{display:none}}
+body .u-withdrawal{display:block;position:static;max-width:none;width:auto;padding:.68rem 5%;font:1rem/1.5 StackText,sans-serif;background:var(--u-wash);color:var(--u-ink);text-align:center}
+body .u-withdrawal a,body a.u-review{color:var(--u-link);font-weight:650;text-decoration:underline;text-underline-offset:.17em}
