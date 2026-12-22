@@ -12,7 +12,7 @@ This ledger replaces the former long `Live Human view` cell in `docs/v1_0_candid
 | Manifest chapters | 89 |
 | Appendices | 14 |
 | Human Reading Path blocks | 89 |
-| Minimum words across opening and bridge | 170 |
+| Minimum words across opening and bridge | 255 |
 | Human bridge minimum opening-sentence words | 11 |
 | Human bridge minimum closing-sentence words | 11 |
 | Targeted template-phrase hits | 0 |
@@ -24,7 +24,7 @@ This ledger replaces the former long `Live Human view` cell in `docs/v1_0_candid
 
 ## Status-Page Row
 
-| Live Human view | Live/Human-view detail is generated in `docs/live_human_view_status_ledger.md`: 105 expected book pages, 89 manifest chapters with one Human Reading Path each, 75 active reader-overlay operations across 31 chapters, minima for orientation, first and last explanation sentences of 170/11/11 words with 0 template hits, and post-render static/browser gates remain required for hiding, restoration, overlay processing, and overflow checks. | `docs/live_human_view_status_ledger.md`; `assets/reader-overlays.html`; `assets/reading-mode.html`; `assets/styles.scss`; `python3 scripts/validate_live_human_view_status_ledger.py`; `python3 scripts/validate_live_human_view.py`; `node scripts/validate_live_human_view_browser.js --all-chapters --all-viewports` |
+| Live Human view | Live/Human-view detail is generated in `docs/live_human_view_status_ledger.md`: 105 expected book pages, 89 manifest chapters with one Human Reading Path each, 75 active reader-overlay operations across 31 chapters, minima for orientation, first and last explanation sentences of 255/11/11 words with 0 template hits, and post-render static/browser gates remain required for hiding, restoration, overlay processing, and overflow checks. | `docs/live_human_view_status_ledger.md`; `assets/reader-overlays.html`; `assets/reading-mode.html`; `assets/styles.scss`; `python3 scripts/validate_live_human_view_status_ledger.py`; `python3 scripts/validate_live_human_view.py`; `node scripts/validate_live_human_view_browser.js --all-chapters --all-viewports` |
 
 ## Source Contract
 

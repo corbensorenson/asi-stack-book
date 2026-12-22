@@ -161,6 +161,7 @@
     "claim_decisions/post_v2_1_empirical_dispositions.json",
     "claim_decisions/post_v2_empirical_dispositions.json",
     "claim_decisions/qcsa_reference_evaluation_dispositions.json",
+    "claim_decisions/support_corrections.json",
     "claim_decisions/v1_0_core_claim_no_promotion.json",
     "claim_decisions/v1_x_core_claim_dispositions.json",
     "docs/CHAPTER_REVIEWS.md",
@@ -2128,6 +2129,7 @@
     "scripts/check_p5_local_inputs.py",
     "scripts/claim_questions.py",
     "scripts/compare_visual_narration.py",
+    "scripts/current_support.py",
     "scripts/evaluate_claim_family_terminal_program.py",
     "scripts/evaluate_p4_governed_usefulness_preflight.py",
     "scripts/evaluate_p4_governed_usefulness_preflight_v2.py",
@@ -2910,8 +2912,10 @@
     "tests/test_claim_scope_challenges.py",
     "tests/test_compression_study.py",
     "tests/test_contributor_commands.py",
+    "tests/test_current_support.py",
     "tests/test_deployment_observation.py",
     "tests/test_evidence_quality_dates.py",
+    "tests/test_feature_packets.py",
     "tests/test_four_failures.py",
     "tests/test_generated_directory_stateful.py",
     "tests/test_governed_change_readback.py",
@@ -3650,11 +3654,7 @@
     "visual_edition/youtube_mutation_scope.json",
     "visual_edition/youtube_preview_bindings.json",
     "visual_edition/youtube_publication_preflight.json",
-    "visual_edition/youtube_upload_plan.json",
-    "scripts/current_support.py",
-    "claim_decisions/support_corrections.json",
-    "tests/test_current_support.py",
-    "tests/test_feature_packets.py"
+    "visual_edition/youtube_upload_plan.json"
   ],
   "units": [
     {

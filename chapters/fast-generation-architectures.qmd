@@ -109,8 +109,6 @@ a tuning result survives a second control](#tuning-trial).
 
 [Last shift · deadline](open-research-agenda-and-bibliography-plan.qmd#last-shift-kit). For LS-28 add an unnecessary lookup. Count confirmations by the deadline, even if every calculation finishes correctly.
 
-::: {.asi-human-only}
-
 ## Where did the saved steps go? {#clock-a-draft}
 
 A verifier can check several guesses in one pass. Does that save time after paying for every rejected guess? [Work out the cycle price](../inference/speculative-generation.qmd#draft-cycle) and [trace the first rejection](../inference/speculative-generation.qmd#first-rejection). Keep the four-symbol output contract fixed.
@@ -129,6 +127,7 @@ Medians need not add. Reducing target work left only about 9.75 ms for everythin
 
 [Inspect the costs](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/cycle.json) or run `python3 -IB experiments/decision_studies/cycle.py` with PyTorch 2.8.0 from the repository. This unit tests greedy equality. For random sampling also [check the residual distribution](../inference/speculative-generation.qmd#residual-sampling).
 
+::: {.asi-human-only}
 ## Human Reading Path
 
 **Concrete lens.** The smallest fully resident model meeting the task contract is the strongest baseline, followed by unified-memory and ordinary offload paths; streaming must beat them after transfer, verification, recovery, and residual cost.

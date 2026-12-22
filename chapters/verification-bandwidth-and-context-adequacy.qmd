@@ -45,8 +45,6 @@ Before paying for another reading, test whether a better retriever can put a com
 
 [Back to the agent builder path](../appendices/research-experiment-templates.qmd#path-agent-builder)
 
-::: {.asi-human-only}
-
 ## Which mistakes survive both readers? {#second-look}
 
 Give two reviewers the same twenty faulty sums. Each misses two. Put their slips on the desk. If the same two rows appear on both slips, two escape. If the slips are disjoint, zero escape. Multiplying miss rates predicts 0.2 escapes in expectation under independent errors. It cannot tell you which slips you have. The HELM example below asks a further question about *which wrong answer* both chose.
@@ -61,6 +59,7 @@ For this tiny domain compare each edit with the reference on all ten inputs. Tha
 
 </details>
 
+::: {.asi-human-only}
 ## Human Reading Path
 
 **Concrete lens.** The context-size baseline calls a large packet adequate. The verification contract requires the exact negative, contradiction, boundary, counterexample, and transfer checks for the claim.

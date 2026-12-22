@@ -1,6 +1,6 @@
 {
   "schema_version": "asi_stack.negative_inference_surface_audit.v1",
-  "recorded_date": "2026-12-21",
+  "recorded_date": "2026-12-22",
   "scope": {
     "surface_count": 109,
     "chapter_count": 89,
@@ -27,7 +27,7 @@
   },
   "term_counts": {
     "refuted": 95,
-    "no_change": 345,
+    "no_change": 348,
     "blocked_after_full_attempt": 179
   },
   "forbidden_hits": [],
@@ -36,8 +36,8 @@
   "surfaces": [
     {
       "path": "README.md",
-      "sha256": "6c2715e0f7537c2b65f945053c0b465211eb52234a6f61cabc07b9b7a78261c6",
-      "bytes": 18221,
+      "sha256": "e16087726363b1fce0eae4f84ddad28d956b1de2bf992413026b8c7b5c05aff2",
+      "bytes": 19731,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -46,8 +46,8 @@
     },
     {
       "path": "appendices/A_source_matrix.qmd",
-      "sha256": "5b6970c58b93e30206fec87b71197d9f5e1e3daa64a0c33a090bd62af590cbc5",
-      "bytes": 641844,
+      "sha256": "b1437fb5beb0652c4d82139475b4bd11d74e1c5f5ef1dcd59eb25af8d24be5a6",
+      "bytes": 641864,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -56,11 +56,11 @@
     },
     {
       "path": "appendices/C_claim_evidence_matrix.qmd",
-      "sha256": "ee4cfa2118c4c9918962fb277992841f5eaf6f558fa8a00d92af04da2b224f33",
-      "bytes": 840796,
+      "sha256": "1068f969132950a81856e41197725b7ad11ddfe4fbad42532b06809dc9af89be",
+      "bytes": 841767,
       "term_counts": {
         "refuted": 1,
-        "no_change": 0,
+        "no_change": 1,
         "blocked_after_full_attempt": 1
       }
     },
@@ -76,8 +76,8 @@
     },
     {
       "path": "chapters/adjudicated-persistence-and-the-adaptive-commit-boundary.qmd",
-      "sha256": "73cdeb4e2e32de82ee2b595ba3ab12f152fe13897e25fe786f22a323117ad86a",
-      "bytes": 51258,
+      "sha256": "26dc71ad320138d4bf1de74e878bdac2a0a15671859a2f72908dfb884a3b0c65",
+      "bytes": 52453,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -86,8 +86,8 @@
     },
     {
       "path": "chapters/adversarial-evaluation-sandbagging-and-training-time-deception.qmd",
-      "sha256": "49473c98d761060f0b60e4ac92afc980f1e4c9f15a8b57619e1866eba050e73b",
-      "bytes": 58282,
+      "sha256": "e2ec51d5e3604cb7108ec7987caf5899b6369ab8f95b89ce641c992bf88d95ec",
+      "bytes": 59385,
       "term_counts": {
         "refuted": 1,
         "no_change": 0,
@@ -96,8 +96,8 @@
     },
     {
       "path": "chapters/adversarial-machine-learning-and-model-attack-surface.qmd",
-      "sha256": "9fc1753b8d2040ae7fc5923ad10eb1e56f0ff39ae259a45183ee8b186bcc5d97",
-      "bytes": 45868,
+      "sha256": "67289b5cd94ffa4a45c9ac099a45dc007ffe359cc356ab9b64028faeaec2d3d3",
+      "bytes": 46868,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -106,8 +106,8 @@
     },
     {
       "path": "chapters/ai-deployment-transition-distribution-and-human-agency.qmd",
-      "sha256": "1f4f10265727650c375a521e500b0b57e4f019dbbfa681e48f8d0caf6ca6df3d",
-      "bytes": 42036,
+      "sha256": "1f5cffe287188611f76ca6071d9868bd28839b613e013e5d59a03773cfd4076b",
+      "bytes": 43313,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -116,8 +116,8 @@
     },
     {
       "path": "chapters/ai-supply-chain-integrity-and-lifecycle-provenance.qmd",
-      "sha256": "036b8d539603d44386de1446bce1476ee768552e644f9734fa2514f8401c460c",
-      "bytes": 69534,
+      "sha256": "8e445e98ef9d2314550c7592ef94b84319b2f281e5e9fd7e440e594cfcf0e5bf",
+      "bytes": 70664,
       "term_counts": {
         "refuted": 2,
         "no_change": 0,
@@ -126,8 +126,8 @@
     },
     {
       "path": "chapters/ai-work-surfaces-agent-harnesses-and-organizational-absorption.qmd",
-      "sha256": "adb2e8aacfccb3faf1060114b9caf440b8f8080473fabba808d8f47774859184",
-      "bytes": 41020,
+      "sha256": "92e1a57ae8b07e14010b0c9e21d0854b08e7a3dcfc65756be4fe94ec945abb34",
+      "bytes": 43490,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -136,8 +136,8 @@
     },
     {
       "path": "chapters/artifact-graphs-audit-logs-and-replay.qmd",
-      "sha256": "71ef8b807c04050d08e389d771f58fc22aba9de421d4bc9bd2d60ce59cedc776",
-      "bytes": 124789,
+      "sha256": "6c80023eb3f0819f3fb11a4ad7c1e59df1e93cce788788844c7689adc4c7a3fc",
+      "bytes": 125979,
       "term_counts": {
         "refuted": 0,
         "no_change": 7,
@@ -146,8 +146,8 @@
     },
     {
       "path": "chapters/artifact-steward-agents-and-living-project-governance.qmd",
-      "sha256": "d8030edb4bd98663a185789c117db2684420a28ed1d8ba684c3b9979f344094a",
-      "bytes": 70076,
+      "sha256": "e57e814c7d6357659fad2132ee354ad65cf90eac1604633def3552be375574a5",
+      "bytes": 72092,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -156,8 +156,8 @@
     },
     {
       "path": "chapters/asi-is-a-stack-not-a-model.qmd",
-      "sha256": "2e851e0ecfa1b2147618d4df8f39a7e43f31c7a474b0055751d117dfb7ba6c29",
-      "bytes": 59640,
+      "sha256": "d4d88d416a909a94bf5c2130079e788f14a40b4e53547815e193201486cc0aec",
+      "bytes": 61085,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -166,8 +166,8 @@
     },
     {
       "path": "chapters/autonomous-replication-proliferation-and-containment.qmd",
-      "sha256": "ea00de72d8ab81abc239a2b95d0590c968914906226762b99ee0453cc0a9f68d",
-      "bytes": 39366,
+      "sha256": "044fddc1340ed26e780a42d6185834513af1eb5db6e2c0e45e30136ca80a3fee",
+      "bytes": 40257,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -176,8 +176,8 @@
     },
     {
       "path": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd",
-      "sha256": "222a0882bfb2027c23c0f50c122943d1a43dd2ea015733ea306be4e9ed2a1882",
-      "bytes": 140583,
+      "sha256": "3154d5dc23618b424a3e7de0231bb4b23be908da7cab6ec8de791705d8a847e3",
+      "bytes": 143074,
       "term_counts": {
         "refuted": 1,
         "no_change": 1,
@@ -186,8 +186,8 @@
     },
     {
       "path": "chapters/capability-replacement-and-rollback.qmd",
-      "sha256": "1a00d993bea1008b7b0c98f9d713f56984029816fc75dd160bdddff426cf997b",
-      "bytes": 65035,
+      "sha256": "a81c78df9616e9614e6c408acc23a3c10a579549266313c0158f385c491a57d2",
+      "bytes": 67216,
       "term_counts": {
         "refuted": 1,
         "no_change": 2,
@@ -196,8 +196,8 @@
     },
     {
       "path": "chapters/capability-thresholds-and-deployment-commitments.qmd",
-      "sha256": "6d2de95d8fad8f3f6ff3ab8d090ea7dfb73c89fcb3c18759322c3a443b10c1f6",
-      "bytes": 51457,
+      "sha256": "e2b55677731bca7f9947e1da6975264a58dc32babcef74002831a2874b8f58c5",
+      "bytes": 52956,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -206,8 +206,8 @@
     },
     {
       "path": "chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd",
-      "sha256": "735a1c5b3cabb5d3b4565d62a6c1e1f1113e04f54e4d5df925a4bc731c726541",
-      "bytes": 62082,
+      "sha256": "89278bdcbea2fb38deece3c213c782bf14158a43999a53d519ef64b157846f64",
+      "bytes": 63063,
       "term_counts": {
         "refuted": 1,
         "no_change": 2,
@@ -216,8 +216,8 @@
     },
     {
       "path": "chapters/claim-ledgers-and-belief-revision.qmd",
-      "sha256": "ad2ba879322700a419305a148e66d2f2c1b492f383060a26f19e0af14ef3a0cf",
-      "bytes": 69372,
+      "sha256": "1c896545aad7d2f6b8676125b74f05b41d0277d6364b706d4583138176297f01",
+      "bytes": 70740,
       "term_counts": {
         "refuted": 1,
         "no_change": 1,
@@ -226,8 +226,8 @@
     },
     {
       "path": "chapters/cognitive-compilation-and-semantic-ir.qmd",
-      "sha256": "498f2fb668988d7a5e5be9e903fd8b0caab80fce607f6efa89296cc1b24a75b8",
-      "bytes": 96612,
+      "sha256": "23e6eb16606ea1ebe1548b7a409e86a5baf7088b7bea0dd21022d82003d240e4",
+      "bytes": 97850,
       "term_counts": {
         "refuted": 2,
         "no_change": 1,
@@ -236,8 +236,8 @@
     },
     {
       "path": "chapters/cognitive-method-transfer-and-qualification.qmd",
-      "sha256": "0360f22ff96151988110aaa2dc8ccb3f9d8f9d080918a40b2250f471f66d6e4a",
-      "bytes": 37143,
+      "sha256": "3a2b79c0c42fb1f13748508b1b05f74037c971e6f5b14046f67872b352c5620f",
+      "bytes": 38140,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -246,8 +246,8 @@
     },
     {
       "path": "chapters/coil-attention-cyclic-memory-and-recurrence-contracts.qmd",
-      "sha256": "0689a6ec414c26246f91195e1c50ca9b2151ff85bc883628956ed749f66fbd25",
-      "bytes": 69641,
+      "sha256": "144a6b98f5a28815687f04a8ebaeb6b6a553f0c3ef1de79d5924f36d90fe46f1",
+      "bytes": 70622,
       "term_counts": {
         "refuted": 0,
         "no_change": 13,
@@ -256,8 +256,8 @@
     },
     {
       "path": "chapters/coilra-multicoil-rope-and-cyclic-mixers.qmd",
-      "sha256": "18113bebc049df2f9141be76fd23f9f98ac14e3a8ecc1ef873398647d0d99d5d",
-      "bytes": 61613,
+      "sha256": "49696152eb2a61c6937faea7a65a1184d812c9ba2bfc2cd91e3ef017f99707e5",
+      "bytes": 62752,
       "term_counts": {
         "refuted": 0,
         "no_change": 2,
@@ -266,8 +266,8 @@
     },
     {
       "path": "chapters/compact-generative-systems-and-residual-honesty.qmd",
-      "sha256": "bb62a16e27038d7d92e53e147e45886c61c29288ffe616509cb33f53e14246fe",
-      "bytes": 137560,
+      "sha256": "27a7d97664a2efa9bb6d00138feefc0c96fa7b5275ddbd553c349687190b82aa",
+      "bytes": 138580,
       "term_counts": {
         "refuted": 2,
         "no_change": 3,
@@ -276,8 +276,8 @@
     },
     {
       "path": "chapters/confidential-and-verifiable-ai-computation.qmd",
-      "sha256": "1011d754bc530d4ef8cc62c0cfb5572d59bab2beecb4c568f9be2aa16255fd49",
-      "bytes": 41139,
+      "sha256": "15b38fcfd61a3745b26232fab6af93cf5278b7faa726c17648b3061d9ed6ebfc",
+      "bytes": 42459,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -286,8 +286,8 @@
     },
     {
       "path": "chapters/constitutional-alignment-substrate.qmd",
-      "sha256": "28ef703098e895154ec216b755efa7426b5da167766637fdf1e2452cc83f49ce",
-      "bytes": 55484,
+      "sha256": "01b71c60e4354a89eb064c65ec84d33aad8f46c5040e7bb64e4758524d49fdd8",
+      "bytes": 56717,
       "term_counts": {
         "refuted": 0,
         "no_change": 1,
@@ -296,8 +296,8 @@
     },
     {
       "path": "chapters/content-authenticity-watermarking-and-synthetic-media-integrity.qmd",
-      "sha256": "6eb4b8888bbbe1aaba3495535e9317ba41186449c227a2adb76ff0fc3c8abb68",
-      "bytes": 45446,
+      "sha256": "0b5850017283e6a22ce3fc94be151ce22f5c58a1ba918f7f4f5e5c056cd8baa3",
+      "bytes": 46123,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -306,8 +306,8 @@
     },
     {
       "path": "chapters/context-transactions-snapshots-mounts-and-taint.qmd",
-      "sha256": "316585614205b4dd9f74309e8f90ceae5bd7b90708214b7ffcecea3d57bea6c4",
-      "bytes": 75332,
+      "sha256": "0ab82c3122fa893e0a01ba49201dce53a1a04a18f5d1080077539d1b23af5c8d",
+      "bytes": 76578,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -316,8 +316,8 @@
     },
     {
       "path": "chapters/dangerous-capability-domains-and-misuse-uplift.qmd",
-      "sha256": "a7eebd614408f82aea2cdd2334d83c60401c7bf4169482d56cab4c73b6771e16",
-      "bytes": 44658,
+      "sha256": "a4736e068b962b1c882f7f0a6865b48134a63913d94c69b30d66f9374ca255ca",
+      "bytes": 45862,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -326,8 +326,8 @@
     },
     {
       "path": "chapters/data-engines-continual-learning-and-unlearning.qmd",
-      "sha256": "3d3059d3321fd3aa5e7ff362dd5ab8a5734e0f1aac9eabd5e595aa87fcd3bbf8",
-      "bytes": 89647,
+      "sha256": "b9ac1a079931533d597b53cdf93b1cc0f6006c3b35dcec0a0869b5cc53f7d16f",
+      "bytes": 90821,
       "term_counts": {
         "refuted": 1,
         "no_change": 5,
@@ -336,8 +336,8 @@
     },
     {
       "path": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd",
-      "sha256": "7bde2b05d599c1d6d9c6555fc3054472f69bc195b0ddd9fbccbd3b0f64d9664b",
-      "bytes": 66837,
+      "sha256": "cba7c9467b4e783d689a51d3b7bdbf5b3fd713fe32422c0024496edbd1a8556f",
+      "bytes": 68107,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -346,8 +346,8 @@
     },
     {
       "path": "chapters/embodied-agency-real-time-control-and-physical-safety.qmd",
-      "sha256": "1234e15bd78a0cffa7cc0e1ea5a293af5764680a34815ecb1723026b6b839a39",
-      "bytes": 47327,
+      "sha256": "aa184d364d7ff3769c4f5a976c89bc0ca785598f2de0053cf09e7ee5395cbb92",
+      "bytes": 48651,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -356,8 +356,8 @@
     },
     {
       "path": "chapters/evidence-states-and-claim-discipline.qmd",
-      "sha256": "1e25d0357ce280fc2b3d08bc2ec694162425f439f153dd57fcd858171c317f41",
-      "bytes": 71325,
+      "sha256": "d02ac7aea9407b8bfee4aa84aba7edb7021dab5b4f392a407652834b3bcf170a",
+      "bytes": 72345,
       "term_counts": {
         "refuted": 6,
         "no_change": 2,
@@ -366,8 +366,8 @@
     },
     {
       "path": "chapters/executable-specifications-and-lean-proof-envelope.qmd",
-      "sha256": "09c3c644f35e55ba612796db9c8e1b8fcf1d9d9647514416eb90cd549147c19f",
-      "bytes": 81409,
+      "sha256": "a7fcde477c34ff7fb46a72711e45bdb16e8aa6da2f5faa309547a47a9ea52a91",
+      "bytes": 82546,
       "term_counts": {
         "refuted": 2,
         "no_change": 1,
@@ -376,8 +376,8 @@
     },
     {
       "path": "chapters/failure-modes-of-ungoverned-intelligence.qmd",
-      "sha256": "bd6522aad177eee4da6a09248d4fe95033e73873dc2bc047861efb07a96aae54",
-      "bytes": 70279,
+      "sha256": "d33138c842c252ab61ef7d8e60e3e80d156599090c9064bafdd0fee6955d1ad0",
+      "bytes": 71850,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -386,8 +386,8 @@
     },
     {
       "path": "chapters/fast-generation-architectures.qmd",
-      "sha256": "fc1a7afd1fd52647a9b2c0216ed162891852beb147b6d94017f2517c7d8f6594",
-      "bytes": 147851,
+      "sha256": "dc3cda91f954c8611584eadb6254dd4aa23254523adb3c7e2dc2a29580ada0d2",
+      "bytes": 150101,
       "term_counts": {
         "refuted": 0,
         "no_change": 4,
@@ -396,8 +396,8 @@
     },
     {
       "path": "chapters/governed-deliberation-and-test-time-scaling.qmd",
-      "sha256": "fad88ea10d8f94a80bbc975b14a187f01bcb5d6d88fbe362ace532aefaef979b",
-      "bytes": 65970,
+      "sha256": "366b8f97d17a3167ba134a62ad5522892676ea95900c46d28c41f72574a4ca8f",
+      "bytes": 67575,
       "term_counts": {
         "refuted": 0,
         "no_change": 4,
@@ -406,8 +406,8 @@
     },
     {
       "path": "chapters/governed-model-training-distributed-optimization-and-scaling.qmd",
-      "sha256": "01b1f49e2587c9dff28552056cbd5bb809117d1d8bf13f25b5a1e98155b82b4c",
-      "bytes": 104119,
+      "sha256": "5af779789b4003b19cf9d9aa92375f6796c75c868ff14d5fa515fc5011b25bc0",
+      "bytes": 105521,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -416,8 +416,8 @@
     },
     {
       "path": "chapters/governed-objective-formation-value-learning-and-goal-integrity.qmd",
-      "sha256": "073a44b8b9649aaa1e227830b4d8d0bab5b5253600a3417165a69ac437433aa2",
-      "bytes": 40622,
+      "sha256": "b166a75e03feae90fba2a036b797502f8b2b25624ff90de97edf15032c744bf4",
+      "bytes": 41760,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -426,8 +426,8 @@
     },
     {
       "path": "chapters/governed-operations-incident-command-and-graceful-degradation.qmd",
-      "sha256": "6f8329198b662bfbeace2f0b8c5d20299857bd008103c864d4530e99d92d32f3",
-      "bytes": 89130,
+      "sha256": "b5137beb7d101d5e0813f2f381b567c6fdd60a36ed6e7291ade5e8d2def27bd0",
+      "bytes": 90603,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -436,8 +436,8 @@
     },
     {
       "path": "chapters/governed-world-models-and-reality-grounding.qmd",
-      "sha256": "05df03f1348852497986213f9fa60832103992eff52b3f88d06ff7fb039adbd8",
-      "bytes": 93374,
+      "sha256": "f720e26ccefcc19c91b19be4398100553ac6ccc7c31cb68233516c8b1f6f0d53",
+      "bytes": 95127,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -446,8 +446,8 @@
     },
     {
       "path": "chapters/human-ai-communication-persuasion-and-epistemic-security.qmd",
-      "sha256": "67d50690009199f18e0e23b53a0e2e9f64ba17f2c11945299fb0cbe685b13574",
-      "bytes": 43360,
+      "sha256": "1ad0e8fe622d4cd3850117b69ad9016ed559ebe63b4da9005b079b876e8b521b",
+      "bytes": 44579,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -456,8 +456,8 @@
     },
     {
       "path": "chapters/human-ai-organizations-delegation-and-accountability.qmd",
-      "sha256": "6c6d6b5ffb71a94d9207916a0cbf1a00c71dd26393d7fa34fa39f09e131364f7",
-      "bytes": 57763,
+      "sha256": "6f47936f7b39c4e234273ba7453fbbd8d840ee8bd4ea6fd37ceec38891ba710b",
+      "bytes": 59313,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -466,8 +466,8 @@
     },
     {
       "path": "chapters/human-ai-symbiosis-neurotechnology-and-cognitive-sovereignty.qmd",
-      "sha256": "b0e33f5aa9b86526e391ea5b9c4c670bcc95d40cc1b20aff771b78d003fbb3a1",
-      "bytes": 40055,
+      "sha256": "235adc386f6e1049eee4142353f883944ba077f4fe34358309ec1884d35d5614",
+      "bytes": 41202,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -476,8 +476,8 @@
     },
     {
       "path": "chapters/human-factors-and-meaningful-control-in-oversight.qmd",
-      "sha256": "2332f717f7984b6c6bc4dab5fd6fa2e1711cb6945ae492bcfe5b4307e89fbcff",
-      "bytes": 72179,
+      "sha256": "a5b1f1338a106428a79af79acdaab9239ec25e1ed600472a5a877882550960dd",
+      "bytes": 73232,
       "term_counts": {
         "refuted": 1,
         "no_change": 0,
@@ -486,8 +486,8 @@
     },
     {
       "path": "chapters/human-intent-as-a-formal-input.qmd",
-      "sha256": "e3b5dfbf9505a564cbf5d9fcbc51396e824740f42e0bcb97c9dba441b870734e",
-      "bytes": 64351,
+      "sha256": "de594a19b41ca97041ce08f08711255e6d3edf2021a2ad3aeb419049a7ad3379",
+      "bytes": 65572,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -496,8 +496,8 @@
     },
     {
       "path": "chapters/inner-alignment-mesa-optimization-and-learned-objective-integrity.qmd",
-      "sha256": "d142479242723343b7c4de3fe77840bf1bef28c9cff3b578e6926699f9bffb95",
-      "bytes": 62722,
+      "sha256": "c52f14424786aa91c71be0360ea4f9337415b4a9cb6abf3c7749c59334716e18",
+      "bytes": 64611,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -506,8 +506,8 @@
     },
     {
       "path": "chapters/institutions-international-coordination-and-public-legitimacy.qmd",
-      "sha256": "c94fe45cc6b6848df5bed528973a811ac5f379ab912451aabf35ad8d325d50f2",
-      "bytes": 50753,
+      "sha256": "c22fb377d28008240ee4d4eedc4cb6e8237b6d65374ef63b261ec661097bb55e",
+      "bytes": 52178,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -516,8 +516,8 @@
     },
     {
       "path": "chapters/integrated-reference-architecture.qmd",
-      "sha256": "1d973bca77185abebad07cc1500a8c54b86e8d0dab1b7e7e838362ffe99e0c31",
-      "bytes": 162011,
+      "sha256": "e145282b19b3f7ce182900ba61e80353d6be1b49633b2089e39f79b3e0f60206",
+      "bytes": 164375,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -526,28 +526,28 @@
     },
     {
       "path": "chapters/intent-to-execution-contracts.qmd",
-      "sha256": "eaa839df797319e01cd5b251ad5b77ac2a91ce9b9b0746a918f74847d8f0f801",
-      "bytes": 79474,
+      "sha256": "5210df93347dda4eaa0bf81094577fd5b04b9b7df14b03163c8de7fbe8c46daf",
+      "bytes": 80235,
       "term_counts": {
         "refuted": 0,
-        "no_change": 6,
+        "no_change": 5,
         "blocked_after_full_attempt": 3
       }
     },
     {
       "path": "chapters/inter-stack-protocols-identity-and-economic-exchange.qmd",
-      "sha256": "eba58fcd41632406924f21049c79e0d1e630ed69748d97108a98d7c4999434be",
-      "bytes": 56994,
+      "sha256": "c1d05347d6b3321fbe2668a5eb6667835c69b3ecbc1d2e93898c4573c001dd57",
+      "bytes": 58360,
       "term_counts": {
         "refuted": 0,
-        "no_change": 0,
+        "no_change": 1,
         "blocked_after_full_attempt": 3
       }
     },
     {
       "path": "chapters/labor-os-and-typed-jobs.qmd",
-      "sha256": "65651a3b3d409f76ed2cdb721daaa4b20209c376e44f64979097b52c71ec8201",
-      "bytes": 59602,
+      "sha256": "93386fb30866e6d6e897a5523d1f47c55b57675dce2af847b28e809b97df859c",
+      "bytes": 61171,
       "term_counts": {
         "refuted": 1,
         "no_change": 1,
@@ -556,8 +556,8 @@
     },
     {
       "path": "chapters/learning-compute-topology-and-adaptive-process-architecture.qmd",
-      "sha256": "bf2e685d672ca191a88a24c7e34a62ee7682a9bd21e648fc859ade6e6d0bef54",
-      "bytes": 65392,
+      "sha256": "166ce7fdaa47c612c96b19c4765b0a6fb609eaaa7fb2d69e003b5ae42ce8cae6",
+      "bytes": 66518,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -566,8 +566,8 @@
     },
     {
       "path": "chapters/learning-theory-generalization-and-scaling-science.qmd",
-      "sha256": "758391adbee1ae655e1fe04c6e14a8b2cfe7f9b1b732a34550b682e0af830f26",
-      "bytes": 65472,
+      "sha256": "604b32d4b36b73044362c965edb2077329a7572629478c3e80becee16f407141",
+      "bytes": 67017,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -576,8 +576,8 @@
     },
     {
       "path": "chapters/living-book-methodology.qmd",
-      "sha256": "46c9b78443e7b638579882931c2980a065a19ce8769b3d11725b51d30eaf0c48",
-      "bytes": 58932,
+      "sha256": "7f539b830f239e46875242159a60943bdc85dfbe8c42d428d8c3dd2f87931254",
+      "bytes": 60104,
       "term_counts": {
         "refuted": 0,
         "no_change": 1,
@@ -586,8 +586,8 @@
     },
     {
       "path": "chapters/mathematical-and-search-substrates.qmd",
-      "sha256": "70de1b9fefde4f42570aebca34e267c0523c2c7c5ef80c982f1004f8b6ab35f2",
-      "bytes": 63779,
+      "sha256": "28b0b3480ab4a809099e79a27d9d00744b231029515f98e599758d66956f15ec",
+      "bytes": 64631,
       "term_counts": {
         "refuted": 1,
         "no_change": 0,
@@ -596,8 +596,8 @@
     },
     {
       "path": "chapters/military-ai-autonomous-weapons-and-strategic-stability.qmd",
-      "sha256": "61d1f1705d73eca8e75ad1274fe8a42f89e069a90f27354a4c63bcce0fe20a56",
-      "bytes": 43967,
+      "sha256": "783c042cdc986307237058b459eb49aafcff4f64a3f324ebedbbec684d39c54e",
+      "bytes": 45565,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -606,8 +606,8 @@
     },
     {
       "path": "chapters/model-weight-custody-and-hardware-roots-of-trust.qmd",
-      "sha256": "13a4fd3bbf97d6f09ce7efda2cab406928a8f7d65ff916d65b22d3c2351735bf",
-      "bytes": 80734,
+      "sha256": "70e57a5f209f371f17b950aaa53a269cc1f1b51826033b9f0fb2aabb8f159d6b",
+      "bytes": 81517,
       "term_counts": {
         "refuted": 2,
         "no_change": 0,
@@ -616,8 +616,8 @@
     },
     {
       "path": "chapters/moral-uncertainty-and-value-conflict.qmd",
-      "sha256": "a0004a589be5b81d6592938b6a6fa494e44e8e979299b29d1bf665d38b30eaa6",
-      "bytes": 64905,
+      "sha256": "1892c5e3d7e2a2b6f90042f24cec783a6b55f350505aa303202ed069c98d51e5",
+      "bytes": 65910,
       "term_counts": {
         "refuted": 0,
         "no_change": 1,
@@ -626,8 +626,8 @@
     },
     {
       "path": "chapters/multi-agent-dynamics-collective-intelligence-and-systemic-risk.qmd",
-      "sha256": "21af6622bf198d67b9522788bd74348b626306ed1036b1e2713012cab73404f0",
-      "bytes": 56563,
+      "sha256": "5f5fb25c0d068278bd27db1291e95a1c117e66faa9c644d3ab61440a87070d90",
+      "bytes": 58145,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -636,8 +636,8 @@
     },
     {
       "path": "chapters/open-ended-improvement-engines.qmd",
-      "sha256": "1a87d41392f54fa05d553bca89d4f0f4c836a2a3ed342649f7722970bc2a5673",
-      "bytes": 55238,
+      "sha256": "0f7ec963987548306c9016af64a28c719adc11372cfe0368285b688fdc81fb79",
+      "bytes": 56322,
       "term_counts": {
         "refuted": 0,
         "no_change": 3,
@@ -646,8 +646,8 @@
     },
     {
       "path": "chapters/open-research-agenda-and-bibliography-plan.qmd",
-      "sha256": "aa24d0eae69de04400b6da7aa4b5171cc0f80cff41b553c5200988a541f8aa9c",
-      "bytes": 72840,
+      "sha256": "7cd946c3f120de102468af20f382eb779768a63212aa5b05ac42aa0c31982f74",
+      "bytes": 76110,
       "term_counts": {
         "refuted": 4,
         "no_change": 1,
@@ -656,8 +656,8 @@
     },
     {
       "path": "chapters/open-weight-release-and-post-release-control.qmd",
-      "sha256": "be60b3cb61ecad81337eedd93791eacf3738147b7b3ddd349bdd2f76e8ae4974",
-      "bytes": 42391,
+      "sha256": "91e5cde17ea26253a77e44006afabf731c46a464a9807277214ebd20d462cd2d",
+      "bytes": 43658,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -666,8 +666,8 @@
     },
     {
       "path": "chapters/perception-sensor-fusion-and-observation-trust.qmd",
-      "sha256": "96195289305aecdce353e8e108ef72c139937deec9eb6194f4935bf472e87481",
-      "bytes": 46515,
+      "sha256": "2a59a3cbd18f92447ed9fe2308080d7848b0976cf441f2d44d1639e08d23294a",
+      "bytes": 47905,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -676,8 +676,8 @@
     },
     {
       "path": "chapters/personal-compute-hives-and-federated-edge-intelligence.qmd",
-      "sha256": "11eaccccaf68ec06412f2775ffd794e9bde3876d9610e85360dd628255d9036c",
-      "bytes": 85477,
+      "sha256": "244bab40ae928b0f037fdf56f0cc86df5a51c0f3f9333eeef8be2e9f60c45850",
+      "bytes": 86529,
       "term_counts": {
         "refuted": 1,
         "no_change": 0,
@@ -686,8 +686,8 @@
     },
     {
       "path": "chapters/physical-compute-infrastructure-energy-and-environmental-constraints.qmd",
-      "sha256": "333b620e1ba5e8dd056447a4bcd3941ef98d704668e459f7d130230c500230a7",
-      "bytes": 52007,
+      "sha256": "96c18366ae7fbeed805a3ba976025d63e841d18d741dda1d8de2dd42b23fbbe1",
+      "bytes": 53191,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -696,8 +696,8 @@
     },
     {
       "path": "chapters/planning-as-a-control-layer.qmd",
-      "sha256": "b16d0f3e69044d147bd1d309162477fac32a78165ef94a6c8d420536f47d9408",
-      "bytes": 76490,
+      "sha256": "1dad81db559fcbd42c03812352b1ac476688950406ac6e317c4d0bf090add7b2",
+      "bytes": 78174,
       "term_counts": {
         "refuted": 0,
         "no_change": 2,
@@ -706,8 +706,8 @@
     },
     {
       "path": "chapters/policy-optimization-and-learning-from-feedback.qmd",
-      "sha256": "2fd9dc5a0773cdb5c758e410f7ce81bf24fcb431c8121bc6f7e23683574bdd68",
-      "bytes": 87198,
+      "sha256": "78563c178c2c54e80dd5152418b83f66ba54761fe6537745546dda9c6b86a17c",
+      "bytes": 89648,
       "term_counts": {
         "refuted": 1,
         "no_change": 2,
@@ -716,8 +716,8 @@
     },
     {
       "path": "chapters/privacy-data-rights-and-information-flow-governance.qmd",
-      "sha256": "9afd4169defdd29b075a249e4356d68ff2684839dfdd2cc3b641660fdfe5030b",
-      "bytes": 48154,
+      "sha256": "a0d856d131f29d47553133f14d6c470ac7a697621cfedc39531c4f1a9c22f066",
+      "bytes": 50281,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -726,8 +726,8 @@
     },
     {
       "path": "chapters/procedural-memory-and-cognitive-loop-closure.qmd",
-      "sha256": "dc8550d5c69ec479f77a020b5bbb5b0b061c1cbe96782ada58e87ed967d66100",
-      "bytes": 97479,
+      "sha256": "a79b9109b306b23bdef1fab5397b4212c50a21971832e2474857149ab96b1285",
+      "bytes": 98897,
       "term_counts": {
         "refuted": 1,
         "no_change": 0,
@@ -736,8 +736,8 @@
     },
     {
       "path": "chapters/project-theseus-as-report-first-implementation-reference.qmd",
-      "sha256": "03794d9b5dc045d797dce4c8de39b5f29626d99655441cdcd3bd44d6d9a63fd8",
-      "bytes": 86216,
+      "sha256": "f9284d0e24869303edb5340f4e7062b300cdebec8992990d7e25bf7c38850fd3",
+      "bytes": 88228,
       "term_counts": {
         "refuted": 1,
         "no_change": 3,
@@ -746,8 +746,8 @@
     },
     {
       "path": "chapters/prototype-roadmap.qmd",
-      "sha256": "358ee1bdc0e8b8c57873a68a92cf74fa6ec5d18c9f77f6feb2d3de366392bcfe",
-      "bytes": 51097,
+      "sha256": "cae29bb8454db9244eecee4a2d7ba4eb2f007644d73a7ee4adf878bfa2dc9292",
+      "bytes": 51982,
       "term_counts": {
         "refuted": 1,
         "no_change": 0,
@@ -756,8 +756,8 @@
     },
     {
       "path": "chapters/rankfold-neuralfold-and-artifact-compression.qmd",
-      "sha256": "06d55f599f10fd71a27a98eba07848c27a6f0f1a9a45aeba1cd12727d5b214ca",
-      "bytes": 86531,
+      "sha256": "9428d787b10d183760b95b332c8a4ee192fcae29a38357057ef961b0c916d01c",
+      "bytes": 87723,
       "term_counts": {
         "refuted": 0,
         "no_change": 2,
@@ -766,8 +766,8 @@
     },
     {
       "path": "chapters/readiness-gates-residual-escrow-and-quarantine.qmd",
-      "sha256": "c18a3fef15a5f7bdbbbf306b917104d7010bca32265449992411bbf5bbaeb183",
-      "bytes": 84191,
+      "sha256": "44242f593ebf65ceb505fe98c7445d5cf63bcddb4b9700b61526eab1027c0d62",
+      "bytes": 85215,
       "term_counts": {
         "refuted": 0,
         "no_change": 2,
@@ -776,8 +776,8 @@
     },
     {
       "path": "chapters/recursive-self-improvement-boundaries.qmd",
-      "sha256": "fd3ab79769d2eb48aa2eb58a0a9115c38b24ac0d728dab85e2281edfcffd52b2",
-      "bytes": 63615,
+      "sha256": "0b0e3acd14e53bf8d0d98e3c237f0b33847a00cc24565163c679499095f660d9",
+      "bytes": 64819,
       "term_counts": {
         "refuted": 1,
         "no_change": 4,
@@ -786,8 +786,8 @@
     },
     {
       "path": "chapters/reflexive-model-world-systems.qmd",
-      "sha256": "ec1bb42fdacfc89213051dc48744db2d5513286afc39f8010d3f52a2106069a3",
-      "bytes": 33265,
+      "sha256": "e2cb68f7797c815062cd24ec190bc404feca991a3b8cafe3ff1bb5d32972de27",
+      "bytes": 37857,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -796,8 +796,8 @@
     },
     {
       "path": "chapters/relational-dimension-compilation-and-polyadic-cognition.qmd",
-      "sha256": "b9479da7fbf830a8d0ca6f743eca8b26aa805ac997f3e3dbc212e83809e6a66f",
-      "bytes": 43659,
+      "sha256": "a8b11dc8a9b7973d05204a0e7359a3ad7519f812360e18e747f85de596d39916",
+      "bytes": 44552,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -806,8 +806,8 @@
     },
     {
       "path": "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd",
-      "sha256": "e4f0f27acadf21aad705e94dfdcefd2ce406b54ffea9ebb405e37154d2ad8f32",
-      "bytes": 145048,
+      "sha256": "e398571049740b2852de9e3bedcdc8e97753f00853dc9fdc5361280fddcebb8d",
+      "bytes": 147723,
       "term_counts": {
         "refuted": 1,
         "no_change": 0,
@@ -816,18 +816,18 @@
     },
     {
       "path": "chapters/resource-economics-and-token-budgets.qmd",
-      "sha256": "42c8a7a1b515cd66910b5195ba6f557f2ca84ee7433ab4d447966837146ef20f",
-      "bytes": 164718,
+      "sha256": "13c44f1a83ea0f2f13620eb98ef5d63d0e74bd971fce84f42e07ca3f45d5fe72",
+      "bytes": 166278,
       "term_counts": {
         "refuted": 0,
-        "no_change": 3,
+        "no_change": 4,
         "blocked_after_full_attempt": 3
       }
     },
     {
       "path": "chapters/routing-heads-and-specialist-cores.qmd",
-      "sha256": "798bd30348adcfc4ad021f783e1515baa7cef3ac69e6c191cd9705016970ad80",
-      "bytes": 129225,
+      "sha256": "ff2a1acb38375de53db888b75bd14fb65a9174dd60c88cbd2d2ae21ac3c07efd",
+      "bytes": 130189,
       "term_counts": {
         "refuted": 2,
         "no_change": 4,
@@ -836,8 +836,8 @@
     },
     {
       "path": "chapters/runtime-adapters-tool-permissions-and-human-approval.qmd",
-      "sha256": "4547226424d0e15a0aaf1e378855dbf5dff63b0072a80c6fa09b59f43c9ea0a0",
-      "bytes": 107789,
+      "sha256": "43c10ce8bf0465fd0c9efce69a9cf80ae226a5d8a63b3b3b384466b1eda98596",
+      "bytes": 108868,
       "term_counts": {
         "refuted": 0,
         "no_change": 5,
@@ -846,8 +846,8 @@
     },
     {
       "path": "chapters/safety-cases-and-structured-assurance.qmd",
-      "sha256": "c6c6a58570480d5c6fc85b29aeb47815d0a6a167432bf20cb5e1a6c338285f40",
-      "bytes": 45250,
+      "sha256": "2991cabde845f185ec7892acec908486089e65d43e76a299ba81100294545f03",
+      "bytes": 46619,
       "term_counts": {
         "refuted": 1,
         "no_change": 0,
@@ -856,8 +856,8 @@
     },
     {
       "path": "chapters/scalable-oversight-and-adversarial-ai-control.qmd",
-      "sha256": "adf768cfefe0d51116d979378d46719b5676be2a91276890b3c173225bbd1787",
-      "bytes": 62277,
+      "sha256": "4fc5d4e26bbfd800603467f7f609fd6b8911a386edbcd6beec6449b6b95c88e4",
+      "bytes": 64035,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -866,8 +866,8 @@
     },
     {
       "path": "chapters/scientific-discovery-and-experimental-governance.qmd",
-      "sha256": "3fc2818d6f9d3136da91e13563ceb6fdd6504135e61a0b81bf6ad4f39a827ccb",
-      "bytes": 56378,
+      "sha256": "c8c47086132362591c11ca4529ea61729e108e272b06e94a042b003fffadaaa5",
+      "bytes": 57536,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -876,8 +876,8 @@
     },
     {
       "path": "chapters/security-kernel-and-digital-scifs.qmd",
-      "sha256": "d2fc11c35eb7e9cadae06b3e1a24d69f1efd4c820f4309c0016593c5825aa785",
-      "bytes": 72282,
+      "sha256": "ecfbc36dd20f44cbf0f07be973d7dd04e294814e650c197d507f2171bf7215c7",
+      "bytes": 73481,
       "term_counts": {
         "refuted": 1,
         "no_change": 1,
@@ -886,8 +886,8 @@
     },
     {
       "path": "chapters/societal-resilience-and-misuse-defense.qmd",
-      "sha256": "da421968ca21bd2181002afaa024243731185debc11f08311569ffc03d68fafe",
-      "bytes": 46313,
+      "sha256": "cda00fd9e248a318185d137ccc983bb39419a01811bd076e2100fa6b37d252fc",
+      "bytes": 47472,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -896,8 +896,8 @@
     },
     {
       "path": "chapters/spinoza-verification-and-proof-carrying-claims.qmd",
-      "sha256": "502b64fc77936561d0043a64da86e2d09a024eedea2975e3d0e68a48f2d59d3a",
-      "bytes": 72363,
+      "sha256": "f6298f881a2fe89e1ef784766821b2ebe1e9df5fe3420c9d761e351d9beee169",
+      "bytes": 73587,
       "term_counts": {
         "refuted": 3,
         "no_change": 1,
@@ -906,8 +906,8 @@
     },
     {
       "path": "chapters/stable-capability-fields.qmd",
-      "sha256": "875d1d159c4e3be95482d71d3ae4019bdb5427fb7b68513c5631f04701803643",
-      "bytes": 63547,
+      "sha256": "b90a7459e848a9494973aeec30995763168d3cd5777bc8d5ad5a3230826f0fe4",
+      "bytes": 66114,
       "term_counts": {
         "refuted": 1,
         "no_change": 1,
@@ -916,8 +916,8 @@
     },
     {
       "path": "chapters/system-boundaries-and-authority.qmd",
-      "sha256": "d29605595a0163c24fc819ee935109f3c78eaa733cca5db382bad4c779b8ad34",
-      "bytes": 62437,
+      "sha256": "8b5788fe029d49c8c2ff215449530b7a702231e063d467048f0f402464d388eb",
+      "bytes": 63679,
       "term_counts": {
         "refuted": 0,
         "no_change": 1,
@@ -926,8 +926,8 @@
     },
     {
       "path": "chapters/the-efficient-asi-hypothesis.qmd",
-      "sha256": "1ecb19a6da0e6cdf8df2bd8fff37059fde7ec9eb676231effbf0f9a13845b661",
-      "bytes": 60771,
+      "sha256": "ba8d216c12ce28926db3536d3ca066c3f954f4bbee7c453f1bd6ce464c52da60",
+      "bytes": 61816,
       "term_counts": {
         "refuted": 0,
         "no_change": 1,
@@ -936,8 +936,8 @@
     },
     {
       "path": "chapters/verification-bandwidth-and-context-adequacy.qmd",
-      "sha256": "5c62134a33fb668b6c9cb35adde38fbc92461d5d9efe799047b94837154a4384",
-      "bytes": 85688,
+      "sha256": "e8d7e11a971acf919343c1c3d200a3832518a4f0d627fbc215359391cbe34c72",
+      "bytes": 87224,
       "term_counts": {
         "refuted": 1,
         "no_change": 0,
@@ -946,8 +946,8 @@
     },
     {
       "path": "chapters/virtual-context-abi.qmd",
-      "sha256": "525da156dc61c75685e167708006dec5f0085215a28c1c298d8ba3f250625a18",
-      "bytes": 113054,
+      "sha256": "1e5bbcafb65ff04e9d9cb5d690e2275d09749f234e319d79a203c1e0dcd359be",
+      "bytes": 114432,
       "term_counts": {
         "refuted": 1,
         "no_change": 1,
@@ -956,8 +956,8 @@
     },
     {
       "path": "chapters/white-box-evidence-interpretability-and-activation-governance.qmd",
-      "sha256": "89fba14a690ba425da6ac09ef244c593b61c23712bbdd624d4911f41b7a3284a",
-      "bytes": 78045,
+      "sha256": "29f6e44dba433118ad4f7437fa4f852a021608e6d9096fcf4a284f90beaf9a31",
+      "bytes": 80937,
       "term_counts": {
         "refuted": 0,
         "no_change": 0,
@@ -966,8 +966,8 @@
     },
     {
       "path": "docs/accepted_transition_review_audit.md",
-      "sha256": "73eb8b45c9dbcd6311d92d1b8a5922337d22202d3665c174a21e3f1d559fa9cb",
-      "bytes": 5228,
+      "sha256": "4cd555c1de93d2526ec9250ff6874ff29484b144a4cc687bcdc0d89f049be25f",
+      "bytes": 5615,
       "term_counts": {
         "refuted": 1,
         "no_change": 0,
@@ -976,7 +976,7 @@
     },
     {
       "path": "docs/book_outline.md",
-      "sha256": "782ed2a8dc729ef75df80b2954dd54797c29ac98683a413c242fad528e535570",
+      "sha256": "795d5e345b1ae5904938dc397f1f3548f5f006d6a97ed2147260f56d84eff7b9",
       "bytes": 1086957,
       "term_counts": {
         "refuted": 6,
@@ -1026,11 +1026,11 @@
     },
     {
       "path": "docs/non_core_evidence_ledger.md",
-      "sha256": "5e6bcb62052b0ac62d3423a3341fc96bc8825af6866073cd9c71030f39122a22",
-      "bytes": 70973,
+      "sha256": "bce16dcf78a2e10954d819cd05b4fa21dfe2aa10a664089bc1c241901ae1e2ec",
+      "bytes": 74913,
       "term_counts": {
         "refuted": 6,
-        "no_change": 51,
+        "no_change": 52,
         "blocked_after_full_attempt": 0
       }
     },
@@ -1096,8 +1096,8 @@
     },
     {
       "path": "index.qmd",
-      "sha256": "bb41c9f77feb023767ce8af744d2ef8dda3ebd634a93fd05fe81e90296cb2519",
-      "bytes": 33349,
+      "sha256": "fe46074b706ebe2dff5ee0eae319693148a38b3983b243b6ebe43e1152420ec7",
+      "bytes": 34589,
       "term_counts": {
         "refuted": 0,
         "no_change": 2,
