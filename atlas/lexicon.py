@@ -10,7 +10,7 @@ import math
 from pathlib import Path
 import re
 import unicodedata
-from addresses import shard
+from addresses import shard, pack_evidence
 
 STOP=set("""able about above across actual actually after again all almost also always and another answer any anyone anything are around ask asked asking back before being best better between big book both build can case check come could did does doing don each either else end enough even example explain few find first for from full get give go goes going good got had half handle happen happens has have heard help here how idea into just keep know let like likely look make makes many matter may mean means might more most much must my need new next not now once one only other ought our out over part people question read really right run same say says second see seen several she should show shows some someone something start still such supposed take task tell text than that the their them then there these they thing think this those time try trying two until us use used very want was way went were what when where whether which while who whole why will with without work worth would wrong yet you your""".split())
 DIGITS='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
@@ -234,12 +234,46 @@ def task_index(keys,filename='tasks.psv',variants=1):
     return postings
 
 
+def passage_tests():
+    """Bind the source half of each evidence contrast to the actual section text.
+
+    Positions are local to a pinned edition. Never infer the absence of an
+    observation from a missing tag. Clients only use these to explain what
+    kind of comparison would establish a result.
+    """
+    groups=json.loads(Path(__file__).with_name('passage-evidence.json').read_bytes())
+    tests=[]
+    prompts=[]
+    for group in groups.values():
+        ask=group['ask']
+        if re.compile(ask).match(''):raise ValueError('Empty evidence request')
+        candidates=[]
+        for premise,request,notice in group['rules']:
+            if not premise or len(request)<2 or not notice.startswith('No '):
+                raise ValueError('Incomplete evidence contrast')
+            if any(re.compile(p).match('') for p in premise+request):
+                raise ValueError('Empty observation predicate')
+            candidates.append([1<<len(tests),request,notice])
+            tests.append([re.compile(r'\b(?:'+p+')') for p in premise])
+        prompts.append([ask,candidates])
+    if len(tests)>31:raise ValueError('Passage evidence exceeds client bitmap')
+    return tests,prompts
+
+
+def passage_mask(text,tests):
+    normalized=' '.join(re.findall('[a-z0-9]+',text.lower()))
+    return sum(1<<j for j,conditions in enumerate(tests) if all(p.search(normalized) for p in conditions))
+
+
 def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
     postings=collections.defaultdict(list)
     sections=collections.defaultdict(list)
     pairs=collections.defaultdict(list)
     blocks=collections.defaultdict(list)
     chunks=collections.defaultdict(list)
+    tests,prompts=passage_tests()
+    save(out/'senses/evidence-passages.json',pack_evidence(dict(book=book,groups=prompts)))
+    masks=collections.defaultdict(list)
     worked=set()
     def corpus():
         from disclosures import Disclosures
@@ -264,6 +298,7 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
         if row[3] in ('Passage','Essay'):
             evidence.append((idx,row,text,' '.join(aliases.get(idx,[]))))
         chunks[idx%LANDINGS].append(row)
+        masks[idx%LANDINGS].append(passage_mask(text,tests) if row[3]=='Passage' else 0)
         words=terms(text)
         for pair in sorted(set(zip(words,words[1:]))):
             pairs[pair].append(idx)
@@ -301,6 +336,7 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
     exercises=task_index(locations,'exercises.psv',variants=8)
     for n, item in enumerate(kit_rows, idx+1):
         chunks[n%LANDINGS].append(kit_row(item))
+        masks[n%LANDINGS].append(0)
     groups=collections.defaultdict(dict)
     size=sum(map(len,chunks.values()))
     for term,group in postings.items():
@@ -345,5 +381,5 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
         if k in learned:data['profiles']=learned[k]
         if k in exercises:data['exercises']=exercises[k]
         save(out/'terms'/(k+'.json'),data)
-        if i<LANDINGS:save(out/'landing'/(k+'.json'),dict(book=book,rows=chunks[i]))
+        if i<LANDINGS:save(out/'landing'/(k+'.json'),dict(book=book,rows=chunks[i],basis=masks[i]))
     return worked

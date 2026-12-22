@@ -1,0 +1,63 @@
+{
+  "observation": {
+    "ask": "how (?:many|much|long|often|far|fast)|what (?:did|was|were|share|percentage|fraction|proportion|rate|time|distance|number)|which |did |were |was |has |have |measured|observed|actual|really|recorded",
+    "rules": [
+      [["complain|report|appeal|contact|survey|enroll|dropout|respond|participat|attrition"],
+       ["never|didn t|did not|nonrespond|nonreport|unseen|unobserved|unreported|unreached|silent|missing from|excluded|did not", "contact|report|call|appeal|complain|answer|respond|reach|log|survey", "loss|lost|fail|harm|problem|affect|unpaid|suffer|injur|miss|error"],
+       "No participant loss or failure rate among nonrespondents follows from reports alone. Sample people outside the reporting channel, check their outcomes independently and bound the losses among those still missing."],
+      [["eligib|enroll|selection|participat|recruit|dropout|opt in|invitation|sampling|coverage"],
+       ["owners?|users?|people|residents?|customers?|patients?|workers?|students?|participants?", "would|willing|interest|agree|asked|told|refus|declin|volunteer|intend", "join|enroll|sign|participat|check in|checked in|accept|opt|invit|volunteer|take part"],
+       "No participant willingness estimate for people outside the sample follows from enrollment. Ask eligible nonparticipants directly. To measure actual take-up, offer access and track acceptances among everyone invited."],
+      [["rating|label|image|authentic|classif|detect|identify|provenance|belief"],
+       ["audience|visitors?|people|users?|readers?|viewers?|observers?|jurors?|voters?|participants?", "believ|accept|convinc|chose|pick|prefer|spotted|notice|identif", "image|photo|video|recording|claim|document|fake|true|false|real|source|date|year"],
+       "No participant belief or detection rate follows from a source label. Collect individual judgments on the actual items. Count which claims people accepted and which errors they spotted against an independent key."],
+      [["simulat|synthetic|world model|controller|actuator|prediction|command"],
+       ["physical|actual|real|hardware|sensor|measur", "overshoot|displac|motion|distance|travelled|traveled|moved|position|stopped|braking distance|colli|drift|velocity|accelerat"],
+       "No runtime measurement of physical motion follows from a command or simulation. Match the command to a calibrated position trace. Measure displacement, contact and overshoot relative to the target."],
+      [["receipt|acknowledg|message|cancel|retry|dispatch|receiver|delivery|settle"],
+       ["acknowledg|lost reply|confirmation|cancel|retries|retried|retry|message|receipt|timeout", "fulfill|fulfil|fill|execut|deliver|shipp|arriv|charged|settled|paid|booked|processed|went through|committed", "actual|really|receiver|destination|customer|recipient|merchant|carrier|bank|warehouse|in the end"],
+       "No runtime count of fulfilled requests follows from replies or cancellation status alone. Match each request to the receiver’s final execution or settlement record, including duplicates and unresolved cases."],
+      [["schedul|duration|time budget|deadline|estimat|critical path|simulat|latency|minutes|queue|approval|expir"],
+       ["how long|minutes|seconds|hours|elapsed|duration|time did|how much time|wall time|wall clock", "actual|really|measured|in practice|in real|in the lab|observed|on site|on the clock", "run|ran|work|job|build|finish|took|take|passed|wait|delay|approv|deliver|complete|end to end"],
+       "No runtime duration follows from a schedule or estimate. Match actual start and finish timestamps for the run. For end-to-end time, include queueing, approval and delivery through acceptance."],
+      [["throughput|latency|timing|speedup|token per|tokens per|benchmark"],
+       ["latency|delay|percentile|throughput|time per|speedup|tokens per|queries per", "different|another|instead|switch|new workload|production|real users|in the field|at our|our own|on my|elsewhere"],
+       "No runtime rate or latency on a different workload follows from the reported timing. Measure the target request mix and concurrency, including timeouts. Check the requested percentile separately from aggregate throughput."],
+      [["hypothet|simulat|toy|invented|illustrat|fictional|scenario|example|worked"],
+       ["real world|real users|actual customer|production|in service|live traffic|in the field|deployed", "error|fail|incorrect|wrong|unresolved|open case|missed|incident|closed|closure|outage", "rate|fraction|how many|how much|what did|change|reduc|increase|decrease|difference|fewer|more"],
+       "No runtime comparison of service failures follows from an illustrative case. Use adjudicated incidents under both policies. Count wrong decisions and unresolved cases separately over matched exposure."],
+      [["payment|budget|price|charge|invoice|cost|spend|bill"],
+       ["really|actual|production|settled|in practice|in the field|charged", "cash|paid|money|billed|invoice|expense|refund|debit|dollar|spent", "how much|how many|amount|total|what did|what was|what were|cost per"],
+       "No runtime payment amount follows from a quoted price or budget. Reconcile the actual invoice or settlement ledger with completed work, reversals and fees."],
+      [["evaluation|test|training|task|grader|score|benchmark|exercise"],
+       ["after|later|follow up|since|without|unaided|on their own", "learner|pupil|reader|student|trainee|operator|worker|novice|newcomer", "recalled|remember|learn|retained|applied|solved|perform|transfer|passed|succeed"],
+       "No participant transfer estimate follows from a demonstration. Compare the same learners’ unaided performance on fresh tasks with baseline performance and report who missed follow-up."]
+    ]
+  },
+  "inference": {
+    "ask": "always|whenever|what proves|must|inevitable|necessarily|never|guarantee|certain|every|arbitrary|regardless|any possible|cannot fail|no matter|only possible|only explanation|uniquely|all future|invariant|without exception",
+    "rules": [
+      [["coverage|prediction set|calibrat|conditional|distribution shift|exchangeab"],
+       ["cover|recall|error|accurac|confidence|hit rate|calibrat|false positive", "subgroup|whenever|condition|pattern|group|class|shift|missing|sensor|dropout|mixture|environment|population|subset|slice|stratum"],
+       "No universal subgroup guarantee follows from pooled coverage or accuracy. Measure hits and eligible cases within the requested condition. Check whether selection or sensor loss changes which cases remain in that group."],
+      [["equivalent|candidate|observations|hypotheses|identif|prediction|law|function|rule"],
+       ["only possible|uniquely|unique|no other|outside|beyond|arbitrary|all future", "hypothes|explanation|law|solution|prediction|function|pattern|formula|model|rule|extrapolat|fit"],
+       "No universal identification of a unique rule follows from a fit on finitely many inputs alone. State the admissible class. Look for a rival that agrees there and differs on an untested input."],
+      [["energy|kwh|watt|power|cooling|electric|load curve"],
+       ["energy|electric|power|kwh|watt|cooling|load", "equal|unchanged|same|invariant|save|constant|reduce|lower|cheaper|efficient|minimi"],
+       "No universal energy comparison follows from the schedule alone. Adding constant power over fixed durations preserves total energy under an additive model. Load-dependent cooling, idle power or longer jobs can change that total."],
+      [["failure|outage|redundan|dependency|supplier|backup|fallback|divers"],
+       ["all|every|simultaneous|single|together|both|across|common|shared", "outage|disconnect|unavailab|failure|fail|surviv|strand|break|go down|lost|lose", "supplier|provider|redundan|independent|backup|replica|customer|route|fallback|copies|region"],
+       "No universal resilience guarantee follows from using distinct providers or copies. A common upstream failure can disable them together. Map shared dependencies and test the claimed fault set."],
+      [["selection|probability|missing|unobserv|sample|sampling|logged|weighting"],
+       ["never|unobserv|unlogged|not logged|missing|zero probability|excluded|unseen|not observed", "weight|probabilit|rate |estimate|recover|risk|average|unbiased|identif"],
+       "No universal population estimate follows by reweighting when some cases have zero observation probability. Their outcomes can change without changing the log. Obtain coverage or report bounds under explicit assumptions."],
+      [["preference|reward|payoff|observe|utility|incentive|decision|game"],
+       ["observer|watch|respond|react|learn from|behav|strateg", "beat|prefer|better|domin|optimal|reward|choose|best|win|payoff"],
+       "No universal advantage follows from observation alone. Specify how the observer responds to each signal and recompute the payoffs. Another response rule can reverse the comparison."],
+      [["example|simulat|workload|trace|benchmark|trial|experiment"],
+       ["faster|cheaper|more efficient|cost less|outperform|speedup|save money|save time|higher throughput|lower latency", "workload|service|hardware|device|server|deployment|model|architecture|input|size|batch|request"],
+       "No universal cost or speed ranking follows from a measured workload. Vary request size, load and hardware under the same correctness requirement and look for a reversal."]
+    ]
+  }
+}

@@ -17,6 +17,21 @@ def shard(s,mod=256):
 def words(s):
     return ' '.join(re.findall(r'\d+(?:\.\d+)?|[^\W\d_]+',fold(s)))
 
+def passage_limit(text,rows,basis,load):
+    """Keep both readings. Explain a measurement gap only for a matching premise."""
+    mask=0
+    for row in rows[:2]:
+        if row[3]=='Passage':mask|=basis.get(row[0],0)
+    if not mask or re.search(r'\b(?:how (?:do|would|can|should|could) (?:i|we|you) (?!prove|know|conclude)|where (?:is|do|can)|design a|plan a|how to|how should|what would|what if|suppose|practice exercise|exercise file|worksheet|download|find the|show me the)\b',text):
+        return
+    def hit(p):
+        return re.search(r'(?:^| )('+p+')',text)
+    for ask,entries in load():
+        if not hit(ask):continue
+        for flag,terms,notice in entries:
+            if mask&flag and all(hit(p) for p in terms):return notice
+
+
 def evidence_request(query,intent,full):
     """Separate an introductory assertion from a self-contained request.
 
@@ -956,7 +971,7 @@ class Reader:
         if digest and not path.startswith('agent/sections/') and PIN.get('searchDigest')=='base64':
             digest=base64.b64decode(digest,validate=True).hex()
         return self.read(path,digest)
-    def rank(self,q,d,lead,raw=None,related_only=False):
+    def rank(self,q,d,lead,raw=None,related_only=False,basis=None):
         """Combine cue pairs with capped BM25 postings. Reserve a second angle."""
         def stem(w):
             if len(w)<=4 or w.endswith('ss'):return w
@@ -1085,7 +1100,10 @@ class Reader:
         lookup={}
         def landing(k):
             width=d['landingBuckets']
-            r=self.get('explore/landing/%02x.json'%(k%width))['rows'][k//width]
+            packet=self.get('explore/landing/%02x.json'%(k%width))
+            r=packet['rows'][k//width]
+            if basis is not None and 'basis' in packet:
+                basis[r[0]]=packet['basis'][k//width]
             lookup[r[2]]=k
             return r
         if related_only:
@@ -1662,7 +1680,8 @@ class Reader:
                 if sum(w in literal for w in vocab)>=2 and sum(w in terms for w in vocab)>=3:ids.append(k)
         lead=[r for r,_ in found] or [quick[k] for k in dict.fromkeys(ids) if k in quick]
         if nonmodel:lead=[r for r in lead if r[0]!='parameter-history']
-        results=self.rank(t,d,lead,q)
+        basis={}
+        results=self.rank(t,d,lead,q,basis=basis)
         # Repeated work and stored weights are different quantities. Keep
         # the explanation and put the parameter chart beside it.
         if (re.search(r'\b(loop|loops|repeated|recurrence|recurrent|shared|tied)\b',t)
@@ -1680,7 +1699,10 @@ class Reader:
             return [r for j,r in enumerate(combined) if r[2] not in [p[2] for p in combined[:j]]],reason
         if results:
             selected=worked_readings(results,t,d)
-            return [r for j,r in enumerate(selected) if r[2] not in [p[2] for p in selected[:j]]],found[0][1] if found and results[0][2]==found[0][0][2] else 'Related passage · topic or text match'
+            distinct=[r for j,r in enumerate(selected) if r[2] not in [p[2] for p in selected[:j]]]
+            gap=passage_limit(last,distinct,basis,lambda:self.get('explore/senses/evidence-passages.json')['groups'])
+            if gap:return distinct,gap
+            return distinct,found[0][1] if found and results[0][2]==found[0][0][2] else 'Related passage · topic or text match'
         if not ids:
             terms={x for x in simple(q).split() if len(x)>3}-set('that this what when where which from have does with would about should could there then will their into show need they than your some more make were book'.split())
             if terms:
