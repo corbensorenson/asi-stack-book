@@ -255,6 +255,7 @@ def install(src,out,volumes,book,page,read,save):
     # directory local to the first request, and hash-pin each payload.
     # Only a request for missing evidence needs the detailed explanations.
     outcomes=read(HERE/'outcomes.json')
+    joint=read(HERE/'joint-evidence.json')
     related=read(HERE/'related.json')
     # Subjects and outcomes select a boundary. Fetch the explanation only
     # for the selected class, keeping the other notices out of ordinary search.
@@ -277,7 +278,8 @@ def install(src,out,volumes,book,page,read,save):
             links.append([subject,metric,[v['id']+'#'+s['anchor'],s['heading'],
                           '/'+v['path']+'#'+s['anchor'],'Passage',v['title'],'passage']])
         save(out/'senses'/f'evidence-{label}.json',
-             dict(book=book,details=details,outcomes=outcomes[label],related=links,reasons=language[label]))
+             dict(book=book,details=details,outcomes=outcomes[label],related=links,reasons=language[label],
+                  **({'joint':joint[label]} if label in joint else {})))
     glossary=index['intents']['clarify']
     # The notebook, library and agent instructions are tools, not book
     # passages. Allow direct follow-up without adding a synthetic document.

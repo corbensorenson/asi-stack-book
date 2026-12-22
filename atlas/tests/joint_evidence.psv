@@ -1,0 +1,29 @@
+kind|required|exclude|question
+replication|implementation,sample||Did an outside lab reproduce that result with its own code on a new dataset?
+replication|original,annotat|fresh sample|Did a third party rerun the benchmark on the same cases with independent graders?
+replication|implementation,sample||Has anyone else reproduced the score on new examples using their own software?
+replication|annotat,sample|independent implementation|Has a third party rerun the scoring code unchanged with blind raters and new examples?
+replication|site,sample||Did a different hospital independently rerun the test on a separate population?
+replication|implementation,original||Has a separate team reproduced the results from scratch using the original data?
+participant|first,unaided,complet||Did any students finish the exercise unaided on the first attempt?
+participant|decisions,unaided||How often did paid reviewers change their answer without help?
+participant|complet,unaided,justif||Did any participants finish and explain their decisions without help?
+participant|roster,complet||How many participants were recruited and how many finished?
+participant|time,accuracy||Were readers faster without the hint, and did they get more right?
+participant|complet,first||Did students finish on the first try or after feedback?
+runtime|latency,memory||What were the measured p95 latency and peak host memory on a laptop?
+runtime|latency,energy||What were the measured latency and energy on the phone?
+runtime|elapsed,energy||Which was faster and which used less electricity on my computer?
+runtime|latency,memory,throughput||I need the measured tail latency, peak RAM and token rate.
+runtime|throughput,energy||What were the production tokens per second and wall power for this model?
+runtime|time,outage||How much downtime and staff time did the interruption cost in production?
+runtime|bill|throughput,latency|I know the latency and the throughput. What did the cloud bill come to?
+runtime|memory|latency|What was measured peak GPU memory, not latency?
+runtime|time|outage durations|How many minutes of operator time did the new policy save per outage in production?
+participant|delayed|completion of|How well did volunteers who completed the installation exercise do a month later?
+replication|implementation|new sample,fresh sample|Has an outside lab replicated this result with a newly developed implementation?
+replication|dataset|implementation|Has an outside lab replicated this result with a newly assembled dataset?
+method|||What do I need to collect to measure power and latency?
+method|||How should I design an independent replication with a new sample and separate code?
+method|||What does a high score imply about peak memory and power draw?
+method|||How can we assess both deadline and accuracy in an exercise for students?

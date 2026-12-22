@@ -35,6 +35,25 @@ def evidence_request(query,intent,full):
     return ' '.join(intent['variants'].get(w,w) for w in request.split())
 
 
+def joint_evidence(scope,last,policy):
+    """Explain a conjunction only when the reader asks for multiple conditions."""
+    if not policy:return None
+    # Keep a stated baseline out of an independent follow-up request.
+    if last!=scope and re.match(r'(?:how|what|which|did|was|were|where|has|have) ',last):
+        scope=last
+    if re.search(r'\b(?:not|rather than|except|excluding|instead of|only|without (?:a |an )?(?:new|fresh|separate|different|changing))\b',scope):
+        return None
+    if re.search(r'\b(?:who|that) (?:had |already )?(?:completed|finished)\b',scope):
+        return None
+    # In a timing question the infinitive describes what was timed.
+    scope=re.sub(r'\bto (?:finish|complete)\b','',scope)
+    items=[text for pattern,text in policy['facets']
+           if re.search(r'(?:^| )('+pattern+r')(?= |$)',scope)]
+    if len(items)<2:return None
+    joint=', '.join(items[:-1])+(', and ' if len(items)>2 else ' and ')+items[-1]
+    return policy['intro']+' '+joint+'. '+policy['end']
+
+
 def measurement_request(text,last,roles):
     """Distinguish the outcome being requested from a person or service in an example."""
     def has(role,clause=text):
@@ -984,7 +1003,7 @@ class Reader:
             if isinstance(why,int):why=evidence['reasons'][why]
             # Require both the mechanism and the requested outcome for
             # conclusions that would otherwise apply to a neighboring task.
-            reason=next((s for pattern,s in evidence['outcomes']
+            reason=joint_evidence(scope,last,evidence.get('joint')) or next((s for pattern,s in evidence['outcomes']
                          if (evidence_match(*pattern) if isinstance(pattern,list) else evidence_match(pattern,'.'))),None)
             if not reason:
                 details=[s for pattern,s in evidence['details'] if evidence_match(pattern,'.')]

@@ -752,6 +752,16 @@ function evidenceRequest(query,intent,full){
  if(/\b(?:it|its|they|them|that|those|this|these|there|same|such|instead|above|former|latter)\b/.test(tail))return full;
  return request.split(' ').map(w=>Object.hasOwn(intent.variants,w)?intent.variants[w]:w).join(' ');
 }
+function jointEvidence(scope,last,policy){
+ if(last!==scope&&/^(?:how|what|which|did|was|were|where|has|have) /.test(last))scope=last;
+ if(!policy||/\b(?:not|rather than|except|excluding|instead of|only|without (?:a |an )?(?:new|fresh|separate|different|changing))\b/.test(scope))return;
+ if(/\b(?:who|that) (?:had |already )?(?:completed|finished)\b/.test(scope))return;
+ scope=scope.replace(/\bto (?:finish|complete)\b/g,'');
+ const items=policy.facets.filter(([pattern])=>new RegExp('(?:^| )('+pattern+')(?= |$)').test(scope)).map(([,text])=>text);
+ if(items.length<2)return;
+ const joint=items.slice(0,-1).join(', ')+(items.length>2?', and ':' and ')+items.at(-1);
+ return policy.intro+' '+joint+'. '+policy.end;
+}
 function measurementRequest(text,last,roles){
  if(last.startsWith('please '))last=text;
  const has=(role,s=text)=>new RegExp('(?:^| )('+roles[role]+')(?= |$)').test(s);
@@ -856,7 +866,7 @@ async function resolveQuery(query,d,get,collection=''){
  const lead=(target)=>d.quick.find(r=>r[0]===target&&ok(r));
  if(limits){
    const reasons=await get('senses/evidence-'+limits[0]+'.json');
-   const reason=reasons.outcomes.find(([pattern])=>
+   const reason=jointEvidence(scope,last,reasons.joint)||reasons.outcomes.find(([pattern])=>
      Array.isArray(pattern)?evidenceMatch(...pattern):evidenceMatch(pattern,'.'))?.[1];
    const details=reasons.details.filter(([pattern])=>evidenceMatch(pattern,'.')).slice(0,2).map(r=>r[1]);
    const rows=reasons.related.filter(([a,b,row])=>evidenceMatch(a,b)&&ok(row)).map(r=>r[2]);
