@@ -46,16 +46,17 @@ def build(a):
     src=a.bundle/'site'
     counts=edition.inventory(src,a.history,a.book)
     require(not git('diff','--name-only',a.book,a.adapter,'--','assets/architecture','papers/paper_library.json','docs/builder_curriculum/chapters.csv','sources/source_inventory.json','book_structure.json'),'Editorial inputs must match the book')
+    require(a.baseline and identity(a.baseline/'explore/manifest.json')==read(HERE/'change.json')['v6'],'Missing trusted v6')
     assemble.BOOK=a.book
     site=a.out/'site'
-    assemble.build(src,site,manifest,history=a.history)
+    assemble.build(src,site,manifest,history=a.history,baseline=a.baseline)
     store=a.out/'objects';store.mkdir()
     directory=edge.blocks(site,store)
     stage=a.out/'stage';(stage/'.openai').mkdir(parents=True)
     save(stage/'.openai/hosting.json',{})
     edge.worker(store,stage,store,False)
     descriptor=dict(schema='atlas-local/1',book=a.book,adapter=a.adapter,book_pin=a.pin,source_tree=manifest['site']['tree_sha256'],
-       previous=identity(a.history/'explore/manifest.json'),clean=True,counts=counts,frontend=read(site/'explore/release.json')['frontend'],
+       baseline=identity(a.baseline/'explore/manifest.json'),previous=identity(a.history/'explore/manifest.json'),clean=True,counts=counts,frontend=read(site/'explore/release.json')['frontend'],
        inputs={p:identity(f) for p,f in files(HERE) if '__pycache__' not in p and not p.endswith('.pyc')},
        environment=dict(python=platform.python_version(),node=subprocess.check_output(['node','-v'],text=True).strip(),system=platform.system()),
        worker=identity(stage/'dist/server/index.js'),directory=identity(store/'edition.json'),objects=directory['blocks'],
@@ -76,6 +77,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     sub=parser.add_subparsers(dest='mode',required=True)
     builder=sub.add_parser('build')
+    builder.add_argument('--baseline',type=Path)
     for x in ('bundle','out','history','book','adapter','pin'):
         builder.add_argument('--'+x,required=True,type=Path if x in ('bundle','out','history') else str)
     for command in ['verify','restore']:

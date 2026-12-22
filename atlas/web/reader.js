@@ -41,7 +41,7 @@
       a.textContent=r.title+' · '+r.edition.slice(0,9)+(r.schema?'':' · legacy fingerprint');if(r.edition===rev)a.href=address(r);
       a.onclick=()=>{chosen=null;modal.close()};
       p.append(a);
-      if(r.edition!==rev)citations.show(p,r).catch(()=>p.append(' Archive offline. '+(r.excerpt||'')));
+      if(r.edition!==rev||!r.schema)citations.show(p,r).catch(()=>p.append(' Archive offline. '+(r.excerpt||'')));
       button(p,'Remove',()=>{const rows=marks().filter(x=>x.edition+address(x)!==r.edition+address(r));memory=rows;if(keep(key,rows)){memory=[];library()}else tell('Storage unavailable')});
       modal.append(p);
     }

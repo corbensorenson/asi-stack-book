@@ -34,7 +34,7 @@
      const r=subject(),current=records.get(front.changes.find(x=>x.previous===r.id)?.current||r.id);
      $('original').textContent='Original · '+r.finding+' ';
      const oldRevision=active?.data.revision||revision;
-     if(passage||oldRevision===revision&&records.get(r.id)?.source===r.source)msg($('original'),'a','Open citation').href=r.source;
+     if(passage?.edition===revision||oldRevision===revision&&records.get(r.id)?.source===r.source)msg($('original'),'a','Open citation').href=r.source;
      else msg($('original'),'span','Saved excerpt · '+oldRevision.slice(0,9)+' · '+r.source);
      const changes=current?[r.source!==current.source&&'source',r.state!==current.state&&'support or decision',r.finding!==current.finding&&'data or interpretation'].filter(Boolean):[];
      $('now').textContent=!current?'Historical subject unavailable in this edition.':changes.length?'Changed '+changes.join(', ')+' · '+current.finding:'No recorded change in source, support or result. ';
@@ -42,7 +42,7 @@
      $('selected').textContent=selected?(verified?[...selected.pair,selected.tokens+' tokens',selected.retention].join(' · '):'Historical comparison retained. Cannot verify with this calculator.'):'No comparison attached.';
      $('include').disabled=!verified;
      const entry=records.get(r.id);
-     const packet=passage?{schema:'investigation/1',revision:passage.edition,release:passage.release,id:passage.id,
+     const packet=passage?.schema==='archived/1'?null:passage?{schema:'investigation/1',revision:passage.edition,release:passage.release,id:passage.id,
        source:r.source,scope:passage.evidence,passage,follow:passage.follow}:entry?{
        schema:'investigation/1',revision,release:edition.release,id:entry.id,source:entry.source,scope:entry.limit,
        follow:{name:'inspect_claim',arguments:{id:entry.id,revision}}}:null;
@@ -54,18 +54,19 @@
      $('apply').hidden=true;pending=null;
    }
    async function open(row,origin){
+     const source=origin||row?.data.citation;
+     const checkedSource=source?await citations.validate(source):null;
      active=row||null;
      passage=null;
-     const source=origin||active?.data.citation;
      if(source){
-       passage=await citations.validate(source);
+       passage=checkedSource;
        if(!passage)throw Error('Archived citation. Preserve the backup.');
      }
      const place=$('citation');place.replaceChildren();
      if(passage){
        msg(place,'p',passage.title+' · '+passage.edition.slice(0,9));
        if(passage.edition!==revision)citations.show(place,passage).catch(()=>place.append(passage.excerpt));
-       else citations.link(place,'/'+passage.page+'#'+encodeURIComponent(passage.heading),'Return to passage');
+       else {if(!source.schema)await citations.show(place,source);citations.link(place,'/'+passage.page+'#'+encodeURIComponent(passage.heading),'Return to passage')}
      }
      const d=active?.data;
      $('subject').disabled=!!d||!!passage;$('subject').value=passage?'':d?.original.id||'atlas-corrected-decision';
@@ -166,6 +167,12 @@
      if(id==='restore')return recover(await file.text(),true);
      if(file.size>store.bytes)throw Error('Comparison exceeds 5 MB.');
      const value=JSON.parse(await file.text());
+     if(id==='reply'&&value.schema==='study-reply/1'){
+       const packet=JSON.parse($('preview').textContent);
+       if(passage||value.id!==packet.id||value.source!==packet.source||value.release!==packet.release||
+         value.revision!==packet.revision||value.scope!==packet.scope)throw Error('Wrong study.');
+       $('changes').textContent='Matched original study · '+packet.id;return;
+     }
      if(id==='reply'&&value.schema==='passage-reply/1'){
        const packet=JSON.parse($('preview').textContent);
        if(!passage||value.id!==packet.id||value.release!==packet.release||value.section!==passage.section||
@@ -193,7 +200,7 @@
    const from=new URLSearchParams(location.search).get('from')==='passage';
    if(!from)await open(rows.at(-1));
    const id=new URLSearchParams(location.search).get('id');
-   if(id&&records.has(id)){await open();$('subject').value=id;fields[0].value=records.get(id).claim;summary()}
+   if(!from&&id&&records.has(id)){await open();$('subject').value=id;fields[0].value=records.get(id).claim;summary()}
    else if(id)status('Unknown record. Select a source.');
    if(from){
      try{

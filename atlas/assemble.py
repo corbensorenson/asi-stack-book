@@ -81,7 +81,7 @@ def guide(src, out, volumes, models):
     save(out/'guide.json',dict(index=index,units=units,map=mapping,models=models,technical=tech))
     return nodes
 
-def build(src, dest, manifest, history=None):
+def build(src, dest, manifest, history=None, baseline=None):
     out=dest/'explore'
     shutil.copytree(HERE/'web',out,ignore=shutil.ignore_patterns('.DS_Store'))
     volumes=read(src/'agent/sections.json')['volumes']
@@ -132,6 +132,7 @@ def build(src, dest, manifest, history=None):
     if history:
         from history import install
         install(src,out,history,save,BOOK)
+        if baseline:install(src,out,baseline,save,BOOK,'history-v6')
     addresses.bind(out,save,BOOK)
     rows={}
     for p,f in files(dest):
@@ -223,6 +224,8 @@ def pages(src,out,nodes,ui,models,volumes):
 <h2>Make the decision reproducible</h2><p><a id="launch" href="{launch}">Open the pair with these settings</a> and export the comparison. The general calculator declines the specialized Gemma 4 estimate. The exercise above adds explicit array assumptions. Its allocation is illustrative.</p>
 <p>Save <a href="/architecture/compare.py" download>compare.py</a>, <a href="/architecture/layers.json" download>layers.json</a> and <a href="/architecture/sources.json" download>sources.json</a> alongside the export. Run <code>python3 -ISB compare.py --verify comparison.json</code> to check the profile and exchange.</p><p><a href="/{investigation['reader']}">Return to the exact Reader passage</a> · <a href="/architecture/#branches">Read the derivation</a> · <a href="/explore/notebook/?id=gemma-budget">Save a prediction</a></p></div>''')
     page('search/index.html','Search','''<div class="wrap page story"><h1>Find a question or record</h1>
+<p>Search this edition by question, author, checkpoint or ID. Book search finds words within the volume. A search result is a lead. Open the evidence to check its scope.</p>
+<p><a href="/explore/paths/#newcomer">First project</a> · <a href="/explore/gemma/">Worked calculation</a> · <a href="/explore/frontier/#atlas-corrected-decision">Revised result</a> · <a href="/agent/scifact-claim-7.md">Replay a case</a></p>
 <form id="ask"><label for="question">Question, title or exact identifier</label><input type="search" maxlength="300" id="question" name="question" class="field" required placeholder="Why do two Gemma 12B models need different caches?"><div class="row"><select name="collection" aria-label="Collection"><option value="">All collections</option>'''+''.join(f'<option>{c}</option>' for c in ['Model','Reader','Chapter','Passage','Paper','Proof','Case','Term','Claim','Study','Run','Source'])+'''</select><button class="btn primary">Search</button></div></form>
 <p role="status" id="search-status"></p><ol id="hits"></ol>
 <p><a href="/explore/gemma/">Compare two 12B models</a> · <a href="/products/architecture-reference/">Chapter directory</a> · <a href="/products/evidence-registry/">Evidence</a> · <a href="/explore/agents/">Agent access</a> · <a href="/agent-index.json">Agent index</a></p></div><script defer src="/explore/resolve.js"></script><script defer src="/explore/search.js"></script>''')

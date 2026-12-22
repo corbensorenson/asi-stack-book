@@ -46,15 +46,38 @@ def inventory(src,old,book):
         volumes=read(base/'agent/sections.json')['volumes']
         return {v['id']+'#'+s['anchor']:(v,s) for v in volumes for s in v['sections']}
     current,before=packets(src),packets(old)
-    check(not before.keys()-current.keys() and sorted(current.keys()-before.keys())==policy['headings'],'unexpected changed heading set')
+    oldkeys={v['path']+'#'+s['anchor'] for v,s in before.values()}
+    newkeys={v['path']+'#'+s['anchor'] for v,s in current.values()}
+    check(oldkeys-newkeys==set(policy['moves']) and all(set(a)<=newkeys for a in policy['moves'].values()),'unexpected transition')
+    check(sorted(current.keys()-before.keys())==policy['headings'],'unexpected changed heading set')
     for k,(v,s) in current.items():
         p=src/s['file'];row=read(p)
         check(row['source_commit']==book and row['url'].endswith(v['path']+'#'+s['anchor']),k)
-        if k in before:check(before[k][0]['path']==v['path'],k)
+        if k in before:check(before[k][0]['path']==v['path'] or before[k][0]['path']+'#'+s['anchor'] in policy['moves'],k)
     for k in ('architecture/layers.json',):
-        check(sha(src/k)==sha(old/k),'changed model table')
+        model_delta(read(old/k),read(src/k),policy['models'])
     counts=dict(sources=len(ids),assignments=sum(len(c['source_ids']) for c in owners),headings=len(current),
                 nodes=len(graph['nodes']),edges=len(graph['edges']),unresolved=len(graph['unresolved']),
                 manuscripts=len(list((src/'papers').glob('*.html')))-1)
     check(counts==policy['counts'],counts)
     return counts
+
+
+def model_delta(old,new,approved):
+    def index(data):
+        result={r['id']:r for r in data['models']}
+        check(len(result)==len(data['models']),'duplicate model')
+        return result
+    a,b=index(old),index(new)
+    check(set(a)<=set(b),'missing model')
+    check({k:v for k,v in old.items() if k not in ('as_of','models')}=={k:v for k,v in new.items() if k not in ('as_of','models')},'unreviewed table semantics')
+    changes={k:dict(old=a.get(k),new=r) for k,r in b.items() if a.get(k)!=r}
+    check(changes==approved,'unreviewed model update')
+    check(old==new or changes and new['as_of']>old['as_of'],'unversioned model update')
+    for row in changes.values():
+        r=row['new']
+        check(r['revision'] and r['evidence'] and r['config'] and r['context_limit']>0,'missing model provenance')
+        check(r['blocks']==len(r['pattern']) and dict(collections.Counter(r['pattern']))==r['counts'],'schedule')
+        check(all(type(r[k])==int and r[k]>0 for k in ('width','blocks','head_dim','q_heads','kv_heads')),'dimensions')
+        check(r['applications']==r['blocks']+(r['loop_core'] or 0)*((r['passes'] or 1)-1),'repetition')
+    return changes
