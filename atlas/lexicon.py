@@ -147,6 +147,42 @@ def source_index(documents):
     return result
 
 
+FAMILIES='qwen gemma deepseek ouro huginn mamba rwkv mla deltanet'.split()
+
+
+def comparison_words(text):
+    """Preserve model sizes and labels that ordinary punctuation folding splits."""
+    for token in re.findall(r'[a-z]+\d+(?:\.\d+)?[a-z]*|\d+(?:\.\d+)?[a-z]*|[a-z]+',text.lower()):
+        if token in STOP or len(token)==1 and token.isalpha():continue
+        atoms=re.findall(r'\d+(?:\.\d+)?|[a-z]+',token)
+        if len(atoms)>1 and atoms[0] in FAMILIES:yield atoms[0]
+        yield token if len(atoms)>1 else stem(token)
+
+
+def comparison_index(evidence):
+    """Score within the essay and its two summaries. Use existing term reads."""
+    documents=[text for _,r,text,_ in evidence if r[3]=='Essay']
+    for anchor in ('parameter-history','parameter-history-reader'):
+        [text]=[text for _,r,text,_ in evidence if r[2].endswith('#'+anchor)]
+        documents.append(text)
+    if len(documents)>64:raise ValueError('Comparison index capacity exceeded')
+    counts=[collections.Counter(comparison_words(text))for text in documents]
+    df=collections.Counter(w for c in counts for w in c)
+    grouped=collections.defaultdict(dict)
+    for j,c in enumerate(counts):
+        weights={w:(1+math.log(n))*(1+math.log((1+len(counts))/(1+df[w])))**2 for w,n in c.items()}
+        norm=math.sqrt(sum((1+math.log(c[w]))*v for w,v in weights.items()))
+        for w,v in weights.items():
+            atoms=re.findall(r'\d+(?:\.\d+)?|[a-z]+',w)
+            # A mixed code such as 35B or E4B rides on the ordinary number
+            # bucket. Qwen2 can use the family bucket even in a long query.
+            key=w if len(atoms)==1 else next((stem(a) for a in atoms if len(a)>2),next(a for a in atoms if a[0].isdigit()))
+            if key in SHORT_STOP:continue
+            bucket=grouped[shard(key,GROUPS)]
+            bucket[w]=bucket.get(w,'')+DIGITS[j]+DIGITS[min(63,round(v*100/norm))]
+    return grouped
+
+
 def task_index(evidence):
     """Assign each stem a single role per passage and reuse existing term reads."""
     keys={row[0]:idx for idx,row,_,_ in evidence}
@@ -217,6 +253,7 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
         for t,k in counts.items():
             tf=k/(k+1.2*(.4+.6*n/380))
             postings[t].append((.6+.7*tf+.2*(t in title),idx))
+    comparisons=comparison_index(evidence)
     specific=source_index(evidence)
     tasks=task_index(evidence)
     for n, item in enumerate(kit_rows, idx+1):
@@ -252,5 +289,5 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
         topics[shard(term,GROUPS)][term]=vector
     for i in range(GROUPS):
         k=f'{i:02x}'
-        save(out/'terms'/(k+'.json'),dict(book=book,entries=groups[k],sections=sources[k],specific=specific[k],blocks=local[k],pairs=phrases[k],features=cues[k],topics=topics[k],tasks=tasks[k]))
+        save(out/'terms'/(k+'.json'),dict(book=book,entries=groups[k],sections=sources[k],specific=specific[k],blocks=local[k],pairs=phrases[k],features=cues[k],topics=topics[k],tasks=tasks[k],comparison=comparisons[k]))
         if i<LANDINGS:save(out/'landing'/(k+'.json'),dict(book=book,rows=chunks[i]))

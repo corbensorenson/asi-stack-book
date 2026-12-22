@@ -335,6 +335,44 @@ def best_edit(policy, proposals):
     return choice
 
 
+def comparison_reading(rows,d,raw,terms,stem,postings,alphabet):
+    """Keep an interactive chart and offer an explanation for a specific model."""
+    if not terms.intersection(d.get('modelFamilies',[])) or not postings:return rows
+    first=rows[0] if rows else None
+    second=next((r for r in rows if r[2]!=first[2]),None)
+    if not second:return rows
+    pair=[first,second]
+    if any(r[3]=='Essay' for r in pair):return rows
+    chart=next((r for r in pair if r[3]=='Activity' and '/architecture/' in r[2]),None)
+    summary=next((r for r in pair if r[2].endswith(('#parameter-history','#parameter-history-reader'))),None)
+    if not chart and not summary:return rows
+    if chart and chart[2].endswith('#catalog'):return rows
+    if not summary and not any(r[2].startswith('/inference/') for r in pair):return rows
+    if not chart and not all(r[2].endswith(('#parameter-history','#parameter-history-reader')) for r in pair):return rows
+    if chart and summary and chart[2].endswith('#memory') and summary[2].endswith('#parameter-history-reader') and terms.intersection(('memory','cach','byte','byt','gib','mib','size','pric','cost')):return rows
+
+    labels=re.findall(r'[a-z]+\d+(?:\.\d+)?[a-z]*|\d+(?:\.\d+)?[a-z]*',raw.lower())
+    mixed=[w for w in labels if re.search('[a-z]',w)]
+    # The digits inside a size label are not a separate layer count.
+    numbers={w for w in labels if w[0].isdigit() and w not in mixed}
+    keys={w for w in terms if not w[0].isdigit() or w in numbers}
+    scores={}
+    for word in keys.union(mixed):
+        code=postings.get(word,'')
+        for pos in range(0,len(code),2):
+            j=alphabet.index(code[pos])
+            total,count=scores.get(j,(0,0))
+            scores[j]=(total+alphabet.index(code[pos+1]),count+1)
+    if not scores:return rows
+    j=max(scores,key=lambda k:(scores[k][0],-k))
+    total,count=scores[j]
+    if j>=len(d['architecture']) or count<4 or total<(80 if mixed else 100):return rows
+    passage=d['architecture'][j][2]
+    if chart:pair[1 if first==chart else 0]=passage
+    else:pair[1]=passage
+    return pair+rows
+
+
 class Reader:
     choose_source=staticmethod(best_edit)
     match_sources=staticmethod(match_sources)
@@ -366,7 +404,7 @@ class Reader:
                 raise ValueError('Resource outside edition')
             key=str(PIN['folders'].index(folder))+'/'+base[:-5]
         return self.read(path,index['entries'].get(key))
-    def rank(self,q,d,lead):
+    def rank(self,q,d,lead,raw=None):
         """Combine cue pairs with capped BM25 postings. Reserve a second angle."""
         def stem(w):
             if len(w)<=4 or w.endswith('ss'):return w
@@ -393,6 +431,7 @@ class Reader:
         # Reuse the ordinary term shards. Up to two spare positions can
         # carry a short technical name or quantity that BM25 filtered out.
         extra=list(dict.fromkeys(w for w in q.split() if (len(w)==2 or w.isdigit()) and w not in d['stop'] and w not in d['shortStop'] and w not in ts))
+        comparisons={}
         specific={}
         tags=[]
         neighbours={}
@@ -402,6 +441,7 @@ class Reader:
         scores={};matches={};sections={};blocks={}
         for t in ts+extra[:min(2,12-len(ts))]:
             data=self.get('explore/terms/'+shard(t,d['termBuckets'])+'.json')
+            comparisons.update(data.get('comparison',{}))
             field=data['specific'].get(t,'')
             for j in range(0,len(field),3):
                 a,b,c=map(alphabet.index,field[j:j+3])
@@ -589,6 +629,10 @@ class Reader:
             return [guide or rows[0],source]+rows
 
         def focus(rows):
+            result=resolve_sources(rows)
+            return comparison_reading(result,d,raw or q,terms,stem,comparisons,alphabet)
+
+        def resolve_sources(rows):
             if alternatives and rows:
                 value,route=alternatives[0]
                 options=d['activitiesIndex']+[r for _,_,r in d['architecture']+d['guides']]
@@ -865,7 +909,7 @@ class Reader:
                 if sum(w in literal for w in vocab)>=2 and sum(w in terms for w in vocab)>=3:ids.append(k)
         lead=[r for r,_ in found] or [quick[k] for k in dict.fromkeys(ids) if k in quick]
         if nonmodel:lead=[r for r in lead if r[0]!='parameter-history']
-        results=self.rank(t,d,lead)
+        results=self.rank(t,d,lead,q)
         if methods:
             combined=methods+results
             return [r for j,r in enumerate(combined) if r[2] not in [p[2] for p in combined[:j]]],'Inspect the method and its limits. A procedure alone supplies no independent outcome.'

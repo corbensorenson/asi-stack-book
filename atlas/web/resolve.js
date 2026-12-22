@@ -211,7 +211,43 @@ function phraseMatches(content,entries,digits){
  }
  return scores;
 }
-async function rank(q,d,get,ok,lead){
+function comparisonReading(rows,d,raw,terms,posts,alphabet,ok){
+ if(!d.modelFamilies?.some(t=>terms.has(t)))return rows;
+ const first=rows[0],second=rows.find(r=>r[2]!==first[2]);
+ if(!second)return rows;
+ const pair=[first,second];
+ if(pair.some(r=>r[3]==='Essay'))return rows;
+ const chart=pair.find(r=>r[3]==='Activity'&&r[2].includes('/architecture/'));
+ const overview=r=>/#parameter-history(?:-reader)?$/.test(r[2]);
+ const summary=pair.find(overview);
+ if(!chart&&!summary||chart?.[2].endsWith('#catalog'))return rows;
+ if(!summary&&!pair.some(r=>r[2].startsWith('/inference/')))return rows;
+ if(!chart&&!pair.every(overview))return rows;
+ if(chart?.[2].endsWith('#memory')&&summary?.[2].endsWith('#parameter-history-reader')&&
+    ['memory','cach','byte','byt','gib','mib','size','pric','cost'].some(w=>terms.has(w)))return rows;
+
+ const labels=raw.toLowerCase().match(/[a-z]+\d+(?:\.\d+)?[a-z]*|\d+(?:\.\d+)?[a-z]*/g)||[];
+ const mixed=labels.filter(w=>/[a-z]/.test(w));
+ const numbers=new Set(labels.filter(w=>!/[a-z]/.test(w)));
+ const scores=new Map();
+ for(const w of new Set([...terms].filter(w=>!/^\d/.test(w)||numbers.has(w)).concat(mixed))){
+   const field=posts.find(p=>p.comparison&&Object.hasOwn(p.comparison,w))?.comparison;
+   if(!field)continue;
+   const code=field[w];
+   for(let pos=0;pos<code.length;pos+=2){
+     const j=alphabet.indexOf(code[pos]),[total,n]=scores.get(j)||[0,0];
+     scores.set(j,[total+alphabet.indexOf(code[pos+1]),n+1]);
+   }
+ }
+ if(!scores.size)return rows;
+ const [j,[total,n]]=[...scores].sort((a,b)=>b[1][0]-a[1][0]||a[0]-b[0])[0];
+ if(j>=d.architecture.length||n<4||total<(mixed.length?80:100))return rows;
+ const passage=d.architecture[j][2];
+ if(!ok(passage))return rows;
+ pair[chart&&chart!==first?0:1]=passage;
+ return pair.concat(rows);
+}
+async function rank(q,d,get,ok,lead,raw=q){
  if(!d.subjects)return lead;
  function stem(w){
    if(w.length<=4||w.endsWith('ss'))return w;
@@ -517,6 +553,9 @@ async function rank(q,d,get,ok,lead){
    return [...pair,previous,...sources,...rest];
  }
  async function focus(rows){
+   return comparisonReading(await resolveSources(rows),d,raw,terms,posts,alphabet,ok);
+ }
+ async function resolveSources(rows){
    if(alternatives.length&&rows.length){
      const [value,route]=alternatives[0];
      const alternative=d.activitiesIndex.concat([...d.architecture,...d.guides].map(r=>r[2])).find(r=>r[0]===route);
@@ -733,7 +772,7 @@ async function resolveQuery(query,d,get,collection=''){
  const {targets=[]}=investigate(norm,d);
  const ids=choices.length?choices.map(r=>r[3]):targets;
  const leads=ids.filter(k=>k!=='parameter-history'||!except('model')||except('model-name')).map(lead).filter(Boolean);
- const rows=(await rank(norm,d,get,ok,leads)).filter((r,j,a)=>a.findIndex(t=>t[2]===r[2])===j);
+ const rows=(await rank(norm,d,get,ok,leads,query)).filter((r,j,a)=>a.findIndex(t=>t[2]===r[2])===j);
  if(methods.length){
    const combined=[...methods,...rows];
    return {rows:combined.filter((r,j)=>combined.findIndex(t=>t[2]===r[2])===j),

@@ -80,6 +80,14 @@ def decision_links(glossary, alternatives, sections):
             alternatives[term]=list({r[2]:r for r in old[:2]+rows+old[2:]}.values())
 
 
+def article_body(page):
+    """Exclude the explorer's data export and code after the closing article."""
+    articles=re.findall(r'<article\b[^>]*>(.*?)</article>',page,re.S|re.I)
+    if len(articles)!=1:
+        raise ValueError('Review architecture article boundaries')
+    return re.sub(r'<(script|style)\b[^>]*>.*?</\1>',' ',articles[0],flags=re.S|re.I)
+
+
 def install(src,out,volumes,book,page,read,save):
     index=read(out/'seek.json')
     sections=collections.defaultdict(list)
@@ -151,7 +159,7 @@ def install(src,out,volumes,book,page,read,save):
     page('guides/index.html','Research guides','<article class="wrap page story"><h1>Research guides</h1>'
         '<p>Choose a decision, compare the original passages and try a related exercise.</p><ol>'+''.join(links)+'</ol></article>')
     # The standalone architecture essay lives outside the chapter packet index.
-    essay=(src/'architecture/index.html').read_text()
+    essay=article_body((src/'architecture/index.html').read_text())
     headings={key:unescape(re.sub('<[^>]+>','',title)).strip() for key,title in
               re.findall(r'<h[234] id="([^"]+)"[^>]*>(.*?)</h[234]>',essay,re.S)}
     index['architecture']=[]
@@ -229,6 +237,7 @@ def install(src,out,volumes,book,page,read,save):
             key,topic,action=line.split('|')
             if file=='architecture.psv':key='architecture:'+key
             aliases[keys[key]].extend((topic,action))
+    index['modelFamilies']=lexicon.FAMILIES
     index['essays']={r[0]:keys[r[0]] for _,_,r in index['architecture']}
     lexicon.build(src,out,save,book,volumes,extra,kit_rows,features,weights,aliases)
 
