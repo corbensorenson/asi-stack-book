@@ -11,7 +11,8 @@ const operations={
 const descriptions=Object.entries(operations).map(([name,[description,fields]])=>{
   const properties={revision:{type:'string',description:'Full book commit from search'}};
   for(const [k,type]of Object.entries(fields))properties[k]={type};
-  return {name,description,inputSchema:{type:'object',properties,additionalProperties:false,required:Object.keys(properties).filter(k=>k!=='revision'||name!=='search')},annotations:{readOnlyHint:true,destructiveHint:false}};
+  if(name==='search')properties.offset={type:'integer',minimum:0};
+  return {name,description,inputSchema:{type:'object',properties,additionalProperties:false,required:Object.keys(properties).filter(k=>!['revision','offset'].includes(k)||name!=='search')},annotations:{readOnlyHint:true,destructiveHint:false}};
 });
 async function research(name,args,book,read){
   const spec=descriptions.find(x=>x.name===name)?.inputSchema;
@@ -25,19 +26,30 @@ async function research(name,args,book,read){
   if((name!=='search'||args.revision!==undefined)&&args.revision!==book)throw Error('Revision mismatch');
   if(!/^[0-9a-f]{40}$/.test(book))throw Error('Revision mismatch');
   let bytes=0,requests=0;
-  const get=path=>verifiedRead(path,book,async file=>{
-    const data=await read(file);bytes+=data.byteLength;requests++;return data;
+  // A query may revisit a bucket for a title, a quote and a follow-up
+  // match. Share its read within this call only. Verify every use.
+  const reads=new Map();
+  const get=path=>verifiedRead(path,book,file=>{
+    if(!reads.has(file))reads.set(file,Promise.resolve(read(file)).then(data=>{
+      bytes+=data.byteLength;requests++;return data;
+    }));
+    return reads.get(file);
   });
   const local=path=>get('explore/'+path);
   const answer=(source,record,limit,next)=>({revision:book,source,record,limit,next,bytes,requests});
-  const metadata=([id,title,url,kind,hint,op])=>({id,title,url,kind,edition:book,provenance:'Reviewed book directory',
+  const metadata=([alias,title,url,kind,hint,op,id=alias,notes])=>({id,title,url,kind,
+    ...((kind==='Passage'||kind==='Essay')&&notes?{disclosures:notes.map(([title,key])=>({title,url:url.split('#')[0]+'#'+key}))}:{}),
+    ...(['Passage','Activity'].includes(kind)&&url.endsWith('--worked')?{section_url:url.slice(0,-8)}:{}),
+    edition:book,provenance:'Reviewed book directory',
     evidence:'Discovery lead. Follow the record to check support.',scope:hint||'Bibliographic or reading lead only.',operation:op||'passage',
     follow:{name:op||'passage',arguments:{revision:book,id}}});
   if(name==='search'){
     const d=await local('seek.json'),q=args.query.trim();
     const {gap,rows,why}=await resolveQuery(q,d,local);
-    const matches=rows.slice(0,20).map(r=>({...metadata(r),signal:why,lesson:d.lessons[r[0]]}));
-    return answer(matches[0]?.url||'/agent-index.json',matches,gap||(matches.length?'Leads only. Read the source before citing.':'No matching record.'),'Follow a result with the indicated revision.');
+    const start=args.offset??0;
+    if(start<0||start&&start>=rows.length)throw Error('Invalid arguments');
+    const matches=rows.slice(start,start+20).map(r=>({...metadata(r),signal:why,lesson:d.lessons[r[0]]}));
+    return {...answer(matches[0]?.url||'/agent-index.json',matches,gap||(matches.length?'Leads only. Read the source before citing.':'No matching record.'),'Follow a result with the indicated revision.'),total:rows.length,nextOffset:rows.length>start+20?start+20:null};
   }
   if(name==='passage'||name==='inspect_claim'){
     const rows=await addresses(args.id,local);
@@ -50,7 +62,8 @@ async function research(name,args,book,read){
       const file='agent/sections/'+id.replace('#','/')+'.json';
       const d=await get(file);
       if(!d.url.endsWith(url))throw Error('Changed input');
-      return answer(url,{...info,heading:d.heading,excerpt:d.text.slice(0,2000),truncated:d.text.length>2000,
+      const citation=trustedEdition.library?(await local('citations/'+id.split('#')[0]+'.json')).records[id.split('#')[1]]:undefined;
+      return answer(url,{...info,citation,heading:d.heading,excerpt:d.text.slice(0,2000),truncated:d.text.length>2000,
         continuation:'/'+file,tables:d.tables?.length||0},'Excerpt. Check the complete packet for tables and conditions.','Read the linked heading before citing.');
     }
     if(['Study','Forecast','Claim'].includes(kind)){
@@ -64,6 +77,23 @@ async function research(name,args,book,read){
       if(!source)throw Error('Missing record');
       return answer(url,{...info,source},source.status,'Read the listed uses and check their limits.');
     }
+    if(kind==='Evidence passage'&&id.startsWith('reading:')){
+      const key='evidence_passage:'+id.slice(8);
+      const entry=(await local('records/'+bucket(key)+'.json')).entries[key];
+      if(entry.node.id!==key||'/'+entry.node.url!==url)throw Error('Changed input');
+      return answer(url,{...info,...entry,excerpt:entry.node.summary,continuation:url},
+                    info.scope,'Read the linked passage and check its scope.');
+    }
+    if(kind==='Kit'){
+      const item=(await local('downloads.json')).records.find(x=>'kit:'+x.anchor.slice(5)===id);
+      if(!item)throw Error('Missing record');
+      return answer(url,{...info,...item,id},'A file check verifies packaging or syntax only.','Check the digest before opening the files.');
+    }
+    if(kind==='Guide'){
+      const record=await local('guides/'+id.slice(6)+'.json');
+      return answer(url,{...info,...record},record.limit,'Use passage on a source ID for its text.');
+    }
+    if(kind==='Essay'||kind==='Activity')return answer(url,info,info.scope,'Open the named section.');
     if(id.includes(':')){
       const graph=await local('records/'+bucket(id)+'.json'),entry=graph.entries[id];
       if(!entry)return answer(url,info,'Directory record only. No graph payload for this alias.','Follow the indicated location.');

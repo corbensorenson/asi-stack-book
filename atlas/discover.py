@@ -34,5 +34,16 @@ def records(src,out,volumes,models,read,save,book):
     quick.extend(extras)
     for row in allrows:
         if row[0].endswith(('#parity-start','#prefix-length-cost')):quick.append([row[0].split('#')[1],*row[1:]])
-    save(out/'seek.json',dict(book=book,intents=intents,lessons=lib['lessons'],groups=groups,rules=special,symptoms=contract['symptoms'],activities=contract['activities'],quick=quick))
+    for a,b,prefix,_ in intents['topics']:
+        if not any(r[0]==prefix for r in quick):
+            quick.append(next(r for r in allrows if r[0].startswith(prefix) and r[3]=='Chapter'))
+    for topic in intents['topics']:
+        topic[2]=next(r[0] for r in quick if r[0].startswith(topic[2]))
+    import lexicon
+    quick.append(['architecture-reference','Compare model structures','/architecture/','Chapter','Model geometry, assumptions and layers'])
+    canonical={row[2]:row[0] for row in allrows if row[3]=='Passage'}
+    for row in quick:
+        if row[3]=='Passage' and '#' not in row[0]:
+            row.extend(['passage',canonical[row[2]]])
+    save(out/'seek.json',dict(book=book,stop=sorted(lexicon.STOP),intents=intents,lessons=lib['lessons'],groups=groups,rules=special,symptoms=contract['symptoms'],activities=contract['activities'],quick=quick))
     return allrows

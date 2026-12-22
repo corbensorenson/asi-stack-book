@@ -15,6 +15,8 @@ def build(src,out,page,save,book,by,papers):
     external={r['id']:r for r in load(bib/'external.json')}
     assert set(catalog)=={f.stem for f in (src/'papers').glob('*.html') if f.stem!='index'}
     assert set(external)=={r['id'] for r in inventory if r['priority']=='external_literature'}
+    terms=load(ROOT/'atlas/source-terms.json')
+    sections={v['path']:{s['anchor']:s['file'] for s in v['sections']} for v in load(src/'agent/sections.json')['volumes']}
     assignments=collections.defaultdict(list)
     for k,c in chapters.items():
         assert set(c['source_ids'])=={x['source_id'] for x in c['claim_source_mappings']}
@@ -27,15 +29,25 @@ def build(src,out,page,save,book,by,papers):
             uses=list(dict.fromkeys(path+'#'+a.rstrip('.') for a in refs if not a.startswith('manifest-source-assignment')))
             u=dict(chapter=k,title=c['title'],url=uses[0] if uses else path,passages=uses,locators=locators,
                    bibliography='/'+REG+'bibliographies/'+k+'.html',evidence_effect='none')
-            if i==SHAW:
-                anchor='parity-start' if 'learning-theory' in k else 'prefix-length-cost'
-                assert path+'#'+anchor in uses
-                section=load(src/'agent/sections'/k/(anchor+'.json'))
-                html=(src/path[1:]).read_text().split('id="'+anchor+'"',1)[1].split('</section>',1)[0]
-                locators=sorted(set(re.findall(r'https://arxiv.org/pdf/2509[.]22445v3#page=\d+',html)))
-                assert set(m['passage_refs'])<=set(locators)
-                u.update(url=path+'#'+anchor,locators=locators,claim=m['mapped_support'],limit=m['limits'],
-                        result=m['external_reading']['finding'],proposal=m['passage_review_note'],packet='/agent/sections/'+k+'/'+anchor+'.json')
+            packets=[]
+            for url in uses:
+                label=url.split('#')[1]
+                file=sections.get(path[1:],{}).get(label)
+                if not file:continue
+                packet=load(src/file)
+                assert packet['url'].endswith(url)
+                packets.append('/'+file)
+                for locator in tuple(locators):
+                    prefix=locator.partition('#')[0]
+                    for target in re.findall(re.escape(prefix)+r'#page=\d+',json.dumps(packet['links'])):
+                        locators.append(target)
+            reading=m.get('external_reading') or m.get('author_reading') or {}
+            u.update(schema='source-use/1',claim=m['mapped_support'],limit=m['limits'],
+                     scope='Section assignment' if packets else 'Chapter only. No section packet assigned.',
+                     packets=packets,packet=packets[0] if packets else None,locators=sorted(set(locators)),
+                     result=reading.get('finding') or 'No separate finding recorded in this assignment.',
+                     proposal=m['passage_review_note'] if i==SHAW else None,
+                     provenance='book_structure.json · '+k+' · claim_source_mappings · '+i)
             assignments[i].append(u)
     records=[];chunks=collections.defaultdict(dict)
     for n,x in enumerate(sorted(inventory,key=lambda a:a['title'].casefold())):
@@ -48,7 +60,16 @@ def build(src,out,page,save,book,by,papers):
         path='/explore/library/list-%02d.html#source-'%(1+n//24)+i
         title=x['title'];arxiv=x.get('arxiv_id','');doi=x.get('doi','')
         aliases=[i,'source:'+i,title,doi,arxiv,x.get('citation_label','')]
-        if i==SHAW:aliases+=['Shaw','Peter Shaw','Shaw et al.','arXiv:'+arxiv,arxiv+'v3','transformer description length','bridging kolmogorov complexity','Shaw transformer MDL','asymptotically optimal description length']
+        aliases+=terms.get(i,[])
+        for author,name in zip(b.get('author',[]),authors):
+            family=author.get('family','')
+            aliases.extend([name,family])
+            if family:
+                aliases.extend([family+' et al.',family+', '+author.get('given',''),''.join(w[0]+'. ' for w in author.get('given','').split())+family])
+        if doi:aliases.extend(['https://doi.org/'+doi,'doi:'+doi])
+        if arxiv:aliases.extend(['arXiv:'+arxiv,'https://arxiv.org/abs/'+arxiv,'https://arxiv.org/pdf/'+arxiv+'.pdf'])
+        versions=sorted({v for u in assignments[i] for l in u['locators'] for v in re.findall(re.escape(arxiv)+r'(v[0-9]+)',l) if arxiv})
+        aliases.extend(arxiv+v for v in versions)
         kind=paper.get('document_class') or b.get('type') or x.get('source_type') or 'reference'
         hosted='/papers/'+i+'.html' if paper else ''
         original=b.get('URL','')
@@ -58,8 +79,8 @@ def build(src,out,page,save,book,by,papers):
         if paper and not uses:
             assert paper.get('series_id') and i.startswith('governed_intelligence_')
             reason='Derived synthesis of the book. The proposed chapter targets are not bibliography assignments. This manuscript supplies no independent confirmation.'
-        version=('Manuscript in edition '+book[:9] if hosted else ('arXiv v3' if i==SHAW else 'Check the cited record'))
-        r=dict(id=i,title=title,aliases=sorted(set(a for a in aliases if a)),kind=kind,year=year,credit=credit,arxiv=arxiv,doi=doi,
+        version=('Manuscript in edition '+book[:9] if hosted else ('arXiv '+', '.join(versions) if versions else 'Check the cited record'))
+        r=dict(id=i,title=title,versions=versions,aliases=sorted(set(a for a in aliases if a)),kind=kind,year=year,credit=credit,arxiv=arxiv,doi=doi,
                status=status,version=version,path=path,hosted=hosted,original=original,uses=uses,unmapped=reason,
                reuse='Attribution retained. No additional redistribution rights inferred.')
         records.append(r);chunks[shard(i)][i]=r
@@ -90,8 +111,8 @@ def build(src,out,page,save,book,by,papers):
             for u in r['uses']:
                 refs=' · '.join(link(url,'PDF page '+url.split('=')[-1]) for url in u['locators'] if '#page=' in url)
                 lead='Passage' if u['passages'] else 'Chapter'
-                note=''.join(f'<p><strong>{name}</strong> · {e(u[key])}</p>' for key,name in [('claim','Interpretation'),('result','Paper'),('limit','Limit'),('proposal','Try next')] if key in u)
-                uses+=f'<li>{lead} · {link(u["url"],u["title"])} · {link(u["bibliography"],"Bibliography")} {refs}{note}</li>'
+                note=''.join(f'<p><strong>{name}</strong> · {e(u[key])}</p>' for key,name in [('claim','Interpretation'),('result','Reported finding'),('limit','Limit'),('proposal','Try next')] if u.get(key))
+                uses+=f'<li>{e(u["scope"])} · {lead} · {link(u["url"],u["title"])} · {link(u["bibliography"],"Bibliography")} {refs}{note}</li>'
             items+=f'''<article id="source-{i}"><small>{e(r['status'])} · {e(r['kind'])} · {e(r['year'] or 'Year unavailable')}</small>
 <h2>{e(r['title'])}</h2><p>{e(r['credit'])} · {e(r['version'])}</p><p>{' · '.join(actions)}</p>{detail}
 <p>{e(r['reuse'])}</p><p>{e(r['unmapped'])}</p><ol>{uses}</ol><p>{link(r['path'],'Permanent record')} · <a href="/explore/library/">Return to sources</a></p></article>'''

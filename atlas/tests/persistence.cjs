@@ -54,7 +54,7 @@ async function fixture(p,n,len=0,start=0){
  await edit(a,canary);await save(a);await edit(b,'beta');await save(b);
  await a.waitForFunction(()=>document.querySelectorAll('#shelf button').length===2);
  check('two inserts and tab refresh',await shelf(a),[canary,'beta']);
- const pub=await file(a,'#packet');check('public fields',Object.keys(JSON.parse(pub)).sort(),['id','revision','scope','source']);check('packet private marker',pub.includes(canary),false);
+ const pub=await file(a,'#packet');check('public fields',Object.keys(JSON.parse(pub)).sort(),['follow','id','release','revision','schema','scope','source']);check('packet private marker',pub.includes(canary),false);
  await b.locator('#shelf button').first().click();await edit(b,'second draft');await edit(a,'first edit');await save(a);await save(b,'Conflict');
  check('concurrent edit retained',await b.locator('#fields textarea').first().inputValue(),'second draft');
  await click(b,'#fork','Saved on');check('fork preserves both',(await shelf(b)).length,3);

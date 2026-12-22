@@ -32,3 +32,5 @@ body:has(.paper-side:not([hidden])){margin-right:min(45vw,720px)}
 .atlas-actions details textarea{width:100%}
 #reading-tools span{overflow-wrap:anywhere}
 @media(max-width:760px){.asi-edition-switch{max-width:100%;flex-wrap:wrap!important;white-space:normal!important}.asi-edition-switch>*{white-space:normal!important;min-width:0}#atlas-bar{gap:.45rem .8rem;font-size:14px}}
+
+main section > [data-worked]{scroll-margin-top:80px}

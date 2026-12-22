@@ -1,0 +1,201 @@
+address|domain|relation
+editor-test|lift platform rail transfer interchange stairs railway station ramp bay elevator wheelchairs|queries associations reverse repair minutes level flat routes inaccessible planner fare solver missed rule timetable
+the-effect-commit-kernel|payment pay debit charge order booking transfer bank bill purchase invoice retry retries charged card idempotent idempotency duplicate customer|reply request confirmation failed attempt delivered expired timeout send twice late acknowledgment crashed duplicate button click missed reissue submitted unknown remittance receipt order response money settled retry
+decide-whether-to-retry-hold-or-close|reservation booking payment purchase request release|again retry hold close status reply crash retrying resend lost
+effect-leases-bound-action-in-time|authority grant permission authorization approved lease payment|expired revoked expiration elapsed allowed window late deadline renew now
+the-effect-commit-kernel|charge operation transaction payment retry idempotency|same payload hash key different customer crash details repeated restarted conflict
+activity:matched-receiver-access|receiver status readback lookup endpoint payment|competent matched fresh access timestamp projection current truth stale shared journal status independent
+activity:crossed-receiver-comparison|receiver deduplication retry payment call|crossed comparison authority controls status check receipt alternative
+activity:reply|booking reply payment retry receipt receiver|hands run try interactive exercise browser download practice simulation uncover test case
+activity:run-it|workspace repair repository checkout git governed|source course zip python reproduce local install replay package run history
+activity:read-the-twelve-outcomes|git repair test workspace repo|outcome twelve repair compare reproduce results checkout source requirements
+activity:dispatch|ride portal seat dispatch rider passenger register eligibility station counter|ride information delay register waiting decision evidence priority cost source deadline portal worth simulation browser choose exercise eligibility ticket signal
+activity:review|oversight review lottery unplug|mistake change interactive human exercise browser trial budget review
+activity:kits|digest checksum sha download size bundle zip file kit|course download python kit lab offline compare bundle training decision archive
+activity:booking|train booking ticket puzzle|interactive browser renaming check exercise original
+worked-trace-the-translated-analysis-with-a-disputed-receipt|buyer agent agents invoice timeout payment market dispute reservation price purchase exchange paid|seller settled terms agree receipt service refund retry timeout agent supplier settlement reserved
+economic-exchange-needs-its-own-ledger|seller buyer payment reservation invoice price economic|terms settled refund timeout agreement agent settlement
+practice-case|assistant removal withdrawal operator automation|skill decay feedback error intervention practice frequency restore baseline dependency access information feed
+withdrawal-shared-ranking|draw lottery risk ranking selection sampler priority withdrawal|random ordering permutation independent old fresh high probability ranking biased score correction
+withdrawal-drill|operator team assistant model|unplug shift loss rehearsal service remove outage disable takeover unavailable fallback restore withdraw
+last-shift-kit|op dispatch passenger model service last clerk|shift final rider deadline repair takeover appeal offline unavailable duplicate
+worked-release-boundary-one-public-copy-defeats-universal-recall|model recall withdrawn release weight checkpoint publication copies licence artifact mirror|downloaded offline copies public control deadline revoke removal retract correction grant deletion weights release copy pull
+post-release-control-without-fictional-recall|public offline distributed open weight mirror|control recall correction withdraw disable downstream rights erase deletion
+run-booking|train passenger ticket beginner first|rename run exercise puzzle starter learn local laptop python
+five-paths|newcomer first programmer self builder exercise worksheet|study programmer minutes researcher resource builder path try project beginner
+inference-lab|inference request decoding tokens latency|offline laptop course lab replay local practice test cpu model download
+notice-skill|label draft price inspector feedback learning revision|check pay second benefit policy new worth alternative next investment paid cost opportunity order
+notice-tests|notice revision clerk kiosk approval changed|stale revision replacement second newest signoff author signature draft check changed amended carry
+notice-budget|approval notice bulletin clerk signoff|budget pricing two units order decline recheck choice check kiosk
+one-report|observation oracle fallible hint report fault costly|comparison cheaper advantage timing bound tighter price inspect policy noisy fault cost locate search
+repair-versus-harm|revision revise lookup extra inference verifier|transfer gain fix compare lose extra benefit break answers harm cost decline wrong
+adaptive-actions|steps inference request thinking compute answer verification|charge cost price paid buy extra worth latency budget stop deadline allocate
+spend-one-measurement-to-separate-two-laws|experiment law noise probe measurement uncertainty|distinguish costly measurement prediction repeated point models competing theory
+price-of-a-check|extra check cost pay signal inspection status information|deadline economic benefit useful action price record decision additional same timing
+head-sharing|attention heads grouped query cache shared queries multi|key value memory number bytes stored difference kv size reduce divide
+two-ways-the-formula-changes|attention latent sliding window rolling cache mla compression|budget past tokens bytes history compressed storage sequence context length whole local position
+translate-a-prompt-cache-between-models|attention head query key dot scores softmax|calculate combine mix value values weight row matrix match result output
+can-the-reader-still-answer-from-slot-7|slot cyclic ring buffer residue event|memory reject old stale overwritten wrap current history label position token
+pencil-step|train derivative backpropagate weight loss|example by hand paper gradient calculate single step
+optimizer-memory|optimizer adam momentum training weight state|update gradient resumed loss path next crash same
+broken-batch|labels feature distribution batch histogram order|swap corrupted test bug alignment detect train check
+loss-by-position|stop station railway prediction pretraining token model|loss endings position easy train prediction accurate destination average
+answer-mask|mask target prompt supervised labels ticket|response train model loss shift conditioning answer position
+journey-split|journey train passenger data test split|model overlap leakage shift examples routes generalization
+pair-score|preference comparison ranking chosen|ticket likelihood rank correct pair clockwise preference reward
+feedback-pairs|preference pair clockwise neighbour neighbor|better preference wrong choice ticket chosen correct win
+verifier-lab|reward grader verifier model ticket reinforcement|stop format wrong result earned valid scores check grader destination
+mirrored-queries|simulator gradient cost estimate perturbation derivative|model optimization update differentiating change return symmetric reinforcement
+which-uncertainty-matters|seeds seed repeated intervals effect estimate|independent outcome case family separate journey transfer variation random confidence
+paired-results|adapter lora tuned tuning model methods seed case example|same score solve answers different paired trips compare everyone
+reader-checkpoint-ancestry|optimizer checkpoint candidate loss training earlier trained|hour reach step weight identity cold load evaluated improving contribution stage actual
+training-authority-expires|training permission authorized supervision feedback|new use revision validity update frozen release expire
+what-the-maze-verifier-must-solve|maze shortest path optimality length reference|short valid verify verifier fail check equal route alternative different traversal
+worked-proof-envelope-the-theorem-holds-the-adapter-differs|theorem lean proof permission export mapping|adapter repaired test rule grants stronger claim passed implementation execution
+proof-carrying-claims-bind-interpretation|theorem proof receipt checked artifact|assumptions build built later reviewer evidence consumer interpretation include
+forward-transfer-is-the-admission-test-for-reusable-knowledge|prover lemma lemmas proof library remove replay|reuse removed necessary lost restore essential test deletion failure budget search
+concrete-circle-receipt-boundary|theorems position circle diagnostic proof|model evidence comparison support design choose justify
+proof-and-use-answer-different-questions|proof learned evidence theorem formal|runtime deployment training assumption scope verify independent program
+pricing-the-track|train route search planning planner breadth track bellman heuristic|cost edge trip time first shortest minutes closed leg permitted backup permission action goal penalty reward update learn puzzle
+scheduling-the-whole-cost|parallel worker reviewer schedule jobs builds deadline|resource minutes single hour checks budget capacity reviewers time finish
+a-join-that-keeps-useful-work|branches plan graph controller join|version payload dependency checked new keep change reused revision merge
+decision-capsules-and-admissible-regret|plan choice regret alternatives action planner|eligible permitted decision unchosen comparison opportunity options save available
+unknown-is-a-planning-state|plan planner planning dependency intent|unobserved missing assume information unknown
+obligations-not-to-do-items|plan planner action update task|list node prove obligation evidence done missing requirement
+a-promise-to-check|reviewer check sensor evidence claim|opening log prove checked record actually verify read
+the-approver-is-an-epistemic-target|reviewer approval persuasion presentation|quality rely trust check model explanation approve bias
+reader-depth-complementary-team-explanations-2021|explanation advice sound recommendation|bad accept correct reviewer trust helpful mistake wrong persuasion human
+meaningful-control-is-a-resource-condition|reviewer human approval control operator|time late intervene deadline reverse signature moment actual briefing evidence stop
+independence-is-a-dependency-graph|independent reviewer checks agents juror|shared common prompts source weights model errors correlation dashboard
+artifacts-form-a-graph-not-a-folder|graph receipt artifact record rollback release|preserve invalid history trace wrong defective earlier withdrawal old dependency version keep
+worked-rollback-the-context-restores-the-email-remains-sent|rollback undo rewind snapshot context restore memory|sent message external effect operation email compensate rollback after copy
+retention-forgetting-and-deletion|summary trace note memory data|forgotten revoked private delete forget erase copy cached derived
+taint-is-a-dependency-property|summary private taint source revoked|derived release cached leaked worker contact redaction
+a-concrete-failure-the-policy-sentence-that-outlived-its-source|claim approval policy superseded evidence citation contradiction rule|revision update material affected earlier scope revisit change rewrite consumer dependency changed history
+monotone-contradiction-and-bounded-repair|retract supersede correction conflict policy claim|propagate approval repair affected downstream evidence validity history revision
+review-memory|memory remembered past knowledge fact record|retrieve bytes correct history advice author confidence approved meaning old stale
+lineage-rollback-restart-and-descendant-repair|correction version index stored cached restored|memory restart answers saved refresh source revision propagation rollback
+chronicle-records-and-bitemporal-correction|fact date record memory yesterday pickup past history|answer query monday changed corrected current earlier known already statement belief time
+correction-after-restart|key answer restart old lookup correction office|value version record current key proof change content stale
+reproducibility-and-replication|replicate research reproduce repeat independent replication replay|difference rerun compare distinction same lab input conceptual data run repeat
+worked-attempt-ledger-positive-null-and-inconclusive-stay-together|hypothesis positive negative null evidence scientific|study record inconclusive merge conflicting pool estimates setup compare combine
+audit-review|oversight supervisor withdrawal drill reviewer|simulation result capacity error control independent observed limit score evidence outcome
+cache-placement|cache placement locality serving|experiment study threshold gain effect result workload trace gate
+consumer-readback|readback receiver journal read consumer|study result delivery shared independent observation receipt effect
+review-capacity|review oversight credibility convincing persuasive plausible capacity|mistake accuracy error verification time independent receipt signal cost oversight study effect
+verification-load|cursor owner obligation ledger|comparison study queue verification service result
+crossed-receiver|receiver crossed comparison|study result arms cost fresh matched independent call
+model-reviews|reviews models judge video|study coverage evaluation score judges run
+claim-review|claim review grading evidence|study comparison audit grading reviewer
+scoped-git|git workspace maintenance repository|study comparison baseline intervention cost results
+compression|compression context conversation|study shorter result tasks summary token
+citation-retrieval|citation retrieval claim|study correction result source retrieval deadline
+forward-transfer|transfer reuse learning|study evidence result generalization behavior persistence
+correction-search|correction lineage history retrieval|study result fresh citation remained
+precision-budget|precision model quantization|study comparison performance memory
+verifier-rollout|verifier rollout release|study result cost benefit comparison
+scientific-citation|scifact science citation scientific|claim evidence reproduction result study
+matched-release|release matched crossover|study comparison observer result
+worked-proof-envelope-the-theorem-holds-the-adapter-differs|authority permission adapter export theorem proof|code runtime bug discrepancy real implementation bridge verified mapping
+worked-tribunal-reuse-the-evidence-changed-after-acceptance|review reuse tribunal revision judge|yesterday later approval evidence stale changed verdict
+worked-trace-a-selectively-reported-update|verdict supervision update oversight|permission authority train learning change disagreement
+deoptimization-and-retirement|skill retirement compiled reuse|loss invalidation fallback preconditions update
+fund-one-test|improvement learning research|successor experiments research first editors test
+audit-reuse|reuse skill code library proof|shortcut failure evaluation intervention control
+unit-17#expected-effect-and-actual-effect-are-different-records|receipt operation external effect|missing check payment intended actual request effect
+the-effect-commit-kernel|payment settlement charge transaction invoice sender retry|attempt timeout timed bug press send unknown tried lost response delayed failed crash order resend key pay
+unit-17#decide-whether-to-retry-hold-or-close|reservation key idempotency retry|same duplicate payload identity status payment release grant
+activity:matched-receiver-access|receipt timestamp receiver payment lookup endpoint|stale status lookup why truth failed payment timestamp check twice
+service-eligibility-remedy|ride driver dispatch|record appeal money replacement refund missed remedy payment
+approval-is-a-scoped-input|signature authorization permission signoff|new version change same request edited scope
+worked-adapter-trace-approval-is-valid-then-the-lease-is-revoked|grant permission lease authorization|expiry expired revoked before effect execution lost cancellation
+pencil-step|neuron weight update backpropagation network|paper example manual ticket step likely pencil compute learn by hand
+training-training-recipes-and-optimization#optimizer-memory|adam momentum optimizer|resume update next step gradient
+teacher-scale|teacher distill student|digit distribution logits probabilities dark knowledge label
+adapter-cost|lora adapter rank tuning|parameters trainable compare low memory overhead cost weights
+loss-by-position|pretrain prediction foundation ticket stop next|accuracy loss ending token destination model predict
+broken-batch|swap training data batches pairs|histogram labels corrupted issue detect label
+learning-signal|reinforcement teacher signals|gradient learning reward missing other alternatives
+delayed-credit|reward agent action learning|late episode credit final token decision blame
+training-reinforcement-learning-and-reasoning#reinforce|policy reinforce episode return|baseline gradient variance update negative reward
+distillation|soft teacher student distillation|temperature steps loss probabilities target alternatives
+check-the-derivative-three-ways|gradient derivative numeric numerical|epsilon test implementation finite difference backpropagation central
+pretraining-basics|pretrain next learning|objective token label signal next data target
+journey-lab|course cpu training journey|both install practice network lab laptop replay local download offline
+inference-lab|inference practise serving speed latency|lab exercise offline course cpu hardware python cache
+activity:dispatch|portal desk counter dispatch seat eligibility|counter register wait signal instant portal information booking
+what-control-survives-release|weights model open license release|copy recall delete withdraw published mirror public preserve control local
+the-cache-reuse-receipt|prefix cache prompt decoding|hit reuse speed savings cost generation shared
+from-a-minimum-context-service-to-durable-memory|memory lifelong knowledge|facts recall correction record query history
+memory-structure-and-memory-editing-are-different-choices|graph note memory correction|structure edit change improve compare table retrieval method
+a-claim-needs-an-identity-before-a-score|claim sentence citation statement|meaning identity edit change replace identifier
+artifacts-form-a-graph-not-a-folder|version receipt release history graph|wrong fact history preserve decision record audit
+decision-exercise-two-logs-agree-on-a-shipment|shipment log evidence two|independent conflicting logs common verify
+reader-checkpoint-ancestry|selected candidate route learner|evidence measured falling loss grade weights evaluation
+replay-has-grades|artifact record rerun executable|reproducibility replay meaning levels exact equivalence
+unit-15#verification-starts-with-obligations|evidence verification claim proof|obligation result prove needed verify reviewer
+unit-12#the-strongest-simpler-baseline|planner planning|simple reaction react alternative baseline cost direct
+a-plan-that-survives-contact|gantry shake controller blocked|plan sensor route action permit
+pricing-the-track|bellman graph plan track train railway heuristic|search shortest exploration policy allowed backup optimal cost route feasible planning
+review-test|queue human reviewer operator review|missed absent workload capacity service need case vanished disappeared
+joint-review-grid|reviewer oversight evidence review|persuasion capacity convincing errors slot inspection independence signal time cost
+activity:catalog|catalogue catalog checkpoint model family architecture|table filter date year list catalog timeline checkpoint count
+activity:compare|model checkpoint compare qwen gemma|side layer graph diagram structural compare visual explorer table
+activity:memory|cache gemma context kv|chart comparison size fit prompt grows slide bytes swap slider budget ranking flip mib
+activity:depth|sparse expert weights parameters|chart plot total active compare size depth billion graph stored
+activity:loop|loop passes repeated weight|slider compute arithmetic memory buy depth stored execution
+activity:first-sitting|opening first beginner newcomer|hour minutes reading lesson short sitting start
+place-four-experts-on-two-devices|expert routing gpu device|placement pairs fire together communication cost distribute coactivation
+choose-loop-depth|loop dory recurrence depth|additional pass memory cost code lookup benefit
+architecture-tournaments-need-full-costs|compare contest experiment competition|transformer recurrent fair model budget cost
+translate-a-prompt-cache-between-models|cache prompt language|reuse transfer translate move model convert sharing
+architecture:can-we-remove-attention-entirely|mamba state recurrent|transformer alternative attention replace different compare memory
+jepa-is-a-prediction-objective-not-a-complete-agent|jepa agent|objective predictive alternative train
+missing-reply|reservation assistant operation seat request booking ticket reply dispatch rider|acknowledgment lost missing assistant retry down timed response confirmation effect message picked seven through promise
+grant-to-effect-recovery|authority write effect grant dispatch|expiry revoked recovery failed success journal evidence read permission
+disputed-board|booking reservation action request response|expired authority status verification lost conflict retry dispute
+delivery-bill|receipt retry receiver sender transaction bill|cost attempts charge call price send count duplicate
+decision-exercise-two-logs-agree-on-a-shipment|buyer supplier shipment delivery|confirm receipt delivered systems payment
+receiver-judgment|gateway receiver caller backup response|read status check extra independent effect alternative
+path-curious|newcomer beginner reader first short curious|paper puzzle minutes pencil exercise read start
+path-programmer|programmer Python code coding developer|exercise minutes lab solo local project hour route
+path-agent-builder|agent developer builder program|first exercise practice fallback permissions minutes build
+path-researcher|research scientist study researcher|first exercise path activity project minutes
+path-operator|operator oversight human|service shift practical exercise first
+notice-lab|notice paper approval draft clerk|practice exercise puzzle paper lab pencil minutes task start
+last-shift-kit|desk passenger notice dispatch missing|case shift train replay exercise conflict clerk loss
+wide-citation-search|citation source papers review|one exercise practice unknown unreviewed
+one-report|source fault report timing hint|inspect expected cost price three optimization noisy
+atlas-information-cost|information cost probe evidence test|shortlist choice measurement hurt difference decision ranking
+spend-one-measurement-to-separate-two-laws|measurement law experiment observation|linear square prediction competing point distinguish
+reader-repeated-looks|batch stopping repeated compare sample|peek confidence tests acceptance significance false
+reader-reference-disagreement|grader evaluator key reference|mistake wrong answer error conflict discordant
+which-uncertainty-matters|seed uncertainty sample cluster statistical|passenger estimate random variability training split
+broken-batch|batch training passenger|independent leak change label histogram order prediction
+choice-in-a-refusal|scorer grading refusal option|choice control credit abstention select score letter grades
+recover-next-update|checkpoint resume optimizer step|training resume restart next repeat state deterministic update
+watch-the-tickets|ticket supervised model accuracy|training prediction correct changes forget lost wrong
+operational-proof-receipts|theorem schema proof assertion|evidence receipt record check behavior formal program
+verification-of-an-abstraction-is-not-verification-of-transfer|model deployment proof theorem abstraction|reality runtime observation behavior system assumptions
+worked-oversight-episode-approval-arrives-after-control-has-vanished|reviewer decision approve oversight action|signed late approval clicked time already expired control change
+who-received-review|case oversight review average|mix difficulty hard easy population bias
+worked-trace-a-selectively-reported-update|critic supervision oversight reviewer|weaker selective update proposed upgrade challenge summary
+how-much-evidence-is-a-second-opinion|opinion agreement wrong error mistake|share both fail correlation partial conditional dependence
+verification-first-decision|model citation source grader|veto disagreement approval publish verify risk
+editor-test|elevator transfer railway flat level ramp|path closed route minimum connection times solver fallback
+activity:first-sitting|fix patch permission file scope change|short exercise example ship allowed denied repair
+notice-lab|notice sign returns shop signoff|exercise lab budget inspect policy laptop
+last-shift-kit|dispatch ticket handover assistant fallback|model disable dependency simulation rehearsal last takeover
+practice-case|automation model removal takeover|skill practice dependent lost errors shift capability team diagnosis manual
+reader-slot-and-field|event slot history residue field|reconstruct memory ring positions reuse modulo wrap
+compression-refresh|compression compressed refresh|edit context update answer lost evidence
+dependencies-have-types|arrow edge prerequisite dependency|order type plan execution meaning same
+planforge-compiler-scheduler-and-watchdog-contract|planforge planner planning dag|node verify decompose splitting primitive scope watchdog work verifier stop
+runtime-truth-is-a-separate-bridge|abstraction formal evidence theorem|bridge implementation verified runtime deployment observation happens
+decision-exercise-cache-migration|cache migration prompt projection|across model other compare reuse cost ABI layout
+translate-a-prompt-cache-between-models|prompt cache model|one different language move convert reuse another migrate change
+worked-revision-a-lossy-ontology-migration-reaches-its-consumers|rebuild migration embeddings index|downstream consumer correction meaning restore
+service-eligibility-appeal|station operator model recovery desk|missing appeal operator unresolved eligibility absent
+who-received-review|selection assignment Simpson mix urgent selected|comparison allocated eligible difficult cases bias conclusions outcomes
+activity:loop|mamba nemotron recurrent transformer passes|attention alternative layers architecture compare memory
+activity:memory|kv cache context gemma mib|comparison fit budget bytes sequence prompt tokens attention swap key model

@@ -1563,3 +1563,20 @@ header nav{align-items:center}
 header nav a{height:auto}
 @media(max-width:1050px){header{position:static}}
 @media print{.story{max-width:none}body,main,.story{background:white!important;color:black!important}.story *{color:black!important}}
+.lab-step{margin:1.2rem 0;padding:clamp(.8rem,3vw,1.6rem);border:1px solid currentColor;border-radius:12px;max-width:46rem}
+.lab-step label,.lab-step output{display:block;margin-block:1rem}
+.lab-step textarea,.lab-step input,.lab-step select{display:block;width:100%;box-sizing:border-box;background:Canvas;color:CanvasText;padding:.6rem;font:inherit;border:1px solid;border-radius:5px}
+.lab-step output{font-weight:650;line-height:1.55}
+.lab-step .because{padding-inline-start:1rem;border-inline-start:3px solid currentColor}
+.lab-step button{margin:.35em .25em .35em 0;white-space:normal}
+@media print{.lab-step,article details summary{display:none}article details>*:not(summary){display:block!important}details::details-content{content-visibility:visible!important}}
+.story .reading{border-top:1px solid currentColor;padding:.9rem 0;overflow-wrap:anywhere}
+.story .reading summary{cursor:pointer;font-weight:650;line-height:1.5}
+.story .reading p{white-space:pre-line}
+.story code{overflow-wrap:anywhere;white-space:pre-wrap}
+.kit{padding:1.2rem 0;border-top:1px solid currentColor;scroll-margin-top:5rem;overflow-wrap:anywhere}
+.kit:target{border-inline-start:4px solid currentColor;padding-inline-start:1rem}
+.kit code{white-space:pre-wrap;overflow-wrap:anywhere}
+
+.story details.reading{scroll-margin-top:6rem}
+.story details.reading:target>summary{border-inline-start:3px solid currentColor;padding-inline-start:.7rem}

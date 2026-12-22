@@ -20,6 +20,7 @@ const old=read('explore/data/legacy'), routes=read('explore/routes');
   await open('#read/19/14');await p.waitForSelector('#parameter-history-reader');
   await p.click('#reading-tools button:text("Larger")');
   await p.locator('.atlas-actions button:text("Save passage")').last().click();
+  await p.waitForSelector('#reading-tools :text("Saved ·")');
   const exact=p.url();
   await p.close();p=await ctx.newPage();await p.goto(base+old.units[1].path);
   await p.click('#reading-tools button:text("Saved passages")');await p.click('dialog.atlas-modal a');await p.waitForURL(exact);

@@ -34,6 +34,7 @@ const data=value=>({name:'data.json',mimeType:'application/json',buffer:Buffer.f
  const denied=await open();await denied.addInitScript(()=>{Storage.prototype.setItem=()=>{throw Error('Unavailable')}});
  await denied.route('**/data/map.json',r=>r.abort());await denied.route('**/data/models.json',r=>r.abort());
  await visit(denied,reader);await denied.locator('.atlas-actions button').first().click();
+ await denied.waitForSelector('#reading-tools :text("Temporary")');
  assert.match(await denied.textContent('#reading-tools'),/Temporary/);
  const download=async(p,selector,name)=>{const d=p.waitForEvent('download');await p.click(selector);await (await d).saveAs(dir+'/'+name);return load(dir+'/'+name)};
  const marks=await download(denied,'button:text("Export bookmarks")','bookmarks.json');assert.equal(marks.marks.length,1);

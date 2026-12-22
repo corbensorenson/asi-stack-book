@@ -1,0 +1,86 @@
+{
+  "charts": [
+    [
+      "mamba|nemotron|repeating|loop|passes|recurr|tied|shared block",
+      "loop"
+    ],
+    [
+      "cache|context|bytes|memory|window|kv|mib|gib|prompt",
+      "memory"
+    ],
+    [
+      "family|timeline|table|catalog|by year|architecture list|list of|history|date|side by side",
+      "catalog"
+    ],
+    [
+      "mamba|nemotron|shared|share |recurr|passes|loop|tied|depth reuse",
+      "loop"
+    ],
+    [
+      "sparse|depth|parameter|billions|block count|active|total|experts|weights|width",
+      "depth"
+    ]
+  ],
+  "refine": {
+    "effects": [
+      [
+        "refund|appeal|missed ride|appointment|compensat|reimburse|paid late",
+        "remedy"
+      ]
+    ],
+    "takeover": [
+      [
+        "public|mirror|copy|copies|revoke|recall|release|publish|downstream|erase",
+        "recall"
+      ]
+    ],
+    "start": [
+      [
+        "hands on|workshop|offline|practice|on paper|exercise|activity|classroom|newcomer|alone|program|builder|manager",
+        "start"
+      ],
+      [
+        "replay|checksum|rerun|reproduce|git|machine|source code",
+        "replay"
+      ]
+    ],
+    "revision": [
+      [
+        "retriev|index|search|citations|embedding|refresh|summary|memory slot|cyclic|query|look up|lookup",
+        "retrieval"
+      ]
+    ],
+    "evidence": [
+      [
+        "grading|evaluator|scorer|grade|grading|answer key|refusal",
+        "grading"
+      ],
+      [
+        "variab|bootstrap|statistic|repeated|seeds|measurement error|interval|estimat|uncertainty|paired|sampling",
+        "estimates"
+      ]
+    ],
+    "training": [
+      [
+        "post train|tuning|assistant|adapter|demonstration|distill|reinforcement|reward|preference|teacher|policy|ppo|dpo|mask|tune|lora",
+        "alignment"
+      ],
+      [
+        "automatic differenti|backprop|numerical|simulator|chain rule|derivative|gradient|weight update|optimizer|neural|comput(e|ing) a step",
+        "gradient"
+      ]
+    ],
+    "plan": [
+      [
+        "branch|version|parallel|replan|join|merge|reuse|revise|dispatch|fail|repair|controller",
+        "revision-plan"
+      ]
+    ],
+    "review": [
+      [
+        "inspection|review slot|minutes|oversight time|budget|claims agree|agreement|claims disagree|second opinion|veto|errors|shortage|wait|queue|review capacity|cost|price|staff|bottleneck",
+        "capacity"
+      ]
+    ]
+  }
+}

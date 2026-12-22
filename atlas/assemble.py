@@ -35,8 +35,12 @@ def media(p):
     return {'.py':'text/x-python','.gz':'application/gzip','.lean':'text/plain','.bib':'application/x-bibtex','.json':'application/json','.jsonl':'application/x-ndjson','.ndjson':'application/x-ndjson','.md':'text/markdown','.js':'text/javascript'}.get(Path(p).suffix, mimetypes.guess_type(p)[0] or 'application/octet-stream')
 
 def source_id():
+    # A change to a task, alias or ranking table changes what the reader
+    # sees even when neither the executable nor the book has changed.
     return sha(encode({p:sha(f.read_bytes()) for p,f in files(HERE)
-                  if p.split('/')[0] in {'web','v1','map.json','aliases.json','p06.json','change.json','studies.psv','paths.json','intents.json','edge','approved.sha256'} or p.endswith('.py')}))
+                       if p.split('/')[0] in {'web','v1','edge','approved.sha256'}
+                       or p.endswith('.py') or '/' not in p and p.endswith(('.json','.psv'))}))
+
 
 def local(url):
     return '/' + url[len(PUBLIC):] if url.startswith(PUBLIC) else url
@@ -81,7 +85,7 @@ def guide(src, out, volumes, models):
     save(out/'guide.json',dict(index=index,units=units,map=mapping,models=models,technical=tech))
     return nodes
 
-def build(src, dest, manifest, history=None):
+def build(src, dest, manifest, history=None, baseline=None):
     out=dest/'explore'
     shutil.copytree(HERE/'web',out,ignore=shutil.ignore_patterns('.DS_Store'))
     volumes=read(src/'agent/sections.json')['volumes']
@@ -118,6 +122,8 @@ def build(src, dest, manifest, history=None):
             shutil.copyfile(dest/(prefix+new),dest/(prefix+old))
     save(out/'routes.json' ,dict(source_commit=BOOK,anchors=routes,volumes=volumes,crosswalk=read(src/'reader/route-map.json')['routes']))
     pages(src,out,nodes,ui,models,volumes)
+    import citation
+    citation.install(src,out,save,BOOK,ui)
     addresses.install(out,save,BOOK)
     for file in out.rglob('*.html'):
         content=file.read_text()
@@ -130,6 +136,7 @@ def build(src, dest, manifest, history=None):
     if history:
         from history import install
         install(src,out,history,save,BOOK)
+        if baseline:install(src,out,baseline,save,BOOK,'history-v6')
     addresses.bind(out,save,BOOK)
     rows={}
     for p,f in files(dest):
@@ -146,6 +153,9 @@ def enhance(p,doc,ui,src,nodes):
     doc=doc.replace('site_libs/quarto-html/quarto.js"', 'site_libs/quarto-html/atlas-quarto.js"')
     # Diagram controls can change frame height. Write layout outside WebKit's observer delivery.
     doc=doc.replace('new ResizeObserver(update).observe(frame)', 'new ResizeObserver(()=>requestAnimationFrame(update)).observe(frame)')
+    if '<details>' in doc:
+        from disclosures import Disclosures
+        doc=Disclosures(doc).bind(doc)
     doc=reader.augment(src,p,doc,BOOK)
     head=f'<meta name="book-revision" content="{BOOK}"><meta name="atlas-build" content="{ui}"><link rel="stylesheet" href="/explore/book.css"><link rel="stylesheet" href="/explore/menu.css"><script defer src="/explore/book.js"></script>'
     if 'rel="canonical"' not in doc: head+=f'<link rel="canonical" href="{PUBLIC+p}">'
@@ -221,9 +231,14 @@ def pages(src,out,nodes,ui,models,volumes):
 <h2>Make the decision reproducible</h2><p><a id="launch" href="{launch}">Open the pair with these settings</a> and export the comparison. The general calculator declines the specialized Gemma 4 estimate. The exercise above adds explicit array assumptions. Its allocation is illustrative.</p>
 <p>Save <a href="/architecture/compare.py" download>compare.py</a>, <a href="/architecture/layers.json" download>layers.json</a> and <a href="/architecture/sources.json" download>sources.json</a> alongside the export. Run <code>python3 -ISB compare.py --verify comparison.json</code> to check the profile and exchange.</p><p><a href="/{investigation['reader']}">Return to the exact Reader passage</a> · <a href="/architecture/#branches">Read the derivation</a> · <a href="/explore/notebook/?id=gemma-budget">Save a prediction</a></p></div>''')
     page('search/index.html','Search','''<div class="wrap page story"><h1>Find a question or record</h1>
-<form id="ask"><label for="question">Question, title or exact identifier</label><input type="search" maxlength="300" id="question" name="question" class="field" required placeholder="Why do two Gemma 12B models need different caches?"><div class="row"><select name="collection" aria-label="Collection"><option value="">All collections</option>'''+''.join(f'<option>{c}</option>' for c in ['Model','Reader','Chapter','Passage','Paper','Proof','Case','Term','Claim','Study','Run','Source'])+'''</select><button class="btn primary">Search</button></div></form>
+<p>Use book search to find wording within a volume. Put a question of five or more words from the book in quotes to find its original passage. You can also ask a question across volumes, open a <a href="/explore/guides/">guided exercise</a>, look for evidence or paste an exact ID. New searches stay in this tab’s history. To share a passage, copy its result link. Check the original section before citing a result.</p>
+<p><a href="/explore/paths/#newcomer">First project</a> · <a href="/explore/gemma/">Worked calculation</a> · <a href="/explore/frontier/#atlas-corrected-decision">Revised result</a> · <a href="/agent/scifact-claim-7.md">Replay a case</a></p>
+<form id="ask"><label for="question">Question, title or exact identifier</label><input type="search" maxlength="320" id="question" autocomplete="off" disabled class="field" required placeholder="Why do two Gemma 12B models need different caches?"><div class="row"><select name="collection" aria-label="Collection"><option value="">All collections</option>'''+''.join(f'<option>{c}</option>' for c in ['Model','Reader','Chapter','Passage','Paper','Proof','Case','Term','Claim','Study','Run','Source','Guide','Essay','Activity'])+'''</select><button class="btn primary" disabled>Search</button></div></form>
+<noscript><p>Search requires JavaScript. Use the chapter directory below to browse the book.</p></noscript>
 <p role="status" id="search-status"></p><ol id="hits"></ol>
 <p><a href="/explore/gemma/">Compare two 12B models</a> · <a href="/products/architecture-reference/">Chapter directory</a> · <a href="/products/evidence-registry/">Evidence</a> · <a href="/explore/agents/">Agent access</a> · <a href="/agent-index.json">Agent index</a></p></div><script defer src="/explore/resolve.js"></script><script defer src="/explore/search.js"></script>''')
+    import trails
+    trails.install(src,out,volumes,BOOK,page,read,save)
     page('../404.html','Missing record','<div class="wrap page"><h1>Record unavailable</h1><p>Check the edition or the spelling of the identifier.</p><a href="/explore/search/">Search by exact ID</a> · <a href="/versions/index.json">Edition history</a> · <a href="/explore/">Explore the book</a></div>')
 
 if __name__=='__main__':

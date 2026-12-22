@@ -1,15 +1,15 @@
 """Small versioned buckets. A query string is never sent to a search server."""
-import unicodedata,collections,json,gzip
+import re,unicodedata,collections,json,gzip
 from pathlib import Path
 from urllib.parse import unquote,parse_qs,urlsplit
 
 def fold(s):
     return ' '.join(unicodedata.normalize('NFKC',s).lower().split())
 
-def shard(s):
+def shard(s,mod=256):
     n=0
     for ch in fold(s):
-        n=(n*31+ord(ch))%256
+        n=(n*31+ord(ch))%mod
     return f'{n:02x}'
 
 def install(out,save,book):
@@ -22,10 +22,19 @@ def install(out,save,book):
     buckets=collections.defaultdict(lambda:collections.defaultdict(list))
     def put(key,item):
         if not key or len(key)>320:return
-        group=buckets[shard(key)][fold(key)]
+        group=buckets[shard(key,2048)][fold(key)]
         if item not in group:group.append(item)
     byTerm={url:i for i,_,url,k,_ in data if k=='Term' and i.startswith('concept:')}
-    for ident,title,url,kind,hint in data+quick+additions:
+    seek=read('seek.json')
+    additions.extend(seek.get('activitiesIndex',[]))
+    import lexicon
+    for item in read('downloads.json')['records']:
+        row=lexicon.kit_row(item)
+        additions.append(row)
+        put(item['title'],row)
+    for group in ('guides','architecture'):
+        additions.extend(r for _,_,r in seek.get(group,[]))
+    for ident,title,url,kind,hint,*extra in data+quick+additions:
         stable=byTerm.get(url,full.get(url,ident))
         if kind=='Passage' and stable.startswith('evidence_passage:'):kind='Evidence passage'
         action='inspect_claim' if kind in ('Study','Claim','Forecast') else 'passage'
@@ -36,19 +45,58 @@ def install(out,save,book):
         if kind in ('Reader','Chapter','Model','Paper','Forecast','Passage'):
             prefix={'Model':'checkpoint'}.get(kind,kind.lower())
             put(prefix+':'+ident,row)
+    def simple(x):
+        return ' '.join(re.findall(r'[^\W_]+', ''.join(c for c in unicodedata.normalize('NFKD',x.lower()) if not unicodedata.combining(c))))
+    def term(name,row):
+        if name:put(simple(name),row)
+    core=[]
+    for c in read('claims.json')['records']:
+        if not c.get('question'):continue
+        row=['claim:'+c['id'],c['question'],c.get('exercise',c['source']),'Claim',c['limit'],'inspect_claim']
+        put(c['question'],row);term(c['question'],row)
+        core.append([*row,simple(c['question']+' '+c['id'].replace('.core',''))])
+    save(out/'topics.json',dict(book=book,rows=core))
+    for unit in json.loads((out.parent/'reader/conclusion-claim-crosswalk.json').read_bytes())['units']:
+        row=next(r for r in quick if r[0]==unit['unit_id'])
+        put(unit['central_question'],row+['passage'])
     if (out/'sources.json').is_file():
         for s in read('sources.json')['records']:
-            row=['source:'+s['id'],s['title'],s['path'],'Source',s['status'],'passage']
-            for k in s['aliases']:
-                if k!='source:'+s['id']:
-                    group=buckets[shard(k)][fold(k)]
+            row=['source:'+s['id'],s['title'],s['path'],'Source',s['year']+' · '+s['credit'][:80]+' · '+s['version'],'passage']
+            for k in sorted(set(s['aliases']+[s['title']])):
+                if k=='source:'+s['id']:continue
+                for name in sorted({k,simple(k)}):
+                    group=buckets[shard(name,2048)][fold(name)]
                     group[:]=[x for x in group if x[0]!=row[0]]
-                    put(k,row)
-    for i in range(256):
-        key=f'{i:02x}'
-        save(out/'addresses'/(key+'.json'),dict(book=book,schema='addresses/1',entries=buckets[key]))
-    save(out/'address-index.json',dict(book=book,schema='addresses/1',buckets=256,rows=len(data),quick=len(quick)))
+                    put(name,row)
+            title=s['title'].split()
+            if len(title)>5:
+                put(' '.join(title[:5]),row)
+                term(' '.join(title[:5]),row)
+            # Index contiguous fragments by their first meaningful word.
+            for token in sorted(set(simple(s['title']).split())):
+                if len(token)>3:put('~'+token,row)
+    # Keep manuscript questions distinct from identifiers and aliases.
+    # Repeated wording retains all originating passages in reading order.
+    questions=collections.defaultdict(lambda:collections.defaultdict(list))
+    for v in read('../agent/sections.json')['volumes']:
+        for s in v['sections']:
+            row=[v['id']+'#'+s['anchor'],s['heading'],'/'+v['path']+'#'+s['anchor'],
+                 'Passage',v['title'],'passage']
+            body=read('../'+s['file'])['text']
+            for sentence in re.findall(r'[^.!?\n]+\?',body):
+                key=fold(sentence.strip(' “"'))
+                if len(key.split())<5 or len(key)>320:continue
+                matches=questions[shard(key,2048)][key]
+                if row not in matches:matches.append(row)
     graph=json.load(gzip.open(out.parent/'products/evidence-registry/knowledge-graph/graph.json.gz'))
+    import readings
+    related=readings.addresses(out.parent,buckets,put,{r['id']:r for r in graph['nodes']})
+    for i in range(2048):
+        key=f'{i:02x}'
+        data=dict(book=book,schema='addresses/1',entries=buckets[key],questions=questions[key])
+        if key in related:data['readings']=related[key]
+        save(out/'addresses'/(key+'.json'),data)
+    save(out/'address-index.json',dict(book=book,schema='addresses/1',buckets=2048,rows=len(data),quick=len(quick)))
     relations=collections.defaultdict(list)
     for edge in graph['edges']:
         for key,other in [('from','to'),('to','from')]:
@@ -64,24 +112,38 @@ def install(out,save,book):
 def bind(out,save,book):
     """Pin the small index in each client. Never trust the edition string alone."""
     from hashlib import sha256
+    from base64 import b64encode
     here=Path(__file__).parent
     table=collections.defaultdict(dict)
-    for path in ['seek.json','addresses/*.json','records/*.json','frontier.json','claims.json',
-                 'sources.json','sources/*.json','calculator.json','downloads.json','paths.json','history.json']:
+    # The long chapter paths belong to opening a passage. Keep them out
+    # of term lookups without increasing the total number of pinned keys.
+    search_buckets,section_buckets=896,128
+    # Omit repeated directory names and the common suffix on the wire.
+    # The path used to read and shard a resource stays unchanged.
+    folders=['explore','explore/terms','explore/addresses','explore/landing','explore/senses',
+             'explore/sources','explore/records','explore/guides','explore/citations']
+    for path in ['senses/*.json','guides/*.json','terms/*.json','landing/*.json','topics.json','citations/*.json','citation-index.json','seek.json','addresses/*.json','records/*.json','frontier.json','claims.json',
+                 'sources.json','sources/*.json','calculator.json','downloads.json','paths.json','history.json','history-v6.json']:
         for f in out.glob(path):
             name=f.relative_to(out.parent).as_posix()
-            table[shard(name)][name]=sha256(f.read_bytes()).hexdigest()
+            directory,_,base=name.rpartition('/')
+            key=str(folders.index(directory))+'/'+base.removesuffix('.json')
+            entries=table[shard(name,search_buckets)]
+            if key in entries or not base.endswith('.json'):raise ValueError(name)
+            # Keep all 32 bytes, saving twenty characters per search entry.
+            entries[key]=b64encode(sha256(f.read_bytes()).digest()).decode('ascii')
     for f in (out.parent/'agent/sections').glob('*/*.json'):
         name=f.relative_to(out.parent).as_posix()
-        table[shard(name)][name]=sha256(f.read_bytes()).hexdigest()
+        table['s'+shard(name,section_buckets)][name]=sha256(f.read_bytes()).hexdigest()
     pins={}
     for k,row in table.items():
         f=out/'integrity'/(k+'.json')
         save(f,dict(book=book,entries=row))
         pins[k]=sha256(f.read_bytes()).hexdigest()
-    binding=json.dumps(dict(book=book,pins=pins,library=int((out/'sources.json').exists())),sort_keys=True,separators=(',',':'))
+    binding=json.dumps(dict(book=book,pins=pins,folders=folders,searchDigest="base64",buckets=search_buckets,sectionBuckets=section_buckets,library=int((out/'sources.json').exists())),sort_keys=True,separators=(',',':'))
     js='const trustedEdition='+binding+';\n'+(here/'web/resolve.js').read_text()
     (out/'resolve.js').write_text(js)
+    (out/'citations.js').write_text(js+(here/'web/citations.js').read_text())
     api=(out/'calculator.js').read_text()+js+(here/'edge/tools.js').read_text()
     (out/'tools.js').write_text(api)
     (out/'research.cjs').write_text(api+(here/'edge/cli.cjs').read_text())

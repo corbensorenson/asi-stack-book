@@ -51,7 +51,7 @@ const errors=[],results=[],interactions=[],prints=[];
  await p.fill('#question','parity-start');await key('#ask button');await p.waitForSelector('#search-status:text("unavailable")');
  assert.equal(await p.inputValue('#question'),'parity-start');await p.unroute('**/addresses/*.json');await key('#ask button');await key('#hits h2 a');
  await p.waitForSelector('#parity-start .atlas-actions');await key('#parity-start .atlas-actions summary');await key('#parity-start .atlas-actions button:text("Ask privately")');
- await p.waitForURL('**/notebook/?from=passage');await p.waitForSelector('#citation a');await key('#note button.primary');await p.waitForSelector('#shelf button');await key('#citation a');await p.waitForSelector('#parity-start');
+ await p.waitForURL(u=>u.search==='?from=passage'&&decodeURIComponent(u.hash).includes('#parity-start'));await p.waitForSelector('#citation a');await key('#note button.primary');await p.waitForSelector('#shelf button');await key('#citation a');await p.waitForSelector('#parity-start');
  await nav('explore/map/');await key('a[href="#unit-19"]');await key('#unit-19 summary');assert.ok(await p.locator('#unit-19 details li').count()>0);
  await p.route('**/knowledge-graph/nodes/**',r=>r.abort());
  await nav('products/evidence-registry/knowledge-graph/?node=reader_unit%3Aunit-19');

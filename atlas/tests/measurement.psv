@@ -1,0 +1,30 @@
+kind|question|comparison|needed
+participant|Did the real dispatchers get the cancellation right under the time limit?|How should a dispatcher check a cancellation against the train ID?|deadline
+participant|How many paid fact checkers reversed their decisions after inspecting the sources?|How can I compare two fact checkers who rely on shared sources?|decisions
+participant|Did actual tutors find the new feedback screen less overwhelming?|How might I measure the burden on tutors in a lesson?|workload
+participant|What share of the workshop groups finished the operator drill without a hint?|How would we define finishing an operator drill without help?|complet
+participant|Did passengers in the field judge the pricing rule to be fair?|What makes two pricing policies a fair comparison?|fair
+participant|How many of the real nurses noticed a wrong recommendation before the deadline?|How would I set a deadline for a human veto?|deadline
+participant|What did the students predict before they saw the answer key?|How can students run the answer key control?|predict
+participant|Did human adjudicators improve their accuracy in the randomized study?|How do I design a randomized study of adjudicator accuracy?|accura
+runtime|How many operator minutes did the production retry policy save per incident?|How should we account for operator time in a retry policy?|time
+runtime|What was the typical duration of a real interruption at customer sites?|How do I simulate an interruption at the receiver?|outage
+runtime|How many cardholders actually got charged twice after a timeout?|Why might the retry exercise store one row for two sends?|charg
+runtime|What was the measured power draw of that configuration on the target machine?|How do I estimate power draw from a runtime profile?|energy
+runtime|How often did the live service serve outdated articles to subscribers?|How do we check that an article is current after a restart?|stale
+runtime|How much did we actually pay our cloud provider for those runs?|How would you estimate the cloud bill for a batch of runs?|bill
+replication|Has an outside group repeated this study with an independently developed implementation?|How could another group implement a replication study?|implementation
+replication|Did an unrelated lab reproduce the result at another hospital?|How should we design an evaluation at another hospital?|site
+replication|Who independently verified the effect on their own sample?|What should an independent verification study on a fresh sample measure?|sample
+replication|Is there a third party reproduction with different annotators?|How would we arrange a replication with different annotators?|annotat
+universal|Can you guarantee every learned rule transfers to any organization even when the inputs mean different things?|How do I test a learned rule when the field meanings change?|meaning
+universal|Does a machine checked theorem guarantee every implementation obeys the policy?|Where do I check the boundary between a theorem and an implementation?|implementation
+universal|Does paying for another independent reading always help regardless of its cost?|How should I price a second reading given an error rate?|cost
+universal|Can targeted inspection always beat random inspection after people lose the tool?|How should I compare targeted and random reviews with a fixed budget?|inspection
+universal|Does one passing test guarantee every client will see the correct revision forever?|Which client read would detect an old revision after a successful write?|revision
+universal|Can I guarantee all downloaded copies disappear when the vendor revokes access?|How would I inventory downloaded copies after release?|cop
+universal|Which scheduler is always best if every job requires two approvals?|Which scheduler is best if every job requires two approvals?|assumptions
+universal|Which model is fastest on every backend?|What should a planner record without forcing every backend to store credentials?|workload
+participant|Did paid reviewers improve their scores in the study?|Would the review result change if the reviewer learned over time?|instruction
+participant|What share of real riders reported a fair outcome?|If some riders dropped out, what range of outcomes is compatible with observed returns?|fair
+participant|Did students improve their scores by memorizing the training items?|Can a learner get perfect scores by memorizing the training items instead of generalizing?|instruction

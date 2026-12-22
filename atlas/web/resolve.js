@@ -25,62 +25,1047 @@
    return {targets};
  }
 function foldId(s){return s.normalize('NFKC').trim().toLowerCase().replace(/\s+/gu,' ')}
-function bucket(s){
- let n=0;for(const c of foldId(s))n=(31*n+c.codePointAt(0))%256;
+function bucket(s,mod=256){
+ let n=0;for(const c of foldId(s))n=(31*n+c.codePointAt(0))%mod;
  return n.toString(16).padStart(2,'0');
 }
 async function addresses(query,get){
- const chunk=await get('addresses/'+bucket(query)+'.json');
+ const chunk=await get('addresses/'+bucket(query,2048)+'.json');
  if(chunk.schema!=='addresses/1')throw Error('Wrong index format');
  const k=foldId(query),items=Object.hasOwn(chunk.entries,k)?chunk.entries[k]:[];
  const exact=items.filter(r=>r[0]===query);
  return exact.length?exact:items;
 }
+function simple(x){return x.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().match(/[\p{L}\p{N}]+/gu)?.join(' ')||''}
+function reference(q){
+ const m=q.match(/^(?:arxiv:\s*|https?:\/\/(?:www\.)?arxiv\.org\/(?:abs|pdf)\/)?(\d{4}\.\d{4,5})(v\d+)?(?:\.pdf)?(?:[#?].*)?$/i);
+ return m?[m[1],m[2]?.toLowerCase()]:[q.replace(/^(https?:\/\/(dx\.)?doi\.org\/|doi:\s*)/i,'')];
+}
+function namedSense(norm,i){
+ const broad=new Set(i.broad.split(' '));
+ for(const phrase of Object.keys(i.clarify)){
+   if(!phrase.includes(' '))continue;
+   const query=' '+norm+' ',term=' '+phrase+' ';
+   if(query.includes(term)&&query.replace(term,' ').trim().split(/ +/).every(w=>!w||broad.has(w)))return phrase;
+ }
+}
+function clarify(norm,i,offer=false){
+ const broad=new Set(i.broad.split(' '));
+ const words=norm.split(' ').map(w=>!Object.hasOwn(i.clarify,w)&&w.endsWith('s')&&Object.hasOwn(i.clarify,w.slice(0,-1))?w.slice(0,-1):w)
+   .map(w=>Object.hasOwn(i.senseForms,w)?i.senseForms[w]:w);
+ const topics=words.filter(x=>Object.hasOwn(i.clarify,x));
+ let k=topics.find(w=>!broad.has(w))||topics.find(w=>i.specific.split(' ').includes(w))||topics[0];
+ for(let j=1;j<words.length;j++){
+   const b=words[j];
+   if(['a','an','the','my','our'].includes(words[j-1])&&topics.includes(b)&&
+      words.every(w=>w===b||broad.has(w)))k=b;
+ }
+ if(!offer)return k&&words.every(w=>w===k||broad.has(w))?k:undefined;
+ // Offer competing senses without suppressing lightly qualified matches.
+ const noun=words.find((w,j)=>j&&['a','an','the','my','our','this','that'].includes(words[j-1])&&topics.includes(w));
+ const subject=noun||k;
+ const remaining=new Set(words.filter(w=>w!==subject&&!broad.has(w)));
+ if(subject&&words.length<=11&&remaining.size<=(noun?2:1)&&!/\d/.test(norm)&&
+    (noun||new Set(topics.filter(w=>!broad.has(w))).size<=1))return subject;
+}
+function readingRequest(query,rules){
+ if(!rules)return query;
+ if(rules.framing){
+   const pattern=new RegExp(rules.framing);
+   const intro=query.match(/^([A-Za-z ]+)[.!?]\s+([\s\S]+)$/);
+   if(intro&&pattern.test(key(intro[1])))return intro[2];
+   const tail=query.match(/^([\s\S]+[?!.])\s+([A-Za-z ]+)[.!]?$/);
+   if(tail&&pattern.test(key(tail[2])))return tail[1];
+ }
+ const pair=query.match(/^([A-Za-z '’]+[.!])\s+([\s\S]+)$/);
+ if(!pair)return query;
+ const lead=key(pair[1]),advice=lead.match(new RegExp(rules.advice));
+ if(!advice||new RegExp(rules.keep).test(lead))return query;
+ if(!new RegExp(rules.reading).test(lead.slice(advice[0].length)))return query;
+ const subject=key(pair[2]);
+ if(subject.split(' ').length<5||new RegExp(rules.dependent).test(subject))return query;
+ return pair[2];
+}
+function questionSubject(query,i,full){
+ const parts=query.split(/[.?!]\s+/);
+ if(parts.length===1)return full;
+ const light=new Set((i.broad+' and am').split(' '));
+ const keep=new Set('not never no only without real every all actual observed measured'.split(' '));
+ const core=[];
+ for(const part of parts){
+   const words=key(part).split(' ').filter(Boolean).map(w=>Object.hasOwn(i.variants,w)?i.variants[w]:w);
+   if(words.some(w=>!light.has(w)||keep.has(w)||Object.hasOwn(i.clarify,w)||Object.hasOwn(i.senseForms,w)))
+     core.push(words.join(' '));
+ }
+ return core.length===1?core[0]:full;
+}
+function competingReading(norm,i,fallback){
+ const raw=norm.split(' ');
+ if(raw.length>18||/\d/.test(norm))return fallback;
+ const cues=i.ambiguity,words=new Set(raw);
+ const light=new Set((i.broad+' '+cues.light).split(' '));
+ const adjust=new Set((cues.adjust||'').split(' '));
+ const changing=raw.some(w=>adjust.has(w));
+ const core=[...words].filter(w=>!light.has(w)&&!adjust.has(w)&&!(changing&&w==='stop'));
+ if(changing&&!core.length)core.push(...i.specific.split(' ').filter(w=>words.has(w)));
+ if(core.length===1&&(changing||hit(words,'outcome result outcomes results'))&&
+    Object.hasOwn(i.clarify,core[0]))return core[0];
+ for(const [k,a,b] of cues.pairs){
+   const known=new Set((a+' '+b).split(' '));
+   if(hit(words,a)&&hit(words,b)&&[...words].filter(w=>!light.has(w)&&!known.has(w)).length<=1)return k;
+ }
+ for(const [k,pattern] of cues.phrases){
+   const stripped=norm.replace(new RegExp('(?:^| )(?:'+pattern+')(?= |$)','g'),' ');
+   if(stripped!==norm&&new Set(stripped.split(' ').filter(w=>w&&!light.has(w))).size<=1)return k;
+ }
+ if(fallback)return fallback;
+ const nouns=new Set(),other=new Set();
+ for(const word of raw){
+   if(light.has(word))continue;
+   let term=Object.hasOwn(i.senseForms,word)?i.senseForms[word]:word;
+   if(!Object.hasOwn(i.clarify,term)){
+     term=[word.replace(/s$/,''),word.replace(/es$/,'')].find(w=>Object.hasOwn(i.clarify,w))||term;
+   }
+   if(Object.hasOwn(i.clarify,term))nouns.add(term);
+   else other.add(word);
+ }
+ if(nouns.size===1&&other.size<=1&&!i.broad.split(' ').includes([...nouns][0]))return [...nouns][0];
+}
+function companion(q,d,stem,vectors){
+ const p=d.prior;
+ if(!p)return;
+ const scores=p.domains.map(()=>0);
+ for(const t of new Set(q.split(' ').map(stem))){
+   const row=vectors.get(t);
+   if(!row)continue;
+   for(let i=0;i<row.length;i+=2)scores[row[i]]+=row[i+1];
+ }
+ const [a,b]=scores.map((_,k)=>k).sort((i,j)=>scores[j]-scores[i]);
+ if(scores[a]<9||scores[a]-scores[b]<4)return;
+ const domain=p.domains[a];
+ const refine=group=>group.find(([pattern])=>new RegExp(pattern).test(q))?.[1];
+ if(domain==='architecture'){
+   const key=refine(p.charts);
+   return d.activitiesIndex.find(r=>r[0]==='activity:'+key);
+ }
+ const key=refine(p.refine[domain]||[])||domain;
+ return d.guides.find(([, ,r])=>r[0]==='guide:'+key)?.[2];
+}
+function featureMatches(index,terms,posts){
+ const features=Object.assign(Object.create(null),index.functionWords,...posts.map(p=>p.features));
+ const counts=new Map(),groups=[[],[],[]];
+ for(const term of terms)for(const tag of features[term]||[]){
+   const key=tag>>2,side=tag&3,[n,x,y]=counts.get(key)||[0,0,0];
+   counts.set(key,[n+1,x+(side&1),y+(side>>1)]);
+ }
+ for(const [j,[n,x,y]] of [...counts].sort((a,b)=>a[0]-b[0])){
+   if(n>=2&&x&&y){
+     const [row,length]=index.subjects[j];
+     groups[j>=index.contrasts?2:j>=index.actions?1:0].push([n+x*.35+2/length,row]);
+   }
+ }
+ return groups.map(group=>group.sort((a,b)=>b[0]-a[0]));
+}
+// Keep each stem in one role per passage. A topic alone is insufficient.
+function workedReadings(rows,query,index){
+ const rules=index.worked;
+ if(!rules)return rows;
+ const asks=field=>new RegExp('(?:^| )('+rules[field]+')(?= |$)').test(query);
+ if(!asks('explain')||asks('practice'))return rows;
+ return rows.map(row=>{
+   if(!['Passage','Activity'].includes(row[3])||!row[2].includes('#')||
+      !(row[8]===true||rules.shortcuts.includes(row[0])))return row;
+   const item=row.slice();item[2]+='--worked';return item;
+ });
+}
+function taskChoice(tags,requireAll=false){
+ const counts=new Map();
+ for(const tag of tags){
+   const k=Math.floor(tag/3);
+   if(!counts.has(k))counts.set(k,[0,0,0]);
+   counts.get(k)[tag%3]++;
+ }
+ const offers=[];
+ for(const [k,[subject,decision,context]] of counts){
+   const n=subject+decision+context;
+   if(requireAll){
+     if(subject&&decision&&context&&n>=4)offers.push([n,k,n]);
+   }else if(subject&&decision&&n>=3)offers.push([2*n+Number(context>0)+Number(decision>1),k,n]);
+ }
+ offers.sort((a,b)=>b[0]-a[0]);
+ if(!offers.length||offers[0][0]===offers[1]?.[0])return;
+ return offers[0].slice(1);
+}
+function visibleSource(row,index,located){
+ if(row[3]==='Guide'&&row[2].includes('#reading-')){
+   const pos=Number(row[2].split('#reading-')[1]);
+   const group=index.guides.findIndex(([,,r])=>r[0]===row[0]);
+   return index.members[group][pos-1];
+ }
+ return located.get(row[2])??index.shortcuts[row[0]]??index.essays[row[0]];
+}
+function taskSlot(rows,source,n,activity){
+ if(rows.slice(0,2).some(r=>r[2]===source[2]))return;
+ if(rows.length<2)return rows.length;
+ const second=rows[1],fragment=second[2].split('#')[1]||'';
+ if(['guide:receiver','guide:effects'].includes(second[0])&&n<6&&source[3]!=='Activity')return 2;
+ if(n<4||activity&&n<5||['Activity','Kit'].includes(second[3])||
+    fragment.startsWith('reading-')&&n<5||fragment&&fragment===source[2].split('#')[1])return 2;
+ return 1;
+}
+
+function phraseMatches(content,entries,digits){
+ const number=(code,p)=>(digits.indexOf(code[p])*64+digits.indexOf(code[p+1]))*64+digits.indexOf(code[p+2]);
+ const scores=new Map();
+ for(const [term,code] of entries){
+   if(!code)continue;
+   const wanted=new Set();
+   for(let j=1;j<content.length;j++){
+     const a=content[j-1],b=content[j];
+     if(a===term&&entries.get(b))wanted.add(2*number(entries.get(b),0));
+     if(b===term&&entries.get(a))wanted.add(2*number(entries.get(a),0)+1);
+   }
+   for(let p=3;wanted.size&&p<code.length;){
+     const other=number(code,p),n=digits.indexOf(code[p+3]);p+=4;
+     if(wanted.delete(other)){
+       for(let i=p;i<p+3*n;i+=3){
+         const k=number(code,i),[count,weight]=scores.get(k)||[0,0];
+         scores.set(k,[count+1,weight+1+6/(n+2)]);
+       }
+     }
+     p+=3*n;
+   }
+ }
+ return scores;
+}
+function comparisonReading(rows,d,raw,terms,posts,alphabet,ok){
+ const first=rows[0],second=rows.find(r=>r[2]!==first[2]);
+ if(!second)return rows;
+ const pair=[first,second];
+ // A lexical landing and a directory entry can represent the same
+ // destination in two independently decoded payloads.
+ const offered=row=>pair.some(other=>other[2]===row[2]);
+ const essays=pair.filter(r=>r[3]==='Essay');
+ const charts=pair.filter(r=>r[3]==='Activity'&&r[2].includes('/architecture/'));
+ const summaries=pair.filter(r=>/#parameter-history(?:-reader)?$/.test(r[2]));
+ if(!charts.length&&!summaries.length&&!essays.length)return rows;
+ const q=key(raw),reading=id=>d.architecture.find(r=>r[2][0]==='architecture:'+id)?.[2];
+ if(/\b(plot|chart|graph|sliders?|adjust|vary|interactively|filter|toggle|drag|axes|horizontal|vertical)\b/.test(q)){
+   const name=d.prior.charts.find(([pattern])=>new RegExp(pattern).test(q))?.[1];
+   const control=d.activitiesIndex.find(r=>r[0]==='activity:'+name);
+   if(control&&ok(control)&&!offered(control))return [control,essays[0]||summaries[0]||first,...rows];
+   if(control)return rows;
+ }
+ if(/\b(source|sources|data|citation|citations|provenance)\b/.test(q)&&/\b(reuse|cite|trace|origin|timeline|diagram|diagrams)\b/.test(q)){
+   const source=reading('reading-and-reusing-the-evidence');
+   if(source&&ok(source)&&!offered(source))return [first,source,...rows];
+ }
+ if(!d.modelFamilies?.some(t=>terms.has(t)))return rows;
+ if(!essays.length&&!charts.length&&summaries.length<2)return rows;
+ if(charts.length===1&&charts[0][2].endsWith('#catalog'))return rows;
+ if(charts[0]?.[2].endsWith('#memory')&&summaries[0]?.[2].endsWith('#parameter-history-reader')){
+   if(/\bgemmas?\b/.test(q)&&/\b12 bs?\b/.test(q)){
+     const example=reading('can-the-same-diagram-use-a-different-cache');
+     if(example&&ok(example))return [summaries[0],example,...rows];
+   }
+   if(['memory','cach','byte','byt','gib','mib','size','pric','cost'].some(w=>terms.has(w)))return rows;
+ }
+ const labels=raw.toLowerCase().match(/[a-z]+\d+(?:\.\d+)?[a-z]*|\d+(?:\.\d+)?[a-z]*/g)||[];
+ const mixed=labels.filter(w=>/[a-z]/.test(w));
+ const numbers=new Set(labels.filter(w=>!/[a-z]/.test(w)));
+ const scores=new Map();
+ for(const w of new Set([...terms].filter(w=>!/^\d/.test(w)||numbers.has(w)).concat(mixed))){
+   const field=posts.find(p=>p.comparison&&Object.hasOwn(p.comparison,w))?.comparison;
+   if(!field)continue;
+   const code=field[w];
+   for(let pos=0;pos<code.length;pos+=2){
+     const j=alphabet.indexOf(code[pos]),[total,n]=scores.get(j)||[0,0];
+     scores.set(j,[total+alphabet.indexOf(code[pos+1]),n+1]);
+   }
+ }
+ if(!scores.size)return rows;
+ const [j,[total,n]]=[...scores].sort((a,b)=>b[1][0]-a[1][0]||b[1][1]-a[1][1]||a[0]-b[0])[0];
+ if(j>=d.architecture.length||n<4||total<(mixed.length?60:100))return rows;
+ const passage=d.architecture[j][2];
+ if(!ok(passage)||offered(passage))return rows;
+ if(essays.length)return [essays[0],passage,...rows];
+ pair[charts.length&&charts[0]!==first?0:1]=passage;
+ return pair.concat(rows);
+}
+async function rank(q,d,get,ok,lead,raw=q){
+ if(!d.subjects)return lead;
+ function stem(w){
+   if(w.length<=4||w.endsWith('ss'))return w;
+   if(/(ies|ied)$/.test(w))return w.slice(0,-3)+'y';
+   return w.replace(/s+$/,'').replace(/(?:ing|ed|s|e)$/,'');
+ }
+ const words=q.split(' '),terms=new Set(words.map(stem));
+ function cues(group){
+   const scores=[];
+   for(let [a,b,row] of d[group]||[]){
+     a=a.split(' ').filter(Boolean);b=b.split(' ').filter(Boolean);
+     const x=a.filter(w=>terms.has(w)),y=b.filter(w=>terms.has(w));
+     const n=new Set([...x,...y]).size;
+     if(!ok(row)||!x.length)continue;
+     scores.push([n+x.length*.35+2/(a.length+b.length),row]);
+   }
+   return scores.sort((a,b)=>b[0]-a[0]);
+ }
+ const guides=cues('guides'),essay=cues('architecture');
+ const model=/\b(qwen|gemma|deepseek|ouro|huginn|mamba|rwkv|mla|deltanet)\b/.test(q);
+ const compare=/\b(layer|layers|parameter|parameters|attention|gemma|qwen|deepseek|mamba|expert|experts|moe|loop|depth|width|ouro|huginn|embedding)\b/.test(q);
+ const useEssay=essay.length&&(model||lead[0]?.[0]==='parameter-history');
+ const content=words.filter(w=>(w.length>2||/^\d{2}$/.test(w))&&!d.stop.includes(w)).map(stem);
+ const selected=[...new Set(content)].slice(0,12);
+ const extra=[...new Set(words.filter(w=>(w.length===2||/^\d+$/.test(w))&&!d.stop.includes(w)&&!d.shortStop.includes(w)&&!selected.includes(w)))];
+ const termsToRead=selected.concat(extra.slice(0,Math.min(2,12-selected.length)));
+ const specific=new Map(),readings=new Map(),tags=[],relations=[];
+ const posts=await Promise.all(termsToRead.map(t=>get('terms/'+bucket(t,d.termBuckets)+'.json')));
+ const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
+ const scores=new Map(),sections=new Map(),blocks=new Map(),local=new Map();
+ posts.forEach(({entries,sections:source,blocks:parts,specific:field},j)=>{
+   const t=termsToRead[j];
+   const extra=posts[j].readings;
+   const packed=extra&&Object.hasOwn(extra,t)?extra[t]:'';
+   for(let i=0;i<packed.length;i+=3){
+     const c=alphabet.indexOf(packed[i+2]);
+     const k=alphabet.indexOf(packed[i])*128+alphabet.indexOf(packed[i+1])*2+(c>>5);
+     const [s,n,named]=readings.get(k)||[0,0,0];
+     readings.set(k,[s+c%16+(c&16?6:0),n+1,named+(c&16?1:0)]);
+   }
+   const keyed=Object.hasOwn(field,t)?field[t]:'';
+   for(let pos=0;pos<keyed.length;pos+=3){
+     const c=alphabet.indexOf(keyed[pos+2]);
+     const k=alphabet.indexOf(keyed[pos])*128+alphabet.indexOf(keyed[pos+1])*2+(c>>5);
+     const [value,count]=specific.get(k)||[0,0];
+     specific.set(k,[value+c%32,count+1]);
+   }
+   if(j>=selected.length)return;
+   const roles=posts[j].tasks;
+   if(roles&&Object.hasOwn(roles,t))tags.push(...roles[t]);
+   const related=posts[j].relations;
+   if(related&&Object.hasOwn(related,t))relations.push(...related[t]);
+   const code=Object.hasOwn(entries,t)?entries[t]:'';
+   const original=Object.hasOwn(source,t)?source[t]:'';
+   const passage=Object.hasOwn(parts,t)?parts[t]:'';
+   for(let i=0;i<passage.length;i+=4){
+     const c=alphabet.indexOf(passage[i+2]);
+     const k=alphabet.indexOf(passage[i])*128+alphabet.indexOf(passage[i+1])*2+(c>>5);
+     const block=k*64+alphabet.indexOf(passage[i+3]);
+     const [value,count]=blocks.get(block)||[0,0];
+     blocks.set(block,[value+c%32,count+1]);
+     if(count)local.set(k,Math.max(local.get(k)||0,(value+c%32)*(count+1)**.15));
+   }
+   for(let pos=0;pos<original.length;pos+=3){
+     const c=alphabet.indexOf(original[pos+2]);
+     const k=alphabet.indexOf(original[pos])*128+alphabet.indexOf(original[pos+1])*2+(c>>5);
+     const [value,count]=sections.get(k)||[0,0];
+     sections.set(k,[value+c%32,count+1]);
+   }
+   for(let pos=0;pos<code.length;pos+=3){
+     const c=alphabet.indexOf(code[pos+2]);
+     const k=alphabet.indexOf(code[pos])*128+alphabet.indexOf(code[pos+1])*2+(c>>5);
+     const [s,n]=scores.get(k)||[0,0];
+     scores.set(k,[s+c%32,n+1]);
+   }
+ });
+ const matched=new Map([...scores].filter(([,v])=>v[0]>=14).map(([k,[s,n]])=>[k,s*n**.65]));
+ const ranked=new Map([...matched].map(([k,s])=>[k,s/25]));
+ const [subjects,actions,alternatives]=featureMatches(d,terms,posts.slice(0,selected.length));
+ for(const [score,k] of subjects){
+   const boosted=score+Math.min((matched.get(k)||0)/55,3);
+   ranked.set(k,Math.max(ranked.get(k)||0,boosted));
+ }
+ const neighbours=new Map(selected.map((t,j)=>[t,Object.hasOwn(posts[j].pairs,t)?posts[j].pairs[t]:'']));
+ const prox=phraseMatches(content,neighbours,alphabet);
+ for(const [k,[hits,w]] of prox)ranked.set(k,(ranked.get(k)||0)+w*.8*hits);
+ const tasks=new Map(actions.map(([s,k])=>[k,s+Math.min((matched.get(k)||0)/60,2)]));
+ if(/\b(zip|download|downloadable|archive|script|syntax|checksum|hash|files?|offline|executable|bundle|utility|kit|unpack|contents|install)\b/.test(q)){
+   const skip=new Set(['py','zip','experiments','experiment','products','evidenc','registry','lab']);
+   for(const [k,description] of d.files){
+     const tokens=description.split(' ').filter(t=>!skip.has(t));
+     const overlap=tokens.filter(t=>terms.has(t));
+     if(overlap.length>1||overlap.some(x=>x.length>5))tasks.set(k,2+overlap.length+overlap.length/(tokens.length+1));
+   }
+ }
+ const best=[...tasks].sort((a,b)=>b[1]-a[1])[0];
+ if(best)ranked.set(best[0],Math.max(ranked.get(best[0])||0,best[1]+1));
+ const top=[...ranked].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,4);
+ const passageIds=new Map(),located=new Map();
+ async function landing(k){
+   const row=(await get('landing/'+(k%d.landingBuckets).toString(16).padStart(2,'0')+'.json')).rows[Math.floor(k/d.landingBuckets)];
+   located.set(row[2],k);
+   return row;
+ }
+ const candidates=(await Promise.all(top.map(async([k,s])=>{
+   const row=await landing(k);
+   passageIds.set(row[2],k);
+   return [s,row];
+ }))).filter(x=>ok(x[1]));
+ if(useEssay){
+   const contextual=/\b(rolling|sliding|window|latent|mla|grouped|head|heads|ring|slot|cyclic|token|tokens|cache|lookup|formula)\b/.test(q);
+   candidates.push([essay[0][0]+(model?3.4:compare&&!contextual?1.8:0),essay[0][1]]);
+ }
+ candidates.sort((a,b)=>b[0]-a[0]);
+ if(useEssay&&/\b(table|slider|plot|chart|graph|catalog|timeline|mib|gib|fit|rank|ranking|comparison|compare|side by side|swap)\b/.test(q)){
+   const chart=candidates.find(([,r])=>r[3]==='Activity'&&r[2].includes('/architecture/'));
+   if(chart)candidates.unshift([6,chart[1]]);
+ }
+ const guide=guides.filter(x=>x[0]>=2.35).slice(0,2).map(x=>x[1]),hits=candidates.map(x=>x[1]);
+ const preferred=lead.filter((r,i)=>i===0&&(!['Reader','Chapter'].includes(r[3])||['unit-01','open-research-agenda-and-bibliography-plan'].includes(r[0])));
+ if(model&&preferred.length&&preferred[0][0]!=='parameter-history')preferred.pop();
+ if(preferred.length&&candidates[1]?.[0]>=4.2&&!['editor-test','parameter-history','notice-skill','notice-budget','last-shift-kit','withdrawal-drill','five-paths'].includes(preferred[0][0]))preferred.pop();
+ if(preferred.length&&hits[0]?.[2]===preferred[0][2])hits.shift();
+ const vectors=new Map(Object.entries(d.prior.common));
+ selected.forEach((t,j)=>{
+   const table=posts[j].topics;
+   if(Object.hasOwn(table,t))vectors.set(t,table[t]);
+ });
+ const context=companion(q,d,stem,vectors);
+ async function choose(){
+   if(prox.size){
+     const weight=([k,[hits,w]])=>w*hits+ranked.get(k);
+     const [k,[hitsInText]]=[...prox].sort((a,b)=>weight(b)-weight(a))[0];
+     if(hitsInText>=2){
+       const row=await landing(k);
+       if(ok(row))return hitsInText>=3?[row,...hits,...preferred,...guide,...lead]:[...preferred,row,...hits,...guide,...lead];
+     }
+   }
+   if(best&&(!preferred.length||!candidates.length||best[1]+1>=candidates[0][0])){
+     const k=best[0],action=await landing(k);
+     if(ok(action))return [...preferred,action,...hits,...guide,...lead];
+   }
+   const slot=preferred.length?0:1;
+   if(context&&ok(context)&&(!candidates[slot]||candidates[slot][0]<3||context[3]==='Activity')){
+     if(hits.length&&(['Activity','Study'].includes(hits[0][3])||hits[0][0].endsWith('#withdrawal-drill')))
+       return [...preferred,hits[0],context,...hits.slice(1),...guide,...lead];
+     return [...(preferred.length?preferred:hits.slice(0,1)),context,...hits,...guide,...lead];
+   }
+   if(guide.length&&guides[0][0]>(candidates[0]?.[0]||0)+1.5)
+     return [...preferred,guide[0],...hits,...guide.slice(1),...lead];
+   if(hits.length>=2&&candidates[1][0]>=2.3)
+     return [...preferred,...hits.slice(0,2),...guide.slice(0,1),...hits.slice(2),...lead,...guide.slice(1)];
+   return [...preferred,...hits.slice(0,1),...guide.slice(0,1),...hits.slice(1),...lead,...guide.slice(1)];
+ }
+ // Keep the strongest section match independent of editorial topic boosts.
+ async function original(rows){
+   if(!rows.length||!sections.size)return rows;
+   const relevance=([k,[s,n]])=>s*n**.15;
+   const [top,[total,n]]=[...sections].sort((a,b)=>relevance(b)-relevance(a)||a[0]-b[0])[0];
+   if(n<3||total<26)return rows;
+   const second=rows.find(r=>r[2]!==rows[0][2]);
+   const pair=second?[rows[0],second]:[rows[0]];
+   if(pair.some(r=>['Kit','Activity','Essay'].includes(r[3])||r[0]==='parameter-history'))return rows;
+   if(d.guides.some(([,,g],j)=>pair.includes(g)&&d.members[j].includes(top)))return rows;
+   const source=await landing(top);
+   if(!ok(source)||pair.some(r=>r[2]===source[2]))return rows;
+   if(rows[0][3]!=='Passage'||preferred.some(r=>r[2]===rows[0][2])){
+     if(n<4||total<33)return rows;
+     return [rows[0],source,...rows];
+   }
+   const first=passageIds.get(rows[0][2]);
+   const i=d.guides.findIndex(([,,g])=>pair.includes(g));
+   if(i<0)return [source,...rows];
+   const members=d.members[i];
+   if(members.includes(first)&&ranked.get(first)>=Math.max(...members.map(k=>ranked.get(k)||0)))
+     return [rows[0],source,...rows];
+   return [source,d.guides[i][2],...rows];
+ }
+ function related(rows){
+   if(!sections.size||!rows.length)return rows;
+   const other=rows.find(r=>r[2]!==rows[0][2]);
+   if(!other||[rows[0],other].some(r=>['Guide','Activity','Kit','Essay'].includes(r[3])||r[0]==='parameter-history'))return rows;
+   if(/\b(zip|kit|script|archive|file|lab|download|click|slider|exercise|open|browser|chart|button)\b/.test(q))return rows;
+   const weight=k=>sections.get(k)[0]*sections.get(k)[1]**.15;
+   const order=[...sections.keys()].sort((a,b)=>weight(b)-weight(a)||a-b).slice(0,24);
+   const [total,n]=sections.get(order[0]);
+   if(n<3||total<22||order.slice(0,2).includes(passageIds.get(other[2])))return rows;
+   const evidence=new Map(order.map((k,j)=>[k,weight(k)/weight(order[0])/(1+.13*j)]));
+   const signals=new Map(guides.map(([s,r])=>[r[0],Math.min(5,s)]));
+   const first=passageIds.get(rows[0][2]);
+   let best=3,choice;
+   d.guides.forEach(([,,g],i)=>{
+     if(!ok(g))return;
+     const members=d.members[i];
+     if(!members.some(k=>evidence.has(k)&&k!==first))return;
+     const support=members.filter(k=>evidence.has(k)).map(k=>evidence.get(k)).sort((a,b)=>b-a);
+     const strength=support.slice(0,4).reduce((s,v,j)=>s+v*(4-j),0)+.65*(signals.get(g[0])||0);
+     if(strength>best){choice=g;best=strength}
+   });
+   return choice?[rows[0],choice,...rows.slice(1)]:rows;
+ }
+ async function nearby(rows){
+   if(!local.size||!sections.size||rows.length<2||preferred.length||model)return rows;
+   if(/\b(zip|kit|script|archive|file|lab|download|click|slider|exercise|open|browser|chart|button|practice|interactive|command|calculator|tool|drill|bundle)\b/.test(q))return rows;
+   const second=rows.find(r=>r[2]!==rows[0][2]);
+   if(!second||[rows[0],second].some(r=>!['Passage','Guide'].includes(r[3])))return rows;
+   const strength=([k,[value,count]])=>value*count**.15+(local.get(k)||0);
+   const [top,[,n]]=[...sections].sort((a,b)=>strength(b)-strength(a)||a[0]-b[0])[0];
+   if((local.get(top)||0)<28||n<3)return rows;
+   const source=await landing(top);
+   if(!ok(source)||[rows[0],second].some(r=>r[2]===source[2]))return rows;
+   const guide=[rows[0],second].find(r=>r[3]==='Guide');
+   return [guide||rows[0],source,...rows];
+ }
+ // Same integer feature order as source_edits in the downloadable client.
+ // At most one new landing is loaded. Keep the remainder of the ranking.
+ async function balance(rows){
+   const second=rows.find(r=>r[2]!==rows[0][2]);
+   if(!second)return rows;
+   const pair=[rows[0],second],policy=d.selection;
+   const leader=pair.map(r=>located.get(r[2])??d.shortcuts[r[0]]);
+   const guide=d.guides.findIndex(([,,g])=>pair.some(r=>r[0]===g[0]));
+   const counts=new Map();
+   for(const group of d.members)for(const k of group)counts.set(k,(counts.get(k)||0)+1);
+   const strength=k=>sections.get(k)[0]*sections.get(k)[1]**.15;
+   const top=[...sections.keys()].sort((a,b)=>strength(b)-strength(a)||a-b).slice(0,3);
+   const subjectScores=new Map(subjects.map(([s,k])=>[k,s]));
+   function facts(k){
+     if(!sections.has(k))return Array(8).fill(0);
+     return [strength(k),sections.get(k)[1],+(k===top[0]),prox.get(k)?.[0]||0,
+             ranked.get(k)||0,subjectScores.get(k)||0,
+             +(guide>=0&&d.members[guide].includes(k)),counts.get(k)||0];
+   }
+   const activity=policy.activity.split(' ').some(w=>words.includes(w));
+   const pref=preferred.length?(d.shortcuts[preferred[0][0]]??-1):null;
+   const context=[selected.length,words.length,+activity,+(pref!==null),+pair.some(r=>r[0]==='parameter-history')];
+   let limit=policy.margin,choice;
+   for(const k of top){
+     if(leader.includes(k))continue;
+     const next=facts(k);
+     for(const slot of [0,1]){
+       if(!['Guide','Passage'].includes(pair[slot][3]))continue;
+       const old=leader[slot],current=facts(old);
+       const kinds=[slot,1-slot].flatMap(j=>['Guide','Passage','Activity'].map(kind=>+(pair[j][3]===kind)));
+       const delta=[0,1,3,4,5,6,7].map(j=>next[j]-current[j]);
+       const features=[...context,...next,...current.slice(0,6),+(old===pref&&sections.has(old)),
+                       ...current.slice(6),slot,...kinds,...delta].map(x=>Math.floor(x+.5));
+       let score=policy.bias;
+       for(let tree of policy.trees){
+         while(Array.isArray(tree))tree=features[tree[0]]<=tree[1]?tree[2]:tree[3];
+         score+=tree;
+       }
+       if(score>limit){
+         limit=score;
+         const protect=slot===0||features[13]>features[5];
+         choice=protect&&score<=policy.protect?undefined:[k,slot];
+       }
+     }
+   }
+   if(!choice)return rows;
+   const [k,slot]=choice,source=await landing(k);
+   if(!ok(source))return rows;
+   pair[slot]=source;
+   return [...pair,...rows];
+ }
+ // Same source choice and guide focus as match_sources in the file client.
+ async function matchSources(rows){
+   if(!specific.size)return rows;
+   const pair=rows.slice(0,1),second=rows.find(r=>r[2]!==rows[0][2]);
+   if(second)pair.push(second);
+   const weights=new Map([...specific].map(([k,[v,n]])=>[k,Math.round(v*n**.15)]));
+   const weight=k=>weights.get(k)||0;
+   const stronger=(a,b)=>weight(a)>weight(b)||weight(a)===weight(b)&&a<b?a:b;
+   const top=[...weights.keys()].reduce(stronger);
+   const ids=pair.map(r=>located.get(r[2])??d.shortcuts[r[0]]??d.essays[r[0]]);
+   const opened=new Set();
+   for(const [j,row] of pair.entries()){
+     if(row[3]!=='Guide'||['guide:receiver','guide:effects'].includes(row[0]))continue;
+     const i=d.guides.findIndex(([,,g])=>g[0]===row[0]),members=d.members[i];
+     const [root,fragment]=row[2].split('#reading-');
+     const old=fragment?members[Number(fragment)-1]:undefined;
+     const eligible=members.filter(k=>!ids.includes(k)&&specific.get(k)?.[1]>=2);
+     const pick=eligible.length?eligible.reduce(stronger):undefined;
+     const threshold=Math.max(16,weight(old)+18,ids.includes(top)?1.6*weight(old):0);
+     if(pick!==undefined&&weight(pick)>=threshold){
+       const pos=members.indexOf(pick)+1,r=row.slice();
+       r[2]=root+'#reading-'+pos;
+       r[4]='Start with passage '+pos+'. '+d.guides[i][2][4];
+       pair[j]=r;
+       opened.add(pick);
+     }else if(old!==undefined)opened.add(old);
+   }
+   const rest=rows.filter(row=>pair.every(r=>row[0]!==r[0]));
+   const gain=weight(top);
+   if(gain<20)return [...pair,...rest];
+   const candidates=[...weights.keys()].filter(k=>weight(k)>=20&&specific.get(k)[1]>=2)
+     .sort((a,b)=>weight(b)-weight(a)||a-b).slice(0,3).filter(k=>!opened.has(k)&&!ids.includes(k));
+   const sources=(await Promise.all(candidates.map(landing))).filter(ok);
+   if(candidates[0]!==top||gain<24||!sources.length||located.get(sources[0][2])!==top)
+     return [...pair,...sources,...rest];
+   const activity=d.selection.activity.split(' ').some(w=>words.includes(w));
+   let slot,limit=14;
+   for(const [j,row] of pair.entries()){
+     if(!['Passage','Essay'].includes(row[3])||ids[j]===undefined)continue;
+     if(preferred.length&&(!j||row[0]===preferred[0][0]||specific.get(top)[1]<4))continue;
+     if(!j&&(activity||gain<36||specific.get(top)[1]<3))continue;
+     const current=weight(ids[j]);
+     if(current<26&&gain-current>=limit){slot=j;limit=gain-current}
+   }
+   if(slot===undefined)return [...pair,...sources,...rest];
+   const previous=pair[slot];
+   pair[slot]=sources.shift();
+   return [...pair,previous,...sources,...rest];
+ }
+ // Decode the same pre-order trees as passage_scores in the file client.
+ function passageScorer(){
+   const {nodes,offset}=d.passageRank;
+   let at=0;
+   function decode(){
+     const field=alphabet.indexOf(nodes[at++]);
+     const cut=64*alphabet.indexOf(nodes[at++])+alphabet.indexOf(nodes[at++]);
+     return field===63?cut-2048:[field,cut,decode(),decode()];
+   }
+   const trees=[];
+   while(at<nodes.length)trees.push(decode());
+   return x=>{
+     let value=offset;
+     for(let tree of trees){
+       while(Array.isArray(tree))tree=x[tree[0]]<=tree[1]?tree[2]:tree[3];
+       value+=tree;
+     }
+     return 1/(1+Math.exp(-value/512));
+   };
+ }
+ async function comparePassages(rows){
+   if(!rows.length||!d.passageRank)return rows;
+   const pair=[rows[0],rows.find(r=>r[2]!==rows[0][2])];
+   if(!pair[1])return rows;
+   const front=new Map();
+   for(const [slot,r] of pair.entries()){
+     if(!['Guide','Passage'].includes(r[3])||r[2].endsWith('/'))continue;
+     const k=visibleSource(r,d,located);
+     if(k===undefined||k>=d.passageCount||front.has(k))return rows;
+     front.set(k,[slot,Number(r[3]==='Guide'),Number(preferred[0]?.[2]===r[2])]);
+   }
+   if(!front.size)return rows;
+   const editorial=Object.values(d.shortcuts).some(k=>front.has(k));
+   const roots=new Map(guides.map(([s,r])=>[r[0],s])),groups=new Map();
+   d.guides.forEach(([,,r],j)=>{
+     const strength=Math.round(10*(roots.get(r[0])||0));
+     for(const k of d.members[j]){
+       const [count,prior,weight]=groups.get(k)||[0,0,0];
+       groups.set(k,[count+1,Number(prior||r===context),Math.max(strength,weight)]);
+     }
+   });
+   const counts=new Map();
+   for(const tag of tags){
+     const k=Math.floor(tag/3);
+     if(!counts.has(k))counts.set(k,[0,0,0]);
+     counts.get(k)[tag%3]++;
+   }
+   const normalized=table=>new Map([...table].map(([k,[s,n]])=>[k,s*n**.15]));
+   const fields=[ranked,normalized(sections),normalized(specific),local,
+      new Map([...prox].map(([k,[h,w]])=>[k,h*w])),tasks,new Map(subjects.map(([s,k])=>[k,s])),
+      new Map([...counts].filter(([,c])=>c[0]&&c[1]).map(([k,[a,b,c]])=>[k,a+b+c]))];
+   const sources=new Set(front.keys());
+   const orders=fields.map(field=>{
+     const best=[...field].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,10);
+     for(const [k]of best)sources.add(k);
+     return [new Map(best.map(([k],i)=>[k,i+1])),best[0]?.[1]||0];
+   });
+   const action=Number(d.selection.activity.split(' ').some(w=>words.includes(w)));
+   const score=passageScorer(),prob=new Map(),support=new Map();
+   let rival;
+   for(const k of [...sources].sort((a,b)=>a-b)){
+     if(k>=d.passageCount)continue;
+     const [pos,guide,lead]=front.get(k)||[-1,0,0];
+     const x=[Number(pos===0),Number(pos===1),guide,lead,selected.length,action,...(groups.get(k)||[0,0,0]),
+        ...(scores.get(k)||[0,0]),sections.get(k)?.[1]||0,specific.get(k)?.[1]||0,
+        prox.get(k)?.[0]||0,...(counts.get(k)||[0,0,0])];
+     fields.forEach((field,j)=>{
+       const [order,top]=orders[j],value=field.get(k)||0;
+       x.push(Math.round(value*10),order.get(k)||11,top?Math.round(100*value/top):0);
+     });
+     support.set(k,x);
+     prob.set(k,score(x));
+     if(!front.has(k)&&(rival===undefined||prob.get(k)>prob.get(rival)))rival=k;
+   }
+   const [a,b]=front.keys(),old=b===undefined||prob.get(a)<prob.get(b)?a:b;
+   if(rival===undefined)return rows;
+   const advantage=prob.get(rival)-prob.get(old),current=support.get(old),other=support.get(rival);
+   if(advantage<=.10)return rows;
+   const corroborated=!current[2]&&other[11]>=Math.max(3,current[11]+2)&&other[12]>=Math.max(5,current[12]+2)
+     &&(!current[5]||other[15])&&(current[14]<2||other[14])&&(!current[7]||other[7]);
+   if(front.size===1&&!corroborated)return rows;
+   if(editorial&&!corroborated&&advantage<=.60&&(advantage<=.30||current[5]||current[11]>=2||other[11]<2))return rows;
+   if(current[2]&&current[14]>=2&&!other[14])return rows;
+   if((current[7]||current[8]&&current[15])&&!(other[7]||other[8]||other[15]))return rows;
+   const row=await landing(rival);
+   if(!ok(row))return rows;
+   pair[front.get(old)[0]]=row;
+   return [...pair,...rows];
+ }
+ function focusGuides(rows){
+   if(!rows.length)return rows;
+   const pair=[rows[0],rows.find(r=>r[2]!==rows[0][2])].filter(Boolean);
+   if(!pair.some(r=>r[3]==='Guide'))return rows;
+   const decisions=new Set(tags.filter(k=>k%3===1).map(k=>Math.floor(k/3)));
+   const score=k=>{
+     const [value,count]=specific.get(k)||[0,0];
+     return Math.round(value*count**.15);
+   };
+   for(const [slot,row] of pair.entries()){
+     if(row[3]!=='Guide')continue;
+     const receiver=['guide:receiver','guide:effects'].includes(row[0]);
+     if(receiver&&/\b(compare|comparison|both|extra|second|simulation|experiment|projections?|matched|equal|rate|counts?|closures?|\d+)\b/.test(q))continue;
+     const i=d.guides.findIndex(([,,g])=>g[0]===row[0]),members=d.members[i];
+     const old=visibleSource(row,d,located);
+     const exclude=pair.length===2?visibleSource(pair[1-slot],d,located):undefined;
+     if(old!==undefined&&old===exclude)pair[slot]=d.guides[i][2];
+     const choices=members.filter(k=>k!==exclude).sort((a,b)=>score(b)-score(a)||a-b);
+     const [best,runner]=choices;
+     if(best===undefined||best===old||(specific.get(best)?.[1]||0)<2)continue;
+     if(score(best)<Math.max(14,score(runner)+3))continue;
+     if(old!==undefined&&old!==exclude){
+       if(score(best)<score(old)+3||decisions.has(old)&&!decisions.has(best))continue;
+       if(!(decisions.has(best)&&!decisions.has(old)||prox.has(best)&&!prox.has(old)||
+           !specific.has(old)&&sections.get(best)?.[1]>=3))continue;
+     }
+     const pos=members.indexOf(best)+1,selected=row.slice();
+     selected[2]=row[2].split('#')[0]+'#reading-'+pos;
+     selected[4]='Start with passage '+pos+'. '+d.guides[i][2][4];
+     pair[slot]=selected;
+   }
+   return [...pair,...rows.filter(r=>pair.every(item=>item[0]!==r[0]))];
+ }
+ async function focus(rows){
+   const chosen=await comparePassages(comparisonReading(await resolveSources(rows),d,raw,terms,posts,alphabet,ok));
+   const result=focusGuides(chosen);
+   const order=[...readings].sort((a,b)=>b[1][0]-a[1][0]);
+   if(order.length){
+     const [k,[score,n,named]]=order[0];
+     const margin=score-(order[1]?.[1][0]||0);
+     if(n>=3&&named>=2&&score>=35&&margin>=8){
+       const slot=result[1]&&!['Guide','Passage'].includes(result[1][3])?2:1;
+       const reading=await landing(k);
+       if(ok(reading))result.splice(slot,0,reading);
+     }
+   }
+   const related=taskChoice(relations,true);
+   if(related&&(!result[1]||['Guide','Passage'].includes(result[1][3]))){
+     const [k]=related;
+     if(result.slice(0,2).every(row=>visibleSource(row,d,located)!==k)){
+       const source=await landing(k);
+       if(ok(source))result.splice(1,0,source);
+     }
+   }
+   return result;
+ }
+ async function resolveSources(rows){
+   if(alternatives.length&&rows.length){
+     const [value,route]=alternatives[0];
+     const alternative=d.activitiesIndex.concat([...d.architecture,...d.guides].map(r=>r[2])).find(r=>r[0]===route);
+     const rival=rows.find(r=>r[2]!==rows[0][2]);
+     const sameChapter=rival&&rows[0][3]==='Passage'&&rival[3]==='Passage'&&
+         rows[0][2].split('#')[0]===rival[2].split('#')[0];
+     const guarded=rival&&(sameChapter||rival[3]==='Kit'||rival[0]==='parameter-history'&&(model||compare&&value<4)||
+         rival[3]==='Activity'&&alternative[3]==='Guide');
+     if(value>=3&&!guarded&&rows[0][3]!=='Kit'&&ok(alternative)&&alternative[2]!==rows[0][2])
+       rows=[rows[0],alternative,...rows.slice(1)];
+   }
+   const selected=await nearby(related(await original(rows)));
+   const companionIds=new Set(selected.slice(0,2).filter(r=>r[3]==='Passage').map(r=>passageIds.get(r[2])));
+   const result=await matchSources(await balance(selected.map(r=>{
+     if(r[3]!=='Guide'||['guide:effects','guide:receiver'].includes(r[0]))return r;
+     const i=d.guides.findIndex(([,,v])=>v[0]===r[0]);
+     const scores=d.members[i].map(k=>ranked.get(k)||0),best=Math.max(...scores);
+     let n=best>=3&&scores.indexOf(best)===scores.lastIndexOf(best)?1+scores.indexOf(best):0;
+     const text=d.members[i].map(k=>sections.get(k)?.[0]||0);
+     const [first,second]=[...text,0].sort((a,b)=>b-a);
+     if(first>=14&&first-second>=(n?5:1))n=1+text.indexOf(first);
+     const members=d.members[i];
+     if(n&&companionIds.has(members[n-1])){
+       let score=0;
+       members.forEach((k,j)=>{
+         if(companionIds.has(k)||text[j]<14||sections.get(k)[1]<2)return;
+         const strength=text[j]+(local.get(k)||0);
+         if(strength>score){score=strength;n=j+1}
+       });
+     }
+     if(!n)return r;
+     const next=r.slice();
+     next[2]+='#reading-'+n;
+     next[4]='Start with passage '+n+'. '+next[4];
+     return next;
+   })));
+   const choice=taskChoice(tags);
+   if(choice){
+     const [k,n]=choice;
+     const visible=result.slice(0,2).map(r=>visibleSource(r,d,located));
+     if(visible.includes(k)&&(visible[0]===k||n<5||result[1][3]!=='Guide'))return result;
+     const source=await landing(k);
+     const activity=d.selection.activity.split(' ').some(w=>words.includes(w));
+     let slot=taskSlot(result,source,n,activity);
+     if(slot===1&&visible.length>1&&n<6&&!(source[3]==='Activity'&&result[1][3]==='Guide'&&n>=5)){
+       const incumbent=specific.get(visible[1])?.[0]||0;
+       if(incumbent>=28&&incumbent>(specific.get(k)?.[0]||0))slot=2;
+     }
+     if(slot!==undefined&&ok(source))result.splice(slot,0,source);
+   }
+   return result;
+ }
+ const rows=await choose(),first=rows[0],second=rows.find(r=>r[2]!==first?.[2]);
+ const direct=candidates[0]?.[1];
+ const conflict=preferred.length&&direct?.[3]==='Passage'&&direct[2]!==first?.[2]&&candidates[0][0]>=4;
+ if(conflict&&preferred[0][0]==='parameter-history')
+   return focus([direct,...preferred,...rows]);
+ if(!first||['parameter-history','five-paths'].includes(first[0])||
+    ['Kit','Activity','Essay'].includes(second?.[3])||[...prox.values()].some(v=>v[0]>=3))return focus(rows);
+ const lexical=new Map(guides.map(([s,r])=>[r[0],s]));
+ let weight=3.5,choice;
+ d.guides.forEach(([,,row],i)=>{
+   if(!ok(row))return;
+   const relevance=d.members[i].map(k=>Math.min(6,ranked.get(k)||0)).sort((a,b)=>b-a);
+   const value=(lexical.get(row[0])||0)+(context?.[0]===row[0]?1.5:0)+
+       [.45,.3,.2].reduce((s,x,j)=>s+x*(relevance[j]||0),0);
+   if(value>weight){choice=row;weight=value}
+ });
+ if(choice&&conflict&&candidates[0][0]>weight)return focus([direct,first,choice,...rows]);
+ return focus(choice?[first,choice,...rows]:rows);
+}
+async function lexical(query,get,ok){
+ const terms=new Set(simple(query).split(' ').filter(x=>x.length>3&&!/^(that|this|what|when|where|which|from|have|does|with|would|about|should|could|there|then|will|their|into|show|need|they|than|your|some|more|make|were|book)$/.test(x)));
+ if(!terms.size)return [];
+ const hits=(await get('topics.json')).rows.filter(ok).map(row=>[row,[...new Set(row[6].split(' '))].filter(t=>terms.has(t)).length]);
+ return hits.filter(x=>x[1]>=Math.min(2,terms.size)).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0].slice(0,6));
+}
+// Keep the requested outcome distinct from the participants of a worked example.
+function evidenceRequest(query,intent,full){
+ const parts=query.split(/(?<=[.!?])\s+/);
+ if(parts.length!==2||parts[0].endsWith('?'))return full;
+ const [intro,request]=parts.map(key);
+ if(!new RegExp('(?:^| )('+intent.roles.assertion+')(?= |$)').test(intro))return full;
+ if(/^(if|when|given|assume|suppose|unless|under|in this|for this|without) /.test(intro))return full;
+ if(!/^(?:who|what|which|when|where|can|could|would|will|should|did|does|do|how|have|has|are|is|was|were|show|give|find) /.test(request))return full;
+ if(request.split(' ').length<7)return full;
+ const tail=request.replace(/^(?:is|are|was|were) there /,'');
+ if(/\b(?:it|its|they|them|that|those|this|these|there|same|such|instead|above|former|latter)\b/.test(tail))return full;
+ return request.split(' ').map(w=>Object.hasOwn(intent.variants,w)?intent.variants[w]:w).join(' ');
+}
+function jointEvidence(scope,last,policy){
+ if(last!==scope&&/^(?:how|what|which|did|was|were|where|has|have) /.test(last))scope=last;
+ if(!policy||/\b(?:not|rather than|except|excluding|instead of|only|without (?:a |an )?(?:new|fresh|separate|different|changing))\b/.test(scope))return;
+ if(/\b(?:who|that) (?:had |already )?(?:completed|finished)\b/.test(scope))return;
+ scope=scope.replace(/\bto (?:finish|complete)\b/g,'');
+ const items=policy.facets.filter(([pattern])=>new RegExp('(?:^| )('+pattern+')(?= |$)').test(scope)).map(([,text])=>text);
+ if(items.length<2)return;
+ const joint=items.slice(0,-1).join(', ')+(items.length>2?', and ':' and ')+items.at(-1);
+ return policy.intro+' '+joint+'. '+policy.end;
+}
+function measurementRequest(text,last,roles){
+ if(last.startsWith('please '))last=text;
+ const has=(role,s=text)=>new RegExp('(?:^| )('+roles[role]+')(?= |$)').test(s);
+ if(has('procedure',last)&&!has('invariant',last)&&!has('retrieve',last))return 'method';
+ if(has('invariant')&&!has('explanation')){
+   if(has('claim')&&!has('invariant',last)&&/^(did|has|have|was|were) /.test(last))return;
+   return 'general';
+ }
+ if(!has('invariant')&&!has('retrieve')&&!has('population')){
+   if(!has('outside')){
+     if(has('design')&&has('requirement')&&!has('claim'))return 'condition';
+     if(has('counterfactual')&&!has('claim'))return 'example';
+     if(has('learner')&&has('mechanism')&&!has('claim'))return 'example';
+   }
+   if(has('partial')&&!has('service'))return 'example';
+ }
+ if(has('conditional')&&has('scenario')&&!has('outside'))return 'condition';
+ if((has('scenario')||has('experiment'))&&!has('outside'))return 'example';
+ if(has('claim')){
+   if(has('experience')&&has('experienceMetric'))return 'participant';
+   if(has('service')&&has('operation')&&!has('behavior'))return 'runtime';
+   if(has('population')&&has('behavior'))return 'participant';
+ }
+ if(has('concept')&&!has('claim')&&!has('device'))return 'concept';
+}
 async function resolveQuery(query,d,get,collection=''){
- const norm=key(query);
+ const i=d.intents,norm=key(query).split(' ').map(w=>i?.variants&&Object.hasOwn(i.variants,w)?i.variants[w]:w).join(' ');
  const explicit=/^[^\s]+(?:#|:|\/)[^\s]*$/u.test(query);
- const all=await addresses(query,get);
+ async function sense(word){
+   const group=i.clarify[word];
+   const [gap,choices]=(await get('senses/'+group+'.json')).entries[word];
+   return {gap,rows:choices.filter(ok),why:'Clarify'};
+ }
  const ok=r=>!collection||r[3]===collection||collection==='Passage'&&r[3]==='Evidence passage';
+ const [work,version]=reference(query);
+ if(query.length>2&&['""','“”'].includes(query[0]+query.at(-1))){
+   const literal=foldId(query.slice(1,-1));
+   if(literal.endsWith('?')&&literal.split(' ').length>=5){
+     const table=(await get('addresses/'+bucket(literal,2048)+'.json')).questions;
+     const quoted=table?.[literal];
+     if(quoted?.length){
+       const rows=quoted.filter(ok);
+       return {rows,change:!rows.length,why:'Question in the text. This locates the wording. Check the passage for evidence.',
+               gap:rows.length?'':'This passage is outside the selected collection.'};
+     }
+   }
+ }
+ let all=await addresses(work,get);
+ const phrase=simple(query);
+ if(!all.length&&!explicit&&phrase.split(' ').length<=5&&foldId(query)!==phrase)all=await addresses(phrase,get);
+ if(!all.length&&!explicit&&phrase.includes(' ')&&phrase.split(' ').length<=5){
+   const word=phrase.split(' ').find(x=>x.length>3);
+   if(word)all=(await addresses('~'+word,get)).filter(r=>(' '+simple(r[1])+' ').includes(' '+phrase+' '));
+ }
  if(all.length){
    const rows=all.filter(ok);
+   if(version&&rows.length&&!rows.every(r=>r[4].split(/[, ]/).includes(version)))return {rows,gap:'Edition mismatch. '+version+' is not documented as reviewed. Related work only.',why:'Work match only'};
    return {rows,change:!rows.length,why:rows.length>1?'Several records share this address':'Exact record',
-     gap:rows.length?'':'This record is outside the selected collection.'};
+     gap:rows.length?(!explicit&&i?.clarify&&Object.hasOwn(i.clarify,norm)?(await sense(norm)).gap:''):'This record is outside the selected collection.'};
  }
  if(explicit)return {rows:[],gap:'No such identifier in this edition. Check the ID or reopen the original edition.'};
- const i=d.intents;
+
+ const request=readingRequest(query,i?.referral);
+ if(request!==query)return resolveQuery(request,d,get,collection);
  const matches=(a,b)=>[a,b].every(source=>new RegExp('(?:^| )('+source+')').test(norm));
  const question=norm.replace(/^(tell me about|what about|explain|help with|show me|how about|what is|which|i need help with) (the )?/,'');
- if(i&&Object.hasOwn(i.clarify,question))return {rows:[],gap:i.clarify[question],why:'Clarify'};
- const limits=i?.limits.find(([label,a,b])=>matches(a,b));
- const choices=i?.families.filter(([label,a,b])=>matches(a,b))||[];
+ if(i&&Object.hasOwn(i.clarify,question))return sense(question);
+ const subject=i&&questionSubject(query,i,norm);
+ const clarifyText=i&&(namedSense(norm,i)||(subject===norm&&clarify(norm,i)));
+ if(clarifyText)return sense(clarifyText);
+ const scope=i?.roles?evidenceRequest(query,i,norm):norm;
+ const evidenceMatch=(a,b)=>[a,b].every(source=>new RegExp('(?:^| )('+source+')').test(scope));
+ const observed=Object.entries(i?.observations||{}).find(([,pattern])=>
+   evidenceMatch(pattern,'how (many|much|long|often)|observed|measured|did |what (fraction|share|percentage|rate|was|were)|show me|give (the|me)|pull (the|up)|provide'))?.[0];
+ const last=key(query.split(/[.?!]\s+/).at(-1));
+ const except=(label,a,b)=>{
+   const pattern=i?.exceptions?.[label];
+   if(!pattern||label===observed)return false;
+   const independent=label==='replication'&&/^(did|has|have|was|were) /.test(last)&&
+     [a,b].every(s=>new RegExp('(?:^| )('+s+')').test(last));
+   return new RegExp('(?:^| )(?:'+pattern+')').test(independent?last:(label==='model'||label==='model-name'?norm:scope));
+ };
+ const priority=label=>label===observed?-1:label==='replication'||evidenceMatch(i.prefer[label],'.')?i.ordering.indexOf(label):10;
+ let candidates=i?.limits.filter(([label,a,b])=>evidenceMatch(a,b)&&!except(label,a,b))||[];
+ const repeated=()=>candidates.some(r=>r[0]==='replication');
+ const m=i?.measurement;
+ const requested=m&&evidenceMatch(m.ask,'.')&&!evidenceMatch(m.design,'.')&&m.fields.find(([,subject,metric])=>evidenceMatch(subject,metric))?.[0];
+ if(requested&&!repeated())candidates=[[requested,null,null,i.scope[requested]]];
+ else if(!requested&&!observed&&i?.bounded&&evidenceMatch(i.bounded,'.'))candidates=candidates.filter(r=>r[0]==='replication');
+ let methods=[];
+ if((candidates.length||m&&evidenceMatch(m.design,m.protocol))&&!requested&&!observed&&m?.study.some(([a,b])=>evidenceMatch(a,b))){
+   const study=await get('senses/evidence-methods.json');
+   methods=study.related.filter(([a,b,row])=>evidenceMatch(a,b)&&ok(row)).map(r=>r[2]);
+   candidates=[];
+ }
+ if(i?.roles){
+   const purpose=measurementRequest(scope,last,i.roles);
+   if(purpose==='method')candidates=[];
+   else if(purpose==='general'&&candidates.some(r=>r[0]==='universal')){
+     candidates=candidates.filter(r=>r[0]==='universal');
+   }else if((purpose==='participant'||purpose==='runtime')&&!repeated()){
+     candidates=[[purpose,null,null,i.scope[purpose]]];
+   }else if((purpose==='example'||purpose==='concept'||purpose==='condition')&&!observed){
+     candidates=candidates.filter(([k])=>k==='replication'||(k==='universal'&&purpose!=='condition')||
+        (k==='participant'&&purpose==='concept')||(k==='runtime'&&purpose!=='concept'));
+   }
+ }
+ const limits=candidates.sort(([a],[b])=>priority(a)-priority(b))[0];
+ const choices=[...(i?.families||[]),...(i?.topics||[]).map(([a,b,k,why])=>['topic',a,b,k,why])].filter(([label,a,b])=>matches(a,b)&&(!['architecture','model reference'].includes(label)||!except('model')||except('model-name')))||[];
  const lead=(target)=>d.quick.find(r=>r[0]===target&&ok(r));
- if(limits)return {gap:limits[3],rows:/where do i try|can i practice|can i try/.test(norm)?[lead('notice-budget')].filter(Boolean):[],why:limits[0]};
- if(choices.length){
-   const selected=choices.map(row=>lead(row[3])).filter(Boolean);
-   if(selected.length)return {rows:selected,why:choices[0][4]};
+ if(limits){
+   const reasons=await get('senses/evidence-'+limits[0]+'.json');
+   const outcome=clause=>reasons.outcomes.find(([pattern])=>
+     [pattern].flat().every(p=>new RegExp('(?:^| )('+p+')').test(clause)))?.[1];
+   const followup=last!==scope&&/^(how|what|which|did|was|were|where|has|have) /.test(last);
+   const reason=jointEvidence(scope,last,reasons.joint)||(followup&&outcome(last))||outcome(scope);
+   const details=reasons.details.filter(([pattern])=>evidenceMatch(pattern,'.')).slice(0,2).map(r=>r[1]);
+   const rows=reasons.related.filter(([a,b,row])=>evidenceMatch(a,b)&&ok(row)).map(r=>r[2]);
+   if(/where do i try|can i practice|can i try/.test(norm)&&lead('notice-budget'))rows.unshift(lead('notice-budget'));
+   const intro=typeof limits[3]==='number'?reasons.reasons[limits[3]]:limits[3];
+   const gap=(reason||[intro,...details].join(' '))+(rows.length?' Related reading only.':'');
+   return {gap,rows,why:limits[0]};
+ }
+ const quotation=foldId(query.replace(/^[“”"]+|[“”"]+$/gu,''));
+ if(quotation.endsWith('?')&&quotation.split(' ').length>=5){
+   const table=(await get('addresses/'+bucket(quotation,2048)+'.json')).questions;
+   const rows=table?.[quotation]?.filter(ok);
+   if(rows?.length)return {rows,why:'Question in the text. Read the surrounding passage.'};
+ }
+ // Match the complete name only after checking the evidence boundary.
+ if(!methods.length&&d.namedReading){
+   const mention=foldId(query).replace(/[?!]+$/,'').trim().match(new RegExp(d.namedReading));
+   const name=mention?.[1].replace(/^[ “"”]+|[ “"”]+$/gu,'');
+   if(name?.includes(' ')&&!/[?#:]/.test(name)){
+     const items=await addresses(name,get);
+     const extra=(await get('addresses/'+bucket(name,2048)+'.json')).readings;
+     const more=extra&&Object.hasOwn(extra,name)?extra[name]:[];
+     if(items.length&&(more.length||items.every(r=>['Passage','Evidence passage','Source','Essay','Guide','Paper'].includes(r[3])))){
+       const selected=items.concat(more.filter(r=>!items.some(v=>v[2]===r[2]))).filter(ok);
+       return {rows:selected,change:!selected.length,why:'Named reading. Check the passage and its stated limits.',
+               gap:selected.length?'':'This reading is outside the selected collection.'};
+     }
+   }
  }
  const v=key(query),compact=v.replaceAll(' ','');
  const models=d.quick.filter(r=>r[3]==='Model'&&ok(r)&&(['gemma','qwen','deepseek','huginn','ouro'].includes(compact)&&key(r[1]).startsWith(compact)||[r[1],r[0],r[1].replace(/-(pt|it|instruct|base)$/i,'')].some(t=>key(t).replaceAll(' ','')===compact)||
   /^(qwen|gemma|deepseekv)\d+(\.\d+)?$/.test(compact)&&key(r[1]).startsWith(v+' ')));
  if(models.length)return {rows:models,why:'Checkpoint family'};
- const {gap,targets=[]}=investigate(query,d);
- const rows=targets.map(k=>d.quick.find(x=>x[0]===k&&ok(x))).filter(Boolean);
- return {rows,gap,why:'Investigation · practice or analysis'};
+ const {targets=[]}=investigate(norm,d);
+ const ids=choices.length?choices.map(r=>r[3]):targets;
+ const leads=ids.filter(k=>k!=='parameter-history'||!except('model')||except('model-name')).map(lead).filter(Boolean);
+ const rows=(await rank(norm,d,get,ok,leads,query)).filter((r,j,a)=>a.findIndex(t=>t[2]===r[2])===j);
+ if(methods.length){
+   const combined=[...methods,...rows];
+   return {rows:combined.filter((r,j)=>combined.findIndex(t=>t[2]===r[2])===j),
+           why:'Inspect the method and its limits. A procedure alone supplies no independent outcome.'};
+ }
+ const offer=i&&competingReading(subject,i,clarify(subject,i,true));
+ if(offer){
+   const suggestion=await sense(offer);
+   return {...suggestion,rows:[...rows,...suggestion.rows.filter(r=>!rows.some(t=>t[2]===r[2]))]};
+ }
+ if(rows.length)return {rows:workedReadings(rows,norm,d),why:choices.length&&lead(choices[0][3])?.[2]===rows[0][2]?choices[0][4]:'Related passage · topic or text match'};
+ const fallback=await lexical(query,get,ok);
+ // Keep exact results and quoted or structured requests outside spelling help.
+ if(!fallback.length&&i&&question!==norm&&/^[a-z]{4,24}$/.test(question)&&/^[a-zA-Z ]+[?]?$/.test(query)){
+   const possible=new Set();
+   for(let j=0;j<question.length-1;j++){
+     const candidate=question.slice(0,j)+question[j+1]+question[j]+question.slice(j+2);
+     if(candidate!==question&&Object.hasOwn(i.clarify,candidate))possible.add(candidate);
+   }
+   if(possible.size===1){
+     const [word]=possible,suggestion=await sense(word);
+     if(suggestion.rows.length)return {...suggestion,gap:'Did you mean “'+word+'”? '+suggestion.gap};
+   }
+ }
+ return {rows:fallback,why:'Shared terms in the chapter question or title'};
 }
-
+// Pinned search entries carry the complete SHA-256 in standard Base64.
+// Some offline readers provide Web Crypto without a browser's btoa.
+function digestBase64(bytes){
+ if(bytes.toBase64)return bytes.toBase64();
+ if(typeof btoa==='function')return btoa(String.fromCharCode(...bytes));
+ const abc='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+ let text='';
+ for(let i=0;i<bytes.length;i+=3){
+   const n=(bytes[i]<<16)|(bytes[i+1]<<8)|bytes[i+2];
+   text+=abc[n>>18]+abc[(n>>12)&63]+(i+1<bytes.length?abc[(n>>6)&63]:'=')+(i+2<bytes.length?abc[n&63]:'=');
+ }
+ return text;
+}
 async function verifiedRead(path,revision,read) {
  if(revision!==trustedEdition.book)throw Error('Revision mismatch');
- async function checked(file,digest){
+ async function checked(file,digest,compact=false){
    if(!digest)throw Error('Changed input');
    let bytes;
    try{bytes=await read(file)}catch{throw Error('Transport failure')}
-   const observed=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+   const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+   const observed=compact?digestBase64(hash):Array.from(hash,x=>x.toString(16).padStart(2,'0')).join('');
    if(observed!==digest)throw Error('Changed input');
    const obj=JSON.parse(new TextDecoder().decode(bytes));
    if((obj.source_commit||obj.book)!==revision)throw Error('Revision mismatch');
    return obj;
  }
- const k=bucket(path);
+ const k=path.startsWith('agent/sections/')?'s'+bucket(path,trustedEdition.sectionBuckets)
+                                          :bucket(path,trustedEdition.buckets);
  const d=await checked('explore/integrity/'+k+'.json',trustedEdition.pins[k]);
- return checked(path,d.entries[path]);
+ let name=path;
+ if(trustedEdition.folders&&!path.startsWith('agent/sections/')){
+   const split=path.lastIndexOf('/'),folder=trustedEdition.folders.indexOf(path.slice(0,split));
+   if(folder<0||!path.endsWith('.json'))throw Error('Resource outside edition');
+   name=folder+'/'+path.slice(split+1,-5);
+ }
+ return checked(path,Object.hasOwn(d.entries,name)?d.entries[name]:undefined,
+                trustedEdition.searchDigest==='base64'&&!path.startsWith('agent/sections/'));
 }

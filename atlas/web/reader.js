@@ -1,22 +1,27 @@
-(() => {
+(async() => {
   const panel=document.querySelector('.atlas-reader'), box=document.getElementById('reading-tools');
   const rev=document.querySelector('[name=book-revision]').content;
   const {unit,page,source}=panel.dataset;
   const key='atlas.reading.v2', progress='atlas.scroll.'+rev+'.'+page;
-  const sections=[...document.querySelectorAll('main section[id]')];
+  let pages;
+  try{
+    const index=await citations.load('citation-index');
+    pages=(await citations.load('citations/'+index.paths[page])).records;
+    if(!Object.values(pages).every(r=>r.release===index.release&&r.page===page&&r.edition===rev&&r.unit===unit&&r.source===source))throw Error();
+  }catch{
+    box.append('Citation data unavailable. The chapter remains readable. ');
+    const retry=document.createElement('button');retry.textContent='Reload citations';
+    retry.onclick=()=>location.reload();box.append(retry);return;
+  }
+  const sections=[...document.querySelectorAll('main section[id]')].filter(s=>Object.hasOwn(pages,s.id));
   let chosen=null, memory=[], timer;
   const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
   const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return localStorage.getItem(k)===JSON.stringify(v)}catch{return false}};
   const current=()=>sections.findLast(s=>s.getBoundingClientRect().top<=150)||sections[0];
   const text=(s)=>s?.querySelector('h2,h3,h4,h5')?.textContent.trim()||document.title;
   const active=()=>chosen||current();
-  const book=()=>({edition:rev,unit,page,heading:active().id,source,readerSource:panel.dataset.reader,position:Math.round(scrollY),title:text(active()),
-    excerpt:active().innerText.slice(0,640),canonical:'https://corbensorenson.github.io/asi-stack-book/'+page+'#'+encodeURIComponent(active().id)});
-  const snapshot=async r=>{
-    const bytes=new TextEncoder().encode(active().innerText);
-    r.section=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
-    return r;
-  };
+  const book=()=>({page,heading:active().id});
+  const snapshot=r=>({...pages[r.heading],position:Math.round(scrollY)});
   const address=r=>'/'+r.page+'#'+encodeURIComponent(r.heading);
   const message=document.createElement('span');
   message.setAttribute('role','status');
@@ -28,7 +33,7 @@
   let size=zoom(Math.min(180,Math.max(90,Number(read('atlas.size',110))||110)));
   const marks=()=>[...new Map([...read(key,[]),...memory].map(r=>[r.edition+address(r),r])).values()];
   async function save(){
-    const r=await snapshot(book());memory.push(r);
+    let r;try{r=snapshot(book())}catch{tell("Passage unavailable. Retry to save.");return}memory.push(r);
     const all=marks();
     if(keep(key,all)){memory=[];tell('Saved · '+r.title)}
     else tell('Temporary bookmark. Export before closing this page.');
@@ -43,10 +48,10 @@
     const h=document.createElement('h2');h.textContent='Saved passages';modal.append(h);
     for(const r of marks()){
       const p=document.createElement('p'),a=document.createElement('a');
-      a.textContent=r.title+' · '+r.edition.slice(0,9);if(r.edition===rev)a.href=address(r);
+      a.textContent=r.title+' · '+r.edition.slice(0,9)+(r.schema?'':' · legacy fingerprint');if(r.edition===rev)a.href=address(r);
       a.onclick=()=>{chosen=null;modal.close()};
       p.append(a);
-      if(r.edition!==rev)citations.show(p,r).catch(()=>p.append(' Archive offline. '+(r.excerpt||'')));
+      if(r.edition!==rev||!r.schema)citations.show(p,r).catch(()=>p.append(' Archive offline. '+(r.excerpt||'')));
       button(p,'Remove',()=>{const rows=marks().filter(x=>x.edition+address(x)!==r.edition+address(r));memory=rows;if(keep(key,rows)){memory=[];library()}else tell('Storage unavailable')});
       modal.append(p);
     }
@@ -70,12 +75,11 @@
       const copy=panel.querySelector('details').cloneNode(true);copy.open=true;editionBox.append(copy);
       const question=button(editionBox,'Ask privately about this passage',async()=>{
         choose(s);
-        const passage=await snapshot(book());
-        if(!keep('atlas.passage',passage)){tell('Storage unavailable. Copy the citation before opening the notebook.');return}
-        location.href='/explore/notebook/?from=passage';
+        const passage=snapshot(book());
+        location.href='/explore/notebook/?from=passage#'+encodeURIComponent(JSON.stringify([passage.edition,passage.release,passage.id]));
       });
       button(editionBox,'Copy citation',async()=>{
-        choose(s);const r=await snapshot(book());
+        choose(s);const r=snapshot(book());
         const citation=[r.title,document.title,r.canonical,'Book '+r.edition,'Source '+r.source,'Section '+r.section].join(' · ');
         try{await navigator.clipboard.writeText(citation);tell('Copied citation for '+r.title)}
         catch{const t=document.createElement('textarea');t.readOnly=true;t.value=citation;t.setAttribute('aria-label','Citation');editionBox.append(t);t.select()}
@@ -123,6 +127,7 @@
         if(r.edition===archive.previous&&oldPage?.entries[r.heading]&&oldPage.old.unit===r.unit)return false;
         return ![rev,old.source_commit].includes(r.edition)||!routes.anchors[r.page]?.includes(r.heading)||!routes.crosswalk.some(x=>x.unit_id===r.unit&&(x.technical_path===r.page||'reader/'+x.reader_path===r.page));
       }))throw Error();
+      for(const row of rows)await citations.validate(row);
       memory.push(...rows);tell(keep(key,marks())?'Imported passages.':'Temporary import. Export before closing.');
     }catch{tell('Invalid or unavailable passage. Existing bookmarks retained.')}finally{input.value=''}
   };

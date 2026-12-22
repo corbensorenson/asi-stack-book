@@ -1,0 +1,46 @@
+{
+  "replication": {
+    "intro": "No independent replication here documents that combination. Check the outside team’s record for",
+    "end": "Check the raw counts against the original comparison. Replaying supplied outputs cannot establish these conditions.",
+    "facets": [
+      ["(?:own|separate|independent|fresh|different|new) (?:training |scoring |evaluation )?(?:code|software|implementation|simulator|program)|from scratch|(?:independently|separately|newly) (?:written|built|developed|implemented) (?:training |scoring )?(?:code|software|implementation|simulator|program)", "the independent implementation"],
+      ["(?:new|fresh|different|own|unseen|held out|separate|independently (?:gathered|collected|sampled)|newly (?:built|collected|assembled|generated)) (?:[a-z]+ )?(?:dataset|data|sample|population|cases|corpus|test set|worlds|scenarios|families|examples|tasks)", "how a fresh sample was selected"],
+      ["(?:new|different|fresh|separate|independent|blind|blinded|own) (?:annotators?|reviewers?|graders?|raters?|annotation team|labels|judges)", "independent annotations and disagreements"],
+      ["(?:another|different|separate|unrelated|operating|real|external) (?:sites?|hospitals?|firms?|schools?|companies|company|libraries|clinics?|services?)|in the field", "the operating site and its observed outcomes"],
+      ["same (?:data|dataset|inputs?|cases?|sample|scenarios?)|original (?:data|dataset|inputs?|cases?|sample|scenarios?)", "which original inputs were held fixed"]
+    ]
+  },
+  "runtime": {
+    "intro": "No runtime record here establishes all those measurements. For the same workload and deployment, collect",
+    "end": "Keep failed requests in the record.",
+    "facets": [
+      ["(?:maximum|peak|resident) (?:device |gpu |host )?(?:memory|ram|vram)|vram usage", "peak memory use"],
+      ["(?:p ?(?:95|99)|tail|median|mean|average|observed) (?:response time|latency)|latency|response times?", "the end-to-end latency distribution"],
+      ["energy|joules?|battery drain|electricity|wall power|power (?:draw|use|consumption)", "metered energy over a known interval"],
+      ["(?:cloud|provider|hosting) (?:bill|costs?|invoice|fees?)|in dollars", "the actual bill"],
+      ["(?:operator|staff|engineer|employee|human|reviewer|maintainer) (?:time|hours?|minutes?|effort)", "logged operator time"],
+      ["downtime|outage (?:duration|minutes|length|rate|frequency)|service availability", "outage durations and the observation window"],
+      ["(?:gpu|cpu|device|accelerator) utili[sz]ation", "device utilization over time"],
+      ["faster|elapsed time|wall clock time", "elapsed time"],
+      ["throughput|token rate|(?:requests|tokens) per second", "sustained throughput"]
+    ]
+  },
+  "participant": {
+    "intro": "No participant records here establish that combined outcome. For the same people, record",
+    "end": "Report the full starting group and who dropped out.",
+    "facets": [
+      ["first (?:attempt|try|pass)|before (?:any |a )?(?:hint|help|feedback)", "first-attempt performance"],
+      ["without (?:(?:any|a|the) )?(?:assistance|help|assistant|hints?)|unaided|unassisted", "unaided performance"],
+      ["before (?:the )?(?:deadline|time ran out|time expired)|within (?:the )?(?:deadline|time limit)|in time to", "whether the right action beat the deadline"],
+      ["(?:change|reverse|revise)d? (?:their |the )?(?:minds?|decisions?|votes?|answers?)", "original and revised decisions"],
+      ["(?:days?|weeks?|months?|years?) later|retention|follow up", "delayed retention"],
+      ["(?:finish(?:ed)?|complete(?:d)?|completion rate|completion count|made it through)", "completion of the assigned task"],
+      ["(?:reported |perceived )?(?:stress|workload|mental effort)", "self-reported workload or stress"],
+      ["(?:(?:explain|defend)(?:ed)?|justify|justified) (?:their |the )?(?:decisions?|answers?|remed(?:y|ies)|choices?)", "a graded justification"],
+      ["were recruited|enrollment|attended", "the enrollment roster"],
+      ["faster|how long|time taken|completion times?|(?:median|mean|average) time", "time taken (individual start and finish timings)"],
+      ["accuracy|more right|correct answers?|fewer errors", "accuracy"],
+      ["(?:perceived fairness|felt fair|judged fair)", "ratings of fairness"]
+    ]
+  }
+}

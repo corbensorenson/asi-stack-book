@@ -22,40 +22,55 @@
  };
  const get=async k=>{const r=await fetch('/explore/'+k+'.json');if(!r.ok)throw Error('Missing '+k);return r.json()};
  try{
-   const front=await get('frontier');
+   const front=await citations.load('frontier'),edition=await citations.load('citation-index');
    if(front.book!==revision)throw Error('Wrong edition');
    const records=new Map(front.records.map(r=>[r.id,r]));
-   const validate=async obj=>{validator??=calculator(await get('calculator')).verify;return validator(obj)};
+   const validate=async obj=>{validator??=calculator(await citations.load('calculator')).verify;return validator(obj)};
    for(const [id,r] of records)msg($('subject'),'option',r.claim).value=id;
-   const subject=()=>active?.data.original||records.get($('subject').value);
+   const subject=()=>passage?{id:passage.id,claim:passage.title,source:'/'+passage.page+'#'+passage.heading,
+     finding:passage.excerpt,limit:passage.evidence}:active?.data.original||records.get($('subject').value);
    let verified=false,passage=null;
    function summary(){
      const r=subject(),current=records.get(front.changes.find(x=>x.previous===r.id)?.current||r.id);
      $('original').textContent='Original · '+r.finding+' ';
      const oldRevision=active?.data.revision||revision;
-     if(oldRevision===revision&&records.get(r.id)?.source===r.source)msg($('original'),'a','Open citation').href=r.source;
+     if(passage?.edition===revision||oldRevision===revision&&records.get(r.id)?.source===r.source)msg($('original'),'a','Open citation').href=r.source;
      else msg($('original'),'span','Saved excerpt · '+oldRevision.slice(0,9)+' · '+r.source);
      const changes=current?[r.source!==current.source&&'source',r.state!==current.state&&'support or decision',r.finding!==current.finding&&'data or interpretation'].filter(Boolean):[];
-     $('now').textContent=!current?'Historical subject unavailable in this edition.':changes.length?'Changed '+changes.join(', ')+' · '+current.finding:'No recorded change in source, support or result. ';
+     $('now').textContent=passage?.schema==='passage/1'?'Passage context only. Inspect the source and its limitations before drawing a conclusion.':!current?'Historical subject unavailable in this edition.':changes.length?'Changed '+changes.join(', ')+' · '+current.finding:'No recorded change in source, support or result. ';
      if(current)msg($('now'),'a',' Current reading').href='/explore/frontier/#'+current.id;
      $('selected').textContent=selected?(verified?[...selected.pair,selected.tokens+' tokens',selected.retention].join(' · '):'Historical comparison retained. Cannot verify with this calculator.'):'No comparison attached.';
      $('include').disabled=!verified;
-     const packet=current?{revision,id:current.id,source:current.source,scope:current.limit}:{revision,scope:'Historical context unavailable'};
+     const entry=records.get(r.id);
+     const packet=passage?.schema==='archived/1'?null:passage?{schema:'investigation/1',revision:passage.edition,release:passage.release,id:passage.id,
+       source:r.source,scope:passage.evidence,passage,follow:passage.follow}:entry?{
+       schema:'investigation/1',revision,release:edition.release,id:entry.id,source:entry.source,scope:entry.limit,
+       follow:{name:'inspect_claim',arguments:{id:entry.id,revision}}}:null;
+     $('packet').disabled=!packet;
+     if(!packet){$('preview').textContent='Unavailable. Keep the private backup.';return}
+     if(passage)$('now').textContent=passage.uses.map(u=>u.limit).join(' ')||passage.evidence;
      if(verified&&selected&&$('include').checked)packet.scenario=selected;
      $('preview').textContent=JSON.stringify(packet,null,2);
      $('apply').hidden=true;pending=null;
    }
-   async function open(row){
+   async function open(row,origin){
+     const source=origin||row?.data.citation;
+     const checkedSource=source?await citations.validate(source):null;
      active=row||null;
-     passage=active?.data.citation||null;
+     passage=null;
+     if(source){
+       passage=checkedSource;
+       if(!passage)throw Error('Archived citation. Preserve the backup.');
+     }
      const place=$('citation');place.replaceChildren();
      if(passage){
        msg(place,'p',passage.title+' · '+passage.edition.slice(0,9));
        if(passage.edition!==revision)citations.show(place,passage).catch(()=>place.append(passage.excerpt));
-       else citations.link(place,'/'+passage.page+'#'+encodeURIComponent(passage.heading),'Return to passage');
+       else {if(!source.schema)await citations.show(place,source);citations.link(place,'/'+passage.page+'#'+encodeURIComponent(passage.heading),'Return to passage')}
      }
      const d=active?.data;
-     $('subject').disabled=!!d;$('subject').value=d?.original.id||'atlas-corrected-decision';
+     $('subject').disabled=!!d||!!passage;$('subject').value=passage?'':d?.original.id||'atlas-corrected-decision';
+     $('subject').parentElement.hidden=!!passage;
      fields.forEach((el,n)=>{el.value=d?.fields[n]||''});
      selected=d?.scenario||null;verified=false;dirty=false;
      $('include').checked=false;$('changes').textContent='';$('remove').disabled=!d;
@@ -120,8 +135,10 @@
        for(let i=valid.length-1;i>=0;i--){
          const c=valid[i].data.citation;
          if(!c)continue;
-         if(c.edition===revision&&routes.anchors[c.page]?.includes(c.heading))continue;
-         if(c.edition===archive.previous&&Object.hasOwn(archive.pages[c.page]?.entries||{},c.heading))continue;
+         try{
+           await citations.validate(c);
+           if(c.edition===valid[i].data.revision&&(!c.schema||valid[i].data.original.id===c.id))continue;
+         }catch{}
          invalid.push(valid[i].position||i+1);valid.splice(i,1);
        }
      }
@@ -149,7 +166,20 @@
      if(!file)return;
      if(id==='restore')return recover(await file.text(),true);
      if(file.size>store.bytes)throw Error('Comparison exceeds 5 MB.');
-     const c=await validate(JSON.parse(await file.text()));
+     const value=JSON.parse(await file.text());
+     if(id==='reply'&&value.schema==='study-reply/1'){
+       const packet=JSON.parse($('preview').textContent);
+       if(passage||value.id!==packet.id||value.source!==packet.source||value.release!==packet.release||
+         value.revision!==packet.revision||value.scope!==packet.scope)throw Error('Wrong study.');
+       $('changes').textContent='Matched original study · '+packet.id;return;
+     }
+     if(id==='reply'&&value.schema==='passage-reply/1'){
+       const packet=JSON.parse($('preview').textContent);
+       if(!passage||value.id!==packet.id||value.release!==packet.release||value.section!==passage.section||
+          value.revision!==packet.revision||value.source!==packet.source)throw Error('Wrong returned passage.');
+       $('changes').textContent='Matched original passage · '+passage.title;return;
+     }
+     const c=await validate(value);
      if(id==='scenario'){selected=c;verified=true;dirty=true;summary();status('Verified. Save to attach.');return}
      if(!verified||!selected||String(c.pair)!==String(selected.pair))throw Error('Different pair or unsupported calculator.');
      const inputs=x=>({tokens:x.tokens,retention:x.retention,...x.overrides});
@@ -159,29 +189,37 @@
      $('apply').hidden=false;status('Verified one assumption change.');
    });
    $('apply').onclick=run(()=>pending&&save(true,pending));
-   note.hidden=false;
+   // Keep fields unavailable while an asynchronous restore can still write to them.
+   note.hidden=true;
+   let ready=true;
    try{
      rows=await store.load()||[];
      status('Local only.');
      const raw=store.legacy();
      if(raw){await recover(raw,false);status('Review the preserved version 4 collection before importing.')}
    }catch{status('Storage or original data unavailable. Use recovery or export your draft before leaving.')}
-   render();await open(rows.at(-1));
+   render();
+   const from=new URLSearchParams(location.search).get('from')==='passage';
    const id=new URLSearchParams(location.search).get('id');
-   if(id&&records.has(id)){await open();$('subject').value=id;fields[0].value=records.get(id).claim;summary()}
-   else if(id)status('Unknown record. Select a source.');
-   if(new URLSearchParams(location.search).get('from')==='passage'){
+   if(!from&&!id)await open(rows.at(-1));
+   if(!from&&id&&records.has(id)){await open();$('subject').value=id;fields[0].value=records.get(id).claim;summary()}
+   else if(id){ready=false;status('Unknown record. Return to the research frontier and choose a source.')}
+   if(from){
      try{
-       const citation=JSON.parse(localStorage.getItem('atlas.passage'));
-       const routes=await get('routes');
-       if(routes.source_commit!==revision||citation.edition!==revision||!routes.anchors[citation.page]?.includes(citation.heading))throw Error();
-       await open();passage=citation;
-       fields[0].value='What would change the conclusion in '+citation.title+'?';
-       fields[2].value=citation.canonical;
-       citations.link($('citation'),'/'+citation.page+'#'+encodeURIComponent(citation.heading),'Return to passage');
-       dirty=true;
-     }catch{status('Passage unavailable. Existing notes retained.')}
+       const c=await citations.resolve(location.hash);
+       const saved=rows.findLast(row=>row.data.citation?.id===c.id&&row.data.citation.release===c.release);
+       await open(saved,c);
+       if(!saved){
+         fields[0].value=c.title.replace(/^([0-9.]+ )/,'').endsWith('?')?c.title.replace(/^([0-9.]+ )/,''):'What would change the conclusion in “'+c.title+'”?';
+         fields[2].value=c.canonical;
+         status('New passage draft. Save to keep your answer on this device.');
+       }
+     }catch{
+       ready=false;$('packet').disabled=true;$('preview').textContent='';
+       status('Passage unavailable. Return to the original edition. Existing notes retained.');
+     }
    }
+   note.hidden=!ready;
    const sync=async()=>{
      try{
        const next=await store.load()||[];

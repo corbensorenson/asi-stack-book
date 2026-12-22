@@ -1,0 +1,37 @@
+{
+  "methods": [
+    ["concurrent|parallel|simultaneous|at once|race", "write|executor|commit|process|worker", "p5-local-multi-process-reference-slice"],
+    ["rail|booking|ticket|train(?:s| |$)", "renumb|shuffl|booking|cancell|clerks?", "booking-practice"],
+    ["reproduc|replicat|outsider|external|independen|someone else|another team", "setup|checkout|install|instructions?|machine|environment|laptop|dependenc|files?|package", "unit-26#a-fresh-checkout-test"],
+    ["reproduc|replicat|independent repeat", "bytes|agreement|same result|conditions|design|protocol|plan |criteria", "reproducibility-and-replication"],
+    ["ratings?|reviewers?", "video|trust|ratings?|people", "what-did-the-reviewer-actually-verify"],
+    ["planted|obvious|positive control|canary", "review|perform|mistake|error", "positive-controls-and-rescue-ladder"],
+    ["export|signed|signature", "proof|theorem|authori|owner", "unit-15#who-has-to-approve-the-export"]
+  ],
+  "runtime": [
+    ["inspectors?|reviewers?|auditors?|qualified (?:staff|people)|manual review", "throughput|capacity|queue|workload|maximum|upper limit|backlog", "unit-15#verification-bandwidth-is-qualified-capacity"],
+    ["training|trained|optimizer|cca", "loss|elapsed|duration|how long|steps?", "unit-20#reader-checkpoint-ancestry"],
+    ["gateway|caller|receiver|status requests?", "traffic|bytes?|payload|requests?|operator|staff|status read", "receiver-break-even"],
+    ["kv|key value|key and value", "memory|storage|capacity|footprint|bytes?|allocator", "kv-bytes"],
+    ["energy|power|electricity|watt", "data cent|hardware|capacity|peak|demand", "unit-24#energy-is-capacity-timing-and-reliability"],
+    ["latency|throughput|milliseconds?|response time", "measurement (?:plan|protocol)|design (?:a|the) (?:test|benchmark)|how (?:can|could|should) (?:i|we) (?:measure|test)", "inference-protocol"]
+  ],
+  "participant": [
+    ["ratings?|reviewers?", "video|trust|ratings?|people", "what-did-the-reviewer-actually-verify"],
+    ["planted|obvious|positive control|canary", "review|perform|mistake|error", "positive-controls-and-rescue-ladder"],
+    ["rider|passenger|traveler|traveller", "appeal|complaint|queue|filing|filed|report", "unit-06#the-rider-who-never-reached-the-queue"],
+    ["assistant|withdrawal|review slot", "shift|outage|recover|restore|drill", "withdrawal-drill"]
+  ],
+  "replication": [
+    ["reproduc|replicat", "bytes|agreement|same result|conditions", "reproducibility-and-replication"],
+    ["parity|odd number of ones", "original (?:test|procedure|experiment)|find the (?:procedure|rule)|read the (?:study|account)", "parity-start"],
+    ["digit|handwriting|handwritten", "teacher|distill|student", "reader-first-lesson#teacher-scale"],
+    ["inference|throughput|latency", "comparison|study|benchmark|measurement", "inference-protocol"]
+  ],
+  "universal": [
+    ["export|signed|signature", "proof|theorem|authori|owner", "unit-15#who-has-to-approve-the-export"],
+    ["distill|teacher", "student|learn|improve|harm|accuracy", "reader-first-lesson#teacher-scale"],
+    ["kv|key value|key and value", "storage|capacity|memory|bytes?|cache", "kv-bytes"],
+    ["selector|router", "improve|ceiling|better|performance|accuracy", "selector-menu"]
+  ]
+}
