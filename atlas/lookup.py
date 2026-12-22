@@ -249,7 +249,10 @@ def competing_reading(text, intent, fallback):
     # With a second concrete subject, leave the original routing intact.
     adjust=set(cues.get('adjust','').split())
     core=words-light-adjust
-    if words & adjust:core.discard('stop')
+    if words & adjust:
+        core.discard('stop')
+        # Some subjects double as conversational words, such as "budget".
+        if not core:core=words.intersection(intent['specific'].split())
     if len(core)==1 and (words & adjust or words & {'outcome','result','outcomes','results'}):
         term=next(iter(core))
         if term in intent['clarify']:return term
@@ -1043,8 +1046,16 @@ class Reader:
             if isinstance(why,int):why=evidence['reasons'][why]
             # Require both the mechanism and the requested outcome for
             # conclusions that would otherwise apply to a neighboring task.
-            reason=joint_evidence(scope,last,evidence.get('joint')) or next((s for pattern,s in evidence['outcomes']
-                         if (evidence_match(*pattern) if isinstance(pattern,list) else evidence_match(pattern,'.'))),None)
+            # Prefer a quantity named in the follow-up over one in its
+            # preamble. A short "how much was it?" still needs context.
+            def outcome(clause):
+                for pattern,text in evidence['outcomes']:
+                    terms=pattern if isinstance(pattern,list) else [pattern]
+                    if all(re.search('(?:^| )('+p+')',clause) for p in terms):return text
+            reason=joint_evidence(scope,last,evidence.get('joint'))
+            if not reason and scope!=last and re.match(r'(how|what|which|did|was|were|where|has|have) ',last):
+                reason=outcome(last)
+            reason=reason or outcome(scope)
             if not reason:
                 details=[s for pattern,s in evidence['details'] if evidence_match(pattern,'.')]
                 reason=' '.join([why]+details[:2])

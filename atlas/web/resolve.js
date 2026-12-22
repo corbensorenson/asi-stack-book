@@ -107,6 +107,7 @@ function competingReading(norm,i,fallback){
  const adjust=new Set((cues.adjust||'').split(' '));
  const changing=raw.some(w=>adjust.has(w));
  const core=[...words].filter(w=>!light.has(w)&&!adjust.has(w)&&!(changing&&w==='stop'));
+ if(changing&&!core.length)core.push(...i.specific.split(' ').filter(w=>words.has(w)));
  if(core.length===1&&(changing||hit(words,'outcome result outcomes results'))&&
     Object.hasOwn(i.clarify,core[0]))return core[0];
  for(const [k,a,b] of cues.pairs){
@@ -886,8 +887,10 @@ async function resolveQuery(query,d,get,collection=''){
  const lead=(target)=>d.quick.find(r=>r[0]===target&&ok(r));
  if(limits){
    const reasons=await get('senses/evidence-'+limits[0]+'.json');
-   const reason=jointEvidence(scope,last,reasons.joint)||reasons.outcomes.find(([pattern])=>
-     Array.isArray(pattern)?evidenceMatch(...pattern):evidenceMatch(pattern,'.'))?.[1];
+   const outcome=clause=>reasons.outcomes.find(([pattern])=>
+     [pattern].flat().every(p=>new RegExp('(?:^| )('+p+')').test(clause)))?.[1];
+   const followup=last!==scope&&/^(how|what|which|did|was|were|where|has|have) /.test(last);
+   const reason=jointEvidence(scope,last,reasons.joint)||(followup&&outcome(last))||outcome(scope);
    const details=reasons.details.filter(([pattern])=>evidenceMatch(pattern,'.')).slice(0,2).map(r=>r[1]);
    const rows=reasons.related.filter(([a,b,row])=>evidenceMatch(a,b)&&ok(row)).map(r=>r[2]);
    if(/where do i try|can i practice|can i try/.test(norm)&&lead('notice-budget'))rows.unshift(lead('notice-budget'));
