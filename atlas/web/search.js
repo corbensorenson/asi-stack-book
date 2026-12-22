@@ -23,13 +23,14 @@
  async function search(){
    const seq=++run,query=q.value.trim(),v=key(query),lower=query.toLowerCase();
    results.replaceChildren();state.textContent='';
-   if(!v||query.length>300){state.textContent='Enter a question or identifier up to 300 characters.';return}
+   if(!v||query.length>320){state.textContent='Enter a question or identifier up to 320 characters.';return}
    state.textContent='Looking in this edition…';
    try{
      const d=await get('seek.json');if(seq!==run)return;
      const {gap,rows:selected,why,change}=await resolveQuery(query,d,get,kind.value);
      if(seq!==run)return;
-     state.textContent=gap||(selected.length?why.replace(/\.$/,'')+'. Check the evidence label before citing.':'No matching record in this edition. Try a title or explicit ID.');
+     const notice=gap||(selected.length?why.replace(/\.$/,'')+'. Check the evidence label before citing.':'No matching record in this edition. Try a title or explicit ID.');
+     state.textContent=notice;
      if(change){
        const b=document.createElement('button');b.textContent='Search all collections';
        b.onclick=()=>{kind.value='';form.requestSubmit()};state.append(' ',b);
@@ -40,7 +41,7 @@
        function display(){
          results.replaceChildren();
          const end=Math.min(start+pageSize,selected.length);
-         state.textContent=(gap||why+'. Check the evidence label before citing.')+' · '+(start+1)+'–'+end+' of '+selected.length;
+         state.textContent=notice+' · '+(start+1)+'–'+end+' of '+selected.length;
          for(const r of selected.slice(start,end))show(r,why,d.lessons[r[0]]);
          for(const [label,delta] of [['Previous matches',-pageSize],['Next matches',pageSize]]){
            if(start+delta<0||start+delta>=selected.length)continue;

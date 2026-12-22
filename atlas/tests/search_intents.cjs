@@ -1,0 +1,38 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const [base]=process.argv.slice(2);
+assert.equal(new URL(base).hostname,'127.0.0.1');
+(async()=>{
+ const b=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE});
+ try{
+  for(const width of [360,1280]){
+   const p=await b.newPage({viewport:{width,height:820}});
+   const outside=[],errors=[];
+   p.on('pageerror',e=>errors.push(e.message));
+   await p.route('**/*',r=>{if(!r.request().url().startsWith(base)){outside.push(r.request().url());return r.abort()}return r.continue()});
+   await p.goto(base+'explore/search/');
+   assert.equal(await p.locator('#question').getAttribute('maxlength'),'320');
+   const cases=[
+    ['The server made the reservation and then the network went down. Can we resend the same request?',/reply|delivery|acknowledg/i,true],
+    [('What is a model checkpoint? '+'model '.repeat(50)).slice(0,320),/^(?!Enter a question)/,true],
+    ['What changes with a different head?',/attention.*routing/,true],
+    ['What did the workers say about the change?',/^No participant/,false],
+    ['Would a survey of workers be a good control?',/^(?!No participant)/,true],
+    ['What was the measured distance on the physical robot?',/^No runtime/,false],
+    ['How do I estimate a cache budget?',/cache|prefix|budget/i,true],
+    ['Does gradient clipping fix overflows?',/^[^?]+$/,true]
+   ];
+   for(const [q,pattern,hasLinks]of cases){
+     await p.fill('#question',q);
+     await p.locator('#ask').evaluate(f=>f.requestSubmit());
+     await p.waitForFunction(()=>!document.querySelector('#search-status').textContent.startsWith('Looking'));
+     const status=await p.innerText('#search-status');
+     const n=await p.locator('#hits h2 a').count();
+     assert.match(status,pattern);assert.doesNotMatch(status,/\.\. Check/);
+     assert.equal(n>0,hasLinks,status);
+     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+width+' '+q);
+     console.log(width,q,n,status.slice(0,68));
+   }
+   assert.deepEqual(outside,[]);assert.deepEqual(errors,[]);await p.close();
+  }
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
