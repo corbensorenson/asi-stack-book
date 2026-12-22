@@ -1,7 +1,7 @@
 """Rebind search clients for focused local tests on an unchanged corpus.
 
 This makes a development fixture, never a publishable candidate. Use only for
-ranking code or policy changes. Corpus and index changes require a full build.
+ranking code, task facet or policy changes. Corpus and index changes require a full build.
 """
 import json
 from pathlib import Path
@@ -11,6 +11,7 @@ import sys
 ATLAS=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ATLAS))
 import addresses
+import lexicon
 
 
 def save(path,obj):
@@ -18,7 +19,7 @@ def save(path,obj):
     path.write_text(json.dumps(obj,ensure_ascii=False,sort_keys=True,separators=(',',':')))
 
 
-def build(source,output):
+def build(source,output,retag=False):
     src=source.resolve()
     dest=output.resolve()
     if src==dest or src in dest.parents:raise ValueError('Use a separate empty location')
@@ -33,6 +34,18 @@ def build(source,output):
     keys=sorted(j*width+int(f.stem,16) for f in (out/'landing').glob('*.json')
                 for j,r in enumerate(json.loads(f.read_bytes())['rows']) if r[3]=='Passage')
     assert keys and keys==list(range(len(keys)))
+    if retag:
+        records=[(j*width+int(f.stem,16),r,'','') for f in (out/'landing').glob('*.json')
+                 for j,r in enumerate(json.loads(f.read_bytes())['rows']) if r[3] in ('Passage','Essay')]
+        assert index['termBuckets']==lexicon.GROUPS
+        postings=lexicon.task_index(records)
+        for p in (out/'terms').glob('*.json'):
+            row=json.loads(p.read_bytes())
+            updated=postings.pop(p.stem,{})
+            if row['tasks']!=updated:
+                row['tasks']=updated
+                save(p,row)
+        assert not postings
     index['passageCount']=len(keys)
     index['passageRank']=json.loads((ATLAS/'passage-rank.json').read_bytes())
     save(out/'seek.json',index)
@@ -41,4 +54,9 @@ def build(source,output):
 
 
 if __name__=='__main__':
-    build(*map(Path,sys.argv[1:]))
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('source',type=Path)
+    parser.add_argument('output',type=Path)
+    parser.add_argument('--retag',action='store_true',help='Rebuild the task facets from tasks.psv')
+    build(**vars(parser.parse_args()))
