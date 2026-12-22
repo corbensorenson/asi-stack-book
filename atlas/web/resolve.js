@@ -180,30 +180,45 @@ async function rank(q,d,get,ok,lead){
  if(model&&preferred.length&&preferred[0][0]!=='parameter-history')preferred.pop();
  if(preferred.length&&candidates[1]?.[0]>=4.2&&!['editor-test','parameter-history','notice-skill','notice-budget','last-shift-kit','withdrawal-drill','five-paths'].includes(preferred[0][0]))preferred.pop();
  if(preferred.length&&hits[0]?.[2]===preferred[0][2])hits.shift();
- if(prox.size){
-   const weight=([k,[hits,w]])=>w*hits+ranked.get(k);
-   const [k,[hitsInText]]=[...prox].sort((a,b)=>weight(b)-weight(a))[0];
-   if(hitsInText>=2){
-     const row=(await get('landing/'+(k%512).toString(16).padStart(2,'0')+'.json')).rows[Math.floor(k/512)];
-     if(ok(row))return hitsInText>=3?[row,...hits,...preferred,...guide,...lead]:[...preferred,row,...hits,...guide,...lead];
-   }
- }
- if(best&&(!preferred.length||!candidates.length||best[1]+1>=candidates[0][0])){
-   const k=best[0],action=(await get('landing/'+(k%512).toString(16).padStart(2,'0')+'.json')).rows[Math.floor(k/512)];
-   if(ok(action))return [...preferred,action,...hits,...guide,...lead];
- }
  const context=companion(q,d,stem);
- const slot=preferred.length?0:1;
- if(context&&ok(context)&&(!candidates[slot]||candidates[slot][0]<3||context[3]==='Activity')){
-   if(hits.length&&(['Activity','Study'].includes(hits[0][3])||hits[0][0].endsWith('#withdrawal-drill')))
-     return [...preferred,hits[0],context,...hits.slice(1),...guide,...lead];
-   return [...(preferred.length?preferred:hits.slice(0,1)),context,...hits,...guide,...lead];
+ async function choose(){
+   if(prox.size){
+     const weight=([k,[hits,w]])=>w*hits+ranked.get(k);
+     const [k,[hitsInText]]=[...prox].sort((a,b)=>weight(b)-weight(a))[0];
+     if(hitsInText>=2){
+       const row=(await get('landing/'+(k%512).toString(16).padStart(2,'0')+'.json')).rows[Math.floor(k/512)];
+       if(ok(row))return hitsInText>=3?[row,...hits,...preferred,...guide,...lead]:[...preferred,row,...hits,...guide,...lead];
+     }
+   }
+   if(best&&(!preferred.length||!candidates.length||best[1]+1>=candidates[0][0])){
+     const k=best[0],action=(await get('landing/'+(k%512).toString(16).padStart(2,'0')+'.json')).rows[Math.floor(k/512)];
+     if(ok(action))return [...preferred,action,...hits,...guide,...lead];
+   }
+   const slot=preferred.length?0:1;
+   if(context&&ok(context)&&(!candidates[slot]||candidates[slot][0]<3||context[3]==='Activity')){
+     if(hits.length&&(['Activity','Study'].includes(hits[0][3])||hits[0][0].endsWith('#withdrawal-drill')))
+       return [...preferred,hits[0],context,...hits.slice(1),...guide,...lead];
+     return [...(preferred.length?preferred:hits.slice(0,1)),context,...hits,...guide,...lead];
+   }
+   if(guide.length&&guides[0][0]>(candidates[0]?.[0]||0)+1.5)
+     return [...preferred,guide[0],...hits,...guide.slice(1),...lead];
+   if(hits.length>=2&&candidates[1][0]>=2.3)
+     return [...preferred,...hits.slice(0,2),...guide.slice(0,1),...hits.slice(2),...lead,...guide.slice(1)];
+   return [...preferred,...hits.slice(0,1),...guide.slice(0,1),...hits.slice(1),...lead,...guide.slice(1)];
  }
- if(guide.length&&guides[0][0]>(candidates[0]?.[0]||0)+1.5)
-   return [...preferred,guide[0],...hits,...guide.slice(1),...lead];
- if(hits.length>=2&&candidates[1][0]>=2.3)
-   return [...preferred,...hits.slice(0,2),...guide.slice(0,1),...hits.slice(2),...lead,...guide.slice(1)];
- return [...preferred,...hits.slice(0,1),...guide.slice(0,1),...hits.slice(1),...lead,...guide.slice(1)];
+ const rows=await choose(),first=rows[0],second=rows.find(r=>r[2]!==first?.[2]);
+ if(!first||['parameter-history','five-paths'].includes(first[0])||
+    ['Kit','Activity','Essay'].includes(second?.[3])||[...prox.values()].some(v=>v[0]>=3))return rows;
+ const lexical=new Map(guides.map(([s,r])=>[r[0],s]));
+ let weight=3.5,choice;
+ d.guides.forEach(([,,row],i)=>{
+   if(!ok(row))return;
+   const relevance=d.members[i].map(k=>Math.min(6,ranked.get(k)||0)).sort((a,b)=>b-a);
+   const value=(lexical.get(row[0])||0)+(context?.[0]===row[0]?1.5:0)+
+       [.45,.3,.2].reduce((s,x,j)=>s+x*(relevance[j]||0),0);
+   if(value>weight){choice=row;weight=value}
+ });
+ return choice?[first,choice,...rows]:rows;
 }
 async function lexical(query,get,ok){
  const terms=new Set(simple(query).split(' ').filter(x=>x.length>3&&!/^(that|this|what|when|where|which|from|have|does|with|would|about|should|could|there|then|will|their|into|show|need|they|than|your|some|more|make|were|book)$/.test(x)));
@@ -216,7 +231,8 @@ async function resolveQuery(query,d,get,collection=''){
  const explicit=/^[^\s]+(?:#|:|\/)[^\s]*$/u.test(query);
  async function sense(word){
    const group=i.clarify[word];
-   return (await get('senses/'+group+'.json')).entries[word];
+   const [gap,choices]=(await get('senses/'+group+'.json')).entries[word];
+   return {gap,rows:choices.filter(ok),why:'Clarify'};
  }
  const [work,version]=reference(query);
  let all=await addresses(work,get);
@@ -231,15 +247,15 @@ async function resolveQuery(query,d,get,collection=''){
    const rows=all.filter(ok);
    if(version&&rows.length&&!rows.every(r=>r[4].split(/[, ]/).includes(version)))return {rows,gap:'Edition mismatch. '+version+' is not documented as reviewed. Related work only.',why:'Work match only'};
    return {rows,change:!rows.length,why:rows.length>1?'Several records share this address':'Exact record',
-     gap:rows.length?(!explicit&&i?.clarify&&Object.hasOwn(i.clarify,norm)?await sense(norm):''):'This record is outside the selected collection.'};
+     gap:rows.length?(!explicit&&i?.clarify&&Object.hasOwn(i.clarify,norm)?(await sense(norm)).gap:''):'This record is outside the selected collection.'};
  }
  if(explicit)return {rows:[],gap:'No such identifier in this edition. Check the ID or reopen the original edition.'};
 
  const matches=(a,b)=>[a,b].every(source=>new RegExp('(?:^| )('+source+')').test(norm));
  const question=norm.replace(/^(tell me about|what about|explain|help with|show me|how about|what is|which|i need help with) (the )?/,'');
- if(i&&Object.hasOwn(i.clarify,question))return {rows:[],gap:await sense(question),why:'Clarify'};
+ if(i&&Object.hasOwn(i.clarify,question))return sense(question);
  const clarifyText=i&&clarify(norm,i);
- if(clarifyText)return {rows:[],gap:await sense(clarifyText),why:'Clarify'};
+ if(clarifyText)return sense(clarifyText);
  const except=label=>i?.exceptions?.[label]&&new RegExp('(?:^| )(?:'+i.exceptions[label]+')').test(norm);
  const priority=label=>label==='replication'||matches(i.prefer[label],'.')?i.ordering.indexOf(label):10;
  const limits=i?.limits.filter(([label,a,b])=>matches(a,b)&&!except(label)).sort(([a],[b])=>priority(a)-priority(b))[0];

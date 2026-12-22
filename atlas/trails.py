@@ -35,6 +35,7 @@ def install(src,out,volumes,book,page,read,save):
             'continuity':('dispatch','','Run the last shift'),
             'incident':('dispatch','','Try the dispatch decision'),
             'remedy':('dispatch','','Test the last ride'),
+            'booking':('decisions','booking','Try the renumbering test'),
             'access':('decisions','booking','Try the separate train renumbering exercise'),
         }
         launch=''
@@ -122,9 +123,13 @@ def install(src,out,volumes,book,page,read,save):
     index['functionWords']={t:features.pop(t) for t in list(features) if len(t)<=2 or t in skip}
     lexicon.build(src,out,save,book,volumes,extra,kit_rows,features)
 
-    index['files']=[[len(extra)+sum(len(v['sections']) for v in volumes)+n,
-                     ' '.join(unique(re.sub('[^a-z0-9]+',' ',r['path'].lower())))]
-                    for n,r in enumerate(kit_rows)]
+    offset=len(extra)+sum(len(v['sections']) for v in volumes)
+    index['files']=[]
+    for n,r in enumerate(kit_rows):
+        labels=re.sub('[^a-z0-9]+',' ',r['path'].lower())
+        if r['title']=='compare.py':labels+=' comparison utility'
+        if r['title'].endswith('.zip'):labels+=' archive bundle'
+        index['files'].append([offset+n,' '.join(unique(labels))])
 
     index['prior']=read(HERE/'domains.json')
     index['prior'].update(read(HERE/'companion.json'))
@@ -132,8 +137,21 @@ def install(src,out,volumes,book,page,read,save):
     # directory local to the first request, and hash-pin each payload.
     glossary=index['intents']['clarify']
     index['intents']['clarify']={word:j%32 for j,word in enumerate(sorted(glossary))}
+    directory={r[0]:r for r in index['quick']+index['activitiesIndex']+[r for _,_,r in routes]}
+    alternatives={}
+    for line in (HERE/'meanings.psv').read_text().splitlines()[1:]:
+        words,names=line.split('|')
+        choices=[directory[k] for k in names.split()]
+        if len({r[2] for r in choices})!=len(choices) or len(choices)<2:
+            raise ValueError('Distinct alternatives required for '+words)
+        for word in words.split():
+            if word in alternatives or word not in glossary:
+                raise ValueError('Unknown or duplicate sense '+word)
+            alternatives[word]=choices
     for group in range(32):
-        entries={k:glossary[k] for k,v in index['intents']['clarify'].items() if v==group}
+        entries={k:[glossary[k],alternatives.get(k,[])] for k,v in index['intents']['clarify'].items() if v==group}
         save(out/'senses'/f'{group}.json',dict(book=book,entries=entries))
+    index['members']=[[keys[s['id']] for s in read(out/'guides'/(row[0][6:]+'.json'))['sources']]
+                      for _,_,row in routes]
     index['guides']=routes
     save(out/'seek.json',index)

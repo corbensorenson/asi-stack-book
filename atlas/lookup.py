@@ -187,30 +187,53 @@ class Reader:
         if preferred and len(candidates)>1 and candidates[1][0]>=4.2 and preferred[0][0] not in ('editor-test','parameter-history','notice-skill','notice-budget','last-shift-kit','withdrawal-drill','five-paths'):
             preferred=[]
         if preferred and hits and hits[0][2]==preferred[0][2]:hits=hits[1:]
-        if prox:
-            k=max(prox,key=lambda j:prox[j][1]*prox[j][0]+ranked[j])
-            if prox[k][0]>=2:
-                result=self.get('explore/landing/%02x.json'%(k%512))['rows'][k//512]
-                hits=[result]+hits
-                if prox[k][0]>=3:return hits+preferred+guide+lead
-                return preferred+hits+guide+lead
-        if tasks and (not preferred or not candidates or tasks[best]+1>=candidates[0][0]):
-            return preferred+[action]+hits+guide+lead
         context=companion(q,d,stem)
-        # Fill an uncertain second slot. A confident direct passage
-        # takes precedence over a general reading on the same topic.
-        slot=0 if preferred else 1
-        if context and (len(candidates)<=slot or candidates[slot][0]<3 or context[3]=='Activity'):
-            # Preserve executable and provenance hits. A topic match alone
-            # cannot overrule an explicitly requested action.
-            if hits and (hits[0][3] in ('Activity','Study') or hits[0][0].endswith('#withdrawal-drill')):
-                return preferred+hits[:1]+[context]+hits[1:]+guide+lead
-            return (preferred or hits[:1])+[context]+hits+guide+lead
-        if guide and guides[0][0]>(candidates[0][0] if candidates else 0)+1.5:
-            return preferred+guide[:1]+hits+guide[1:]+lead
-        if len(hits)>=2 and candidates[1][0]>=2.3:
-            return preferred+hits[:2]+guide[:1]+hits[2:]+lead+guide[1:]
-        return preferred+hits[:1]+guide[:1]+hits[1:]+lead+guide[1:]
+        def choose(hits):
+            if prox:
+                k=max(prox,key=lambda j:prox[j][1]*prox[j][0]+ranked[j])
+                if prox[k][0]>=2:
+                    result=self.get('explore/landing/%02x.json'%(k%512))['rows'][k//512]
+                    hits=[result]+hits
+                    if prox[k][0]>=3:return hits+preferred+guide+lead
+                    return preferred+hits+guide+lead
+            if tasks and (not preferred or not candidates or tasks[best]+1>=candidates[0][0]):
+                return preferred+[action]+hits+guide+lead
+            # Fill an uncertain second slot. A confident direct passage
+            # takes precedence over a general reading on the same topic.
+            slot=0 if preferred else 1
+            if context and (len(candidates)<=slot or candidates[slot][0]<3 or context[3]=='Activity'):
+                # Preserve executable and provenance hits. A topic match alone
+                # cannot overrule an explicitly requested action.
+                if hits and (hits[0][3] in ('Activity','Study') or hits[0][0].endswith('#withdrawal-drill')):
+                    return preferred+hits[:1]+[context]+hits[1:]+guide+lead
+                return (preferred or hits[:1])+[context]+hits+guide+lead
+            if guide and guides[0][0]>(candidates[0][0] if candidates else 0)+1.5:
+                return preferred+guide[:1]+hits+guide[1:]+lead
+            if len(hits)>=2 and candidates[1][0]>=2.3:
+                return preferred+hits[:2]+guide[:1]+hits[2:]+lead+guide[1:]
+            return preferred+hits[:1]+guide[:1]+hits[1:]+lead+guide[1:]
+
+        # Offer a guided comparison only when several signals agree. Leave
+        # strong phrase matches, tools, and the primary exercise reachable.
+        rows=choose(hits)
+        pair=[]
+        for row in rows:
+            if not pair or pair[0][2]!=row[2]:pair.append(row)
+            if len(pair)==2:break
+        if (not pair or pair[0][0] in ('parameter-history','five-paths') or
+            len(pair)>1 and pair[1][3] in ('Kit','Activity','Essay') or
+            any(v[0]>=3 for v in prox.values())):
+            return rows
+        lexical={r[0]:s for s,r in guides}
+        weight=3.5
+        choice=None
+        for (_,_,guide_row),members in zip(d['guides'],d['members']):
+            relevance=sorted((min(6,ranked.get(k,0)) for k in members),reverse=True)
+            value=lexical.get(guide_row[0],0)+(1.5 if context==guide_row else 0)
+            value+=sum(a*b for a,b in zip(relevance,(.45,.3,.2)))
+            if value>weight:
+                choice=guide_row;weight=value
+        return pair[:1]+[choice]+rows if choice else rows
     def search(self,q):
         q=q.strip()
         if not 0<len(q)<=320:raise ValueError('Expected 1–320 characters')
@@ -224,7 +247,8 @@ class Reader:
         def clarify(k):
             slot=self.get('explore/seek.json')['intents']['clarify'].get(k)
             if slot is None:return None
-            return self.get(f'explore/senses/{slot}.json')['entries'][k]
+            text,links=self.get(f'explore/senses/{slot}.json')['entries'][k]
+            return links,text
         rows=address(work)
         phrase=simple(q)
         if not rows and len(phrase.split())<=5 and not re.fullmatch(r'\S*[:/#]\S*',q):
@@ -237,20 +261,20 @@ class Reader:
                 return rows,'Edition mismatch. '+version+' is not documented as reviewed. Related work only.'
             if re.fullmatch(r'[a-zA-Z]+[?]?',q):
                 clarification=clarify(words(q))
-                if clarification:return rows,clarification
+                if clarification:return rows,clarification[1]
             return rows,'Exact address or alias. Follow the indicated record.'
         if re.fullmatch(r'\S*[:/#]\S*',q):return [],'No such identifier in this edition.'
         d=self.get('explore/seek.json')
         i=d['intents']
         t=" ".join(i.get("variants",{}).get(w,w) for w in words(q).split())
         token=re.sub(r'^(tell me about|what about|explain|help with|show me|how about|what is|which|i need help with) (the )?','',t)
-        if token in i['clarify']:return [],clarify(token)
+        if token in i['clarify']:return clarify(token)
         broad=set(i['broad'].split())
         terms=[w[:-1] if w.endswith('s') and w[:-1] in i['clarify'] else w for w in t.split()]
         topics=[w for w in terms if w in i['clarify']]
         focus=[w for w in topics if w not in broad]
         target=next(iter(focus or [w for w in topics if w in i['specific'].split()] or topics),None)
-        if target and not set(terms)-{target}-broad:return [],clarify(target)
+        if target and not set(terms)-{target}-broad:return clarify(target)
         matches=lambda a,b:all(re.search('(?:^| )('+s+')',t) for s in (a,b))
         quick={r[0]:r for r in d['quick']}
         def exception(label):
