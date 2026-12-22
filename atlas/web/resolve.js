@@ -65,6 +65,19 @@ function clarify(norm,i,offer=false){
  if(subject&&words.length<=11&&remaining.size<=(noun?2:1)&&!/\d/.test(norm)&&
     (noun||new Set(topics.filter(w=>!broad.has(w))).size<=1))return subject;
 }
+function questionSubject(query,i,full){
+ const parts=query.split(/[.?!]\s+/);
+ if(parts.length===1)return full;
+ const light=new Set((i.broad+' and am').split(' '));
+ const keep=new Set('not never no only without real every all actual observed measured'.split(' '));
+ const core=[];
+ for(const part of parts){
+   const words=key(part).split(' ').filter(Boolean).map(w=>Object.hasOwn(i.variants,w)?i.variants[w]:w);
+   if(words.some(w=>!light.has(w)||keep.has(w)||Object.hasOwn(i.clarify,w)||Object.hasOwn(i.senseForms,w)))
+     core.push(words.join(' '));
+ }
+ return core.length===1?core[0]:full;
+}
 function competingReading(norm,i,fallback){
  const raw=norm.split(' ');
  if(raw.length>18||/\d/.test(norm))return fallback;
@@ -556,7 +569,8 @@ async function resolveQuery(query,d,get,collection=''){
  const matches=(a,b)=>[a,b].every(source=>new RegExp('(?:^| )('+source+')').test(norm));
  const question=norm.replace(/^(tell me about|what about|explain|help with|show me|how about|what is|which|i need help with) (the )?/,'');
  if(i&&Object.hasOwn(i.clarify,question))return sense(question);
- const clarifyText=i&&clarify(norm,i);
+ const subject=i&&questionSubject(query,i,norm);
+ const clarifyText=i&&subject===norm&&clarify(norm,i);
  if(clarifyText)return sense(clarifyText);
  const observed=Object.entries(i?.observations||{}).find(([,pattern])=>
    matches(pattern,'how (many|much|long|often)|observed|measured|did |what (fraction|share|percentage|rate|was|were)|show me|give (the|me)|pull (the|up)|provide'))?.[0];
@@ -604,7 +618,7 @@ async function resolveQuery(query,d,get,collection=''){
    return {rows:combined.filter((r,j)=>combined.findIndex(t=>t[2]===r[2])===j),
            why:'Inspect the method and its limits. A procedure alone supplies no independent outcome.'};
  }
- const offer=i&&competingReading(norm,i,clarify(norm,i,true));
+ const offer=i&&competingReading(subject,i,clarify(subject,i,true));
  if(offer){
    const suggestion=await sense(offer);
    return {...suggestion,rows:[...rows,...suggestion.rows.filter(r=>!rows.some(t=>t[2]===r[2]))]};

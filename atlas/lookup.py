@@ -83,6 +83,20 @@ def phrase_matches(tokens,entries):
     return scores
 
 
+def question_subject(query,intent,full):
+    """Ignore a separate conversational introduction or sign-off for sense selection only."""
+    parts=re.split(r'[.?!]\s+',query)
+    if len(parts)==1:return full
+    light=set(intent['broad'].split())|{'and','am'}
+    keep={'not','never','no','only','without','real','every','all','actual','observed','measured'}
+    core=[]
+    for part in parts:
+        tokens=[intent['variants'].get(w,w) for w in words(part).split()]
+        if any(w not in light or w in keep or w in intent['clarify'] or w in intent['senseForms']
+               for w in tokens):core.append(' '.join(tokens))
+    return core[0] if len(core)==1 else full
+
+
 def competing_reading(text, intent, fallback):
     """Offer a distinction without replacing the ranked answer or its evidence limit."""
     raw=text.split()
@@ -608,7 +622,8 @@ class Reader:
             outside=(' '+t+' ').partition(' '+phrase+' ')
             if outside[1] and set((outside[0]+' '+outside[2]).split())<=broad:
                 return clarify(phrase)
-        terms=[w[:-1] if w not in i['clarify'] and w.endswith('s') and w[:-1] in i['clarify'] else w for w in t.split()]
+        sense_text=question_subject(q,i,t)
+        terms=[w[:-1] if w not in i['clarify'] and w.endswith('s') and w[:-1] in i['clarify'] else w for w in sense_text.split()]
         terms=[i['senseForms'].get(w,w) for w in terms]
         topics=[w for w in terms if w in i['clarify']]
         focus=[w for w in topics if w not in broad]
@@ -618,7 +633,7 @@ class Reader:
         for a,b in zip(terms,terms[1:]):
             if a in ('a','an','the','my','our') and b in topics and not set(terms)-{b}-broad:
                 target=b
-        if target and not set(terms)-{target}-broad:return clarify(target)
+        if sense_text==t and target and not set(terms)-{target}-broad:return clarify(target)
         # A lightly qualified noun may have two live readings. Keep the
         # ranked passages in that case and offer a choice alongside them.
         # Explicit evidence boundaries, addresses and models take priority.
@@ -712,7 +727,7 @@ class Reader:
         if methods:
             combined=methods+results
             return [r for j,r in enumerate(combined) if r[2] not in [p[2] for p in combined[:j]]],'Inspect the method and its limits. A procedure alone supplies no independent outcome.'
-        offer=competing_reading(t,i,offer)
+        offer=competing_reading(sense_text,i,offer)
         if offer:
             choices,reason=clarify(offer)
             combined=results+choices

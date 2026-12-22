@@ -14,6 +14,11 @@ def check(root):
             assert client.search(text)[1]==direct,(word,text)
     for key in set(rules['senseForms'].values())|{r[0] for r in rules['ambiguity']['pairs']+rules['ambiguity']['phrases']}:
         assert key in rules['clarify'],key
+    focus=runpy.run_path(str(root/'explore/lookup.py'))['question_subject']
+    for query,want in [('Could you help me? Which branches?', 'which branches'),
+                       ('Which branches? We have separate approval.', 'which branches we have separate approval'),
+                       ('Which branches? Not this one.', 'which branches not this one')]:
+        assert focus(query,rules,query.lower().replace('?','').strip('.'))==want,query
     for text,first,second in [
         ('Would it be safe to interrupt the run?', 'search','physical'),
         ('Could we keep the branches open a little longer?', 'alternative plan','context'),
@@ -28,6 +33,8 @@ def check(root):
         assert len({r[2]for r in rows})>=2,text
     for text,kind,metric in [
         ('Did the participants prefer the shorter lesson?', 'participant','satisfaction'),
+        ('Did readers improve on the notice exercise a month later?', 'participant','delayed'),
+        ('How quickly did workers notice an error?', 'participant','timings'),
         ('Did users notice a change in quality?', 'participant','noticed'),
         ('Which volunteer said why they preferred the cheaper tool?', 'participant','interviews'),
         ('How much battery did it consume on my computer?', 'runtime','energy'),
@@ -48,7 +55,7 @@ def check(root):
         assert rows and not note.startswith('No ') and '?' not in note,(text,note)
     rows,note=client.search('Can someone else reproduce it from the instructions?')
     assert 'method' in note and rows[0][2].endswith('#a-fresh-checkout-test'),(rows,note)
-    print('Checked seven competing meanings, seven evidence limits, five specific requests and a reproduction route.')
+    print('Checked seven competing meanings, nine evidence limits, five specific requests and a reproduction route.')
 
 
 if __name__=='__main__':
