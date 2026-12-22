@@ -88,6 +88,11 @@ def measurement_request(text,last,roles):
     if has('actual') and not has('procedure',last) and not has('designRequirement',last):
         if has('humanTime') and has('humanWork') and not has('operationalTime') and (has('claim') or has('retrieve') or has('past') or 'paid' in text.split()):return 'participant'
         if has('quantile') or has('fieldBill'):return 'runtime'
+    # A stipulated guarantee is an input to a decision. A promise that a
+    # policy always succeeds is a different claim, even in the same sentence.
+    if has('rateObservation') and not has('procedure',last) and not has('invariant'):return 'runtime'
+    if (has('contractPremise') and not has('absoluteClaim') and not has('retrieve')
+            and not has('field') and not has('meter')):return 'method'
     if has('meter') and has('physicalQuantity') and not has('procedure',last):return 'runtime'
     if not has('invariant') and not has('retrieve') and not has('field'):
         if has('designRequirement',last) or has('mechanical'):return 'method'

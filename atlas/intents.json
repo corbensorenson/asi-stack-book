@@ -246,14 +246,14 @@
   ],
   "clarify": {
     "memory": "By “memory”, do you mean hardware capacity and the KV cache, stored facts and semantic corrections, a learned skill or human recall after a delay?",
-    "cache": "By “cache”, do you mean reusing an attention computation or prompt prefix, budgeting key and value storage, reusing a past evaluation or checking if a cached release record is stale?",
+    "cache": "By “cache”, do you mean reusing an attention computation or prompt prefix, budgeting key and value storage, reusing a past evaluation checking whether a cached release record is stale or verifying that an earlier permission still applies?",
     "review": "By “review”, do you mean checking sources after a claim correction, assigning a human approval slot before a release, grading a model or hearing a passenger’s appeal?",
     "transfer": "By “transfer”, do you mean a train connection, payment, operator handover, custody of an artifact, data movement between devices or applying a learned skill to a new task?",
     "approval": "By “approval”, do you mean permission to perform an action, a release readiness gate, editorial sign-off or buying feedback before approving a notice?",
     "cost": "By “cost”, do you mean the price of an observation, training compute, serving memory, reviewer time or the harm from a wrong decision?",
     "model": "By “model”, do you mean a predictor generating an answer, a planner’s world model, checkpoint weights and architecture, accuracy on a task or withdrawal from service?",
     "revision": "Are you comparing book editions, correcting a fact in memory, revising a plan or checking an amended bulletin?",
-    "recovery": "By “recovery”, do you mean resuming a checkpoint, repairing a wrong answer, recovering saved notes, restoring service state after rollback or measuring unaided human skill when the assistant is removed?",
+    "recovery": "By “recovery”, do you mean resuming training from a checkpoint, reconciling an interrupted external write, repairing a wrong answer, recovering saved notes, restoring service state after rollback or measuring unaided human skill when the assistant is removed?",
     "proof": "By “proof”, do you mean a formal proof in Lean, a certificate for an answer, a runtime receipt for delivery or experimental evidence for a claim?",
     "bulletin": "Which bulletin problem interests you, a revised notice or paying for feedback?",
     "claim": "Do you need sources for a research claim, a formal proof, a correction to a decision or evidence of someone’s authority to act?",
@@ -292,7 +292,7 @@
     "query": "By “query”, do you mean a search request, an attention vector, a paid observation or one inference call and its token cost?",
     "policy": "Do you mean an agent’s action rule, a policy learned through reinforcement, a published rule for a service or a release policy?",
     "verification": "By “verification”, do you mean a proof check, grading a candidate answer, a live receipt for an external effect, human review slots or the token budget for automated checks on research evidence?",
-    "control": "By “control”, do you mean an experimental baseline, authority to intervene or a controller choosing its next action?",
+    "control": "By “control”, do you mean a comparison to isolate a cause, an experimental baseline, a reviewer intervening before a bad action or a controller choosing its next action?",
     "data": "By “data”, do you mean training examples, the evidence behind a claim or local notebook privacy?",
     "performance": "By “performance”, do you mean task correctness, model throughput and latency or measured human learning?",
     "failure": "By “failure”, do you mean a model error, an outage, a failed measurement or harm left after a service ended?",
@@ -391,7 +391,7 @@
     "speed": "By “speed”, do you mean training time, measured inference latency or the time a human has to intervene?",
     "reward": "By “reward”, do you mean a training objective, feedback from the environment or the benefit to the person receiving the service?",
     "reset": "By “reset”, do you mean restarting an optimizer, erasing a stored fact or recovering after a service failure?",
-    "loop": "By “loop”, do you mean repeating a neural layer with shared weights, a repair and rewrite cycle, a control loop or recursive improvement?",
+    "loop": "By “loop”, do you mean repeating a neural layer with shared weights, a repair and rewrite cycle, turning a past success into a reusable procedure, a control loop or recursive improvement?",
     "depth": "Do you mean stored layers, repeated passes through a shared block, additional reasoning steps at test time or branches explored in a search?",
     "deep": "By “deep”, do you mean layer count and repeated weight loops, the depth of a planning search or how much of the book to read?",
     "report": "By “report”, do you mean a research paper, the independence of two sources, compatibility of branch results in a plan, a paid report from a fallible source, a status receipt or an incident report?",
@@ -409,7 +409,7 @@
     "measure": "Do you want to measure training loss, service latency, evaluation accuracy or the effects of human oversight?",
     "error": "Is this a wrong answer, a mistaken reference label, statistical uncertainty or a failed external request?",
     "simulator": "By “simulator”, do you mean a learned world model, a practice exercise or the evidence limit of a simulation?",
-    "branch": "Do you mean an alternative plan, isolated edits to shared context, a training path from a checkpoint or a version of code in Git?",
+    "branch": "Do you mean an alternative plan to join, concurrent writes to shared memory or isolated edits to context, a training path from a checkpoint or a version of code in Git?",
     "signature": "Do you mean human sign-off on a decision, a tool’s input contract or a software release signature?",
     "deadline": "By “deadline”, do you mean a service response time, time for human intervention or a limit on planning and search?",
     "reader": "By “reader”, do you mean the short book edition, a participant in a study or the retrieval model that reads a memory?",
@@ -1106,6 +1106,7 @@
     "universal": "No universal guarantee follows from a particular example, benchmark or conditional proof."
   },
   "senseForms": {
+    "resuming": "recovery",
     "approve": "approval",
     "approves": "approval",
     "select": "selection",
@@ -1143,6 +1144,12 @@
   },
   "ambiguity": {
     "actions": [
+      ["retry", "request requests operation operations call calls submission", "again repeat replay resend retry resubmit"],
+      ["recovery", "recover recovery resume restart resuming restoring restore", "interruption interrupted crash outage failure disruption restartable"],
+      ["control", "control controls", "cause isolate distinguish reveal detect expose catch diagnose"],
+      ["withdrawal", "withdrawal revoked unavailable", "service system agent access mid shift suddenly halfway"],
+      ["ticket", "ticket tickets", "failed fail fails wrong invalid rejected valid"],
+      ["position", "position positions", "stored wraps wrap wrapped encoded record encode tracked"],
       ["branch", "branch branches", "merge join combine split close compare choose"],
       ["authority", "change changes action actions", "allowed authorize authorizes decides permit permits permitted"],
       ["learning", "learn learned learning", "measure check test tell worked successful succeeded success effective"],
@@ -1232,6 +1239,6 @@
       ]
     ],
     "adjust": "increase increasing decrease decreasing reduce reducing expand expanding adjust adjusting modify modifying raising lower lowering shrink shrinking",
-    "light": "must may am both two few also yet else closer further still left far remaining late early inconsistent soon beyond worse better smaller larger double half twice job jobs bought buying made picks pick worked outcome outcomes result results pass leave alter altered varies differ depends compared whether instead but lose keep spent spending hear anymore nobody somebody possible clean standard cost useful bad right really t ve re s"
+    "light": "safely reliably successful successfully mid halfway suddenly even though looked seems seemed must may am both two few also yet else closer further still left far remaining late early inconsistent soon beyond worse better smaller larger double half twice job jobs bought buying made picks pick worked outcome outcomes result results pass leave alter altered varies differ depends compared whether instead but lose keep spent spending hear anymore nobody somebody possible clean standard cost useful bad right really t ve re s"
   }
 }

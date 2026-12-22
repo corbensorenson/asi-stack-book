@@ -965,6 +965,8 @@ function measurementRequest(text,last,roles){
    if(has('humanTime')&&has('humanWork')&&!has('operationalTime')&&(has('claim')||has('retrieve')||has('past')||text.split(' ').includes('paid')))return 'participant';
    if(has('quantile')||has('fieldBill'))return 'runtime';
  }
+ if(has('rateObservation')&&!has('procedure',last)&&!has('invariant'))return 'runtime';
+ if(has('contractPremise')&&!has('absoluteClaim')&&!has('retrieve')&&!has('field')&&!has('meter'))return 'method';
  if(has('meter')&&has('physicalQuantity')&&!has('procedure',last))return 'runtime';
  if(!has('invariant')&&!has('retrieve')&&!has('field')&&(has('designRequirement',last)||has('mechanical')))return 'method';
  if(has('field')&&has('latencyMetric')&&has('claim')&&has('service'))return 'runtime';
