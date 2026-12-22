@@ -2790,7 +2790,13 @@ def errors(data: dict, *, snapshot_digest=frozen_hash, ancestry=is_ancestor) -> 
         r"(\d+) unknown/mixed",
         data["proof_review"],
     )
-    expected_proof = (344, 135, 3153, 1978, 447, 728)
+    expected_proof = (344, 130, 3153, 1978, 447, 728)
+    scanned = {"AsiStackProofs." + path.stem for path in (ROOT / "lean/AsiStackProofs").glob("*.lean")
+               if path.is_file()}
+    absent = [r for r in data["proof_manifest"].get("records", []) if r.get("module") not in scanned]
+    if (len(scanned) != expected_proof[1] or len({r.get("module") for r in absent}) != 5
+            or any(r.get("status") != "planned" for r in absent)):
+        out.append("expected 130 Lean source modules and five additional planned paths only")
     if not proof_match or tuple(map(int, proof_match.groups())) != expected_proof:
         out.append("proof-depth baseline drifted without roadmap reconciliation")
     if data["proof_manifest"].get("proof_target_count") != 344:

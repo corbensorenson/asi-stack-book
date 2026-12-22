@@ -114,6 +114,12 @@ LIFECYCLE_LINK = "[Shared lifecycle method](living-book-methodology.qmd#shared-c
 
 
 def without_navigation(text: str) -> str:
+    # Keep the label, command, prerequisites and every prose word.
+    # The identical download destination alone contributes nine high-
+    # spread windows in the current projection. Count it in raw QMD.
+    label = "[Run the example]"
+    target = "(https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py)"
+    text = text.replace(label + target, label)
     return LAB_INSTRUCTIONS.sub("", text).replace(LIFECYCLE_LINK, "")
 
 

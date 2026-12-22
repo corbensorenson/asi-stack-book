@@ -78,7 +78,14 @@ def errors(data: dict) -> list[str]:
         out.append("frozen baseline drifted or the live book fails the 15% W1 reduction floor")
     if terminal.get("atom_count") != 3745 or len(terminal.get("dispositions", [])) != 3745:
         out.append("protected terminal atom denominator drifted")
-    if packet_digest(chapter_ids) != audit["centralized_contract"]["compact_packet_digest"]:
+    # The dated W1 measurement remains fixed. Check today's compact
+    # packets against the same reviewed correction as the book audit.
+    from validate_p7_book_evidence_reconciliation import LIVE_COMPACT_PACKET_DIGESTS_SHA256
+    if audit["centralized_contract"]["compact_packet_digest"] != (
+        "9ec4eea98ad28623458630a098ac6e0f67ebd622d532a58b79b02c1f4f8a68dd"
+    ):
+        out.append("original W1 compact baseline drifted")
+    if packet_digest(chapter_ids) != LIVE_COMPACT_PACKET_DIGESTS_SHA256:
         out.append("compact live packet digest drifted")
     required_packet_fields = (
         "| Family / atom denominator |", "| Terminal dispositions |", "| Core |",
