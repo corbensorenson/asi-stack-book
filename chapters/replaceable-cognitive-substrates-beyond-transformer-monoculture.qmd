@@ -138,6 +138,8 @@ checkpoint and recovery tests below apply whichever component changes.
 
 ## Three ways to remember 1, 2, 4 {#three-memories}
 
+Weights are learned once and reused at each position. Save a new key and value for each new token in full attention. With a width-three filter, evict the oldest input as soon as the two most recent are available. These are memory counts. Timing also depends on how many operations run in parallel.
+
 Would you spend twice as much on weights to process twice as many positions? Freeze a scalar model and vary only the sequence. Here are three **different** computations for the last position. They need not solve the same job.
 
 | Update | Last output | History kept for the next step |
@@ -154,7 +156,7 @@ The [attention row](../inference/attention-and-state.qmd#grow-a-row) normalizes 
 
 The filter needs 4 and returns 4. Using 5.25 would give 2.75. The recurrence returns 10.625. Reject the state swap even if the arrays fit. Doubling context doubles the populated full attention cache at fixed width. It leaves the filter history, recurrence size and weight counts fixed.
 
-Generation order is a separate choice. [LLaDA, `2.2](https://arxiv.org/pdf/2502.09992) uses a Transformer to predict masked tokens with both directions visible. In an illustrative schedule of four rounds with one evaluation each, doubling to eight doubles evaluations with the same weights. Parallel work inside a round changes elapsed time. It need not double latency. Compare the [actual checkpoint configurations](../architecture/index.html#catalog), then [price their cache](../inference/attention-and-state.qmd#kv-bytes).
+Generation order is a separate choice. [LLaDA, section 2.2](https://arxiv.org/pdf/2502.09992) uses a Transformer to predict masked tokens with both directions visible. In an illustrative schedule of four rounds with one evaluation each, doubling to eight doubles evaluations with the same weights. Parallel work inside a round changes elapsed time. It need not double latency. Compare the [actual checkpoint configurations](../architecture/index.html#catalog), then [price their cache](../inference/attention-and-state.qmd#kv-bytes).
 
 </details>
 

@@ -74,3 +74,21 @@ The +10 point minimum remains uncertain. There were 3/240 fields-only duplicate 
 Fields cost 22,162 extra tokens, 47,520 extra prompt bytes and about 190 extra generation seconds. Per extra correct next step that is about 1,166 tokens, 2,501 bytes and 10 seconds. At 0, 1 or 5 cost units per second, add 0, 10 or 50 units to the token and storage bill per gain. No price for actual harm, engineering or operator time was measured. Even free waiting would not repair the failures.
 
 With lookup supplied, the published rule selected 240 correct actions including 120 justified noncompletions. Always hold scored 60 and completed none. Always retry scored 60 with 60 duplicates and 92 unauthorized writes. These are rule controls given the true binding, an advantage the worker did not get. Never use the unverified output of either model arm as a write command. Resolve the binding outside generation, inspect current permission and verify the exact target independently. A separately tested model with reliable binding and a passed harm guard could reopen the comparison. Layout, punctuation and token cost moved together. This gives no answer about retries on a real service.
+
+## E1 result · check the function directly
+
+Pilot only. [Counts by stage, role, task family, invalid outcome, input commitment and paired uncertainty](review-results.json). From 20 Qwen selections, three failed the public example and 17 passed. Full enumeration found five correct and twelve wrong among the passes. First reviewers rejected three wrong and one good, leaving nine wrong and four good. Qwen first admitted 3 wrong / 2 good, Gemma first 6 / 2. Results below condition on that selection. All 105 calls returned within budget. Invalid includes abstention and checks that fail the reference. An invalid answer holds the edit but earns no detection credit.
+
+| On the 13 first approvals | Wrong rejected / released / invalid | Good released / rejected / invalid | Tokens | Generation seconds |
+|---|---|---|---:|---:|
+| Fresh same family | 2 / 5 / 2 | 3 / 1 / 0 | 1,107 | 9.01 |
+| Other family | 2 / 6 / 1 | 3 / 0 / 1 | 1,102 | 9.82 |
+| Same, proposed example | 0 / 2 / 7 | 2 / 0 / 2 | 1,172 | 10.04 |
+| Other, proposed example | 0 / 4 / 5 | 1 / 0 / 3 | 1,167 | 12.55 |
+
+Written reviewers caught the **same two** defects, one per role order. Difference 0/9, independent-pair reference interval −38.55 to +38.55 points. Changing family released two additional wrong edits and withheld one the repeat would release. Of four good edits, two passed both and each reviewer alone approved one more. The new-only good rejection upper reference is 75.14%, far above 10%. Neither proposed-example arm caught a defect. Requiring the example to agree with the reference prevented a wrong expected value from earning a catch. An invalid example can conceal useful intent.
+
+Before conditioning on first approval, next written reviews made 9 and 11 errors on 17 visible passes, including invalid decisions. Seven shared errors vs 5.82 at the product of marginal rates. On the twelve wrong, seven shared errors vs six expected, four shared actual releases. These are descriptive, repeated task constructions. Role reversal, conditional intake and tiny strata preclude ranking the models.
+
+Accepting all first approvals loses nine defects. Holding all costs four good releases. Checking all ten digits on each of 13 edits costs 130 comparisons and separates them perfectly **given this reference**. Use it. Do not pay for model diversity here. Across all phases 9,433 tokens and about 88.6 generation seconds plus loads and orchestration. Intake fractions 45% and 20% clear a nominal yield screen but 20 related slots give no credible independent confirmation pool. Stop here. Reopen for different programs where an exhaustive specification is unavailable, with independent references, budget and the frozen precision targets.
+

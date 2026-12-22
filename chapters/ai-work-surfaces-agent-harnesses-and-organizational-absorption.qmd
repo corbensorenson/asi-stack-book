@@ -30,6 +30,8 @@ The [two workflows](#worked-absorption-from-code-suggestion-to-repository-stewar
 
 ## Which file did we actually verify? {#bounded-harness}
 
+**A disagreement belongs to the operator.** A success message describes a run. Someone could already have overwritten its result. Close only when the current file and the unique authorized operation agree, even if the reply is missing.
+
 Start with a script. A fare changes from 4 to 5 on object 301. The script knows the answer, so let it propose exactly that write. A new model that produces the same proposal earns no saving here. Who can tell whether the worker actually changed 301?
 
 Run the [scoped writer](../reader/quickstart.html#scoped-writer). Add one responsibility at a time.

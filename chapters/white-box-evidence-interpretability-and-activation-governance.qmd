@@ -49,6 +49,8 @@ reasons. Suppressing a subject can remove opportunities to lie about it.
 
 Make a toy classifier for colored shapes. Color $c$, stripes $s$ and a nuisance bit $z$ each take values −1 or +1. The representation is $(c,s,c,z)$. The model reads the signs of the first two coordinates. Can a probe trained only on the third channel recover color? Will changing that channel change the output?
 
+A correct guess from a hidden channel means information is available there. Check where the decoder reads it. It could read the other copy. If an equally large change to an unrelated channel has the same effect, the result could reflect disturbance alone.
+
 Fit on squares and discs. Test on triangles and crosses, with all eight bit combinations in each family. The [linear readout](../training/how-neural-networks-learn.qmd#journey-forward) through the origin has slope $\sum h_3 c / \sum h_3^2=1$. It makes **zero errors in 16 held-out cases**. The family name never changes the renderer in this first test.
 
 Now estimate three directions by averaging the training vectors after multiplying by color, stripes or nuisance. Keep just one direction per object and fit its scalar coefficient by projection. Color wins with direction $(1,0,1,0)$. It reconstructs two coordinates and leaves squared error 2 per item. This is supervised sparse reconstruction on constructed data.
