@@ -35,8 +35,12 @@ def media(p):
     return {'.py':'text/x-python','.gz':'application/gzip','.lean':'text/plain','.bib':'application/x-bibtex','.json':'application/json','.jsonl':'application/x-ndjson','.ndjson':'application/x-ndjson','.md':'text/markdown','.js':'text/javascript'}.get(Path(p).suffix, mimetypes.guess_type(p)[0] or 'application/octet-stream')
 
 def source_id():
+    # A change to a task, alias or ranking table changes what the reader
+    # sees even when neither the executable nor the book has changed.
     return sha(encode({p:sha(f.read_bytes()) for p,f in files(HERE)
-                  if p.split('/')[0] in {'web','routes.psv','architecture.psv','extra.psv','cues.psv','domains.json','companion.json','v1','map.json','topics.psv','source-terms.json','rivals.psv','aliases.json','p06.json','change.json','studies.psv','paths.json','intents.json','edge','approved.sha256'} or p.endswith('.py')}))
+                       if p.split('/')[0] in {'web','v1','edge','approved.sha256'}
+                       or p.endswith('.py') or '/' not in p and p.endswith(('.json','.psv'))}))
+
 
 def local(url):
     return '/' + url[len(PUBLIC):] if url.startswith(PUBLIC) else url
