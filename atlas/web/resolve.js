@@ -340,7 +340,11 @@ async function resolveQuery(query,d,get,collection=''){
    matches(pattern,'how (many|much|long|often)|observed|measured|did |what (fraction|share|percentage|rate|was|were)|show me|give (the|me)|pull (the|up)|provide'))?.[0];
  const except=label=>label!==observed&&i?.exceptions?.[label]&&new RegExp('(?:^| )(?:'+i.exceptions[label]+')').test(norm);
  const priority=label=>label===observed?-1:label==='replication'||matches(i.prefer[label],'.')?i.ordering.indexOf(label):10;
- const limits=i?.limits.filter(([label,a,b])=>matches(a,b)&&!except(label)).sort(([a],[b])=>priority(a)-priority(b))[0];
+ let limits=i?.limits.filter(([label,a,b])=>matches(a,b)&&!except(label)).sort(([a],[b])=>priority(a)-priority(b))[0];
+ const m=i?.measurement;
+ const requested=m&&matches(m.ask,'.')&&!matches(m.design,'.')&&m.fields.find(([,subject,metric])=>matches(subject,metric))?.[0];
+ if(requested&&limits?.[0]!=='replication')limits=[requested,null,null,i.scope[requested]];
+ else if(!requested&&!observed&&i?.bounded&&matches(i.bounded,'.')&&limits?.[0]!=='replication')limits=undefined;
  const choices=[...(i?.families||[]),...(i?.topics||[]).map(([a,b,k,why])=>['topic',a,b,k,why])].filter(([label,a,b])=>matches(a,b)&&(!['architecture','model reference'].includes(label)||!except('model')||except('model-name')))||[];
  const lead=(target)=>d.quick.find(r=>r[0]===target&&ok(r));
  if(limits){

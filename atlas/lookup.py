@@ -380,6 +380,16 @@ class Reader:
             return pattern and re.search('(?:^| )(?:'+pattern+')',t)
         nonmodel=exception('model') and not exception('model-name')
         limits=[(label,why) for label,a,b,why in i['limits'] if matches(a,b) and not exception(label)]
+        # Require an outcome, a subject and a request for observation together.
+        # A bounded comparison can still have a useful local result.
+        m=i['measurement']
+        requested=None
+        if matches(m['ask'],'.') and not matches(m['design'],'.'):
+            requested=next((label for label,subject,metric in m['fields'] if matches(subject,metric)),None)
+        if requested and not any(k=='replication' for k,_ in limits):
+            limits=[(requested,i['scope'][requested])]
+        elif not requested and not observed and matches(i['bounded'],'.'):
+            limits=[pair for pair in limits if pair[0]=='replication']
         if limits:
             def priority(label):
                 if label==observed:return -1

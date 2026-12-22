@@ -679,6 +679,26 @@
     ],
     "participant": [
       [
+        "own words|opinion|testimony|interview|questionnaire|self report|satisf",
+        "A case narrative cannot supply a person’s own account. Look for a direct response and the question they were asked."
+      ],
+      [
+        "purchas|bought|buying|shopping|customer behavio",
+        "To attribute purchases to a message, link actual exposure to subsequent transactions and compare with otherwise similar customers who did not see it."
+      ],
+      [
+        "appeal|complaint|filed|dispute",
+        "A complaint count cannot tell us how many people appealed. Follow each eligible person through notice, filing and disposition."
+      ],
+      [
+        "later|week|month|retain|retention|unaided|still knew|without hints",
+        "Retention needs a delayed check of the same people working unaided, with the follow-up interval and number still observed."
+      ],
+      [
+        "finished|completed|completion|dropout|dropped out",
+        "To estimate completion, count entrants, completed attempts and withdrawals under a fixed deadline."
+      ],
+      [
         "video|screen reader|accessibility",
         "A study about one viewing or reading task supplies no observation of another task, such as spotting an error during a work shift."
       ],
@@ -745,6 +765,34 @@
     ],
     "runtime": [
       [
+        "peak .*memory|peak memory|memory (peak|usage)|high water|maximum memory",
+        "Peak device memory needs a high-water reading in bytes during the workload, including temporary allocations."
+      ],
+      [
+        "temperature|thermal|how hot|overheat|physical gpu",
+        "Placement labels cannot identify a physical processor. Match each execution to a device ID and a time-stamped temperature reading under load."
+      ],
+      [
+        "actuator|brake|braking|collision|gantry|physical stop",
+        "Command acceptance or a proof about a controller cannot witness a stop. Check independent position and speed samples at the actuator before the deadline."
+      ],
+      [
+        "round trip|percentile|p 99|p 95|network (delay|latency)",
+        "A confirmation records an outcome. Round-trip latency percentiles need paired send and receipt times for the measured calls, with timeouts accounted for."
+      ],
+      [
+        "internal (http|traffic|bytes)|wire bytes|network bytes|packet|unmetered|meter (was |is )?(off|missing|broken)",
+        "Caller payload sizes omit internal traffic. Total network bytes need counters at each hop over the same interval, including retries."
+      ],
+      [
+        "downtime|outage|availability rate",
+        "Measure downtime with independent service probes from first failure through recovery. A rollback log supplies neither endpoint."
+      ],
+      [
+        "electricity|power|energy|watts|joule",
+        "Measure joules over a complete run on the target device and divide by completed units, stating how idle power was treated."
+      ],
+      [
         "meter|electricity|power|energy",
         "Compare schedules with matched hardware, workload and metered energy over each run. A power budget cannot supply those readings."
       ],
@@ -794,6 +842,22 @@
       ]
     ],
     "universal": [
+      [
+        "verifier|second (review|check)|judge|reviewer",
+        "Reviewers sharing one misleading source can agree on the same error. Additional review only helps when it catches errors and preserves correct answers."
+      ],
+      [
+        "interleav|retention|curricul|staged",
+        "The effect of lesson order depends on the tasks, training dose and delay before the retention test. A comparison at one horizon cannot settle the others."
+      ],
+      [
+        "sensor|inverting|invert |reversal|unreliable signal",
+        "Flipping a signal helps only under the assumed error model. Even a useful signal can cost more than the decision loss it avoids."
+      ],
+      [
+        "kv |cache|key value|storage",
+        "Parameter count alone cannot bound cache storage. Context length, stored layers, key and value widths, precision and reuse all affect the bytes required."
+      ],
       [
         "inspect|placement of|coverage",
         "If even one release goes uninspected, an adversarial placement can put the only harmful case there. State the error distribution before estimating residual risk."
@@ -900,5 +964,42 @@
     "runtime": "(observed|measured|actual) (production|deployment|live|field|runtime|service)|production (measurement|result|latency|throughput|speedup)|real (train|rail|bus|taxi|flight|warehouse|shipment|trip|ride|fleet|pickup)|how (often|frequently) .*deployed|in production|live service|field trial|device confirmation|deletion record|meter reading",
     "participant": "(study|workshop|trial|course) (participants|students|attendees|graduates)|participant (outcomes|scores|behavior|results)|participants .* (actually|later|after|followed)|participant .* (said|did|spent)|real .* (said|say|think|report)|people took|participant experience",
     "universal": "regardless of|under all conditions|in every case|on every machine"
+  },
+  "measurement": {
+    "design": "would you|how (can|should|would|could|do)|what (would|should|could)|plan (a )|design (a|an)|suppose|before (testing|deploying|collecting)|protocol for|test whether|^how to ",
+    "ask": "what|when|where|which|who|how (many|long|often|much|hot|fast|frequently|far|well)|did|has|have|was|were|show|supply|find|provide|give|see|report|observed|measured|actual|can|is |does|are ",
+    "fields": [
+      [
+        "universal",
+        "always|every (possible|future)|under all|regardless|never|no .* (will|can) ever|any (physical|possible|future|new|real)",
+        "proof|prov|theorem|guarantee|unconditional|optimal|certainty|necessarily"
+      ],
+      [
+        "participant",
+        "(real|actual|enrolled|surveyed|interviewed|human) (customer|buyer|shopper|dispatcher|operator|staff|reviewer|passenger|worker|resident|patient|people|rider|reader|student|participant|learner|user)|participant|respondent",
+        "knowledge|retain|later|unaided|remember|change|purchase|bought|behavio|benefit|react|learn|opinion|complet|still (knew|able|know)|month|week|follow up"
+      ],
+      [
+        "participant",
+        "personal|in (his|her|their) own words|testimony|interview|questionnaire|survey|self report|spoken|felt",
+        "say|said|report|tell|state|response|satisf|agree|fair|sufficient|help|opinion|describe|answer|rate|comment|explain"
+      ],
+      [
+        "runtime",
+        "actual|real|field|live|physical|instrumented|production|measured|device|deployed|on (my|our)",
+        "actuator|brak|collision|position trace|therm|temperature|how hot|gpu (id|ran|executed)|peak .*memory|peak memory|memory (peak|usage)|round trip|downtime|network (delay|latency)|energy (use|consum)|power draw|packet loss|wire bytes|internal (http|traffic|bytes)"
+      ],
+      [
+        "runtime",
+        "meter (was |is )?(offline|broken|missing|off|unavailable)|unmetered|no (meter|sensor|telemetry)|without (a |the )?(meter|sensor|telemetry)",
+        "actual|measured|recorded|observed"
+      ]
+    ]
+  },
+  "bounded": "(paired|matched|same) (case|item|row|record|example|task|pair)|in (the|this) (paired|worked|invented|reported|published|saved|table|toy|sample)|top (one|1)|\\b[0-9]+ (of|out of|instead of) [0-9]+|shared (case|item)|fixed (panel|sample|checkpoint)|reported (comparison|run|result)|compression (result|test|example)|tested (config|run|case)",
+  "scope": {
+    "participant": "No participant record here establishes that outcome in the requested population.",
+    "runtime": "No runtime trace here establishes that measurement for the specified deployment.",
+    "universal": "No universal guarantee follows from a particular example, benchmark or conditional proof."
   }
 }

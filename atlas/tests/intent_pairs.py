@@ -21,6 +21,24 @@ def verify(root):
         assert boundary.startswith('No ') and category in boundary, (observed, boundary)
         links, note = reader.search(proposal)
         assert links and not note.startswith('No '), (proposal, note)
+    # Change the actor, time horizon or channel while keeping the subject.
+    for request, metric, design in [
+        ('What did enrolled readers remember a month later?', 'delayed',
+         'How would you measure what readers remember a month later?'),
+        ('What was the measured peak memory on our server?', 'high-water',
+         'How should we measure peak memory on a server?'),
+        ('Which real customers changed their purchases?', 'transactions',
+         'How could we test whether a message changes purchases?'),
+        ('Did a physical actuator brake in time?', 'speed samples',
+         'What should we measure before issuing an actuator command?'),
+        ('Is lower KV storage guaranteed for every possible model?', 'widths',
+         'How do I compute KV storage for a fixed model?'),
+    ]:
+        _,note=reader.search(request)
+        assert note.startswith('No ') and metric in note,(request,note)
+        links,note=reader.search(design)
+        assert links and not note.startswith('No '),(design,note)
+    print('Five additional measurement and design contrasts passed.')
     for verb in ['read', 'cite']:
         _, note = reader.search(f'Can I {verb} an independent replication of this study?')
         assert note.startswith('No independent replication'), note

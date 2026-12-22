@@ -31,6 +31,30 @@ def receiver_comparison(src):
     return result
 
 
+def examples(glossary, alternatives, sections):
+    """Associate competing actions with real passages, independently of ranking."""
+    uses=collections.defaultdict(dict)
+    for line in (HERE/'examples.psv').read_text().splitlines()[1:]:
+        key,action,words=line.split('|')
+        [(v,s)]=sections[key]
+        url='/'+v['path']+'#'+s['anchor']
+        for word in words.split():
+            if not re.fullmatch('[a-z]+',word) or key in uses[word]:
+                raise ValueError('Invalid sense binding '+word+' '+key)
+            uses[word][key]=[key,action[0].upper()+action[1:],url,'Passage',v['title'],'passage']
+    for word,actions in uses.items():
+        if len(actions)<2 and word not in glossary:
+            continue
+        rows=list(actions.values())
+        labels=[r[1][0].lower()+r[1][1:] for r in rows[:4]]
+        if len(labels)>1:
+            prompt='Do you want to '+', '.join(labels[:-1])+' or '+labels[-1]+'?'
+        else:
+            prompt='For example, do you want to '+labels[0]+'?'
+        glossary[word]=' '.join(filter(None,[glossary.get(word),prompt]))
+        alternatives[word]=rows+alternatives.get(word,[])
+
+
 def install(src,out,volumes,book,page,read,save):
     index=read(out/'seek.json')
     sections=collections.defaultdict(list)
@@ -184,7 +208,6 @@ def install(src,out,volumes,book,page,read,save):
     for label,details in index['intents'].pop('details').items():
         save(out/'senses'/f'evidence-{label}.json',dict(book=book,details=details))
     glossary=index['intents']['clarify']
-    index['intents']['clarify']={word:j%32 for j,word in enumerate(sorted(glossary))}
     directory={r[0]:r for r in index['quick']+index['activitiesIndex']+[r for _,_,r in routes]}
     alternatives={}
     for line in (HERE/'meanings.psv').read_text().splitlines()[1:]:
@@ -196,7 +219,10 @@ def install(src,out,volumes,book,page,read,save):
             if word in alternatives or word not in glossary:
                 raise ValueError('Unknown or duplicate sense '+word)
             alternatives[word]=choices
-    for group in range(32):
+    examples(glossary,alternatives,sections)
+    groups=128
+    index['intents']['clarify']={word:j%groups for j,word in enumerate(sorted(glossary))}
+    for group in range(groups):
         entries={k:[glossary[k],alternatives.get(k,[])] for k,v in index['intents']['clarify'].items() if v==group}
         save(out/'senses'/f'{group}.json',dict(book=book,entries=entries))
     index['members']=[[keys[s['id']] for s in read(out/'guides'/(row[0][6:]+'.json'))['sources']]
