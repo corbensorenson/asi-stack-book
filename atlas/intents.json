@@ -278,7 +278,7 @@
     "checkpoint": "By “checkpoint”, do you mean model parameters and architecture, the training step and optimizer state, a service rollback version or a release gate?",
     "loss": "Is this a training objective, a regression after rewriting, the cost of a wrong decision or measured harm that might omit people who never got service?",
     "change": "By “change”, do you mean a weight update, a correction in memory, a version rollback or compensation for an external effect?",
-    "pass": "By “pass”, do you mean credit for a correct answer, a forward pass through a network or an extra application of a shared block?",
+    "pass": "By “pass”, do you mean credit for a correct answer, a second human review, a forward pass through a network or an extra application of a shared block?",
     "context": "By “context”, do you mean a model’s token window, information mounted for a task, the history of a decision or the situation in which evidence applies?",
     "budget": "By “budget”, do you mean authority to spend money, a cap on search, training or serving compute, paid observations or the number of reviewer slots?",
     "architecture": "Do you mean the layers and parameters of a checkpoint, the system architecture of cooperating components or the interactive model comparison?",
@@ -428,7 +428,7 @@
     "log": "By “log”, do you mean the ledger of external effects, the history of an experiment or a training loss trace?",
     "expert": "Do you mean a specialist in a mixture of experts, a separate solver chosen by a router or a human reviewer?",
     "tradeoff": "By “tradeoff”, do you mean accuracy versus inference cost, review coverage versus time or risk versus the value of more information?",
-    "scale": "By “scale”, do you mean increasing model size and compute, serving more requests or expanding human oversight?",
+    "scale": "By “scale”, do you mean feature magnitudes in distillation, increasing model size and compute, serving more requests or expanding human oversight?",
     "withdraw": "By “withdrawal”, do you mean service takeover after losing an assistant, withdrawal of consent, retracting a claim or recalling released weights?",
     "roles": "By “roles”, do you mean human authority and oversight, assigning work to specialist agents or the training format for user and assistant turns?",
     "session": "By “session”, do you mean a saved browser notebook, an agent interaction or a training run?",
@@ -1143,6 +1143,9 @@
   },
   "ambiguity": {
     "actions": [
+      ["scale", "scale scaling", "effect impact influence change matters"],
+      ["state", "state states", "carry forward saving saved persist move continuing"],
+      ["replay", "replay rerun", "match matches matched conclusion conclusions infer"],
       ["routing", "routing", "decisions decision choice better"],
       ["memory", "memory", "left remaining available free much"],
       ["status", "status", "current latest check find lookup look"],

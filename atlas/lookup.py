@@ -61,6 +61,14 @@ def measurement_request(text,last,roles):
     if last.startswith('please '):last=text
     # Responsibility, interpretation and hypothetical harms can mention
     # people or deadlines without asking about measured performance.
+    # Ask which quantity and which population the comparison concerns.
+    # Absolute dominance can be requested without using "guarantee".
+    if (has('localInquiry') and not has('invariant') and not has('retrieve')
+            and not re.search(r'\b(?:actual|live|real|measured|participants?|deployed|replication|production)\b',text)):return 'method'
+    if has('dominance') and not has('restricted') and not has('explanation') and not has('procedure',last):return 'dominance'
+    if has('meter') and has('physicalQuantity') and not has('procedure',last):return 'runtime'
+    if not has('invariant') and not has('retrieve') and not has('field'):
+        if has('designRequirement',last) or has('mechanical'):return 'method'
     if has('field') and has('latencyMetric') and has('claim') and has('service'):return 'runtime'
     if has('localCondition') and not has('broadClaim') and not has('field') and not has('retrieve'):return 'method'
     if (has('interpret',last) and not has('invariant',last) and
@@ -665,7 +673,9 @@ def unpack_search(index):
         if isinstance(value,dict):return {k:expand(v) for k,v in value.items()}
         return value
     index['intents']=expand(index['intents'])
-    for row in index['guides']:
+    if 'selection' in index:index['selection']=expand(index['selection'])
+    for row in index.get('activitiesIndex',[]):row[4]=expand(row[4])
+    for row in index['guides']+index.get('architecture',[]):
         row[0],row[1],row[2][4]=map(expand,(row[0],row[1],row[2][4]))
 
 
@@ -964,9 +974,14 @@ class Reader:
                 protected=len(result)>1 and (result[1][3] in ('Activity','Kit') or
                     result[1][2].startswith('/products/evidence-registry/') and '#' in result[1][2] or
                     result[1][8:9]==[True] or result[0][8:9]==[True] and result[1][3]=='Guide')
-                if not protected and n>=3 and score>=35 and strength(best)>=8100:
+                empirical=(not re.search(r'\b(?:would|if|should|must|suppose)\b',q) and
+                           re.search(r'(?:^| )('+d['intents']['roles']['studyQuery']+r')(?= |$)',q))
+                # A request for a reported count can justify pairing a study
+                # with its run even when an interactive example also matched.
+                if n>=3 and score>=33 and strength(best)>=(3300 if empirical else 8100):
                     row=landing(best)
-                    if all(r[2]!=row[2] for r in result[:2]):
+                    direct=empirical and (score>=45 and '#run-' in row[2] or '#review-' in row[2])
+                    if (not protected or direct) and all(r[2]!=row[2] for r in result[:2]):
                         result.insert(1,row)
             return result
 
@@ -1223,6 +1238,8 @@ class Reader:
             purpose=measurement_request(scope,last,roles)
             if purpose=='method':
                 limits=[]
+            elif purpose=='dominance' and not any(k=='replication' for k,_ in limits):
+                limits=[('universal',i['scope']['universal'])]
             elif purpose=='general' and any(k=='universal' for k,_ in limits):
                 limits=[pair for pair in limits if pair[0]=='universal']
             elif purpose in ('participant','runtime') and not any(k=='replication' for k,_ in limits):

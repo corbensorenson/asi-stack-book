@@ -136,7 +136,9 @@ def pack_search(index):
         return value
     def fields(apply):
         index['intents']=visit(index['intents'],apply)
-        for row in index['guides']:
+        if 'selection' in index:index['selection']=visit(index['selection'],apply)
+        for row in index.get('activitiesIndex',[]):row[4]=apply(row[4])
+        for row in index['guides']+index.get('architecture',[]):
             row[0],row[1],row[2][4]=map(apply,(row[0],row[1],row[2][4]))
     def count(s):
         counts.update(re.findall('[A-Za-z]{5,}',s))

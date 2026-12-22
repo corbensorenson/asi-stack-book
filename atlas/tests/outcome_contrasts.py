@@ -6,6 +6,22 @@ import sys
 
 
 def controls():
+    # Quantifier order, intervention and controls vary independently.
+    for q,expected in [
+        ('Do all model families see the same throughput gain from sparse experts?', 'universal throughput'),
+        ('Is a mixture of experts always faster on every device?', 'universal speedup'),
+        ('What step size is best on every dataset?', 'universal learning'),
+        ('Does a team always beat the stronger person or model?', 'universal team'),
+        ('How many searches guarantee complete recall in every index?', 'universal recall'),
+        ('How much energy was metered during the simulated shift?', 'runtime energy'),
+        ('Is any retry delay guaranteed to avoid duplicates on every receiver?', 'universal retry'),
+        ('Which inspection schedule always beats random review?', 'universal inspection'),
+        ('Do more retries always cost less in every workload?', 'universal cost'),
+        ('Could the measured electricity bill come from the toy simulation?', 'runtime electricity'),
+        ('Is smaller perplexity always better if the tokenizer changes?', ''),
+        ('How should we measure power draw?', ''),
+    ]:
+        yield q,'question' if expected else 'comparison',expected
     # Hold the setting fixed. A question about a replay can still ask
     # about people, replication, live cost or a general guarantee.
     for context in ('After the retry experiment, ', 'In the service replay, '):
@@ -87,7 +103,7 @@ def verify(site,output):
         if kind=='choice':ok=ok and '?' in note and len({r[2] for r in rows})>=2
         if not ok:failures.append((q,note))
         records.append(dict(q=q,note=note,scope=scope,links=[r[2]for r in rows[:2]]))
-    assert len(records)==len({item['q']for item in records})==68
+    assert len(records)==len({item['q']for item in records})==80
     print(len(records),'probes,',len(failures),'failures')
     for q,note in failures:print(q,'=>',note[:110])
     if failures:raise AssertionError('Outcome or action mismatch')

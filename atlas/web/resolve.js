@@ -774,9 +774,11 @@ async function rank(q,d,get,ok,lead,raw=q){
      const protectedResult=second&&(['Activity','Kit'].includes(second[3])||
         (second[2].startsWith('/products/evidence-registry/')&&second[2].includes('#'))||
         second[8]===true||(result[0][8]===true&&second[3]==='Guide'));
-     if(!protectedResult&&n>=3&&score>=35&&strength(best)>=8100){
+     const empirical=!/\b(?:would|if|should|must|suppose)\b/.test(q)&&new RegExp('(?:^| )('+d.intents.roles.studyQuery+')(?= |$)').test(q);
+     if(n>=3&&score>=33&&strength(best)>=(empirical?3300:8100)){
        const row=await landing(k);
-       if(ok(row)&&!result.slice(0,2).some(r=>r[2]===row[2]))result.splice(1,0,row);
+       const direct=empirical&&((score>=45&&row[2].includes('#run-'))||row[2].includes('#review-'));
+       if(ok(row)&&(!protectedResult||direct)&&!result.slice(0,2).some(r=>r[2]===row[2]))result.splice(1,0,row);
      }
    }
    return result;
@@ -915,6 +917,10 @@ function jointEvidence(scope,last,policy){
 function measurementRequest(text,last,roles){
  if(last.startsWith('please '))last=text;
  const has=(role,s=text)=>new RegExp('(?:^| )('+roles[role]+')(?= |$)').test(s);
+ if(has('localInquiry')&&!has('invariant')&&!has('retrieve')&&!/\b(?:actual|live|real|measured|participants?|deployed|replication|production)\b/.test(text))return 'method';
+ if(has('dominance')&&!has('restricted')&&!has('explanation')&&!has('procedure',last))return 'dominance';
+ if(has('meter')&&has('physicalQuantity')&&!has('procedure',last))return 'runtime';
+ if(!has('invariant')&&!has('retrieve')&&!has('field')&&(has('designRequirement',last)||has('mechanical')))return 'method';
  if(has('field')&&has('latencyMetric')&&has('claim')&&has('service'))return 'runtime';
  if(has('localCondition')&&!has('broadClaim')&&!has('field')&&!has('retrieve'))return 'method';
  if(has('interpret',last)&&!has('invariant',last)&&!has('retrieve')&&!has('claim',last))return 'method';
@@ -1020,6 +1026,7 @@ async function resolveQuery(query,d,get,collection=''){
  if(i?.roles){
    const purpose=measurementRequest(scope,last,i.roles);
    if(purpose==='method')candidates=[];
+   else if(purpose==='dominance'&&!repeated())candidates=[['universal',null,null,i.scope.universal]];
    else if(purpose==='general'&&candidates.some(r=>r[0]==='universal')){
      candidates=candidates.filter(r=>r[0]==='universal');
    }else if((purpose==='participant'||purpose==='runtime')&&!repeated()){
@@ -1136,7 +1143,9 @@ function unpackSearch(index){
    return value;
  }
  expand(index.intents);
- for(const row of index.guides){
+ if(index.selection)expand(index.selection);
+ for(const row of index.activitiesIndex||[])row[4]=expand(row[4]);
+ for(const row of index.guides.concat(index.architecture||[])){
    row[0]=expand(row[0]);row[1]=expand(row[1]);row[2][4]=expand(row[2][4]);
  }
 }

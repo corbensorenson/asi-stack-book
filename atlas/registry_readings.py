@@ -35,7 +35,10 @@ def postings(site, chunks):
     documents = {}
     frequency = Counter()
     start = sum(map(len, chunks.values()))
-    for k, (row, parts) in enumerate(sections(site), start):
+    # Resolve an exact lexical tie in favor of the run or the present
+    # review decision over a general summary or its original citation.
+    ordered = sorted(sections(site), key=lambda item: not item[0][2].split('#')[1].startswith(('run-', 'review-')))
+    for k, (row, parts) in enumerate(ordered, start):
         chunks[k % LANDINGS].append(row)
         words = source_terms(' '.join(parts))
         counts = Counter(words)
