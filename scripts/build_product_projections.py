@@ -1645,14 +1645,31 @@ def build_claim_citations(product_dir, inputs, payload, commit):
             f'<h3>Scope and limits</h3><ul>{limits}</ul>'
             f'<p>Result SHA-256 <code>{citation["run_sha256"]}</code></p>{related}</section>'
         )
-    sections.append('<h2 id="reviews">All upward decisions</h2><p>' + escape(support.summary(reviews))
+    history_count = len(support.load(read(support.IDENTITIES))["records"])
+    repo = "https://github.com/corbensorenson/asi-stack-book/blob/"
+    prior = repo + support.HISTORY + "/"
+    context = {
+        "system-boundaries-and-authority.invariant.001": (
+            '<p>Compare the same filename at two revisions. '
+            f'<a href="{repo}882b2a82c8e7af3c90265dd1ff23ecbfacf4b0db/experiments/authority_effect_refinement/results/2026-07-15-local.json">Original mutation batch</a> · '
+            f'<a href="{prior}experiments/authority_effect_refinement/results/2026-07-15-local.json">Later effect and delegation checks</a>. '
+            'Choose the revision that matches the rule you want to test.</p>'),
+        "resource-economics.scoped_workflow_trace_route_selector": (
+            f'<p>The <a href="{prior}scripts/run_resource_live_probe.py#L21-L47">five-command probe</a> '
+            'includes <code>validate_resource_workflow_trace.py</code>. Choosing that command alone omits '
+            'costed routing, budget ledgers, capacity smoothing and simulation transfer. '
+            'If your change touches any of those duties, run the broader check. '
+            f'<a href="{prior}scripts/validate_resource_live_probe.py#L98-L132">Inspect the replay test</a>.</p>'),
+    }
+    sections.append(f'<h2 id="reviews">All upward decisions</h2><p>On {support.CURRENT}, the history '
+                    f'contains {history_count} accepted transitions, including unchanged support. ' + escape(support.summary(reviews))
                     + ' <a href="support-review.json">Download the review with evidence digests</a></p>')
     for key, view in reviews.items():
         sections.append(
             f'<section id="review-{escape(key)}"><h3>{escape(key)}</h3>'
             f'<p><strong>{escape(view["decision"])} · {escape(view["effective"])}</strong> '
             f'{escape(view["scope"])}</p><p>{escape(view["reason"])}</p>'
-            f'<details><summary>Historical record · {escape(view["recorded"])}</summary>'
+            f'{context.get(key, "")}<details><summary>Historical record · {escape(view["recorded"])}</summary>'
             f'<p>{escape(view["recorded_scope"])}</p><code>{escape(view["event"])}</code></details></section>')
     write_text(product_dir / "claim-citations.html",
                page("Selected non-core claims", "Cite a bounded proposition, its exact run, and the recorded limits.",
