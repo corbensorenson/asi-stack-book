@@ -6,6 +6,26 @@ import sys
 
 
 def controls():
+    # Hold the setting fixed. A question about a replay can still ask
+    # about people, replication, live cost or a general guarantee.
+    for context in ('After the retry experiment, ', 'In the service replay, '):
+        for q,expected in [
+            ('what was pending in the queue?', ''),
+            ('who independently reproduced the result on new tasks?', 'replication'),
+            ('how many customers complained in person?', 'participant'),
+            ('what was the actual electricity cost on the live server?', 'runtime bill'),
+            ('is a successful retry guaranteed for every client?', 'universal'),
+        ]:
+            yield context+q,'question' if expected else 'comparison',expected
+    for q,expected in [
+        ('How big should my batch be?', 'gradient inference'),
+        ('What should we budget for verification?', 'human token'),
+        ('How deep are these networks?', 'layers passes'),
+        ('How should I price a request?', 'money joules'),
+        ('Who was selected?', 'lottery candidate'),
+        ('What does that training schedule do?', 'curriculum rate'),
+    ]:
+        yield q,'choice',expected
     # A deployment and a training exercise can both involve a human reviewer.
     # Keep the requested quantity fixed while changing the subject of the first clause.
     for context in ('', 'During the software rollout, ', 'After the ticket simulation, ',
@@ -67,7 +87,7 @@ def verify(site,output):
         if kind=='choice':ok=ok and '?' in note and len({r[2] for r in rows})>=2
         if not ok:failures.append((q,note))
         records.append(dict(q=q,note=note,scope=scope,links=[r[2]for r in rows[:2]]))
-    assert len(records)==len({item['q']for item in records})==52
+    assert len(records)==len({item['q']for item in records})==68
     print(len(records),'probes,',len(failures),'failures')
     for q,note in failures:print(q,'=>',note[:110])
     if failures:raise AssertionError('Outcome or action mismatch')

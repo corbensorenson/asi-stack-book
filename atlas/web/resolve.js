@@ -891,6 +891,7 @@ function measurementRequest(text,last,roles){
  if(last.startsWith('please '))last=text;
  const has=(role,s=text)=>new RegExp('(?:^| )('+roles[role]+')(?= |$)').test(s);
  if(has('interpret',last)&&!has('invariant',last)&&!has('retrieve')&&!has('claim',last))return 'method';
+ if(!has('field')&&!has('invariant')&&!has('retrieve')&&(has('boundedOutcome')||has('possibility')))return 'method';
  if(has('localStudy')&&has('localAction')&&!has('field')&&!has('invariant')&&!has('retrieve'))return 'method';
  if(has('procedure',last)&&!has('invariant',last)&&!has('retrieve',last))return 'method';
  if(has('invariant')&&!has('explanation')){

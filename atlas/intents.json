@@ -65,7 +65,7 @@
     [
       "replication",
       "second|independent|another|fresh|other|different|separate|outside|third party|elsewhere|outside|someone else|different team|else has|third party|another group|lab|community",
-      "independent (replication|repeat|trial|confirmation)|replicated|replicat(e|ion)|reproduc(e|tion)|confirmed|repeat(ed)? .*on new|own data|repeat the experiment|confirm (the )?(result|study|effect|experiment|finding|estimate|score)|replicat|reproduc|recheck|reran|repeated|repeat on|independently verify|outside researchers",
+      "independent (replication|repeat|trial|confirmation|rebuild|reconstruction)|independently (rebuilt|reconstructed|reimplemented)|replicated|replicat(e|ion)|reproduc(e|tion)|confirmed|repeat(ed)? .*on new|own data|repeat the experiment|confirm (the )?(result|study|effect|experiment|finding|estimate|score)|replicat|reproduc|recheck|reran|repeated|repeat on|independently verify|outside researchers",
       "No independent replication on new inputs is established here. Checking saved outputs or replaying the same script cannot provide a new team’s estimate."
     ],
     [
@@ -251,7 +251,7 @@
     "transfer": "By “transfer”, do you mean a train connection, payment, operator handover, custody of an artifact, data movement between devices or applying a learned skill to a new task?",
     "approval": "By “approval”, do you mean permission to perform an action, a release readiness gate, editorial sign-off or buying feedback before approving a notice?",
     "cost": "By “cost”, do you mean the price of an observation, training compute, serving memory, reviewer time or the harm from a wrong decision?",
-    "model": "By “model”, do you mean a predictor generating an answer, a planner’s world model, checkpoint weights and architecture or withdrawal from service?",
+    "model": "By “model”, do you mean a predictor generating an answer, a planner’s world model, checkpoint weights and architecture, accuracy on a task or withdrawal from service?",
     "revision": "Are you comparing book editions, correcting a fact in memory, revising a plan or checking an amended bulletin?",
     "recovery": "By “recovery”, do you mean resuming a checkpoint, repairing a wrong answer, recovering saved notes or restoring service after an outage?",
     "proof": "By “proof”, do you mean a formal proof in Lean, a certificate for an answer, a runtime receipt for delivery or experimental evidence for a claim?",
@@ -282,7 +282,7 @@
     "context": "By “context”, do you mean a model’s token window, information mounted for a task, the history of a decision or the situation in which evidence applies?",
     "budget": "By “budget”, do you mean authority to spend money, a cap on search, training or serving compute, paid observations or the number of reviewer slots?",
     "architecture": "Do you mean the layers and parameters of a checkpoint, the system architecture of cooperating components or the interactive model comparison?",
-    "training": "By “training”, do you mean a reader course, practice for a human operator, fitting model weights or post-training with feedback?",
+    "training": "By “training”, do you mean a reader course, practice for a human operator, curriculum and example order, fitting model weights with a learning rate schedule or post-training with feedback?",
     "routing": "By “routing”, do you mean sending individual tokens to experts, choosing a whole model or specialist for a request, assigning institutional authority or planning a journey?",
     "score": "By “score”, do you mean a benchmark grade for a delivered answer, a training reward, an attention score or a selector’s estimate of candidate quality?",
     "learning": "By “learning”, do you mean training a model, storing a reusable procedure, transfer to a new task or how well people learn from a lesson?",
@@ -291,7 +291,7 @@
     "experiment": "Do you want a practice exercise, a replay from saved records or independent replication on fresh data?",
     "query": "By “query”, do you mean a search request, an attention vector, a paid observation or one inference call and its token cost?",
     "policy": "Do you mean an agent’s action rule, a policy learned through reinforcement, a published rule for a service or a release policy?",
-    "verification": "By “verification”, do you mean a proof check, grading a candidate answer, a live receipt for an external effect or review of research evidence?",
+    "verification": "By “verification”, do you mean a proof check, grading a candidate answer, a live receipt for an external effect, human review slots or the token budget for automated checks on research evidence?",
     "control": "By “control”, do you mean an experimental baseline, authority to intervene or a controller choosing its next action?",
     "data": "By “data”, do you mean training examples, the evidence behind a claim or local notebook privacy?",
     "performance": "By “performance”, do you mean task correctness, model throughput and latency or measured human learning?",
@@ -1142,6 +1142,13 @@
   },
   "ambiguity": {
     "actions": [
+      ["cost", "cost costs price pricing bill", "answer answers requests request response query completion"],
+      ["batch", "batch batches microbatch", "size sizes big large small many"],
+      ["depth", "network networks model models architecture layer layers", "depth deep deeper shallow"],
+      ["model", "models model", "size sizes compare comparing"],
+      ["training", "training learning", "schedule schedules pace order"],
+      ["selection", "who whom", "chosen selected picked eligible"],
+      ["verification", "verification verifying verify", "cost afford costly expensive budget"],
       ["approval", "approval authorization permission", "gets requires before goes live needs granting"],
       ["selection", "select selecting selection choose", "decide deciding decided pick choosing"],
       ["compression", "compression compress compressed", "lost losses loss preserve shrink smaller cost change missing"],

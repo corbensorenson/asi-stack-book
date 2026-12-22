@@ -63,6 +63,10 @@ def measurement_request(text,last,roles):
     # people or deadlines without asking about measured performance.
     if (has('interpret',last) and not has('invariant',last) and
             not has('retrieve') and not has('claim',last)):return 'method'
+    # The reader can itself be a neural network. Keep bounded questions
+    # answerable unless a field result or generalization is requested.
+    if (not has('field') and not has('invariant') and not has('retrieve')
+            and (has('boundedOutcome') or has('possibility'))):return 'method'
     if (has('localStudy') and has('localAction') and not has('field')
             and not has('invariant') and not has('retrieve')):return 'method'
     if has('procedure',last) and not has('invariant',last) and not has('retrieve',last):return 'method'
