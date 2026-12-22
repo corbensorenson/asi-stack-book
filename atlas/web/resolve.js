@@ -745,7 +745,20 @@ async function resolveQuery(query,d,get,collection=''){
    return {...suggestion,rows:[...rows,...suggestion.rows.filter(r=>!rows.some(t=>t[2]===r[2]))]};
  }
  if(rows.length)return {rows,why:choices.length&&lead(choices[0][3])?.[2]===rows[0][2]?choices[0][4]:'Related passage · topic or text match'};
- return {rows:await lexical(query,get,ok),why:'Shared terms in the chapter question or title'};
+ const fallback=await lexical(query,get,ok);
+ // Keep exact results and quoted or structured requests outside spelling help.
+ if(!fallback.length&&i&&question!==norm&&/^[a-z]{4,24}$/.test(question)&&/^[a-zA-Z ]+[?]?$/.test(query)){
+   const possible=new Set();
+   for(let j=0;j<question.length-1;j++){
+     const candidate=question.slice(0,j)+question[j+1]+question[j]+question.slice(j+2);
+     if(candidate!==question&&Object.hasOwn(i.clarify,candidate))possible.add(candidate);
+   }
+   if(possible.size===1){
+     const [word]=possible,suggestion=await sense(word);
+     if(suggestion.rows.length)return {...suggestion,gap:'Did you mean “'+word+'”? '+suggestion.gap};
+   }
+ }
+ return {rows:fallback,why:'Shared terms in the chapter question or title'};
 }
 async function verifiedRead(path,revision,read) {
  if(revision!==trustedEdition.book)throw Error('Revision mismatch');

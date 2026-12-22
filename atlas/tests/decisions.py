@@ -34,6 +34,17 @@ def check(site):
         rows,note=reader.search(q)
         assert one in note and two in note and len(rows)>=2,(q,note)
         yield dict(q=q,scope='question',links=[r[2] for r in rows[:2]],note=note)
+    for q,word in [
+        ('Which porof?', 'proof'), ('Which cahce?', 'cache'),
+        ('What about budegt?', 'budget'), ('Which retrieavl?', 'retrieval'),
+        ('Which lyaer?', 'layer'),
+    ]:
+        rows,note=reader.search(q)
+        assert note.startswith('Did you mean “'+word+'”? ') and len(rows)>=2,(q,note)
+        yield dict(q=q,scope='question',links=[r[2] for r in rows[:2]],note=note)
+    for q in ['"Which porof?"','porof','Which porof 2?', 'Which porof or state?', 'unit-porof#abc']:
+        rows,note=reader.search(q)
+        assert not note.startswith('Did you mean'),(q,note)
     for q in [
         'How do I resume training with momentum buffers after a crash?',
         'How do I replay an experiment with the stored seed and dataset?',

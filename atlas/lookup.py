@@ -882,6 +882,18 @@ class Reader:
                 hits=[(len(terms.intersection(row[6].split())),row[:6]) for row in self.get('explore/topics.json')['rows']]
                 choices=[row for count,row in sorted(hits,key=lambda x:-x[0]) if count>=min(2,len(terms))][:5]
                 if choices:return choices,'Shared terms in the chapter question or title'
+        # Only offer a spelling after ordinary lookup failed. Never infer a
+        # record identifier, rewrite a quotation or silently change a query.
+        if not ids and token!=t and re.fullmatch('[a-z]{4,24}',token) and re.fullmatch(r'[a-zA-Z ]+[?]?',q):
+            possible=set()
+            for j in range(len(token)-1):
+                candidate=token[:j]+token[j+1]+token[j]+token[j+2:]
+                if candidate!=token and candidate in i['clarify']:
+                    possible.add(candidate)
+            if len(possible)==1:
+                word=possible.pop()
+                links,prompt=clarify(word)
+                return links,'Did you mean “'+word+'”? '+prompt
         return [quick[k] for k in dict.fromkeys(ids)],'Practice or analysis' if ids else 'No matching record.'
     def open(self,row):
         k,_,url,kind=row[:4]
