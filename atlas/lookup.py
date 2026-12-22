@@ -74,18 +74,44 @@ def design_notice(text, design, reason, direct):
     return ' '.join(s for s in (design['intro'],outcome,condition) if s)
 
 
+def repeat_measurements(text,policy):
+    """Compose an independent check from observable, contrast and study design."""
+    def hits(pattern):
+        return re.search(r'(?:^| )('+pattern+r')(?= |$)',text)
+    def select(rows):
+        return [action for tests,action in rows if all(hits(p) for p in tests)]
+    outcomes=select(policy['observables'])
+    if not outcomes:return
+    conditions=select(policy['conditions'])
+    conditions.extend('Document '+requirement+'.' for p,requirement in policy['facets'] if hits(p))
+    contrast=hits(policy['contrast'])
+    # Retain the existing source-specific notice for an unqualified metric.
+    if not conditions and not contrast:return
+    parts=[policy['boundary'], *outcomes[:2]]
+    if contrast:parts.append(policy['difference'])
+    return ' '.join(parts+conditions[:2])
+
+
 def joint_evidence(scope,last,policy):
     """Explain a conjunction only when the reader asks for multiple conditions."""
     if not policy:return None
     # Keep a stated baseline out of an independent follow-up request.
     if last!=scope and re.match(r'(?:how|what|which|did|was|were|where|has|have) ',last):
         scope=last
+    if 'observables' in policy:
+        scope=re.sub(r'\bexcluding (?=(?:[a-z]+ ){0,2}(?:overlap|duplicates|contaminat|leakage))','filtering ',scope)
     if re.search(r'\b(?:not|rather than|except|excluding|instead of|only|without (?:a |an )?(?:new|fresh|separate|different|changing))\b',scope):
         return None
     if re.search(r'\b(?:who|that) (?:had |already )?(?:completed|finished)\b',scope):
         return None
     # In a timing question the infinitive describes what was timed.
     scope=re.sub(r'\bto (?:finish|complete)\b','',scope)
+    # For a repeat study, the measured quantity and the comparison
+    # are distinct from whether a second investigator ran the code.
+    # Select only editorial text. Never splice a search string into a reply.
+    if 'observables' in policy:
+        result=repeat_measurements(scope,policy)
+        if result:return result
     items=[text for pattern,text in policy['facets']
            if re.search(r'(?:^| )('+pattern+r')(?= |$)',scope)]
     if len(items)<2:return None

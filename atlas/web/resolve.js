@@ -1049,11 +1049,29 @@ function designNotice(text,design,reason,direct){
  const condition=match('conditions');
  return [design.intro,outcome,condition].filter(Boolean).join(' ');
 }
+function repeatMeasurements(text,policy){
+ const hits=p=>new RegExp('(?:^| )('+p+')(?= |$)').test(text);
+ const select=rows=>rows.filter(([tests])=>tests.every(hits)).map(([,action])=>action);
+ const outcomes=select(policy.observables);
+ if(!outcomes.length)return;
+ const conditions=select(policy.conditions);
+ for(const [p,requirement] of policy.facets)if(hits(p))conditions.push('Document '+requirement+'.');
+ const contrast=hits(policy.contrast);
+ if(!conditions.length&&!contrast)return;
+ const parts=[policy.boundary,...outcomes.slice(0,2)];
+ if(contrast)parts.push(policy.difference);
+ return [...parts,...conditions.slice(0,2)].join(' ');
+}
 function jointEvidence(scope,last,policy){
  if(last!==scope&&/^(?:how|what|which|did|was|were|where|has|have) /.test(last))scope=last;
+ if(policy?.observables)scope=scope.replace(/\bexcluding (?=(?:[a-z]+ ){0,2}(?:overlap|duplicates|contaminat|leakage))/g,'filtering ');
  if(!policy||/\b(?:not|rather than|except|excluding|instead of|only|without (?:a |an )?(?:new|fresh|separate|different|changing))\b/.test(scope))return;
  if(/\b(?:who|that) (?:had |already )?(?:completed|finished)\b/.test(scope))return;
  scope=scope.replace(/\bto (?:finish|complete)\b/g,'');
+ if(policy.observables){
+   const result=repeatMeasurements(scope,policy);
+   if(result)return result;
+ }
  const items=policy.facets.filter(([pattern])=>new RegExp('(?:^| )('+pattern+')(?= |$)').test(scope)).map(([,text])=>text);
  if(items.length<2)return;
  const joint=items.slice(0,-1).join(', ')+(items.length>2?', and ':' and ')+items.at(-1);

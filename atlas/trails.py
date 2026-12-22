@@ -301,6 +301,11 @@ def install(src,out,volumes,book,page,read,save):
     outcomes=read(HERE/'outcomes.json')
     joint=read(HERE/'joint-evidence.json')
     designs=read(HERE/'evidence-designs.json')
+    for slot in ('observables','conditions'):
+        for tests,action in joint['replication'][slot]:
+            if not tests or not action or any(re.compile(p).match('') for p in tests):
+                raise ValueError('Incomplete repeat-study requirement')
+    re.compile(joint['replication']['contrast'])
     for design in designs.values():
         for slot in ('outcomes','conditions','paired','contrasts','measures','qualifiers'):
             for tests,action in design.get(slot,()):
