@@ -23,7 +23,13 @@ for kind in ('guides','architecture'):
         assert rec['decision'] in text and rec['limit'] in text and rec['id']==key
         kit=rec['practice']
         assert kit['sha256'] in text and hashlib.sha256((site/kit['path']).read_bytes()).hexdigest()==kit['sha256']
-        for item in rec['sources']:
+        for comparison in rec['comparisons']:
+            assert comparison['url'] in text and comparison['text'] in text
+        if key in ('guide:effects','guide:receiver'):
+            assert len(rec['comparisons'])==3
+        for n,item in enumerate(rec['sources'],1):
+            assert item['locator']==f'{url}#reading-{n}'
+            assert f'id="reading-{n}"' in text
             p=read.query(item['id'],True)
             assert p['matches'][0]['url']==item['url'] and item['url'] in text
             passage=read.get(item['packet'].lstrip('/'))

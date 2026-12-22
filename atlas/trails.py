@@ -8,6 +8,29 @@ import lexicon
 HERE = Path(__file__).parent
 LIMIT = 'A guided reading. The separate practice files exercise a related mechanism. Their checks cannot establish transfer to your setting.'
 
+def receiver_comparison(src):
+    """Keep each denominator beside the observation that changed."""
+    quickstart='reader/quickstart.html'
+    blocks=lexicon.Quickstart((src/quickstart).read_text()).blocks
+    steps=[
+        ('fresh-effect-comparison','Read the journal',
+         'In 16 authored cases per workflow, the ordinary route closed 12 and held four. A receiver journal let the second route close all 16. Lost acknowledgments or delayed commits accounted for the four holds at receivers without deduplication.',
+         ('12 16','lost acknowledgments or delayed commits','journal')),
+        ('crossed-receiver-comparison','Give both sides a status check',
+         'In a separate simulation, the first status lookup supported 128 closures in 160 cases. The extra read raised that to 144 only because it sometimes supplied a fresh observation when status was stale or missing. A new response timestamp can still describe old state. Where commitment remains uncertain and the receiver cannot deduplicate a retry, hold.',
+         ('128/160 144/160','stale','deduplicate')),
+        ('matched-receiver-access','Equalize access',
+         'In 288 paired local cases the primary lookup alone verified 48 closures. Giving the caller or the gateway the second projection produced 80 in either placement. The gateway cut caller requests from 480 to 288 while the status payload rose from 75,960 to 130,128 bytes. These local comparisons leave production rates and operator time open.',
+         ('48 closures','verify 80','480 to 288','75,960 to 130,128')),
+    ]
+    result=[]
+    for anchor,label,text,checks in steps:
+        if not all(check in ' '.join(blocks[anchor]) for check in checks):
+            raise ValueError('Recheck the comparison against '+anchor)
+        result.append(dict(label=label,text=text,url='/'+quickstart+'#'+anchor))
+    return result
+
+
 def install(src,out,volumes,book,page,read,save):
     index=read(out/'seek.json')
     sections=collections.defaultdict(list)
@@ -19,6 +42,7 @@ def install(src,out,volumes,book,page,read,save):
     routes=[]
     links=[]
     unique=lambda text:sorted(set(map(lexicon.stem,text.lower().split())))
+    comparison=receiver_comparison(src)
     for line in (HERE/'routes.psv').read_text().splitlines()[1:]:
         slug,title,decision,core,support,keys,kit=line.split('|')
         ident='guide:'+slug
@@ -51,19 +75,24 @@ def install(src,out,volumes,book,page,read,save):
             owner='/'+v['path']
             path=owner+'#'+s['anchor']
             sid=v['id']+'#'+s['anchor']
-            sources.append(dict(id=sid,heading=s['heading'],url=path,packet='/'+s['file'],owner=v['title']))
+            sources.append(dict(id=sid,locator=f'{url}#reading-{n}',heading=s['heading'],url=path,packet='/'+s['file'],owner=v['title']))
             body=''.join('<p>'+esc(p)+'</p>' for p in packet['text'].split('\n\n')[1:] if p.strip())
-            parts.append(f'<details id="reading-{n}" class="reading"><summary>{heading}</summary>'
+            parts.append(f'<details id="reading-{n}" class="reading"><summary>{n}. {heading}</summary>'
                          f'<p><a href="{esc(path)}">Original section, tables and notes</a> in '
                          f'<a href="{esc(owner)}">{esc(v["title"])}</a></p>{body}</details>')
+        notes=comparison if slug in ('receiver','effects') else []
+        worked=''
+        if notes:
+            items=''.join(f'<li><a href="{item["url"]}">{esc(item["label"])}</a><p>{esc(item["text"])}</p></li>' for item in notes)
+            worked=f'<section><h2>Does the second check need its own service?</h2><p>Change one assumption at a time. The three experiments use different case sets.</p><ol>{items}</ol></section>'
         k=kits[kit]
         save(out/'guides'/(slug+'.json'),dict(book=book,id=ident,title=title,decision=decision,
-            sources=sources,practice=k,limit=LIMIT))
+            sources=sources,practice=k,limit=LIMIT,comparisons=notes))
         page('guides/'+slug+'/index.html',esc(title),f"""<article class="wrap page story">
 <p><a href="/explore/guides/">Research guides</a> / Guided reading</p>
 <h1>{esc(title)}</h1><p>{esc(decision)}</p>
-{launch}<h2>Compare the passages</h2>
-<p>Expand a section to read its text here. Use the original for equations, diagrams and table layout.</p>
+{launch}{worked}<h2>Compare the passages</h2>
+<p>Each heading opens the passage here. A search may open the closest passage for you. Use the original for equations, diagrams and table layout.</p>
 {''.join(parts)}
 <h2>Try a related exercise</h2><p>{LIMIT}</p>
 <p><a href="/{esc(k['path'])}">Download {esc(kit)} (ZIP)</a> · <a href="{esc(k['route'])}">Instructions</a></p>
@@ -113,7 +142,17 @@ def install(src,out,volumes,book,page,read,save):
     # which half of each two-part query feature is present.
     features=collections.defaultdict(list)
     index['subjects']=[]
-    for j,(a,b,target) in enumerate(subjects+actions):
+    # Pair a subject with an operation or distinction. These only nominate
+    # an alternative to a text match. Never create a new destination.
+    contrasts=[]
+    destinations={r[0] for _,_,r in routes+index['architecture']}
+    destinations.update(r[0] for r in index['activitiesIndex'])
+    for line in (HERE/'contrasts.psv').read_text().splitlines()[1:]:
+        key,topic,operation=line.split('|')
+        if key not in destinations:raise ValueError('Unknown comparison '+key)
+        contrasts.append((' '.join(unique(topic)),' '.join(unique(operation)),key))
+    index['contrasts']=len(subjects)+len(actions)
+    for j,(a,b,target) in enumerate(subjects+actions+contrasts):
         left,right=set(a.split()),set(b.split())
         index['subjects'].append([target,len(left)+len(right)])
         for word in sorted(left|right):
@@ -140,6 +179,9 @@ def install(src,out,volumes,book,page,read,save):
     index['prior'].update(read(HERE/'companion.json'))
     # Clarification text is read only for the selected sense. Keep the key
     # directory local to the first request, and hash-pin each payload.
+    # Only a request for missing evidence needs the detailed explanations.
+    for label,details in index['intents'].pop('details').items():
+        save(out/'senses'/f'evidence-{label}.json',dict(book=book,details=details))
     glossary=index['intents']['clarify']
     index['intents']['clarify']={word:j%32 for j,word in enumerate(sorted(glossary))}
     directory={r[0]:r for r in index['quick']+index['activitiesIndex']+[r for _,_,r in routes]}

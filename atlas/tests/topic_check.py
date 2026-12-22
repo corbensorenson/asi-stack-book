@@ -13,7 +13,7 @@ import fit_topics
 
 
 def coverage(links, guides, wanted):
-    expanded = links + [source for url in links for source in guides.get(url, ())]
+    expanded = links + [source for url in links for source in guides.get(url.partition("#")[0], ())]
     return [int(any(key in url for key in wanted for url in destinations))
             for destinations in (links, expanded)]
 

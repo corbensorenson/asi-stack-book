@@ -48,11 +48,11 @@ def feature_matches(index,terms,features):
             key,side=divmod(tag,4)
             n,left,right=counts.get(key,(0,0,0))
             counts[key]=(n+1,left+(side&1),right+(side>>1))
-    groups=([],[])
+    groups=([],[],[])
     for key,(n,left,right) in sorted(counts.items()):
         if n>=2 and left and right:
             row,length=index['subjects'][key]
-            groups[key>=index['actions']].append((n+left*.35+2/length,row))
+            groups[2 if key>=index['contrasts'] else int(key>=index['actions'])].append((n+left*.35+2/length,row))
     return [sorted(group,key=lambda x:-x[0]) for group in groups]
 
 
@@ -146,7 +146,7 @@ class Reader:
                 matches[k]=matches.get(k,0)+1
         matched={k:s*matches[k]**.65 for k,s in scores.items() if s>=14}
         ranked={k:s/25 for k,s in matched.items()}
-        subjects,actions=feature_matches(d,terms,features)
+        subjects,actions,alternatives=feature_matches(d,terms,features)
         for score,k in subjects:
             boosted=score+min(matched.get(k,0)/55,3)
             ranked[k]=max(ranked.get(k,0),boosted)
@@ -218,6 +218,36 @@ class Reader:
 
         # Offer a guided comparison only when several signals agree. Leave
         # strong phrase matches, tools, and the primary exercise reachable.
+        # Attach a section locator after ranking, without mutating the
+        # shared guide or changing its canonical address in exact lookup.
+        def focus(rows):
+            if alternatives and rows:
+                value,route=alternatives[0]
+                options=d['activitiesIndex']+[r for _,_,r in d['architecture']+d['guides']]
+                alternative=next(r for r in options if r[0]==route)
+                # Two generic clues can displace a better result. Require a
+                # third and preserve requested files and comparison controls.
+                rival=next((r for r in rows if r[2]!=rows[0][2]),None)
+                same_chapter=(rival and rows[0][3]==rival[3]=='Passage' and
+                              rows[0][2].partition('#')[0]==rival[2].partition('#')[0])
+                guarded=rival and (same_chapter or rival[3]=='Kit' or
+                                   (rival[0]=='parameter-history' and (model or compare and value<4)) or
+                                   (rival[3]=='Activity' and alternative[3]=='Guide'))
+                if value>=3 and not guarded and rows[0][3]!='Kit' and alternative[2]!=rows[0][2]:
+                    rows=rows[:1]+[alternative]+rows[1:]
+            result=[]
+            for r in rows:
+                if r[3]=='Guide':
+                    i=next(i for i,(_,_,v) in enumerate(d['guides']) if v[0]==r[0])
+                    scores=[ranked.get(k,0) for k in d['members'][i]]
+                    best=max(scores)
+                    if best>=3 and scores.count(best)==1 and r[0] not in ('guide:effects','guide:receiver'):
+                        n=scores.index(best)+1
+                        r=r.copy()
+                        r[2]+=f'#reading-{n}'
+                        r[4]=f'Start with passage {n}. '+r[4]
+                result.append(r)
+            return result
         rows=choose(hits)
         pair=[]
         for row in rows:
@@ -230,11 +260,11 @@ class Reader:
         conflict=(preferred and direct and direct[3]=='Passage' and
                   direct[2]!=pair[0][2] and candidates[0][0]>=4)
         if conflict and preferred[0][0]=='parameter-history':
-            return [direct]+preferred+rows
+            return focus([direct]+preferred+rows)
         if (not pair or pair[0][0] in ('parameter-history','five-paths') or
             len(pair)>1 and pair[1][3] in ('Kit','Activity','Essay') or
             any(v[0]>=3 for v in prox.values())):
-            return rows
+            return focus(rows)
         lexical={r[0]:s for s,r in guides}
         weight=3.5
         choice=None
@@ -245,8 +275,8 @@ class Reader:
             if value>weight:
                 choice=guide_row;weight=value
         if choice and conflict and candidates[0][0]>weight:
-            return [direct,pair[0],choice]+rows
-        return pair[:1]+[choice]+rows if choice else rows
+            return focus([direct,pair[0],choice]+rows)
+        return focus(pair[:1]+[choice]+rows if choice else rows)
     def search(self,q):
         q=q.strip()
         if not 0<len(q)<=320:raise ValueError('Expected 1–320 characters')
@@ -287,6 +317,11 @@ class Reader:
         topics=[w for w in terms if w in i['clarify']]
         focus=[w for w in topics if w not in broad]
         target=next(iter(focus or [w for w in topics if w in i['specific'].split()] or topics),None)
+        # In a short request, a verb can also be a topic. Use the noun
+        # after the determiner when the other reading is only boilerplate.
+        for a,b in zip(terms,terms[1:]):
+            if a in ('a','an','the','my','our') and b in topics and not set(terms)-{b}-broad:
+                target=b
         if target and not set(terms)-{target}-broad:return clarify(target)
         matches=lambda a,b:all(re.search('(?:^| )('+s+')',t) for s in (a,b))
         quick={r[0]:r for r in d['quick']}
@@ -306,7 +341,8 @@ class Reader:
                 if label==observed:return -1
                 return i['ordering'].index(label) if label=='replication' or matches(i['prefer'][label],'.') else 10
             label,why=min(limits,key=lambda pair:priority(pair[0]))
-            details=[s for pattern,s in i['details'][label] if matches(pattern,'.')]
+            reasons=self.get(f'explore/senses/evidence-{label}.json')['details']
+            details=[s for pattern,s in reasons if matches(pattern,'.')]
             why=' '.join([why]+details[:2])
             return ([quick['notice-budget']] if re.search('where do i try|can i practice|can i try',t) else []),why
         found=[(quick[k],why) for label,a,b,k,why in i['families'] if matches(a,b) and k in quick and not (nonmodel and label in ('architecture','model reference'))]

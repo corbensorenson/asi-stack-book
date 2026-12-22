@@ -1577,3 +1577,6 @@ header nav a{height:auto}
 .kit{padding:1.2rem 0;border-top:1px solid currentColor;scroll-margin-top:5rem;overflow-wrap:anywhere}
 .kit:target{border-inline-start:4px solid currentColor;padding-inline-start:1rem}
 .kit code{white-space:pre-wrap;overflow-wrap:anywhere}
+
+.story details.reading{scroll-margin-top:6rem}
+.story details.reading:target>summary{border-inline-start:3px solid currentColor;padding-inline-start:.7rem}

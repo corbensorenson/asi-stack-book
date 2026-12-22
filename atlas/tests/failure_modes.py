@@ -35,7 +35,7 @@ def audit(root, panels, output):
                     continue
                 direct = next((j for j,u in enumerate(urls,1) if matches(u)),None)
                 embedded = next((j for j,u in enumerate(urls,1)
-                                 if any(matches(x) for x in guides.get(u,()))),None)
+                                 if any(matches(x) for x in guides.get(u.partition("#")[0],()))),None)
                 if direct and direct <= 2:
                     reason = 'direct'
                 elif embedded and embedded <= 2:

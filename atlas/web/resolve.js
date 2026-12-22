@@ -45,7 +45,12 @@ function clarify(norm,i){
  const broad=new Set(i.broad.split(' '));
  const words=norm.split(' ').map(w=>w.endsWith('s')&&Object.hasOwn(i.clarify,w.slice(0,-1))?w.slice(0,-1):w);
  const topics=words.filter(x=>Object.hasOwn(i.clarify,x));
- const k=topics.find(w=>!broad.has(w))||topics.find(w=>i.specific.split(' ').includes(w))||topics[0];
+ let k=topics.find(w=>!broad.has(w))||topics.find(w=>i.specific.split(' ').includes(w))||topics[0];
+ for(let j=1;j<words.length;j++){
+   const b=words[j];
+   if(['a','an','the','my','our'].includes(words[j-1])&&topics.includes(b)&&
+      words.every(w=>w===b||broad.has(w)))k=b;
+ }
  if(k&&words.every(w=>w===k||broad.has(w)))return k;
 }
 function companion(q,d,stem,vectors){
@@ -70,7 +75,7 @@ function companion(q,d,stem,vectors){
 }
 function featureMatches(index,terms,posts){
  const features=Object.assign(Object.create(null),index.functionWords,...posts.map(p=>p.features));
- const counts=new Map(),groups=[[],[]];
+ const counts=new Map(),groups=[[],[],[]];
  for(const term of terms)for(const tag of features[term]||[]){
    const key=tag>>2,side=tag&3,[n,x,y]=counts.get(key)||[0,0,0];
    counts.set(key,[n+1,x+(side&1),y+(side>>1)]);
@@ -78,7 +83,7 @@ function featureMatches(index,terms,posts){
  for(const [j,[n,x,y]] of [...counts].sort((a,b)=>a[0]-b[0])){
    if(n>=2&&x&&y){
      const [row,length]=index.subjects[j];
-     groups[j>=index.actions?1:0].push([n+x*.35+2/length,row]);
+     groups[j>=index.contrasts?2:j>=index.actions?1:0].push([n+x*.35+2/length,row]);
    }
  }
  return groups.map(group=>group.sort((a,b)=>b[0]-a[0]));
@@ -127,6 +132,7 @@ async function rank(q,d,get,ok,lead){
  }
  const guides=cues('guides'),essay=cues('architecture');
  const model=/\b(qwen|gemma|deepseek|ouro|huginn|mamba|rwkv|mla|deltanet)\b/.test(q);
+ const compare=/\b(layer|layers|parameter|parameters|attention|gemma|qwen|deepseek|mamba|expert|experts|moe|loop|depth|width|ouro|huginn|embedding)\b/.test(q);
  const useEssay=essay.length&&(model||lead[0]?.[0]==='parameter-history');
  const content=words.filter(w=>(w.length>2||/^\d{2}$/.test(w))&&!d.stop.includes(w)).map(stem);
  const selected=[...new Set(content)].slice(0,12);
@@ -144,7 +150,7 @@ async function rank(q,d,get,ok,lead){
  });
  const matched=new Map([...scores].filter(([,v])=>v[0]>=14).map(([k,[s,n]])=>[k,s*n**.65]));
  const ranked=new Map([...matched].map(([k,s])=>[k,s/25]));
- const [subjects,actions]=featureMatches(d,terms,posts);
+ const [subjects,actions,alternatives]=featureMatches(d,terms,posts);
  for(const [score,k] of subjects){
    const boosted=score+Math.min((matched.get(k)||0)/55,3);
    ranked.set(k,Math.max(ranked.get(k)||0,boosted));
@@ -166,7 +172,6 @@ async function rank(q,d,get,ok,lead){
  const top=[...ranked].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,4);
  const candidates=(await Promise.all(top.map(async([k,s])=>[s,(await get('landing/'+(k%512).toString(16).padStart(2,'0')+'.json')).rows[Math.floor(k/512)]]))).filter(x=>ok(x[1]));
  if(useEssay){
-   const compare=/\b(layer|layers|parameter|parameters|attention|gemma|qwen|deepseek|mamba|expert|experts|moe|loop|depth|width|ouro|huginn|embedding)\b/.test(q);
    const contextual=/\b(rolling|sliding|window|latent|mla|grouped|head|heads|ring|slot|cyclic|token|tokens|cache|lookup|formula)\b/.test(q);
    candidates.push([essay[0][0]+(model?3.4:compare&&!contextual?1.8:0),essay[0][1]]);
  }
@@ -211,13 +216,36 @@ async function rank(q,d,get,ok,lead){
      return [...preferred,...hits.slice(0,2),...guide.slice(0,1),...hits.slice(2),...lead,...guide.slice(1)];
    return [...preferred,...hits.slice(0,1),...guide.slice(0,1),...hits.slice(1),...lead,...guide.slice(1)];
  }
+ function focus(rows){
+   if(alternatives.length&&rows.length){
+     const [value,route]=alternatives[0];
+     const alternative=d.activitiesIndex.concat([...d.architecture,...d.guides].map(r=>r[2])).find(r=>r[0]===route);
+     const rival=rows.find(r=>r[2]!==rows[0][2]);
+     const sameChapter=rival&&rows[0][3]==='Passage'&&rival[3]==='Passage'&&
+         rows[0][2].split('#')[0]===rival[2].split('#')[0];
+     const guarded=rival&&(sameChapter||rival[3]==='Kit'||rival[0]==='parameter-history'&&(model||compare&&value<4)||
+         rival[3]==='Activity'&&alternative[3]==='Guide');
+     if(value>=3&&!guarded&&rows[0][3]!=='Kit'&&ok(alternative)&&alternative[2]!==rows[0][2])
+       rows=[rows[0],alternative,...rows.slice(1)];
+   }
+   return rows.map(r=>{
+     if(r[3]!=='Guide'||['guide:effects','guide:receiver'].includes(r[0]))return r;
+     const i=d.guides.findIndex(([,,v])=>v[0]===r[0]);
+     const scores=d.members[i].map(k=>ranked.get(k)||0),best=Math.max(...scores);
+     if(best<3||scores.indexOf(best)!==scores.lastIndexOf(best))return r;
+     const next=r.slice(),n=1+scores.indexOf(best);
+     next[2]+='#reading-'+n;
+     next[4]='Start with passage '+n+'. '+next[4];
+     return next;
+   });
+ }
  const rows=await choose(),first=rows[0],second=rows.find(r=>r[2]!==first?.[2]);
  const direct=candidates[0]?.[1];
  const conflict=preferred.length&&direct?.[3]==='Passage'&&direct[2]!==first?.[2]&&candidates[0][0]>=4;
  if(conflict&&preferred[0][0]==='parameter-history')
-   return [direct,...preferred,...rows];
+   return focus([direct,...preferred,...rows]);
  if(!first||['parameter-history','five-paths'].includes(first[0])||
-    ['Kit','Activity','Essay'].includes(second?.[3])||[...prox.values()].some(v=>v[0]>=3))return rows;
+    ['Kit','Activity','Essay'].includes(second?.[3])||[...prox.values()].some(v=>v[0]>=3))return focus(rows);
  const lexical=new Map(guides.map(([s,r])=>[r[0],s]));
  let weight=3.5,choice;
  d.guides.forEach(([,,row],i)=>{
@@ -227,8 +255,8 @@ async function rank(q,d,get,ok,lead){
        [.45,.3,.2].reduce((s,x,j)=>s+x*(relevance[j]||0),0);
    if(value>weight){choice=row;weight=value}
  });
- if(choice&&conflict&&candidates[0][0]>weight)return [direct,first,choice,...rows];
- return choice?[first,choice,...rows]:rows;
+ if(choice&&conflict&&candidates[0][0]>weight)return focus([direct,first,choice,...rows]);
+ return focus(choice?[first,choice,...rows]:rows);
 }
 async function lexical(query,get,ok){
  const terms=new Set(simple(query).split(' ').filter(x=>x.length>3&&!/^(that|this|what|when|where|which|from|have|does|with|would|about|should|could|there|then|will|their|into|show|need|they|than|your|some|more|make|were|book)$/.test(x)));
@@ -274,7 +302,8 @@ async function resolveQuery(query,d,get,collection=''){
  const choices=[...(i?.families||[]),...(i?.topics||[]).map(([a,b,k,why])=>['topic',a,b,k,why])].filter(([label,a,b])=>matches(a,b)&&(!['architecture','model reference'].includes(label)||!except('model')||except('model-name')))||[];
  const lead=(target)=>d.quick.find(r=>r[0]===target&&ok(r));
  if(limits){
-   const details=i.details[limits[0]].filter(([pattern])=>matches(pattern,'.')).slice(0,2).map(r=>r[1]);
+   const reasons=await get('senses/evidence-'+limits[0]+'.json');
+   const details=reasons.details.filter(([pattern])=>matches(pattern,'.')).slice(0,2).map(r=>r[1]);
    const gap=[limits[3],...details].join(' ');
    return {gap,rows:/where do i try|can i practice|can i try/.test(norm)?[lead('notice-budget')].filter(Boolean):[],why:limits[0]};
  }

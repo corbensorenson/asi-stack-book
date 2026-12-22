@@ -1,6 +1,18 @@
 (() => {
   "use strict";
   const revision = document.querySelector('meta[name="book-revision"]')?.content;
+  // Fixed section numbers only. The search text never enters the address.
+  function revealReading(){
+    if(!/^#reading-[1-9][0-9]*$/.test(location.hash))return;
+    const el=document.getElementById(location.hash.slice(1));
+    if(!el?.matches('details.reading'))return;
+    el.open=true;
+    el.scrollIntoView({block:'start'});
+  }
+  if(document.querySelector('details.reading')){
+    revealReading();
+    window.addEventListener('hashchange',revealReading);
+  }
   async function legacy() {
     if (!/^#(read|map|compare|home)(\/|$)/.test(location.hash)) return;
     const [mode,...args] = location.hash.slice(1).split('/');
