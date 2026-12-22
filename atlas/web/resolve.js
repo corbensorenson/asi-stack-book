@@ -104,6 +104,11 @@ function competingReading(norm,i,fallback){
  if(raw.length>18||/\d/.test(norm))return fallback;
  const cues=i.ambiguity,words=new Set(raw);
  const light=new Set((i.broad+' '+cues.light).split(' '));
+ const adjust=new Set((cues.adjust||'').split(' '));
+ const changing=raw.some(w=>adjust.has(w));
+ const core=[...words].filter(w=>!light.has(w)&&!adjust.has(w)&&!(changing&&w==='stop'));
+ if(core.length===1&&(changing||hit(words,'outcome result outcomes results'))&&
+    Object.hasOwn(i.clarify,core[0]))return core[0];
  for(const [k,a,b] of cues.pairs){
    const known=new Set((a+' '+b).split(' '));
    if(hit(words,a)&&hit(words,b)&&[...words].filter(w=>!light.has(w)&&!known.has(w)).length<=1)return k;

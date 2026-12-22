@@ -244,6 +244,15 @@ def competing_reading(text, intent, fallback):
     cues=intent['ambiguity']
     words=set(raw)
     light=set((intent['broad']+' '+cues['light']).split())
+    # In "does a different X change the result?" qualify X. Likewise
+    # "stop increasing X" asks about a resource, not a shutdown policy.
+    # With a second concrete subject, leave the original routing intact.
+    adjust=set(cues.get('adjust','').split())
+    core=words-light-adjust
+    if words & adjust:core.discard('stop')
+    if len(core)==1 and (words & adjust or words & {'outcome','result','outcomes','results'}):
+        term=next(iter(core))
+        if term in intent['clarify']:return term
     # Compound terms can mean something quite different from their parts.
     for key,a,b in cues['pairs']:
         if (words.intersection(a.split()) and words.intersection(b.split()) and

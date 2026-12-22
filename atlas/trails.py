@@ -248,7 +248,7 @@ def install(src,out,volumes,book,page,read,save):
     index['worked']={
         'shortcuts':sorted(r[0] for r in index['quick']+index['activitiesIndex'] if r[2] in worked),
         'explain':r'why|how|what|when|which|who|does|did|do|would|will|can|could|should|is|are|answer|solution|explain|worked|calculate|compare|result|outcome',
-        'practice':r'practice|practise|quiz|exercise for|exercise to|try|attempt|by myself|on my own|no (?:answers?|solutions?|spoilers?)|without (?:the |an? )?(?:answers?|solutions?|spoilers?|help)|hint|download|where (?:can|do) i|find|locate'
+        'practice':r'practice|practise|quiz|worksheet|exercise for|exercise to|(?:which|what) (?:[a-z]+ )?exercise|(?:do|run|edit|start|repeat|try) (?:a |an |the )?(?:[a-z]+ )?exercise|starter (?:code|file|kit)|command|try|attempt|by myself|on my own|no (?:answers?|solutions?|spoilers?)|without (?:the |an? )?(?:answers?|solutions?|spoilers?|help)|hint|download|where (?:can|do) i|find|locate'
     }
 
     offset=len(extra)+sum(len(v['sections']) for v in volumes)
