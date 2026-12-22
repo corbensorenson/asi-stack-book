@@ -63,4 +63,3 @@ class ReplayStudies(unittest.TestCase):
         runs["consumer-delivery"]["metrics"]["target"][2] += 1
         with self.assertRaises(ValueError):
             studies.short_table(questions,".")
-
