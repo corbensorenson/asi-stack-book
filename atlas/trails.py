@@ -125,6 +125,9 @@ def install(src,out,volumes,book,page,read,save):
             target='/experiments/intelligence_development/'+file+'.html'+('#'+anchor if anchor else '')
             launch=f'<p><a class="btn" href="{target}">{label}</a> in this browser</p>'
 
+        notes=comparison if slug in ('receiver','effects') else []
+        comparison_link=(' · <a href="#receiver-comparisons">Compare the three receiver tests</a>'
+                         if notes else '')
         for n,key in enumerate(keys.split(),1):
             [(v,s)]=sections[key]
             packet=read(src/s['file'])
@@ -136,12 +139,11 @@ def install(src,out,volumes,book,page,read,save):
             body=''.join('<p>'+esc(p)+'</p>' for p in packet['text'].split('\n\n')[1:] if p.strip())
             parts.append(f'<details id="reading-{n}" class="reading"><summary>{n}. {heading}</summary>'
                          f'<p><a href="{esc(path)}">Original section, tables and notes</a> in '
-                         f'<a href="{esc(owner)}">{esc(v["title"])}</a></p>{body}</details>')
-        notes=comparison if slug in ('receiver','effects') else []
+                         f'<a href="{esc(owner)}">{esc(v["title"])}</a>{comparison_link}</p>{body}</details>')
         worked=''
         if notes:
             items=''.join(f'<li><a href="{item["url"]}">{esc(item["label"])}</a><p>{esc(item["text"])}</p></li>' for item in notes)
-            worked=f'<section><h2>Does the second check need its own service?</h2><p>Change one assumption at a time. The three experiments use different case sets.</p><ol>{items}</ol></section>'
+            worked=f'<section id="receiver-comparisons"><h2>Does the second check need its own service?</h2><p>Change one assumption at a time. The three experiments use different case sets.</p><ol>{items}</ol></section>'
         k=kits[kit]
         save(out/'guides'/(slug+'.json'),dict(book=book,id=ident,title=title,decision=decision,
             sources=sources,practice=k,limit=LIMIT,comparisons=notes))

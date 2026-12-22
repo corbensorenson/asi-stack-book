@@ -618,13 +618,15 @@ async function rank(q,d,get,ok,lead,raw=q){
  async function comparePassages(rows){
    if(!rows.length||!d.passageRank)return rows;
    const pair=[rows[0],rows.find(r=>r[2]!==rows[0][2])];
-   if(!pair[1]||pair.some(r=>!['Guide','Passage'].includes(r[3])||r[2].endsWith('/')))return rows;
+   if(!pair[1])return rows;
    const front=new Map();
    for(const [slot,r] of pair.entries()){
+     if(!['Guide','Passage'].includes(r[3])||r[2].endsWith('/'))continue;
      const k=visibleSource(r,d,located);
      if(k===undefined||k>=d.passageCount||front.has(k))return rows;
      front.set(k,[slot,Number(r[3]==='Guide'),Number(preferred[0]?.[2]===r[2])]);
    }
+   if(!front.size)return rows;
    const editorial=Object.values(d.shortcuts).some(k=>front.has(k));
    const roots=new Map(guides.map(([s,r])=>[r[0],s])),groups=new Map();
    d.guides.forEach(([,,r],j)=>{
@@ -667,11 +669,14 @@ async function rank(q,d,get,ok,lead,raw=q){
      prob.set(k,score(x));
      if(!front.has(k)&&(rival===undefined||prob.get(k)>prob.get(rival)))rival=k;
    }
-   const [a,b]=front.keys(),old=prob.get(a)<prob.get(b)?a:b;
+   const [a,b]=front.keys(),old=b===undefined||prob.get(a)<prob.get(b)?a:b;
    if(rival===undefined)return rows;
    const advantage=prob.get(rival)-prob.get(old),current=support.get(old),other=support.get(rival);
    if(advantage<=.10)return rows;
-   if(editorial&&advantage<=.60&&(advantage<=.30||current[5]||current[11]>=2||other[11]<2))return rows;
+   const corroborated=!current[2]&&other[11]>=Math.max(3,current[11]+2)&&other[12]>=Math.max(5,current[12]+2)
+     &&(!current[5]||other[15])&&(current[14]<2||other[14])&&(!current[7]||other[7]);
+   if(front.size===1&&!corroborated)return rows;
+   if(editorial&&!corroborated&&advantage<=.60&&(advantage<=.30||current[5]||current[11]>=2||other[11]<2))return rows;
    if(current[2]&&current[14]>=2&&!other[14])return rows;
    if((current[7]||current[8]&&current[15])&&!(other[7]||other[8]||other[15]))return rows;
    const row=await landing(rival);
@@ -679,8 +684,42 @@ async function rank(q,d,get,ok,lead,raw=q){
    pair[front.get(old)[0]]=row;
    return [...pair,...rows];
  }
+ function focusGuides(rows){
+   if(!rows.length)return rows;
+   const pair=[rows[0],rows.find(r=>r[2]!==rows[0][2])].filter(Boolean);
+   if(!pair.some(r=>r[3]==='Guide'))return rows;
+   const decisions=new Set(tags.filter(k=>k%3===1).map(k=>Math.floor(k/3)));
+   const score=k=>{
+     const [value,count]=specific.get(k)||[0,0];
+     return Math.round(value*count**.15);
+   };
+   for(const [slot,row] of pair.entries()){
+     if(row[3]!=='Guide')continue;
+     const receiver=['guide:receiver','guide:effects'].includes(row[0]);
+     if(receiver&&/\b(compare|comparison|both|extra|second|simulation|experiment|projections?|matched|equal|rate|counts?|closures?|\d+)\b/.test(q))continue;
+     const i=d.guides.findIndex(([,,g])=>g[0]===row[0]),members=d.members[i];
+     const old=visibleSource(row,d,located);
+     const exclude=pair.length===2?visibleSource(pair[1-slot],d,located):undefined;
+     if(old!==undefined&&old===exclude)pair[slot]=d.guides[i][2];
+     const choices=members.filter(k=>k!==exclude).sort((a,b)=>score(b)-score(a)||a-b);
+     const [best,runner]=choices;
+     if(best===undefined||best===old||(specific.get(best)?.[1]||0)<2)continue;
+     if(score(best)<Math.max(14,score(runner)+3))continue;
+     if(old!==undefined&&old!==exclude){
+       if(score(best)<score(old)+3||decisions.has(old)&&!decisions.has(best))continue;
+       if(!(decisions.has(best)&&!decisions.has(old)||prox.has(best)&&!prox.has(old)||
+           !specific.has(old)&&sections.get(best)?.[1]>=3))continue;
+     }
+     const pos=members.indexOf(best)+1,selected=row.slice();
+     selected[2]=row[2].split('#')[0]+'#reading-'+pos;
+     selected[4]='Start with passage '+pos+'. '+d.guides[i][2][4];
+     pair[slot]=selected;
+   }
+   return [...pair,...rows.filter(r=>pair.every(item=>item[0]!==r[0]))];
+ }
  async function focus(rows){
-   return comparePassages(comparisonReading(await resolveSources(rows),d,raw,terms,posts,alphabet,ok));
+   const chosen=await comparePassages(comparisonReading(await resolveSources(rows),d,raw,terms,posts,alphabet,ok));
+   return focusGuides(chosen);
  }
  async function resolveSources(rows){
    if(alternatives.length&&rows.length){

@@ -459,12 +459,13 @@ def compare_passages(rows,index,lookup,landing,signals,alphabet,preferred):
     second=next((r for r in rows if r[2]!=rows[0][2]),None)
     if second is None:return rows
     pair=[rows[0],second]
-    if any(r[3] not in ('Guide','Passage') or r[2].endswith('/') for r in pair):return rows
     front={}
     for slot,r in enumerate(pair):
+        if r[3] not in ('Guide','Passage') or r[2].endswith('/'):continue
         k=visible_source(r,index,lookup)
         if k is None or k>=index['passageCount'] or k in front:return rows
         front[k]=(slot,int(r[3]=='Guide'),int(bool(preferred and r[2]==preferred[0][2])))
+    if not front:return rows
     # Editorial shortcuts include the reader's first exercise and its partner.
     editorial=any(k in front for k in index['shortcuts'].values())
     features=dict(passage_features(index,front,signals))
@@ -479,7 +480,13 @@ def compare_passages(rows,index,lookup,landing,signals,alphabet,preferred):
     current,other=features[old],features[rival]
     # A hand-picked pair is a strong prior. Require either a large lead
     # or a clear mismatch between the question and the displaced text.
-    if editorial and advantage<=.60:
+    # In a mixed pair only a reading can lose its place. Two text
+    # fields must each cover at least two additional query terms.
+    corroborated=(not current[2] and other[11]>=max(3,current[11]+2)
+                  and other[12]>=max(5,current[12]+2) and (not current[5] or other[15])
+                  and (current[14]<2 or other[14]) and (not current[7] or other[7]))
+    if len(front)==1 and not corroborated:return rows
+    if editorial and advantage<=.60 and not corroborated:
         if advantage<=.30 or current[5] or current[11]>=2 or other[11]<2:return rows
     # Keep a focused reading if it names the subject repeatedly and
     # the rival lacks a subject match altogether.
@@ -488,6 +495,48 @@ def compare_passages(rows,index,lookup,landing,signals,alphabet,preferred):
     source=landing(rival)
     pair[front[old][0]]=source
     return pair+rows
+
+
+def focus_guides(rows,index,lookup,signals):
+    """Open a supporting reading only if it adds to the other result."""
+    sections,_,_,_,specific,_,prox,_,_,tags,_,_,_,q=signals
+    if not rows:return rows
+    pair=rows[:1]+[r for r in rows if r[2]!=rows[0][2]][:1]
+    if not any(r[3]=='Guide' for r in pair):return rows
+    decisions={k//3 for k in tags if k%3==1}
+    def score(k):
+        v,n=specific.get(k,(0,0))
+        return int(v*n**.15+.5)
+    for slot,row in enumerate(pair):
+        if row[3]!='Guide':continue
+        receiver=row[0] in ('guide:receiver','guide:effects')
+        if receiver and re.search(r'\b(compare|comparison|both|extra|second|simulation|experiment|projections?|matched|equal|rate|counts?|closures?|\d+)\b',q):continue
+        i=next(j for j,(_,_,g) in enumerate(index['guides']) if row[0]==g[0])
+        members=index['members'][i]
+        old=visible_source(row,index,lookup)
+        exclude=visible_source(pair[1-slot],index,lookup) if len(pair)==2 else None
+        # A duplicate anchor uses up both choices. Keep the direct
+        # link and restore the guide overview if no rival qualifies.
+        if old is not None and old==exclude:pair[slot]=index['guides'][i][2]
+        choices=sorted((k for k in members if k!=exclude),key=lambda k:(-score(k),k))
+        if not choices:continue
+        best=choices[0]
+        if best==old or specific.get(best,(0,0))[1]<2:continue
+        if score(best)<max(14,score(choices[1])+3 if len(choices)>1 else 0):continue
+        if old is not None and old!=exclude:
+            # Changing a focused reading requires a new action, a new
+            # matching phrase, or support missing from both text fields.
+            if score(best)<score(old)+3:continue
+            if old in decisions and best not in decisions:continue
+            if not (best in decisions and old not in decisions or
+                    best in prox and old not in prox or
+                    old not in specific and sections.get(best,(0,0))[1]>=3):continue
+        pos=members.index(best)+1
+        selected=row.copy()
+        selected[2]=row[2].partition('#')[0]+f'#reading-{pos}'
+        selected[4]=f'Start with passage {pos}. '+index['guides'][i][2][4]
+        pair[slot]=selected
+    return pair+[r for r in rows if all(r[0]!=item[0] for item in pair)]
 
 
 def comparison_reading(rows,d,raw,terms,postings,alphabet):
@@ -807,7 +856,8 @@ class Reader:
             result=comparison_reading(result,d,raw or q,terms,comparisons,alphabet)
             signals=(sections,ranked,scores,matches,specific,local,prox,tasks,subjects,tags,
                      context,guides,ts,q)
-            return compare_passages(result,d,lookup,landing,signals,alphabet,preferred)
+            result=compare_passages(result,d,lookup,landing,signals,alphabet,preferred)
+            return focus_guides(result,d,lookup,signals)
 
         def resolve_sources(rows):
             if alternatives and rows:
