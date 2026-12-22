@@ -66,11 +66,25 @@
      if(document.activeElement===q||form.contains(document.activeElement))state.focus({preventScroll:true});
    }catch{state.textContent='Search data unavailable or out of date. Retry or use the book directory below.'}
  }
+ // Keep new questions out of copied addresses. Existing public heading links
+ // and old bookmarks still use #q=. Back and Forward restore the tab's state.
  function restore(){
-   const p=new URLSearchParams(location.hash.startsWith('#q=')?location.hash.slice(1):location.search);
-   q.value=p.get('q')||'';kind.value=p.get('kind')||'';
-   if(q.value)search();else{results.replaceChildren();state.textContent=''}
+   const preset=location.hash.startsWith('#q=')?location.hash.slice(1):location.search;
+   const p=new URLSearchParams(preset);
+   const saved=!preset&&history.state?.atlasSearch;
+   q.value=saved?.text||p.get('q')||'';
+   kind.value=saved?.collection||p.get('kind')||'';
+   if(q.value)search();else{++run;results.replaceChildren();state.textContent=''}
  }
- form.onsubmit=e=>{e.preventDefault();history.pushState(null,'','#'+new URLSearchParams({q:q.value,kind:kind.value}));search()};
- addEventListener('popstate',restore);restore();
+ form.onsubmit=e=>{
+   e.preventDefault();
+   history.pushState({atlasSearch:{text:q.value,collection:kind.value}},'',location.pathname);
+   search();
+ };
+ addEventListener('popstate',restore);
+ if(typeof resolveQuery==='function'){
+   q.disabled=false;
+   form.querySelector('button').disabled=false;
+   restore();
+ }else state.textContent='Search unavailable. Use the chapter directory below.';
 })();
