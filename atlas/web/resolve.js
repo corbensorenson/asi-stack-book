@@ -46,7 +46,7 @@ function clarify(norm,i){
  const words=norm.split(' ').map(w=>w.endsWith('s')&&Object.hasOwn(i.clarify,w.slice(0,-1))?w.slice(0,-1):w);
  const topics=words.filter(x=>Object.hasOwn(i.clarify,x));
  const k=topics.find(w=>!broad.has(w))||topics.find(w=>i.specific.split(' ').includes(w))||topics[0];
- if(k&&words.every(w=>w===k||broad.has(w)))return i.clarify[k];
+ if(k&&words.every(w=>w===k||broad.has(w)))return k;
 }
 function companion(q,d,stem){
  const p=d.prior;
@@ -148,6 +148,10 @@ async function lexical(query,get,ok){
 async function resolveQuery(query,d,get,collection=''){
  const i=d.intents,norm=key(query).split(' ').map(w=>i?.variants&&Object.hasOwn(i.variants,w)?i.variants[w]:w).join(' ');
  const explicit=/^[^\s]+(?:#|:|\/)[^\s]*$/u.test(query);
+ async function sense(word){
+   const group=i.clarify[word];
+   return (await get('senses/'+group+'.json')).entries[word];
+ }
  const [work,version]=reference(query);
  let all=await addresses(work,get);
  const phrase=simple(query);
@@ -161,15 +165,15 @@ async function resolveQuery(query,d,get,collection=''){
    const rows=all.filter(ok);
    if(version&&rows.length&&!rows.every(r=>r[4].split(/[, ]/).includes(version)))return {rows,gap:'Edition mismatch. '+version+' is not documented as reviewed. Related work only.',why:'Work match only'};
    return {rows,change:!rows.length,why:rows.length>1?'Several records share this address':'Exact record',
-     gap:rows.length?(!explicit&&i?.clarify&&Object.hasOwn(i.clarify,norm)?i.clarify[norm]:''):'This record is outside the selected collection.'};
+     gap:rows.length?(!explicit&&i?.clarify&&Object.hasOwn(i.clarify,norm)?await sense(norm):''):'This record is outside the selected collection.'};
  }
  if(explicit)return {rows:[],gap:'No such identifier in this edition. Check the ID or reopen the original edition.'};
 
  const matches=(a,b)=>[a,b].every(source=>new RegExp('(?:^| )('+source+')').test(norm));
  const question=norm.replace(/^(tell me about|what about|explain|help with|show me|how about|what is|which|i need help with) (the )?/,'');
- if(i&&Object.hasOwn(i.clarify,question))return {rows:[],gap:i.clarify[question],why:'Clarify'};
+ if(i&&Object.hasOwn(i.clarify,question))return {rows:[],gap:await sense(question),why:'Clarify'};
  const clarifyText=i&&clarify(norm,i);
- if(clarifyText)return {rows:[],gap:clarifyText,why:'Clarify'};
+ if(clarifyText)return {rows:[],gap:await sense(clarifyText),why:'Clarify'};
  const except=label=>i?.exceptions?.[label]&&new RegExp('(?:^| )(?:'+i.exceptions[label]+')').test(norm);
  const priority=label=>label==='replication'||matches(i.prefer[label],'.')?i.ordering.indexOf(label):10;
  const limits=i?.limits.filter(([label,a,b])=>matches(a,b)&&!except(label)).sort(([a],[b])=>priority(a)-priority(b))[0];

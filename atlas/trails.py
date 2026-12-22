@@ -105,5 +105,12 @@ def install(src,out,volumes,book,page,read,save):
     index['subjects']=subjects
     index['prior']=read(HERE/'domains.json')
     index['prior'].update(read(HERE/'companion.json'))
+    # Clarification text is read only for the selected sense. Keep the key
+    # directory local to the first request, and hash-pin each payload.
+    glossary=index['intents']['clarify']
+    index['intents']['clarify']={word:j%32 for j,word in enumerate(sorted(glossary))}
+    for group in range(32):
+        entries={k:glossary[k] for k,v in index['intents']['clarify'].items() if v==group}
+        save(out/'senses'/f'{group}.json',dict(book=book,entries=entries))
     index['guides']=routes
     save(out/'seek.json',index)

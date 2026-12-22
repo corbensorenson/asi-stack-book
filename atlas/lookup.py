@@ -148,6 +148,10 @@ class Reader:
             return [r for r in items if r[0]==name] or items
         m=re.fullmatch(r'(?:arxiv:\s*|https?://(?:www\.)?arxiv\.org/(?:abs|pdf)/)?(\d{4}\.\d{4,5})(v\d+)?(?:\.pdf)?(?:[#?].*)?',q,re.I)
         work,version=m.groups() if m else (re.sub(r'^(https?://(dx\.)?doi\.org/|doi:\s*)','',q,flags=re.I),None)
+        def clarify(k):
+            slot=self.get('explore/seek.json')['intents']['clarify'].get(k)
+            if slot is None:return None
+            return self.get(f'explore/senses/{slot}.json')['entries'][k]
         rows=address(work)
         phrase=simple(q)
         if not rows and len(phrase.split())<=5 and not re.fullmatch(r'\S*[:/#]\S*',q):
@@ -159,7 +163,7 @@ class Reader:
             if version and not all(version.lower() in re.split('[, ]',r[4]) for r in rows):
                 return rows,'Edition mismatch. '+version+' is not documented as reviewed. Related work only.'
             if re.fullmatch(r'[a-zA-Z]+[?]?',q):
-                clarification=self.get('explore/seek.json')['intents']['clarify'].get(words(q))
+                clarification=clarify(words(q))
                 if clarification:return rows,clarification
             return rows,'Exact address or alias. Follow the indicated record.'
         if re.fullmatch(r'\S*[:/#]\S*',q):return [],'No such identifier in this edition.'
@@ -167,13 +171,13 @@ class Reader:
         i=d['intents']
         t=" ".join(i.get("variants",{}).get(w,w) for w in words(q).split())
         token=re.sub(r'^(tell me about|what about|explain|help with|show me|how about|what is|which|i need help with) (the )?','',t)
-        if token in i['clarify']:return [],i['clarify'][token]
+        if token in i['clarify']:return [],clarify(token)
         broad=set(i['broad'].split())
         terms=[w[:-1] if w.endswith('s') and w[:-1] in i['clarify'] else w for w in t.split()]
         topics=[w for w in terms if w in i['clarify']]
         focus=[w for w in topics if w not in broad]
         target=next(iter(focus or [w for w in topics if w in i['specific'].split()] or topics),None)
-        if target and not set(terms)-{target}-broad:return [],i['clarify'][target]
+        if target and not set(terms)-{target}-broad:return [],clarify(target)
         matches=lambda a,b:all(re.search('(?:^| )('+s+')',t) for s in (a,b))
         quick={r[0]:r for r in d['quick']}
         def exception(label):
