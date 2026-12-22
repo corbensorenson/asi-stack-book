@@ -251,6 +251,8 @@ def install(src,out,volumes,book,page,read,save):
         'shortcuts':sorted(r[0] for r in index['quick']+index['activitiesIndex'] if r[2] in worked),
         'comparison':{
             'essay':'architecture:can-the-same-diagram-use-a-different-cache',
+            'storageTitle':'Why a tied projection can still require two cache arrays',
+            'storage':[r'gemmas?',r'kv|cache|keys?|values?|arrays?',r'tie|tied|tying|reconstruct(?:s|ed|ion)?|shared projection|alias(?:ing)?'],
             'requires':[r'gemmas?',r'12 bs?',r'cache|kv|memory|keys|retention|eviction|mib|gib'],
             'exclude':r'plot|chart|slider|axis|graph|filter|catalog|catalogue|source|citations?|download|provenance',
             'row':['activity:gemma-retention','Compare the two 12B cache calculations',

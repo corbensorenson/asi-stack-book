@@ -25,6 +25,19 @@ def check(site, output):
         row = next(r for r in rows if r[2] == target)
         assert reader.open(row)['open'] == target
         records.append(dict(q=q, note=note, links=links, scope='comparison'))
+    # An explanation should expose the storage assumption, while a
+    # practice or source request should still land above the question.
+    branch = '/architecture/index.html#branches'
+    for q in ('What is the effect of tying Gemma 4 keys and values on the KV cache?',
+              'When could a Gemma 4 backend reconstruct values to halve the global KV bytes?'):
+        rows, note = reader.search(q)
+        row = next(r for r in rows[:2] if r[2] == branch)
+        assert row[0] == source[0] and reader.open(row)['open'] == branch
+        assert row[7] == [[source[1], source[2].split('#')[1]]]
+        records.append(dict(q=q, note=note, links=[r[2] for r in rows[:2]], scope='comparison'))
+    for q in ('what does a tied gemma cache imply without spoilers', 'show the gemma tied cache source',
+              'what does a tied qwen cache imply', 'how are gemma weights tied'):
+        assert mod['worked_readings']([source], q, index) == [source]
     output.write_text(json.dumps(records, ensure_ascii=False))
     print('Worked cache comparison, source, practice and unrelated requests checked')
 

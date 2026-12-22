@@ -201,7 +201,13 @@ function workedReadings(rows,query,index,allowed=()=>true){
  const comparison=rules.comparison;
  if(comparison&&allowed(comparison.row)&&rows.slice(0,2).some(r=>r[0]===comparison.essay)){
    const match=pattern=>new RegExp('(?:^| )('+pattern+')(?= |$)').test(query);
-   if(!match(comparison.exclude)&&comparison.requires.every(match)){
+   if(comparison.storage?.length&&!match(comparison.exclude)&&comparison.storage.every(match)){
+     rows=rows.map(row=>{
+       if(row[0]!==comparison.essay||row[7]?.length!==1)return row;
+       const [[caption,fragment]]=row[7],[base,heading]=row[2].split('#');
+       return [row[0],comparison.storageTitle||caption,base+'#'+fragment,...row.slice(3,7),[[row[1],heading]]];
+     });
+   }else if(!match(comparison.exclude)&&comparison.requires.every(match)){
      rows=rows.filter(r=>r[2]!==comparison.row[2]);
      const [essay]=rows.splice(rows.findIndex(r=>r[0]===comparison.essay),1);
      rows.unshift(essay,comparison.row);

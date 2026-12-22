@@ -22,6 +22,7 @@
       return;
     }
     if(!el?.matches('details.reading,details[id^=note-],details.branches[id]'))return;
+    if(!el.open&&el.matches('details.branches'))revealed.add(el);
     el.open=true;
     el.scrollIntoView({block:'start'});
   }

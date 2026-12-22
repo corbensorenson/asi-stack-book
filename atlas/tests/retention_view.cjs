@@ -32,6 +32,20 @@ assert.equal(new URL(base).hostname, '127.0.0.1');
     await page.goto('about:blank');
     await page.goto(url+'#calculation');
     assert.equal(await calculation.evaluate(el => el.open), true);
+    const essay = base+'architecture/index.html';
+    await page.goto(essay+'#can-the-same-diagram-use-a-different-cache');
+    const branch = page.locator('#branches');
+    assert.equal(await branch.evaluate(el => el.open), false);
+    await page.goto(essay+'#branches');
+    await page.waitForFunction(() => document.querySelector('#branches').open);
+    const reasoning = await branch.innerText();
+    for (const term of ['reconstruct both uses', '128 MiB term would fall to 64',
+                        'rotates the key', 'value separately']) assert.ok(reasoning.includes(term), term);
+    await page.goBack();
+    await page.waitForFunction(() => !document.querySelector('#branches').open);
+    await page.goto('about:blank');
+    await page.goto(essay+'#branches');
+    assert.equal(await branch.evaluate(el => el.open), true);
     assert.deepEqual(errors, []);
     console.log('Bounded and full retention, launch state, return to practice and direct entry passed');
   } finally {

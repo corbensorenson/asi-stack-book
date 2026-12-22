@@ -214,7 +214,18 @@ def worked_readings(rows,query,index):
     comparison=rules.get('comparison')
     if comparison and any(r[0]==comparison['essay'] for r in rows[:2]):
         match=lambda pattern:re.search(r'(?:^| )('+pattern+r')(?= |$)',query)
-        if not match(comparison['exclude']) and all(map(match,comparison['requires'])):
+        # A projection tie concerns the physical arrays. The interactive
+        # calculator assumes separate arrays. The essay tests that premise.
+        storage=comparison.get('storage')
+        if storage and not match(comparison['exclude']) and all(map(match,storage)):
+            def open_branch(row):
+                if row[0]!=comparison['essay'] or len(row)<8 or len(row[7])!=1:return row
+                [(caption,fragment)]=row[7]
+                caption=comparison.get('storageTitle',caption)
+                base,_,heading=row[2].partition('#')
+                return [row[0],caption,base+'#'+fragment,*row[3:7],[[row[1],heading]]]
+            rows=list(map(open_branch,rows))
+        elif not match(comparison['exclude']) and all(map(match,comparison['requires'])):
             rows=[r for r in rows if r[2]!=comparison['row'][2]]
             slot=next(j for j,r in enumerate(rows[:2]) if r[0]==comparison['essay'])
             essay=rows.pop(slot)
