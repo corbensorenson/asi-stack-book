@@ -26,6 +26,11 @@ vm.runInNewContext(read('explore/tools.js','').toString(),e);
      location.pathname+'#'+el.id,el.querySelector('a').getAttribute('href')
    ]));
    assert.equal(JSON.stringify(rows),JSON.stringify(sources.map(v=>[v.locator,v.url])));
+   if(result.record.comparisons.length){
+     assert.equal(await p.locator('details.reading a[href="#receiver-comparisons"]').count(),sources.length);
+     await p.locator('#reading-1 a[href="#receiver-comparisons"]').click();
+     assert.equal(await p.locator('#receiver-comparisons:target ol li').count(),result.record.comparisons.length);
+   }
    for(const item of result.record.comparisons){
      assert.ok((await p.locator('main').innerText()).includes(item.text));
      assert.equal(await p.getByRole('link',{name:item.label,exact:true}).first().getAttribute('href'),item.url);
