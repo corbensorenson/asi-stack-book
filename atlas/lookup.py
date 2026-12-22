@@ -874,6 +874,11 @@ class Reader:
             lookup[r[2]]=k
             return r
         if related_only:
+            # A specific exercise may explain a limit. Never turn it into
+            # proof of an outcome. Require the same three roles as usual.
+            exercise=task_choice(exercises,require_all=True,variants=8)
+            if exercise:return [landing(exercise[0])]
+            if related_only=='exercise':return []
             # Only show direct passages with several strong matches together.
             # A general topic or a loose collection of hits is insufficient.
             eligible=[k for k,(score,n) in specific.items() if n>=4 and score>=32]
@@ -1340,8 +1345,9 @@ class Reader:
             rows=[row for a,b,row in evidence['related'] if evidence_match(a,b)]
             if re.search('where do i try|can i practice|can i try',t):
                 rows.insert(0,quick['notice-budget'])
-            if not rows and suggestion=='reading':
-                rows=worked_readings(self.rank(scope,d,[],scope,related_only=True),scope,d)
+            if not rows and (suggestion=='reading' or label in ('participant','runtime','universal')):
+                mode='reading' if suggestion=='reading' else 'exercise'
+                rows=worked_readings(self.rank(scope,d,[],scope,related_only=mode),scope,d)
             return rows,reason+(' Related reading only.' if rows else '')
         quotation=fold(q.strip('“”"'))
         if quotation.endswith('?') and len(quotation.split())>=5:

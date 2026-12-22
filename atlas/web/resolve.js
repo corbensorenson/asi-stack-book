@@ -438,6 +438,12 @@ async function rank(q,d,get,ok,lead,raw=q,relatedOnly=false){
    return row;
  }
  if(relatedOnly){
+   const exercise=taskChoice(exercises,true,8);
+   if(exercise){
+     const row=await landing(exercise[0]);
+     return ok(row)?[row]:[];
+   }
+   if(relatedOnly==='exercise')return [];
    // Require several strong matches together in each related passage.
    const eligible=[...specific.keys()].filter(k=>specific.get(k)[1]>=4&&specific.get(k)[0]>=32);
    eligible.sort((a,b)=>specific.get(b)[0]-specific.get(a)[0]||(ranked.get(b)||0)-(ranked.get(a)||0)||a-b);
@@ -1100,7 +1106,10 @@ async function resolveQuery(query,d,get,collection=''){
    let rows=reasons.related.filter(([a,b,row])=>evidenceMatch(a,b)&&ok(row)).map(r=>r[2]);
    if(/where do i try|can i practice|can i try/.test(norm)&&lead('notice-budget'))rows.unshift(lead('notice-budget'));
    const intro=typeof limits[3]==='number'?reasons.reasons[limits[3]]:limits[3];
-   if(!rows.length&&suggestion==='reading')rows=workedReadings(await rank(scope,d,get,ok,[],scope,true),scope,d);
+   if(!rows.length&&(suggestion==='reading'||['participant','runtime','universal'].includes(limits[0]))){
+     const mode=suggestion==='reading'?'reading':'exercise';
+     rows=workedReadings(await rank(scope,d,get,ok,[],scope,mode),scope,d);
+   }
    const gap=(reason||[intro,...details].join(' '))+(rows.length?' Related reading only.':'');
    return {gap,rows,why:limits[0]};
  }
