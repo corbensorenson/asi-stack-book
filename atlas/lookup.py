@@ -194,7 +194,7 @@ def profile_choice(scores):
     return None
 
 
-def task_choice(tags,require_all=False):
+def task_choice(tags,require_all=False,variants=1):
     """A subject and decision need independent support. Abstain on a tie."""
     counts={}
     for tag in tags:
@@ -207,9 +207,10 @@ def task_choice(tags,require_all=False):
             if subject and decision and context and n>=4:offers.append((n,k,n))
         elif subject and decision and n>=3:
             offers.append((2*n+int(context>0)+int(decision>1),k,n))
-    offers.sort(reverse=True)
-    if not offers or len(offers)>1 and offers[0][0]==offers[1][0]:return None
-    return offers[0][1:]
+    if not offers:return None
+    top=max(offers)
+    if any(score==top[0] and k//variants!=top[1]//variants for score,k,_ in offers):return None
+    return top[1]//variants,top[2]
 
 
 def visible_source(row,index,lookup):
@@ -783,6 +784,7 @@ class Reader:
         specific={}
         tags=[]
         relations=[]
+        exercises=[]
         profiles={}
         neighbours={}
         vectors=d['prior']['common'].copy()
@@ -817,6 +819,7 @@ class Reader:
                 profiles[k]=(score+weight,count+1)
             tags.extend(data.get('tasks',{}).get(t,()))
             relations.extend(data.get('relations',{}).get(t,()))
+            exercises.extend(data.get('exercises',{}).get(t,()))
             features.update(data['features'])
             if t in data['topics']:vectors[t]=data['topics'][t]
             code=data['entries'].get(t,'')
@@ -1025,6 +1028,17 @@ class Reader:
                     direct=empirical and (score>=45 and '#run-' in row[2] or '#review-' in row[2])
                     if (not protected or direct) and all(r[2]!=row[2] for r in result[:2]):
                         result.insert(1,row)
+            # The primary result stays in place. A concrete decision can
+            # supply an activity alongside a general explanation. Protect
+            # the registry run, named downloads and interactive charts.
+            choice=task_choice(exercises,require_all=True,variants=8)
+            if choice and not any(r[3] in ('Study','Evidence passage') for r in result[:2]):
+                k,_=choice
+                if (len(result)<2 or (result[1][3] in ('Guide','Passage','Activity')
+                        and not result[1][2].startswith('/architecture/'))):
+                    if all(visible_source(r,d,lookup)!=k for r in result[:2]):
+                        row=landing(k)
+                        if all(r[2]!=row[2] for r in result[:2]):result.insert(1,row)
             return result
 
         def focus_book(rows):
@@ -1327,7 +1341,7 @@ class Reader:
             if re.search('where do i try|can i practice|can i try',t):
                 rows.insert(0,quick['notice-budget'])
             if not rows and suggestion=='reading':
-                rows=self.rank(scope,d,[],scope,related_only=True)
+                rows=worked_readings(self.rank(scope,d,[],scope,related_only=True),scope,d)
             return rows,reason+(' Related reading only.' if rows else '')
         quotation=fold(q.strip('“”"'))
         if quotation.endswith('?') and len(quotation.split())>=5:

@@ -197,7 +197,7 @@ function profileChoice(scores){
  }
  if(count>=3&&top>=512&&top-runner>=320)return [best,count];
 }
-function taskChoice(tags,requireAll=false){
+function taskChoice(tags,requireAll=false,variants=1){
  const counts=new Map();
  for(const tag of tags){
    const k=Math.floor(tag/3);
@@ -212,8 +212,10 @@ function taskChoice(tags,requireAll=false){
    }else if(subject&&decision&&n>=3)offers.push([2*n+Number(context>0)+Number(decision>1),k,n]);
  }
  offers.sort((a,b)=>b[0]-a[0]);
- if(!offers.length||offers[0][0]===offers[1]?.[0])return;
- return offers[0].slice(1);
+ if(!offers.length)return;
+ const [score,ordinal,n]=offers[0],k=Math.floor(ordinal/variants);
+ if(offers.some(([s,j])=>s===score&&Math.floor(j/variants)!==k))return;
+ return [k,n];
 }
 function visibleSource(row,index,located){
  if(row[3]==='Guide'&&row[2].includes('#reading-')){
@@ -339,7 +341,7 @@ async function rank(q,d,get,ok,lead,raw=q,relatedOnly=false){
  const selected=[...new Set(content)].slice(0,cap);
  const extra=[...new Set(words.filter(w=>(w.length===2||/^\d+$/.test(w))&&!d.stop.includes(w)&&!d.shortStop.includes(w)&&!selected.includes(w)))];
  const termsToRead=selected.concat(extra.slice(0,Math.min(2,cap-selected.length)));
- const specific=new Map(),readings=new Map(),registry=new Map(),tags=[],relations=[],profiles=new Map();
+ const specific=new Map(),readings=new Map(),registry=new Map(),tags=[],relations=[],exercises=[],profiles=new Map();
  const posts=await Promise.all(termsToRead.map(t=>get('terms/'+bucket(t,d.termBuckets)+'.json')));
  const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
  const scores=new Map(),sections=new Map(),blocks=new Map(),local=new Map();
@@ -379,6 +381,8 @@ async function rank(q,d,get,ok,lead,raw=q,relatedOnly=false){
    }
    const roles=posts[j].tasks;
    if(roles&&Object.hasOwn(roles,t))tags.push(...roles[t]);
+   const exercise=posts[j].exercises;
+   if(exercise&&Object.hasOwn(exercise,t))exercises.push(...exercise[t]);
    const related=posts[j].relations;
    if(related&&Object.hasOwn(related,t))relations.push(...related[t]);
    const code=Object.hasOwn(entries,t)?entries[t]:'';
@@ -788,6 +792,15 @@ async function rank(q,d,get,ok,lead,raw=q,relatedOnly=false){
        if(ok(row)&&(!protectedResult||direct)&&!result.slice(0,2).some(r=>r[2]===row[2]))result.splice(1,0,row);
      }
    }
+   const choice=taskChoice(exercises,true,8);
+   if(choice&&!result.slice(0,2).some(r=>['Study','Evidence passage'].includes(r[3]))){
+     const [k]=choice;
+     if((!result[1]||(['Guide','Passage','Activity'].includes(result[1][3])&&!result[1][2].startsWith('/architecture/')))&&
+         result.slice(0,2).every(r=>visibleSource(r,d,located)!==k)){
+       const row=await landing(k);
+       if(ok(row)&&result.slice(0,2).every(r=>r[2]!==row[2]))result.splice(1,0,row);
+     }
+   }
    return result;
  }
  async function focusBook(rows){
@@ -1087,7 +1100,7 @@ async function resolveQuery(query,d,get,collection=''){
    let rows=reasons.related.filter(([a,b,row])=>evidenceMatch(a,b)&&ok(row)).map(r=>r[2]);
    if(/where do i try|can i practice|can i try/.test(norm)&&lead('notice-budget'))rows.unshift(lead('notice-budget'));
    const intro=typeof limits[3]==='number'?reasons.reasons[limits[3]]:limits[3];
-   if(!rows.length&&suggestion==='reading')rows=await rank(scope,d,get,ok,[],scope,true);
+   if(!rows.length&&suggestion==='reading')rows=workedReadings(await rank(scope,d,get,ok,[],scope,true),scope,d);
    const gap=(reason||[intro,...details].join(' '))+(rows.length?' Related reading only.':'');
    return {gap,rows,why:limits[0]};
  }

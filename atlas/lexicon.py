@@ -212,14 +212,17 @@ def measurement_weights(weights):
     return dict(labels=labels,bias=[weights[k][0] for k in labels],terms=' '.join(codes))
 
 
-def task_index(keys,filename='tasks.psv'):
+def task_index(keys,filename='tasks.psv',variants=1):
     """Assign each stem a single role per passage and reuse existing term reads."""
     postings=collections.defaultdict(dict)
-    seen=set()
+    # Each variant describes one decision. Never mix roles across decisions
+    # even when the same page answers two different questions.
+    counts=collections.Counter()
     for line in Path(__file__).with_name(filename).read_text().splitlines()[1:]:
         key,*facets=line.split('|')
-        if key in seen or key not in keys or len(facets)!=3:raise ValueError('Invalid task '+key)
-        seen.add(key)
+        if counts[key]>=variants or key not in keys or len(facets)!=3:raise ValueError('Invalid task '+key)
+        ordinal=variants*keys[key]+counts[key]
+        counts[key]+=1
         used=set()
         for role,facet in enumerate(facets):
             tokens=set(terms(facet))-used
@@ -227,7 +230,7 @@ def task_index(keys,filename='tasks.psv'):
             used.update(tokens)
             for token in sorted(tokens):
                 bucket=postings[shard(token,GROUPS)]
-                bucket.setdefault(token,[]).append(3*keys[key]+role)
+                bucket.setdefault(token,[]).append(3*ordinal+role)
     return postings
 
 
@@ -294,6 +297,7 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
     learned=profiles(locations)
     tasks=task_index(locations)
     relations=task_index(locations,'relations.psv')
+    exercises=task_index(locations,'exercises.psv',variants=8)
     for n, item in enumerate(kit_rows, idx+1):
         chunks[n%LANDINGS].append(kit_row(item))
     groups=collections.defaultdict(dict)
@@ -337,6 +341,7 @@ def build(src,out,save,book,volumes,extras,kit_rows,features,weights,aliases):
         if k in extra:data['readings']=extra[k]
         if k in relations:data['relations']=relations[k]
         if k in learned:data['profiles']=learned[k]
+        if k in exercises:data['exercises']=exercises[k]
         save(out/'terms'/(k+'.json'),data)
         if i<LANDINGS:save(out/'landing'/(k+'.json'),dict(book=book,rows=chunks[i]))
     return worked
