@@ -61,6 +61,8 @@ in `tests/test_feature_packets.py` as implementation code while the
 closed packet readers exist. The PR runtime checks provenance, shape,
 type and finiteness without reopening a training run.
 
+The [decision studies](../experiments/decision_studies/README.md) retain the internal E1, E2 and transfer methods. The worker and local model manifests bind inference inputs. The task builders, independent receiver and scoring programs let reviewers inspect selection and outcomes. Keep protocol revisions in Git. Keep raw decisions and answer files in local build storage. The separate `lessons.py` and `lessons.json` are reproducible numerical exercises for Chapters 55, 73 and 74. Neither exercises nor internal pilots authorize support changes.
+
 ## Write discipline
 
 Every new tracked file must have:

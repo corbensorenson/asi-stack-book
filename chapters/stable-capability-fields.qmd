@@ -130,7 +130,9 @@ candidate and its dependencies. Preserve historical regressions, incidents,
 state-migration duties, authority ceilings, expiry, and an executable fallback;
 unknown or failed obligations block default routing.
 
-[stable-capability-fields.core, label: Design rationale, support: argument] A Stable Capability Field should be a versioned, consumer-relative substitution contract binding observable semantics, authority, exact implementation and environment identity, qualification and evaluator lineage, lifecycle and incident state, preserved regressions, state movement, and effect-complete rollback duties. A candidate inherits a route only inside its evidenced scope; the record alone proves none of semantic equivalence, safe composition, evaluator independence, production safety, or successful rollback.
+[stable-capability-fields.core, label: Design rationale, support: argument] A Stable Capability Field should be a versioned, consumer-relative substitution contract rather than a capability name or implementation slot. It binds the field's semantic identity and observable interface—including admissible inputs, outputs, preconditions, postconditions, failures, abstentions, nondeterminism and resource bounds—to an authority ceiling, affected consumers, exact implementation and dependency identities, qualification context and lease, evaluator and evidence lineage, lifecycle and incident state, migration duties, preserved regressions, and effect-complete rollback obligations. A candidate may inherit a field route only for the declared consumer, use, environment, threat model, and epoch when independently checkable evidence shows the required refinement and no unauthorized authority expansion; otherwise it remains shadowed, canaried, quarantined, deprecated, residual, or rejected. The record does not by itself prove semantic equivalence, safe composition, evaluator independence, production safety, or successful rollback.
+
+A name match cannot establish equivalent behavior. A local exercise cannot establish production recovery.
 
 The claim remains at `argument` support. SCF supplies reviewed passage support for field identity, qualification, route validation, authority ceilings, lifecycle, state migration, and rollback vocabulary. VIEA supplies reviewed artifact, support-state, residual, regression, routing, and permission-envelope context. Talos supplies reviewed job, evidence, proof-bundle, replay, and uncertainty context. Ladon/Manhattan supplies reviewed handle, permission-check, controlled-injection, and compartment context. The complete authenticated `moecot` connector text is passage-reviewed, but its executable fragments, runtime behavior, and benchmark claims are not treated as locally verified.
 
@@ -392,6 +394,8 @@ Promotion and invalidation therefore bind the exact field version, operating env
 The paper provides an algorithm and invariants for this process, but no field repair or compatibility result has been executed.
 
 ## Interfaces
+
+**Conditions to check in an implementation.** A Stable Capability Field should be a versioned, consumer-relative substitution contract binding observable semantics, authority, exact implementation and environment identity, qualification and evaluator lineage, lifecycle and incident state, preserved regressions, state movement, and effect-complete rollback duties. A candidate inherits a route only inside its evidenced scope; the record alone proves none of semantic equivalence, safe composition, evaluator independence, production safety, or successful rollback.
 
 The field record exposes one identity through several deliberately narrower views:
 

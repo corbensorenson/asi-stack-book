@@ -93,6 +93,27 @@ question.
 
 </details>
 
+## How much can one wrong answer change? {#paired-audit}
+
+Suppose 20 tasks yield the following **invented pairs**. Would you budget for a 20-point improvement?
+
+| | Old correct | Old wrong |
+|:--|--:|--:|
+| New correct | 12 | 5 |
+| New wrong | 1 | 2 |
+
+Both policies saw every task. The gain is $(5-1)/20=0.20$. Just six tasks separate them. Under independent, equally likely directions of disagreement, a two-sided exact test gives $2(1+6)/64=0.21875$. One disputed reference flips a win into a loss. Now the gain is $(4-2)/20=0.10$ and the two-sided probability is 0.6875. Neither comparison demonstrates equality.
+
+[Save the calculator](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/lessons.py). Run `python3 -ISB lessons.py --flip`, then omit `--flip` to restore the original table. The decisions stay fixed. If changing the answer key instead changes a decision, stop. [P4](../products/evidence-registry/claim-citations.html#governed-usefulness.held-out-local-policy-effect) had that problem. Three QCSA refusal comparisons also depended on case names. More rows cannot repair either instrument.
+
+**Would zero errors settle it?** For independent trials with one common risk, solve $(1-p)^n=0.05$. With 20 trials the one-sided 95% upper limit is 13.91%. If these are four exact copies of each of five independent tasks, the relevant five give 45.07% for the task risk. Unknown dependence needs its own analysis.
+
+<details><summary>Try until one cutoff wins?</summary>
+
+Even under a null with five independent tests at exactly 5% each, the chance of at least one false win is $1-0.95^5=22.62$%. Reusing tasks usually couples the tests. The calculation illustrates the hazard without estimating it for that reuse. Keep the exploration, freeze one decision rule and test it on fresh lineages.
+
+</details>
+
 ## Both routes score 99 out of 100. What can you recommend? {#benchmark-first-decision}
 
 **Hold the recommendation.** An exact-answer service is testing a cache against ordinary independent evaluation. The cache avoids 20 of 100 evaluations, twice its savings threshold. Both routes miss the same required reference. The ordinary evaluator therefore fails the exactness gate too. If an independent check supports correcting the reference and both routes score 100 out of 100 on replay, recommend the cache for this workload. With perfect agreement and only nine saved evaluations, keep the ordinary evaluator.

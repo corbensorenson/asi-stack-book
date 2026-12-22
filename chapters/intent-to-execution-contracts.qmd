@@ -175,23 +175,9 @@ intent interpretation.
 ## Core Claim
 
 [intent-to-execution-contracts.core, label: Design rationale, support: argument]
-Intent-to-Execution Contracts should own a versioned, consumer-relative
-conformance relation between an accepted intent receipt and the complete
-execution lineage. Before any material dispatch, the relation binds exact
-objective and non-goals, semantic fields and precedence, authority ceiling and
-affected parties, state and environmental assumptions, allowed and forbidden
-means, artifacts and effect postconditions, verification and independence
-requirements, budgets and stop conditions, failure and compensation behavior,
-expiry and re-contract triggers, and the required receipts through plan, job,
-adapter, observed effect, artifact, delivery, feedback, and residual custody.
-Each lowering or effect must either preserve that relation under independently
-checkable evidence or stop, narrow, clarify, re-contract, compensate, or leave
-an explicit residual.
+Intent-to-Execution Contracts should own a versioned, consumer-relative conformance relation between an accepted intent receipt and the complete execution lineage. Before any material dispatch, the relation binds exact objective and non-goals, semantic fields and precedence, authority ceiling and affected parties, state and environmental assumptions, allowed and forbidden means, artifacts and effect postconditions, verification and independence requirements, budgets and stop conditions, failure and compensation behavior, expiry and re-contract triggers, and the required receipts through plan, job, adapter, observed effect, artifact, delivery, feedback, and residual custody. Each lowering or effect must either preserve that relation under independently checkable evidence or stop, narrow, clarify, re-contract, compensate, or leave an explicit residual. The contract cannot infer human intent, grant authority, choose a plan, make a tool safe, prove semantic equivalence, establish verifier correctness, or count non-release as useful execution by itself.
 
-The contract cannot infer human intent, grant authority, choose a plan, make a
-tool safe, prove semantic equivalence, establish verifier correctness, or count
-non-release as useful execution by itself. All chapter-core support therefore
-remains at `argument`.
+The core claim remains at `argument`.
 
 **Reader claim.** Execution remains faithful only while every lowering preserves the accepted objective, non-goals, authority, means, stop conditions, evidence, and residuals; a helpful change of means can still violate intent.
 

@@ -136,6 +136,30 @@ a distinction the representation has already erased. If bytes still distinguish 
 documents and the consumer ignores the difference, fix the consumer first. The
 checkpoint and recovery tests below apply whichever component changes.
 
+## Three ways to remember 1, 2, 4 {#three-memories}
+
+Would you spend twice as much on weights to process twice as many positions? Freeze a scalar model and vary only the sequence. Here are three **different** computations for the last position. They need not solve the same job.
+
+| Update | Last output | History kept for the next step |
+|:--|:--|:--|
+| Attention with scores $0, \log 2, \log 4$ | $(1 + 2·2 + 4·4)/7 = 3$ | Three key and value pairs |
+| Recurrent state $h_t=h_{t-1}/2+x_t$, initially zero | $1 → 2.5 → 5.25$ | One scalar, 5.25 |
+| Causal filter $x_t-x_{t-1}$ | $4-2=2$ | One previous value, 4 |
+
+The [attention row](../inference/attention-and-state.qmd#grow-a-row) normalizes scores by exponentiating, so the weights are 1, 2 and 4 divided by 7. With one head of width $d$ and $T$ live positions, dense decoding examines $T$ keys and $T$ values. It needs about $2Td$ multiply-accumulates and $2Td$ cached scalars, ignoring projections and normalization. A diagonal recurrence needs work and state proportional to $d$. A depthwise causal filter of width $k$ needs $kd$ multiplies and $(k-1)d$ old scalars. A dense state matrix changes that arithmetic. None of these counts times a device.
+
+**Predict before replacing.** Append 8. Can a saved recurrent scalar substitute for the filter history?
+
+<details><summary>Check the state and the schedule</summary>
+
+The filter needs 4 and returns 4. Using 5.25 would give 2.75. The recurrence returns 10.625. Reject the state swap even if the arrays fit. Doubling context doubles the populated full attention cache at fixed width. It leaves the filter history, recurrence size and weight counts fixed.
+
+Generation order is a separate choice. [LLaDA, `2.2](https://arxiv.org/pdf/2502.09992) uses a Transformer to predict masked tokens with both directions visible. In an illustrative schedule of four rounds with one evaluation each, doubling to eight doubles evaluations with the same weights. Parallel work inside a round changes elapsed time. It need not double latency. Compare the [actual checkpoint configurations](../architecture/index.html#catalog), then [price their cache](../inference/attention-and-state.qmd#kv-bytes).
+
+</details>
+
+[Run the scalar calculations](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/lessons.py) with `python3 -ISB lessons.py`.
+
 ## Where did the parameters go? {#parameter-history}
 
 Two Qwen2 checkpoints each have 28 blocks, width 3,584 and four KV heads.

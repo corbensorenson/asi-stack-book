@@ -160,18 +160,9 @@ identity, calibration, clock, pose, dependence, or environment change
 invalidates the observation receipt.
 
 [perception-sensor-fusion-and-observation-trust.core, label: Design rationale,
-support: argument] A sensor-derived claim is eligible to update a consequential
-world model or controller only when a versioned observation contract binds the
-task and required evidence; sensor and modality identities; calibration, pose,
-clock, and synchronization state; provenance and transformations; spatial,
-temporal, semantic, and population coverage; missingness, occlusion,
-saturation, and taint; per-channel predictions and uncertainty; fusion method
-and common-mode assumptions; disagreement and shift tests; active-observation
-options; freshness and expiry; downstream authority; costs; and residuals.
-Clean accuracy, cross-modal similarity, sensor count, fused confidence, source-
-reported robustness, or a formally valid record alone establishes neither
-environmental truth, causal grounding, physical safety, support, readiness,
-release, transfer, nor SOTA.
+support: argument] A consequential observation requires a versioned contract binding task need, sensor and modality identity, calibration, pose, clocks, provenance, coverage, missingness, per-channel hypotheses, alignment, fusion, dependence, disagreement, shift, active observation, freshness, authority, cost, and residuals.
+
+Two sensors using one bad clock can agree exactly and still report the wrong event.
 
 ## Mechanism
 
@@ -402,6 +393,19 @@ ObservationContract {
 ```
 
 ## Interfaces
+
+**Conditions to check in an implementation.** A sensor-derived claim is eligible to update a consequential
+world model or controller only when a versioned observation contract binds the
+task and required evidence; sensor and modality identities; calibration, pose,
+clock, and synchronization state; provenance and transformations; spatial,
+temporal, semantic, and population coverage; missingness, occlusion,
+saturation, and taint; per-channel predictions and uncertainty; fusion method
+and common-mode assumptions; disagreement and shift tests; active-observation
+options; freshness and expiry; downstream authority; costs; and residuals.
+Clean accuracy, cross-modal similarity, sensor count, fused confidence, source-
+reported robustness, or a formally valid record alone establishes neither
+environmental truth, causal grounding, physical safety, support, readiness,
+release, transfer, nor SOTA.
 
 **Mechanism.** Represent each channel as its own hypothesis packet with measurement, uncertainty, coverage, missingness, transformation history, and alternative explanations before any shared representation is admitted. **Failure mode.** Early collapse can turn absence into negative evidence or make a dominant modality overwrite a rarer but decisive signal. **Non-claim.** Multiple packets do not imply independent evidence. **Source grounding.** ImageBind supplies a shared-embedding comparator and the taxonomy supplies missing-pair questions; neither establishes trustworthy hypothesis management.
 

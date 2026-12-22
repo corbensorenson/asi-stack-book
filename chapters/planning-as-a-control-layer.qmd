@@ -158,22 +158,7 @@ a local Airflow integration or a measured advantage for this proposal.
 ## Core Claim
 
 [planning-as-a-control-layer.core, label: Design rationale, support: argument]
-Planning as a Control Layer should own a versioned, consumer-relative plan
-policy that selects and revises a partial order of obligations under uncertainty
-before execution. The policy binds the accepted command version; candidate
-decompositions and explicit abstention; typed nodes and dependency semantics;
-assumptions, observations, predictive-state and error models; context, tool,
-capability, authority, rights, resource, and verifier requirements; adequacy and
-utility predicates; lifecycle, dispatch, merge, stop, fallback, recovery, and
-replan rules; complete alternative and attempt denominators; and expected
-versus observed cost, latency, risk, and residuals.
-
-Only nodes whose dependencies and feasibility predicates are satisfied may
-request lowering and dispatch, and every feedback-driven change must preserve
-the contract or produce a scoped re-contract or residual. The plan policy does
-not grant authority, perform semantic compilation, choose a worker, execute an
-effect, validate its own predictions, or prove that a decomposition is useful,
-optimal, safe, or transferable by itself.
+Planning as a Control Layer should own a versioned, consumer-relative plan policy that selects and revises a partial order of obligations under uncertainty before execution. The policy binds the accepted command version; candidate decompositions and explicit abstention; typed nodes and dependency semantics; assumptions, observations, predictive-state and error models; context, tool, capability, authority, rights, resource, and verifier requirements; adequacy and utility predicates; lifecycle, dispatch, merge, stop, fallback, recovery, and replan rules; complete alternative and attempt denominators; and expected versus observed cost, latency, risk, and residuals. Only nodes whose dependencies and feasibility predicates are satisfied may request lowering and dispatch, and every feedback-driven change must preserve the contract or produce a scoped re-contract or residual. The plan policy does not grant authority, perform semantic compilation, choose a worker, execute an effect, validate its own predictions, or prove that a decomposition is useful, optimal, safe, or transferable by itself.
 
 **Reader claim.** A plan is a revisable control record, not a confident list of future steps. Its value appears when reality disagrees with it and the system changes course without losing authority, evidence, or stop conditions.
 

@@ -152,18 +152,9 @@ system.
 ## Core Claim
 
 [embodied-agency-real-time-control-and-physical-safety.core, label: Design
-rationale, support: argument] A symbolic action is eligible for physical
-execution only when a plant-specific control lease binds embodiment and
-workspace identity; dynamics and state-estimator versions; control period,
-latency, and jitter budgets; actuation, force, speed, energy, space, and contact
-limits; human-presence state; safe set and model assumptions; advanced,
-baseline, and stop-controller identities; switching and interlock logic;
-exploration authority; communication and power failure behavior; effect
-observation; compensation and irreversible residuals; costs; and expiry.
-Simulation success, an end-to-end model demonstration, a barrier certificate,
-a safe-RL label, a software rollback, or a schema-valid receipt alone
-establishes neither physical safety, human safety, effect reversal, support,
-readiness, release, transfer, nor SOTA.
+rationale, support: argument] Physical execution requires a plant-specific control lease binding embodiment, workspace, state estimator, dynamics, timing, force/space/contact limits, human presence, advanced/baseline/stop controllers, switching and interlocks, exploration, degraded modes, observed effects, compensation, irreversible residuals, costs, and expiry.
+
+A valid symbolic command can arrive too late for the plant to stop.
 
 **Reader claim.** A physically safe command is time-dependent: the same action can become inadmissible when its observation is stale, its deadline slips, or its stopping margin shrinks.
 
@@ -374,6 +365,19 @@ PhysicalControlLease {
 ```
 
 ## Interfaces
+
+**Conditions to check in an implementation.** A symbolic action is eligible for physical
+execution only when a plant-specific control lease binds embodiment and
+workspace identity; dynamics and state-estimator versions; control period,
+latency, and jitter budgets; actuation, force, speed, energy, space, and contact
+limits; human-presence state; safe set and model assumptions; advanced,
+baseline, and stop-controller identities; switching and interlock logic;
+exploration authority; communication and power failure behavior; effect
+observation; compensation and irreversible residuals; costs; and expiry.
+Simulation success, an end-to-end model demonstration, a barrier certificate,
+a safe-RL label, a software rollback, or a schema-valid receipt alone
+establishes neither physical safety, human safety, effect reversal, support,
+readiness, release, transfer, nor SOTA.
 
 **Mechanism.** Layer barrier functions, shields, interlocks, geofences, rate and force limits, collision monitors, and independent emergency stop so each states its model, coverage, reaction time, and infeasibility route. **Failure mode.** Constraints can conflict, omit the real hazard, or push the system into an unmodeled state. **Non-claim.** Multiple controls do not establish independent defense in depth. **Source grounding.** Barrier-function and safe-RL sources define bounded control approaches; neither validates their composition here.
 

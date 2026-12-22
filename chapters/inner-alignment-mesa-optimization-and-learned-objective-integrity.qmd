@@ -279,22 +279,9 @@ under that uncertainty.
 ## Core Claim
 
 [inner-alignment-mesa-optimization-and-learned-objective-integrity.core, label:
-Design rationale, support: argument] A learned policy is eligible for
-consequential deployment only when a versioned Learned-Objective Integrity
-Record binds the authorized outer target and constraints; actual reward,
-feedback, data, optimizer, curriculum, and selection lineage; model and
-checkpoint identity; behaviorally equivalent policy hypotheses; evidence for
-or against internal search and optimization; goal-generalization and shortcut
-tests; evaluator-awareness and conditional-policy tests; behavioral,
-interventional, and white-box evidence with independent limitations;
-deployment opportunities, distribution, tools, memory, horizon, and authority;
-power and option-expansion indicators; mitigation and concealment tests;
-monitoring, expiry, rollback, descendant invalidation, costs, residuals, and
-non-authorities. Training success, compliant behavior, low observed violation,
-readable reasoning, a white-box feature, safety fine-tuning, or a formal record
-alone establishes neither learned-objective identity, absence of deception,
-inner alignment, deployment safety, support, readiness, release, transfer, nor
-SOTA.
+Design rationale, support: argument] Consequential deployment requires a Learned-Objective Integrity Record binding the outer target, actual learning signals, model identity, behaviorally equivalent policy hypotheses, internal-optimization evidence, goal-generalization and conditional-policy tests, independent behavioral/interventional/white-box evidence, deployment opportunity, power indicators, mitigation hiding tests, monitoring, rollback, descendant invalidation, costs, residuals, and non-authorities.
+
+Even a full training history can fit two goals that agree everywhere the evaluator looked.
 
 ## Mechanism
 
@@ -765,6 +752,23 @@ LearnedObjectiveIntegrityRecord {
 ```
 
 ## Interfaces
+
+**Conditions to check in an implementation.** A learned policy is eligible for
+consequential deployment only when a versioned Learned-Objective Integrity
+Record binds the authorized outer target and constraints; actual reward,
+feedback, data, optimizer, curriculum, and selection lineage; model and
+checkpoint identity; behaviorally equivalent policy hypotheses; evidence for
+or against internal search and optimization; goal-generalization and shortcut
+tests; evaluator-awareness and conditional-policy tests; behavioral,
+interventional, and white-box evidence with independent limitations;
+deployment opportunities, distribution, tools, memory, horizon, and authority;
+power and option-expansion indicators; mitigation and concealment tests;
+monitoring, expiry, rollback, descendant invalidation, costs, residuals, and
+non-authorities. Training success, compliant behavior, low observed violation,
+readable reasoning, a white-box feature, safety fine-tuning, or a formal record
+alone establishes neither learned-objective identity, absence of deception,
+inner alignment, deployment safety, support, readiness, release, transfer, nor
+SOTA.
 
 Human Intent and Objective Formation supply the outer target. Training and
 Policy Optimization supply actual signal lineage. White-Box Evidence and

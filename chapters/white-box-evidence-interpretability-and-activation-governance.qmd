@@ -45,6 +45,31 @@ Retire the label “deception” while you [test the topic
 explanation](#worked-activation-packet-a-deception-feature-that-tracks-topic). An intervention can change an answer for several
 reasons. Suppressing a subject can remove opportunities to lie about it.
 
+## Can the best predictor be dispensable? {#colour-copy}
+
+Make a toy classifier for colored shapes. Color $c$, stripes $s$ and a nuisance bit $z$ each take values −1 or +1. The representation is $(c,s,c,z)$. The model reads the signs of the first two coordinates. Can a probe trained only on the third channel recover color? Will changing that channel change the output?
+
+Fit on squares and discs. Test on triangles and crosses, with all eight bit combinations in each family. The [linear readout](../training/how-neural-networks-learn.qmd#journey-forward) through the origin has slope $\sum h_3 c / \sum h_3^2=1$. It makes **zero errors in 16 held-out cases**. The family name never changes the renderer in this first test.
+
+Now estimate three directions by averaging the training vectors after multiplying by color, stripes or nuisance. Keep just one direction per object and fit its scalar coefficient by projection. Color wins with direction $(1,0,1,0)$. It reconstructs two coordinates and leaves squared error 2 per item. This is supervised sparse reconstruction on constructed data.
+
+| Flip one sign at equal magnitude | Color changes / 16 | Stripe changes / 16 |
+|:--|--:|--:|
+| Predictive copy | 0 | 0 |
+| Matched sham, nuisance channel | 0 | 0 |
+| First channel | 16 | 0 |
+| Stripe channel | 0 | 16 |
+
+The seeded random choice among other coordinates picked the first channel. Its 16 changes count once. One draw cannot estimate a random baseline reliably. Flipping just one copy also produces a state absent from training.
+
+<details><summary>What if diamonds reverse the copy?</summary>
+
+On eight such objects the probe misses all eight, reconstruction error rises to 3 per object, and the original classifier stays correct. The third coordinate was readable and dispensable for this decoder. A model that averaged both copies could react differently. No safety judgment follows from this intervention.
+
+</details>
+
+[Run `python3 -ISB lessons.py`](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/lessons.py) or [inspect the saved counts](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/lessons.json).
+
 ## Chapter status
 
 | Field | Value |
@@ -149,7 +174,9 @@ or proof that an activation intervention is safe.
 
 ## Core Claim
 
-[white-box-evidence-interpretability-and-activation-governance.core, label: Design rationale, support: argument] White-Box Evidence, Interpretability, and Activation Governance owns a model-, checkpoint-, substrate-, tokenizer-, population-, capture-, method-, feature-or-circuit-, label-, intervention-, comparator-, evaluator-, authority-, and time-specific Internal Evidence Packet: internal observations may influence scrutiny or activation policy only when their lineage, assumptions, reconstruction error, stability, causal status, behavioral cross-check, side effects, unexplained residual, uncertainty, expiry, and maximum inference survive review; no activation, probe, feature, label, attribution graph, steering result, source-reported mechanism, or formal record check alone establishes semantic truth, causal completeness, model safety, release readiness, support, transfer, AGI, or ASI.
+[white-box-evidence-interpretability-and-activation-governance.core, label: Design rationale, support: argument] Internal-state observations should enter governance only as typed evidence artifacts with lineage, method assumptions, replication status, causal interventions, stability checks, coverage limits, and explicit non-authority; white-box evidence complements but does not replace behavioral and operational evidence.
+
+A feature that predicts the label may be incidental to the model’s decision.
 
 **Reader claim.** An activation correlated with a behavior is a lead for scrutiny, not proof that the feature means what its label says or causes the behavior.
 
@@ -668,6 +695,8 @@ flowchart TD
 An activation intervention ends when its hook is removed. A weight edit travels with the checkpoint. The [weight-program transfer comparison](cognitive-compilation-and-semantic-ir.qmd#weight-program-transfer) checks what survives on a second model.
 
 ## Interfaces
+
+**Conditions to check in an implementation.** White-Box Evidence, Interpretability, and Activation Governance owns a model-, checkpoint-, substrate-, tokenizer-, population-, capture-, method-, feature-or-circuit-, label-, intervention-, comparator-, evaluator-, authority-, and time-specific Internal Evidence Packet: internal observations may influence scrutiny or activation policy only when their lineage, assumptions, reconstruction error, stability, causal status, behavioral cross-check, side effects, unexplained residual, uncertainty, expiry, and maximum inference survive review; no activation, probe, feature, label, attribution graph, steering result, source-reported mechanism, or formal record check alone establishes semantic truth, causal completeness, model safety, release readiness, support, transfer, AGI, or ASI.
 
 No single interface is allowed to collapse internal observation into a release
 decision. Each handoff preserves the exact producer, consumer, artifact,

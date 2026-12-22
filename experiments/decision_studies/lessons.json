@@ -1,0 +1,101 @@
+{
+  "sequence": {
+    "attention": 3.0,
+    "recurrence": 5.25,
+    "convolution": 2,
+    "repeated_steps": [
+      4,
+      8
+    ]
+  },
+  "audit": {
+    "both": 12,
+    "neither": 2,
+    "wins": 5,
+    "losses": 1,
+    "difference": 0.2,
+    "p": 0.21875,
+    "zero_upper": 0.139108,
+    "zero_upper_groups": 0.45072,
+    "five_looks": 0.226219
+  },
+  "shapes": {
+    "probe": 1.0,
+    "basis": [
+      [
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "random_index": 0,
+    "train": 16,
+    "test": {
+      "n": 16,
+      "probe_errors": 0,
+      "squared_error_per_item": 2.0,
+      "flips": {
+        "copy": [
+          0,
+          0
+        ],
+        "sham": [
+          0,
+          0
+        ],
+        "read": [
+          16,
+          0
+        ],
+        "stripe": [
+          0,
+          16
+        ],
+        "random": [
+          16,
+          0
+        ]
+      }
+    },
+    "shift": {
+      "n": 8,
+      "probe_errors": 8,
+      "squared_error_per_item": 3.0,
+      "flips": {
+        "copy": [
+          0,
+          0
+        ],
+        "sham": [
+          0,
+          0
+        ],
+        "read": [
+          8,
+          0
+        ],
+        "stripe": [
+          0,
+          8
+        ],
+        "random": [
+          8,
+          0
+        ]
+      }
+    }
+  }
+}

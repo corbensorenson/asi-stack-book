@@ -142,18 +142,9 @@ simple role-and-approval matrix.
 ## Core Claim
 
 [human-ai-organizations-delegation-and-accountability.core, label: Design
-rationale, support: argument] A human-AI organization is eligible to delegate
-consequential work only when a versioned organizational contract binds purpose
-and mandate; membership and affected parties; human, AI, and institutional
-identities; roles, competence, training, workload, and accessibility;
-information and decision rights; delegation depth, expiry, revocation, and
-separation of duties; conflicts, incentives, compensation, and benefit
-distribution; escalation, appeal, incident, and remedy paths; contribution,
-dependence, and outcome measures; accountability; succession; dissolution; and
-residual custody. A human signature, model accuracy, task reward, throughput
-gain, role label, or source-reported field result alone establishes neither
-meaningful control, legitimate authority, accountability, worker welfare,
-organizational resilience, support, readiness, release, transfer, nor SOTA.
+rationale, support: argument] Consequential delegation requires a versioned organizational contract binding charter, affected parties, actors, roles, competence, workload, accessibility, information and decision rights, delegation, separation of duties, conflicts, incentives, benefits, escalation, appeal, remedy, contribution, dependence, accountability, succession, dissolution, and residual custody.
+
+Giving a second worker a task does not transfer the duty to make an injured party whole.
 
 **Reader claim.** Delegation moves bounded authority and current responsibility; it must not erase prior owners, reviewers, evidence custodians, appeal paths, or remedy obligations.
 
@@ -618,6 +609,19 @@ HumanAIOrganizationContract {
 ```
 
 ## Interfaces
+
+**Conditions to check in an implementation.** A human-AI organization is eligible to delegate
+consequential work only when a versioned organizational contract binds purpose
+and mandate; membership and affected parties; human, AI, and institutional
+identities; roles, competence, training, workload, and accessibility;
+information and decision rights; delegation depth, expiry, revocation, and
+separation of duties; conflicts, incentives, compensation, and benefit
+distribution; escalation, appeal, incident, and remedy paths; contribution,
+dependence, and outcome measures; accountability; succession; dissolution; and
+residual custody. A human signature, model accuracy, task reward, throughput
+gain, role label, or source-reported field result alone establishes neither
+meaningful control, legitimate authority, accountability, worker welfare,
+organizational resilience, support, readiness, release, transfer, nor SOTA.
 
 Human Intent supplies authorized purpose. Labor OS supplies typed work and
 receipts. Human Factors supplies control-envelope evidence. Security and

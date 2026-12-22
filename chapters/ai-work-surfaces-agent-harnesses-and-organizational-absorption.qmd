@@ -28,6 +28,32 @@ open_evidence_gaps:
 
 The [two workflows](#worked-absorption-from-code-suggestion-to-repository-steward) assign different work to the service. Accepting the proposed line tells us little about who checked the combined result or may release it.
 
+## Which file did we actually verify? {#bounded-harness}
+
+Start with a script. A fare changes from 4 to 5 on object 301. The script knows the answer, so let it propose exactly that write. A new model that produces the same proposal earns no saving here. Who can tell whether the worker actually changed 301?
+
+Run the [scoped writer](../reader/quickstart.html#scoped-writer). Add one responsibility at a time.
+
+1. Give the worker a public request with an operation, target, version and permitted bytes. A replacement worker can return the same pair or decline. Neither response closes the job.
+2. Let the receiver check the proposal and current permission at commit. A preliminary worker check can save a rejected call. Skipping that preliminary check still leaves the receiver in control.
+3. Inspect the bytes and the matching operation independently. Stop on confirmation or refusal. Otherwise retain ownership through the last scheduled observation. Never turn a deadline into success.
+
+| Replay | Tick 1 | Later evidence | Owner at exit |
+|:--|:--|:--|:--|
+| Clean | Read 5 and one attributed write | No more reads | Receiver closes |
+| Late | Nothing committed yet | Commit at 2, read at 4 | Receiver closes |
+| Stale | Reply says OK, file says 7 | Still 7 at 4 | Operator holds |
+
+Only the reply disappears in `lost`. The read still closes it. In `gap` the receiver stops between the write and its journal entry. The right bytes alone cannot identify the writer. The ordinary register and the receipt checker each spent one read and 16 journal bytes on the clean run. Both need two reads on the late path. These are scheduled local calls, with no autonomous search or claim about crash recovery.
+
+**Try a cheaper worker.** Remove a duplicate permission check from the proposer, then try deleting the receiver read. Which edit could close the stale case?
+
+<details><summary>Trace the decision</summary>
+
+The first leaves a current grant check at the receiver. The second lets “OK” outweigh 7. If the receiver also stopped checking the grant, neither a fresh file nor a clever proposer would restore that missing protection. [Swap the worker and run the counterexamples](../reader/quickstart.html#change-worker).
+
+</details>
+
 ## Chapter status
 
 | Field | Value |

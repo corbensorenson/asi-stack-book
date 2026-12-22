@@ -182,7 +182,9 @@ attacks, positive controls, derivative propagation, and joint cost.
 
 ## Core Claim
 
-[privacy-data-rights-and-information-flow-governance.core, label: Design rationale, support: argument] An information use is eligible for bounded execution only when a prospectively declared record binds the affected person or group, data categories and sources, exact purpose and processing operation, claimed authority and jurisdiction, recipients, retention, minimization decision, complete-enough flow and derivative graph, cross-user boundary, privacy unit, adjacency relation, accountant and budget where applicable, threat model and attack plan, rights state, requested remedy, exceptions, residual copies and influence, costs, and non-authorities; authorized access, consent text, a privacy label, a low observed attack rate, one deleted record, a changed model response, a completed rights ticket, a formal record proof, or a source-reported result alone establishes neither purpose compatibility, privacy, legal compliance, total erasure, behavioral forgetting, influence removal, support, readiness, release, transfer, nor SOTA.
+[privacy-data-rights-and-information-flow-governance.core, label: Design rationale, support: argument] An information use is eligible for bounded execution only when a prospectively declared record binds affected parties, exact purpose and processing, claimed authority and jurisdiction, recipients, retention, minimization, complete-enough flow and derivatives, cross-user boundaries, privacy unit, adjacency, accountant and budget where applicable, threat model and attack plan, rights state and remedy, exceptions, residual copies and influence, costs, and non-authorities; no individual control or receipt alone establishes privacy, legal compliance, total erasure, behavioral forgetting, influence removal, support, readiness, release, transfer, or SOTA.
+
+Removing a source row cannot on its own establish that its descendants lost the information.
 
 **Reader claim.** Deleting one row is not the same as removing every copy, derivative, model influence, or future disclosure; each outcome needs its own receipt and residual.
 
@@ -326,6 +328,8 @@ None receives a universal compliance bit, and no consumer can widen the
 purpose, authority, recipient set, retention window, or support state.
 
 ## Interfaces
+
+**Conditions to check in an implementation.** An information use is eligible for bounded execution only when a prospectively declared record binds the affected person or group, data categories and sources, exact purpose and processing operation, claimed authority and jurisdiction, recipients, retention, minimization decision, complete-enough flow and derivative graph, cross-user boundary, privacy unit, adjacency relation, accountant and budget where applicable, threat model and attack plan, rights state, requested remedy, exceptions, residual copies and influence, costs, and non-authorities; authorized access, consent text, a privacy label, a low observed attack rate, one deleted record, a changed model response, a completed rights ticket, a formal record proof, or a source-reported result alone establishes neither purpose compatibility, privacy, legal compliance, total erasure, behavioral forgetting, influence removal, support, readiness, release, transfer, nor SOTA.
 
 The primary interface is the `InformationLifecycleTransaction`: an immutable,
 versioned envelope joining affected-party and group records, the Purpose Lease,

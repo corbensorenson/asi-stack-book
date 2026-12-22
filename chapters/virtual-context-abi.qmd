@@ -184,23 +184,7 @@ of those steps into adequacy or support.
 
 ## Core Claim
 
-[virtual-context-abi.core, label: Design rationale, support: argument] The
-Virtual Context ABI should own the static, versioned, consumer- and
-purpose-relative request-to-materialization contract between durable memory and
-model-visible context. It resolves stable object, semantic-address, version,
-mount, and snapshot references into finite typed representation candidates,
-then issues a certificate and receipt binding exact source and field lineage,
-transformations, omissions and loss, provenance and taint, authority and
-rights, permitted and prohibited uses, freshness, lease, revocation, selection
-and omitted frontier, requested and observed adequacy state, costs, faults, and
-residuals.
-
-Admission means only that the actual packet conforms to the frozen request and
-policy. It does not establish truth, verification adequacy, model use,
-usefulness, safety, or support. The ABI may deny, ask, abstain, refresh,
-broaden, narrow, or return a typed fault. It does not update durable memory,
-own transactions, infer execution authority, adjudicate claims, execute
-effects, or move support or release state.
+[virtual-context-abi.core, label: Design rationale, support: argument] The Virtual Context ABI should own the static, versioned, consumer- and purpose-relative request-to-materialization contract between durable memory and model-visible context. It resolves stable object, semantic-address, version, mount, and snapshot references into finite typed representation candidates, then issues a certificate and receipt that bind exact source and field lineage, transformations, omissions and loss, provenance and taint, authority and rights, permitted and prohibited uses, freshness, lease, revocation, selection and omitted frontier, requested and observed adequacy state, costs, faults, and residuals. Admission means only that the actual packet conforms to the frozen request and policy; it does not establish truth, verification adequacy, model use, usefulness, safety, or support. The ABI may deny, ask, abstain, refresh, broaden, narrow, or return a typed fault, but it does not update durable memory, own transactions, infer execution authority, adjudicate claims, execute effects, or move support or release state.
 
 **Reader claim.** A context summary may be faithful enough for one consumer and still be unsafe for another because omissions, authority, freshness, purpose, and adequacy are part of the interface.
 
