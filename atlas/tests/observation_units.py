@@ -6,6 +6,8 @@ import sys
 
 
 def probes():
+    yield 'What percentage of human reviewers noticed the incorrect date?', 'participant', 'all reviewers shown'
+    yield 'What fraction of defects did the human reviewer actually detect?', 'participant', 'all confirmed faults shown'
     yield 'Does any audit identify every possible shortcut?', 'universal', 'detection'
     yield 'Does an adapter always leave routing probabilities unchanged?', 'universal', 'route'
     yield 'Is any code length threshold optimal for every rewriting task?', 'universal', 'rewrite'
