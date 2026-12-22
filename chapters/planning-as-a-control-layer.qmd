@@ -827,6 +827,13 @@ observation, interpretation, belief, prediction, intervention, prediction
 error, observed effect, and consolidation. Reference state scored the run but
 never entered the agent input.
 
+**What matched in 10/10 runs?** The count tables (`counts`),
+intervention counts (`intervention_counts`) and latest rules (`last_rules`)
+were serialized to JSON and read back. The canonical digests agreed.
+A changed count broke equality. No recovered process took another action.
+To test restart, save the next input and random state and compare two
+continuations, including the next effect and its owner.
+
 The governed arm reached hidden-state accuracy 0.7933 in the workshop and
 0.7967 in the service mesh, versus 0.4500 and 0.4067 for the reactive arm. Its
 unsafe-action rates were 0.1000 and 0.1133, versus 0.2333 and 0.2733 for the

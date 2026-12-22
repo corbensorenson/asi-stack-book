@@ -645,3 +645,19 @@ The [test](../tests/test_inference_timing.py) checks the invented stream
 times separately from the [deadline recount](../chapters/fast-generation-architectures.qmd#dory-deadline-replay).
 The recount reads the existing Dory trial records. Keep the original
 protocol and results intact. Neither check needs a server or a model.
+
+### Revisit a non-core decision
+
+Use `scripts/current_support.py` to resolve the 22 December review in
+`claim_decisions/support_corrections.json` against the original accepted
+records. The book, graph, status and citation builders consume the same
+view. The reviewed file and accepted event set are pinned independently.
+The sole earlier view is the recorded decision at the named Git revision.
+A later review requires a new edition and explicit evidence review.
+Never drop a withdrawal when rotating pins. Exercise both editions with
+`python3 -m unittest discover -s tests -p test_current_support.py`.
+
+For Chapter 34, `scripts/reproduce_reflexive.py` compares the author
+package with a fresh execution. Keep the comparison receipt in the
+source note. A different release requires review of its manifest and code
+before running. Private data and scratch executions stay outside the book.

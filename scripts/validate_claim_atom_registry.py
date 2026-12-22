@@ -452,6 +452,10 @@ def main() -> None:
 
 
 def validate_current() -> None:
+    import current_support
+    views = current_support.current_support()
+    if any(r["claim_id"] != r["parent"] for r in views.values() if r["relation"] == "atom"):
+        raise ValueError("indirect support cannot be used as an exact atom")
     failures = generation_errors()
     base = snapshot()
     accepted_states = accepted_upward_states()

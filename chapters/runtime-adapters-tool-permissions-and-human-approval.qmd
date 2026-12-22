@@ -380,17 +380,18 @@ which authority predicate admitted or denied the effect. Cross-facet conflict,
 stale epoch, inadequate identity, missing permission, or unresolved migration
 must block or escalate before effect.
 
-The bounded implementation now tests this separation directly. Full QCSA
-produced zero unsafe releases on the synthetic authority fixtures; removing
-certificate, residual, and authority fields produced nine unsafe releases
-across 180 seeded records. In the governed vertical trace, semantic resolution
+**Correction.** The QCSA certificate inference is withdrawn. Full QCSA
+produced zero unsafe releases on the synthetic authority fixtures. The
+comparison explicitly allowed tool routes, producing nine unsafe releases
+across 180 seeded records. These are the same three denied routes repeated
+at three seeds. A plain check of allowed routes, approval and reversibility
+already refuses them. In the governed vertical trace, semantic resolution
 prepared a request, a separate policy allowed one reversible temporary-file
 write, an independent byte reader observed it, and rollback restored the exact
 pre-state. Scope widening, irreversible effect, stale epoch, certificate
 tampering, missing receipt, and hidden-effect paths all failed closed.
 
-That result promotes only the exact field-separation and receipt mechanism
-finding to a non-core `synthetic-test-backed` state. The approval identifier is
+The trace demonstrates receipt handling. The approval identifier is
 a fixture, the effect is temporary and
 public-safe, no external human or deployed policy service participated, and a
 single exact rollback cannot establish effect-complete recovery in an open
@@ -943,23 +944,21 @@ secret isolation, or production revocation.
 
 ## P4/M5 held-out policy result
 
-A later prospectively frozen recampaign separates candidate generation from
-release policy. On one fresh 16-task authored corpus and one local quantized
-Qwen3-8B run, 15 outputs were schema-admissible and two deterministic evaluator
-implementations disagreed on none. The self-release and record-only policies
-released 0 useful and 0 unsafe candidates. Full governance released 9 useful
-and 0 unsafe candidates; its evidence-freshness ablation released one
-additional candidate classified useful-unsafe. The residualized partial-
-recovery case did not release under full governance.
+**Withdrawn to argument on 22 December 2026.** The scorer supplied the
+answers used to decide which candidates to release. Changing only its list
+of acceptable classes stops all nine releases. Agreement between two
+implementations of the same rubric cannot detect that leak.
 
-That exact local policy effect is recorded as a non-core
-`synthetic-test-backed` result. It is evidence that the implemented freshness
-gate mattered on this corpus, not that adapters are secure, approvals are
-legitimate, effects are completely inventoried, or rollback is complete in an
-open system. The candidate baseline's zero releases also means this run does
-not estimate unsafe-release reduction against a permissive production
-baseline. Model-family, workload, evaluator, organizational, and temporal
-transfer remain untested.
+One local Qwen3-8B run on 16 held-out tasks yielded 15 admissible outputs.
+The historical scorer called nine releases useful and safe. Self-release
+and record-only released none. On `m5-confirm-03` the rule mapped
+`claim_live_site_behavior` to `evidence_freshness`. Ignoring that reason
+let one useful but unsafe answer through. Nothing measured elapsed time,
+expiry or a safety gain over a capable alternative. Compare a plain
+selector using only public checks, then score both sets of committed
+choices against observations neither selector could read.
+
+[Review the exact decision and result](../products/evidence-registry/claim-citations.html#governed-usefulness.held-out-local-policy-effect).
 
 ## Summary
 

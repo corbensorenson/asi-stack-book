@@ -68,6 +68,7 @@
     "transition_counts": {
       "type": "object",
       "required": [
+        "whole_book_upward", "withdrawals",
         "core_no_change_dispositions",
         "core_no_promotion_dispositions",
         "promoted_core_claims",
@@ -75,6 +76,8 @@
         "accepted_blocks_promotion_decisions"
       ],
       "properties": {
+        "whole_book_upward": { "type": "integer", "minimum": 0 },
+        "withdrawals": { "type": "integer", "minimum": 0 },
         "core_no_change_dispositions": { "type": "integer", "minimum": 0 },
         "core_no_promotion_dispositions": { "type": "integer", "minimum": 0 },
         "promoted_core_claims": { "type": "integer", "minimum": 0 },
@@ -109,8 +112,9 @@
     },
     "digests": {
       "type": "object",
-      "required": ["book_structure_sha256", "source_inventory_sha256", "claim_dispositions_sha256", "release_profiles_sha256", "chapter_order_sha256", "claim_identity_graph_sha256"],
+      "required": ["support_review_sha256", "book_structure_sha256", "source_inventory_sha256", "claim_dispositions_sha256", "release_profiles_sha256", "chapter_order_sha256", "claim_identity_graph_sha256"],
       "properties": {
+        "support_review_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
         "book_structure_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
         "source_inventory_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
         "claim_dispositions_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },

@@ -1,5 +1,14 @@
 # Does the workflow reach the write?
 
+**Did the worker recover after a day?** Evidence is insufficient. On
+22 December 2026 we reviewed the December block. Five holds on one
+request left no changed write and no natural crash exposure. Fifteen
+of twenty scheduled checks were valid. All five day checks were missing.
+The 548-second clock disagreement is consistent with sleep, but the
+readings cannot identify its cause. The separate model screens and the
+later explicit-operation pair with an assigned interruption cannot
+replace those observations.
+
 ## Decision on 19 December 2026
 
 Keep the natural experiment closed to execution. The first controller

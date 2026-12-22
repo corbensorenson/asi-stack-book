@@ -1,5 +1,18 @@
 # What did the crash experiment actually test?
 
+**Did the worker recover after a day?** Evidence is insufficient. On
+22 December 2026 we reviewed the December block. Five holds on one
+request left no changed write and no natural crash exposure. Fifteen
+of twenty scheduled checks were valid. All five day checks were missing.
+The 548-second clock disagreement is consistent with sleep, but the
+readings cannot identify its cause. The separate model screens and the
+later explicit-operation pair with an assigned interruption cannot
+replace those observations.
+
+See the [observer window](../../../maintenance_observation/window.md),
+[separate screens and amendment](../../../maintenance_observation/field.md)
+and [explicit pair](../../../maintenance_observation/explicit/immediate-pair.md).
+
 **One development case, December 15, 2026.** The service needed to
 reconcile a synopsis receipt. The approved input was 96 bytes longer
 than the receipt said, and its digest differed. An operator could

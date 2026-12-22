@@ -10,6 +10,7 @@ import gzip
 import importlib.util
 import hashlib
 from html import escape, unescape
+import current_support as support
 import json
 from pathlib import Path
 import re
@@ -223,6 +224,14 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                 errors.append("Missing example for " + challenge["id"])
     citations = list(graph.claim_citations(read))
     citation_page = registry / "claim-citations.html"
+    reviews = support.current_support(read)
+    if load(registry / "support-review.json") != reviews:
+        errors.append("stale support review")
+    for key, review in reviews.items():
+        html = citation_page.read_text()
+        body = html.partition(f'<section id="review-{key}">')[2].partition("</section>")[0]
+        if any(escape(review[field]) not in body for field in ("effective", "scope", "reason", "recorded_scope")):
+            errors.append("missing current decision or history for " + key)
     citation_data = registry / "claim-citations.json"
     if not citation_page.is_file() or not citation_data.is_file() or load(citation_data) != citations:
         errors.append("non-core citation data differs from the retained evidence decisions")

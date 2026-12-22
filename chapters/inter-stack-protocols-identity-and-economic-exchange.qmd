@@ -336,12 +336,14 @@ relations without pretending to exact equivalence. An absent epoch, invalid
 signature, stale migration, prohibited facet, or uncertainty above the
 consumer threshold blocks dispatch or routes accountable negotiation.
 
-The bounded QCSA package now implements the local SOID, address-certificate,
-lineage, and migration record shapes. Its held-out migration fixtures preserve
-full compatibility, while removing identity/address indirection reduces
-compatibility to 0.400000 and removing migration compatibility reduces it to
-zero. The vertical trace changes an address across atlas epochs while retaining
-the same SOID and exact descendant/receipt references.
+**Correction.** The migration and indirection inferences are withdrawn.
+Full QCSA matched ten migration decisions. The fixed-position comparator
+scored 0.400000 on compatibility. The other variant changed retrieval and
+always returned `no_change`. None of the ten answers could match it.
+A plain dictionary keyed by the published mode yields six typed failures,
+three merges and one compatible decision. The separate vertical trace
+does demonstrate an address change while retaining the same SOID and
+descendant references.
 
 No federated peer, namespace negotiation, authenticated remote mapping,
 credential exchange, payment, settlement, dispute, revocation service, or

@@ -1127,6 +1127,13 @@ establish the chapter core**. It neither trained a neural world model nor tested
 natural partially observed tasks, independent outcome truth, planner
 exploitation, transfer, or the joint useful-safe-cost frontier required here.
 
+**What matched in 10/10 runs?** The count tables (`counts`),
+intervention counts (`intervention_counts`) and latest rules (`last_rules`)
+were serialized to JSON and read back. The canonical digests agreed.
+A changed count broke equality. No recovered process took another action.
+To test restart, save the next input and random state and compare two
+continuations, including the next effect and its owner.
+
 The minimum executable boundary is now concrete. The
 `governed_world_model_packet.schema.json` contract and its deliberately stale,
 unsupported safe-hold fixture make qualified-branch, authority, and

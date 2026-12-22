@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 from html import escape
 import hashlib
+import current_support as support
 import json
 import re
 from pathlib import Path
@@ -181,7 +182,7 @@ class ProductInputs:
         self.capture(ROOT / research.GIT_LOCK)
         for name in sorted(research.git_replay_paths(lambda path: self.data[ROOT / path])):
             self.capture(ROOT / relative(name.as_posix()))
-        for name in (graph.CITATIONS, graph.IDENTITIES, graph.DECLARATIONS):
+        for name in (graph.CITATIONS, graph.IDENTITIES, graph.DECLARATIONS, support.PATH):
             self.capture(ROOT / name)
         for name in knowledge.input_paths(lambda path: self.data[ROOT / relative(path)]):
             self.capture(ROOT / relative(name))
@@ -1600,6 +1601,8 @@ def build_claim_citations(product_dir, inputs, payload, commit):
                '<p><a href="../../agent/topics/proofs.json">Compact lookup for all indexed declarations</a></p>'
                + "".join(cards), "manifest.json", show_portfolio=False), payload)
     sections = []
+    reviews = support.current_support(read)
+    write_json(product_dir / "support-review.json", reviews, payload)
     for citation in citations:
         for source in (citation["transition"], citation["run"]):
             target = product_dir / "artifacts" / source
@@ -1619,10 +1622,12 @@ def build_claim_citations(product_dir, inputs, payload, commit):
                 f'<p>{escape(proof["limit"])}</p><p><a href="proof-declarations.html#{escape(proof["tag"])}">Read the two Lean declarations and their premises</a></p>'
                 f'<p>{graph_link("proof_target:" + proof["tag"], "Open the formal target in the graph")}</p></aside>'
             )
+        if review := citation.get("review"):
+            related += f'<p><a href="#review-{escape(citation["id"])}">Current review and original scope</a></p>'
         sections.append(
             f'<section id="{escape(citation["id"])}"><h2>{escape(citation["title"])}</h2>'
             f'<p>{escape(citation["proposition"])}</p>'
-            f'<p>Recorded support <strong>{escape(citation["state"])}</strong>. '
+            f'<p>Current support <strong>{escape(citation["state"])}</strong>. '
             f'Relation to {graph_link("claim:" + citation["parent"], "the exact parent claim")} '
             f'is <code>{escape(citation["relation"])}</code>. '
             f'<a href="../../appendices/C_claim_evidence_matrix.html#{escape(citation["chapter_claim"])}">'
@@ -1634,6 +1639,15 @@ def build_claim_citations(product_dir, inputs, payload, commit):
             f'<h3>Scope and limits</h3><ul>{limits}</ul>'
             f'<p>Result SHA-256 <code>{citation["run_sha256"]}</code></p>{related}</section>'
         )
+    sections.append('<h2 id="reviews">All upward decisions</h2><p>' + escape(support.summary(reviews))
+                    + ' <a href="support-review.json">Download the review with evidence digests</a></p>')
+    for key, view in reviews.items():
+        sections.append(
+            f'<section id="review-{escape(key)}"><h3>{escape(key)}</h3>'
+            f'<p><strong>{escape(view["decision"])} · {escape(view["effective"])}</strong> '
+            f'{escape(view["scope"])}</p><p>{escape(view["reason"])}</p>'
+            f'<details><summary>Historical record · {escape(view["recorded"])}</summary>'
+            f'<p>{escape(view["recorded_scope"])}</p><code>{escape(view["event"])}</code></details></section>')
     write_text(product_dir / "claim-citations.html",
                page("Selected non-core claims", "Cite a bounded proposition, its exact run, and the recorded limits.",
                     "".join(sections), "claim-citations.json"), payload)

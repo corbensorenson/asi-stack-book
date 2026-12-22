@@ -1643,22 +1643,29 @@ or the resource-economics core claim. The accepted transition is
 
 ## P4/M5 informative-regime result
 
-The successor protocol repaired the measurement regime rather than erasing the
-zero-output result. A prospectively pooled tuning sequence admitted 32/40
-candidates and populated all useful-safe, useful-unsafe, useless-safe, and
-useless-unsafe cells. A disjoint 16-task held-out run then admitted 15
-candidates with zero evaluator disagreement. Full governance released 9 useful
-and 0 unsafe candidates; candidate self-release and record-only released none.
-Removing evidence freshness produced one additional useful-unsafe release.
+**Withdrawn to argument.** The scorer supplied the release policy with
+the answers. Of 16 outputs, 15 were admissible. Nine scored useful and
+safe versus zero self-releases. An always-hold policy also records zero
+unsafe releases. Price the work forgone as well as the cost of checking.
+The 32 of 40 tuning admissions belong to a separate pool. No latency,
+operator burden or displaced-work advantage was measured here.
 
-This establishes a bounded local governance-policy effect, but not an economic
-optimum. The primary gate did not require a latency, energy, dollar, human-
-effort, or displaced-work advantage, and the baseline's zero release makes its
-opportunity cost unusually high. The result therefore moves one non-core claim
-to `synthetic-test-backed` while leaving the resource-economics core at
-`argument`. A proper cost claim still needs matched strong baselines that
-release useful work, repeated timing and energy measurement, operator burden,
-uncertainty, and transfer.
+## How much did the renewal cost?
+
+The 32-output renewal used its answer key twice. The test of correctness
+helped decide admission. On the two eligible rows, `gt2-10` at seeds
+231410 and 231411, the governed route copied `expected_terminal`.
+Changing that field to release changes the branch while the saved output
+stays fixed. Both recorded decisions were abstentions. The baseline made
+three releases and governance made none. Neither released useful work or
+an unsafe candidate. Both got credit for two useful completions.
+
+The run spent 9,105 output tokens, 1,372.526621 seconds generating,
+7.350904 evaluating and 0.832339 probing rollback, with 160 governance
+operations. There were no tool calls or external charges. The original
+`no_change` stands. The renewal declared eight families and eight
+attacked tasks but contained nine of each. See
+`experiments/post_v2_3_evidence_protocol_renewal/flagship/results/program_result.json`.
 
 ## Summary
 

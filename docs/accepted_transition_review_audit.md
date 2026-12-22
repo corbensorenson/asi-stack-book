@@ -1,5 +1,7 @@
 # Accepted Transition Review Audit
 
+**Current reading.** Of 25 historical upward decisions, 4 were withdrawn to argument. 21 remain within scope, including 5 with qualifications. The two measured collections account for 14 of the original decisions and 0 withdrawals. No chapter core inherits support. See [the reviewed events](../claim_decisions/support_corrections.json). The audit below concerns historical acceptance.
+
 The Accepted Transition Review Audit checks the real accepted transition
 records under `evidence_transitions/` and the accepted no-promotion ledger in
 `claim_decisions/v1_0_core_claim_no_promotion.json`.

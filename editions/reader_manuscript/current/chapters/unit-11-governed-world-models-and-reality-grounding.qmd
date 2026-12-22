@@ -429,51 +429,56 @@ granting every new model the power to certify its own progress.
 
 ## When the Model Changes Its Own Evidence
 
-Reality does not always arrive untouched. A warning can trigger an intervention
-that changes the event it predicted. A ranking can change the
-institution being ranked. A recommender can change both what people encounter
-and what they later prefer. A generated answer can enter the corpus used to
-train a successor model.
+### Which cases disappeared? {#visibility-test}
 
-In these cases, the model is not merely learning from the world. It is helping
-to produce the world from which its lineage learns next. That changes what an
-observation means.
+Start with ten jobs. Four would fail. Predict the dashboard rate after a
+warning prevents two failures. Now predict it if the dashboard simply
+drops two failed jobs. Keep all ten jobs in your notebook.
 
-In the hypothetical controller case, suppose a warning stops a proposed move
-and no fault follows. That observation is compatible with a prevented fault,
-a false alarm, or a changed condition. It does not identify which happened.
-A naive retraining loop labels the case harmless because it saw no failure,
-ignoring that the warned-about move never executed. The observed label answers,
-“What happened under the intervention?” It does not answer, “What would have
-happened without it?” A claim of successful prevention needs additional causal
-evidence; the absence of a fault alone cannot supply it.
+<details>
+<summary>Switch intervention on, observe everyone</summary>
 
-The same distinction applies to evidence provenance. Human-written data is not
-automatically independent if a model selected which people spoke, which items
-were visible, or which records entered the dataset. Synthetic data is not
-automatically descended from the active model if it came from an independently
-specified simulator. What matters is causal ancestry, not the identity of the
-last author.
+Two failures remain among ten jobs. The display and the outside observer
+both see 20%. The two prevented failures still matter for predicting
+what would happen without the warning.
 
-A reflexive deployment therefore keeps a lineage manifest and a time-unrolled
-causal record. It asks how the model may have changed features, outcomes,
-sampling, measurement, preferences, categories, institutions, and other model
-lineages. Each training channel states which policy regime it identifies. The
-system also protects a grounding reserve: archives, randomized sentinels,
-shadow policies, independent measurements, or other informative channels the
-active lineage cannot freely reshape. A reserve that never observes the
-conditions where two policies disagree will still leave their difference
-unidentified. Keep that limitation attached to the data used for retraining.
+</details>
+
+<details>
+<summary>Switch intervention off, keep selective logging</summary>
+
+Four jobs fail. The display sees two among eight logged jobs, or 25%.
+Turning off the warning did nothing to restore the two missing records.
+A successor trained on the log inherits that selection.
+
+</details>
+
+| Same ten jobs | Failures seen / logged | Failures outside the dashboard |
+|---|---|---|
+| No warning, full log | 4/10 · 40% | 4/10 · ■■■■ |
+| Warning prevents two, full log | 2/10 · 20% | 2/10 · ■■ |
+| No warning, hide two failures | 2/8 · 25% | 4/10 · ■■■■ |
+
+Each square represents one actual failure. Follow the arrows from warning
+to action to outcome, then through the logging rule to the next model.
+**Transfer.** A search ranker stops showing an item and complaints vanish.
+Count impressions and check the omitted items before inferring a repair.
+
+In the controller example a warning may prevent the very fault it predicted.
+A quiet log fits prevention, a false alarm or missing measurements.
+Human records can descend from a model that selected the cases. A
+separate simulator can generate evidence independent of that model.
+
+Keep the deployment, affected population, sampling rule and successor
+together. A grounding reserve needs observations where the policies
+disagree. It can age or absorb the same incentives. The author’s three
+simulations were reproduced locally on 22 December 2026. That does not
+identify the controller’s effect.
 
 Any sentinel, shadow policy, or independent measurement still needs an
 admitted purpose, exposure boundary, and data-use authority. Evidence
 preservation is not permission to withhold a required protective intervention
 or expose people to a hazard merely to obtain cleaner labels.
-
-This reserve is not a ceremonial holdout. An archive can become stale. An
-independent institution can absorb the same incentives. A simulator can encode
-the model's assumptions. Grounding is always relative to a question, lineage,
-and horizon.
 
 The final consequence is about rollback. Restoring last month's checkpoint
 does not restore people, preferences, categories, budgets, or training data to

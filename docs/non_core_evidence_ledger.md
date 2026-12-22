@@ -1,10 +1,39 @@
 # Non-Core Evidence Ledger
 
-Interpretation checked December 11, 2026. The July 17 transition history is retained.
+## Current support on 22 December 2026
 
-This ledger makes the currently accepted non-core evidence transitions visible
-without promoting any chapter core claim. It is a public trust surface for
-readers, reviewers, and future writing agents.
+Of 25 historical upward decisions, 4 were withdrawn to argument. 21 remain within scope, including 5 with qualifications. The two measured collections account for 14 of the original decisions and 0 withdrawals. No chapter core inherits support.
+
+Read the [review by event](../claim_decisions/support_corrections.json) first.
+The tables below preserve original states. They count events, including
+multiple readings of one run. A proxy supplies no support to its parent.
+
+**`governed-usefulness.held-out-local-policy-effect` · withdraw · argument**
+Withdrawn to argument. The scorer supplied the answers used to choose releases. Neither an independent policy advantage nor a freshness benefit follows. Of 16 tasks, 15 passed schema checks. Nine releases scored useful and safe versus zero self-releases. Changing only acceptable classes stops all nine. On m5-confirm-03, ignoring the reason mapped from claim_live_site_behavior releases a useful but unsafe answer. No clock or expiry test ran. Compare a selector using only candidate and observable checks.
+
+**`situated-world-model.finite-pomdp-governed-acquisition-and-consolidation` · qualify · synthetic-test-backed**
+Ten of ten governed snapshots matched after serialization in two finite worlds. Restart behavior remains unknown. The count tables, intervention counts and last rules survived a JSON round trip and a mutation changed the digest. No recovered agent took a subsequent turn. Keep the acquisition comparison confined to these environments.
+
+**`kerc.protected_exact_handle_preservation` · qualify · synthetic-test-backed**
+The compiler preserved five exact objects in each of 64 authored bilingual records. The unprotected branch returns an empty list, so zero recall follows by construction. The recorded drop describes that branch. A real alternative extractor could preserve the same objects.
+
+**`qcsa.certificate_authority_fields_exact_value` · withdraw · argument**
+Withdrawn to argument. A forced permission cannot establish the value of certificate fields. Three of ten routes switch from denied to allowed because the reduced tool branch sets allowed to true. Seven ordinary rivals already use the common public policy. A plain scope check can refuse those routes.
+
+**`qcsa.identity_indirection_exact_migration_value` · withdraw · argument**
+Withdrawn to argument. A fixed candidate position cannot isolate the contribution of identity indirection. Seven targeted objects start in slot zero. The reduced scores [0, 3, 1] favor slot one. Reordering candidates changes overall successes from 53 to 58 of 60. Public identifiers permit direct lookup.
+
+**`qcsa.migration_compatibility_exact_value` · withdraw · argument**
+Withdrawn to argument. The migration comparison assigned a constant answer and also changed retrieval. The ten targets require six typed failures, three merges and one compatible decision. Always answering no_change must miss all ten. A lookup using the public migration mode can recover the decision without this machinery.
+
+**`qcsa.plural_facets_exact_fixture_value` · qualify · synthetic-test-backed**
+Removing facet vocabulary from this matcher reduces object accuracy from 60 to 55 of 60 at seed 11. Decisions fall from 60 to 57. The reduced matcher loses words. A flat vocabulary can use those words too. The difference concerns available information and cannot identify a superior representation.
+
+**`resource-economics.finite_burst_load_smoothing_selector` · qualify · synthetic-test-backed**
+The selected scheduler finishes ten tasks without overrun. Immediate admission overruns by five units. FIFO and oldest fitting also finish ten without overrun. Total waits are 7 ticks for the selected policy, 8 for FIFO and 6 for oldest fitting. Both rivals delay one high-priority task by a tick.
+
+**`resource-economics.scoped_workflow_trace_route_selector` · qualify · empirical-test-backed**
+For this repository task the scoped check has a lower median time across five samples per command. The medians were 30.215 and 274.36 ms. The larger validation includes the smaller check. The fast no-op fails. The timings compare scopes on one machine and do not show equal coverage.
 
 ## Current Boundary
 

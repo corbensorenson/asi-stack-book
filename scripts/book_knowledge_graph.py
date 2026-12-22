@@ -8,6 +8,7 @@ import research_dictionary
 from collections import Counter, deque
 import gzip
 from hashlib import sha256
+import current_support as support
 import json
 from pathlib import Path
 import re
@@ -560,7 +561,8 @@ def citation_inputs(read):
     return [(selection, identities[identity]) for identity, selection in selected.items()]
 
 
-def claim_citations(read):
+def claim_citations(read, edition=support.CURRENT):
+    views = support.current_support(read, edition)
     proofs = {row["tag"]: row for row in json.loads(read(PROOFS))["records"]}
     for selection, identity in citation_inputs(read):
         record = read(identity["transition_path"])
@@ -575,6 +577,13 @@ def claim_citations(read):
                "proposition": transition["scope_boundary"], "state": transition["new_support_state"],
                "decision": transition["transition_effect"], "limits": transition["limitations"],
                "run_sha256": sha256(read(selection["run"])).hexdigest()}
+        if transition["transition_effect"] == "upward":
+            view = views[selection["id"]]
+            citation.update(review=view, recorded_state=view["recorded"], state=view["effective"],
+                            recorded_decision="upward", decision=view["decision"],
+                            proposition=view["scope"], limits=[view["reason"], *citation["limits"]])
+            if view["decision"] == "withdraw":
+                citation["title"] = "Withdrawn · " + citation["title"]
         if tag := selection.get("related_proof"):
             proof = proofs[tag]
             if proof["status"] != "implemented" or proof["chapter_id"] != identity["owner_chapter_id"]:
@@ -626,6 +635,8 @@ def evidence_records(graph):
                                 {"label": "Declaration names and premises", "url": "products/evidence-registry/proof-declarations.html#" + row["tag"]}]
         graph.edge(f"chapter:{row['chapter_id']}", "declares_proof_target", key, PROOFS, locator)
 
+    graph.text(support.SOURCE)
+    reviews = support.current_support(lambda name: graph.text(name).encode("utf-8"))
     for i, row in enumerate(graph.data(IDENTITIES)["records"]):
         locator = f"/records/{i}"
         key = graph.node("transition", row["transition_id"], IDENTITIES, locator,
@@ -636,6 +647,15 @@ def evidence_records(graph):
         if relation in {"proxy_for", "subclaim_of"} and effect != "none":
             raise ValueError(f"{row['transition_id']}: non-exact relation carries a parent support effect")
         scope = row["identity_scope"]
+        if view := reviews.get(row["claim_id"]):
+            node = graph.nodes[key]
+            node.update(state=view["effective"], summary=view["scope"], limit=view["reason"],
+                        measurement=f"{view['decision']} · {view['effective']}", support_review=view,
+                        url=f"{CITATION_PAGE}#review-{row['claim_id']}")
+            # Exact atoms alone can receive a direct observation. Never lift
+            # the result to the parent of a proxy or narrower proposition.
+            if relation == "atom":
+                graph.nodes["claim:" + row["claim_id"]]["support_review"] = view
         if row["transition_id"] == "post_v2_1.ambiguous_routing.narrow":
             # Preserve the July transition, its digest and disposition. The current
             # public interpretation counts scored slots and omits fallback credit.
@@ -891,7 +911,7 @@ def evidence_catalog(graph):
             continue
         measurement = node.get("measurement") or {
             "study_run": "Measured under stated conditions",
-            "transition": "Retained evidence decision",
+            "transition": "Recorded evidence decision",
         }.get(node["kind"], "")
         fields = [
             node.get("citation_title", node["title"]),

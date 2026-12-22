@@ -697,16 +697,14 @@ residual ledger, natural benchmark and canary campaign, independent evaluator,
 transitive quarantine enforcement, effect-complete rollback and compensation,
 terminal-state governance, runtime replay, and heterogeneous transfer.
 
-The P4/M5 held-out campaign adds one narrow causal policy result. Among 15
-admitted outputs on a fixed 16-task local corpus, full governance released 9
-useful and 0 unsafe candidates, while the candidate's self-release baseline
-released none. Removing evidence freshness admitted one additional
-useful-unsafe candidate; the residualized partial-recovery task remained
-non-released. This supports only the non-core claim that the frozen readiness
-policy and its freshness gate changed release behavior on this exact corpus.
-It does not calibrate a deployed gate, establish prevalence, prove residual
-custody, or validate effect-complete rollback. The chapter core therefore
-remains `argument`.
+**P4/M5 correction.** The freshness claim is withdrawn. Would advancing a
+clock have changed the result? The gate never read one. On `m5-confirm-03`
+it translated an unsupported claim about the live site into a reason named
+`evidence_freshness`. Suppressing that reason released a useful but unsafe
+answer. The scorer also supplied the information behind all nine recorded
+useful and safe releases. Self-release released none. To test expiry, hold
+the answer constant and compare otherwise identical permissions just before
+and after their actual deadline. Score the observed action separately.
 
 ### Formalization hooks
 

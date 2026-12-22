@@ -31,7 +31,7 @@ This page publishes Corben Sorenson's original source manuscript so readers can 
 | Authorship and collaborator credits | Preserved from the exact original manuscript; this library wrapper does not replace or simplify them. |
 | Rights | No new license grant. Corben Sorenson's rights are reserved; collaborator, quotation, source-title, and third-party rights remain with their holders. |
 
-**Current publication boundary.** August 2026 author preprint with six scoped propositions and a supplied reproducibility package for three deterministic toy campaigns. Intake reviewed the exact code, data, summaries, figures, and checksums but did not rerun the simulations because scikit-learn was unavailable; no local synthetic-test promotion, real-deployment effect, independent reproduction, novelty result, support transition, SOTA, AGI, or ASI is inferred.
+**Current publication boundary.** August 2026 author preprint with six scoped propositions and a supplied reproducibility package for three deterministic toy campaigns. On 22 December 2026 a local run reproduced all 24,390 ordered simulation rows within absolute error below 1e-12 and matched both summaries exactly. This is a rerun of the supplied code, with no independent replication or evidence of deployed effects.
 
 **HTML presentation note.** The HTML page normalizes line endings and trailing whitespace, preserves explicit Markdown hard breaks, and demotes manuscript headings beneath the page title. Supplied local figure assets are copied byte-for-byte and their relative paths are rewritten into this reader page. The digest above applies to the linked exact source text, not to this presentation wrapper.
 

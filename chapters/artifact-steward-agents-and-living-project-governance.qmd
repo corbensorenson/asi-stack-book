@@ -673,6 +673,19 @@ Check local implementation, reproduction, performance, safety and deployment sep
 
 Initial source records and conservative source notes now exist for repository events, self-hosted CI runners, decentralized compute markets, on-chain governance machinery, fiscal hosting, GitHub-native sponsorships, agentic workflow-injection risk, and DAO delegation concentration risk. Remaining queue items include grants, bounty platforms, package-maintainer sustainability, software supply-chain security, and legal/tax treatment of stewarded treasuries. The book should later separate three questions: which tooling patterns already work, which governance patterns have known capture risks, and which pieces need new ASI Stack-specific schemas.
 
+**Did the worker recover after a day?** Evidence is insufficient. On
+22 December 2026 we reviewed the December block. Five holds on one
+request left no changed write and no natural crash exposure. Fifteen
+of twenty scheduled checks were valid. All five day checks were missing.
+The 548-second clock disagreement is consistent with sleep, but the
+readings cannot identify its cause. The separate model screens and the
+later explicit-operation pair with an assigned interruption cannot
+replace those observations.
+
+[Read the timed observations and limits](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/governed_operations_argument_exit/development/block/README.md).
+A proper hold belongs in the denominator even when it prevents the
+interruption that the investigator hoped to study.
+
 ## Summary
 
 Three requests reach three different decisions in the [local project exercise](#worked-steward-trace-three-preparations-and-no-inherited-authority).

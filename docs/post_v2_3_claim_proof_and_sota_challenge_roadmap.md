@@ -1,5 +1,9 @@
 # ASI Stack Post-v2.3 Claim Proof, Causal Validation, and SOTA-Challenge Roadmap
 
+**Correction, 22 December 2026.** M5 completion below means the run ended.
+The policy effect was withdrawn because the selector used the scoring key.
+Read the [current review](../claim_decisions/support_corrections.json) before citing any promotion.
+
 Roadmap ID: `asi-stack-post-v2-3-claim-proof-sota-challenge-2026-07-14`
 
 Authority: Corben Sorenson

@@ -8594,11 +8594,11 @@
       "integrated-reference-architecture"
     ],
     "url": "local-source:sources/raw/corben_papers/reflexive_model_world_systems/reproducibility_package_v1_0/Reflexive_Model_World_Systems_Corben_Sorenson.md@sha256:6b30990f2d22d409b1f0e5823f7aef41b5de6040a5c63bb74b5ca6e39c7a95e9",
-    "notes": "Corben-authored August 2026 preprint and reproducibility package for causal governance of model lineages that alter their own future evidence. It contributes lineage-relative reflexive closure, an eight-channel audit signature, model-descended evidence, grounding reserves, reflexive debt, epistemic capture, six scoped propositions, trajectory-level evaluation, persistence-aware rollback, and three source-reported deterministic toy campaigns. Intake did not reproduce the simulations because scikit-learn was unavailable; no local synthetic-test promotion, real-deployment effect, independent reproduction, novelty result, support transition, SOTA, AGI, or ASI is inferred.",
+    "notes": "Corben-authored August 2026 preprint and reproducibility package for causal governance of model lineages that alter their own future evidence. It contributes lineage-relative reflexive closure, an eight-channel audit signature, model-descended evidence, grounding reserves, reflexive debt, epistemic capture, six scoped propositions, trajectory-level evaluation, persistence-aware rollback, and three source-reported deterministic toy campaigns. On 22 December 2026 a local run reproduced all 24,390 ordered simulation rows within absolute error below 1e-12 and matched both summaries exactly. This is a rerun of the supplied code, with no independent replication or evidence of deployed effects.",
     "source_type": "author_research_paper",
     "passage_review_state": "reviewed",
     "source_crosswalk_review_state": "reviewed",
-    "passage_review_limits": "The complete manuscript, code, data, run log, summaries, figures, and checksum package were reviewed. Formal results retain their stated assumptions; supplied toy results remain source-reported because the local reproduction attempt stopped before execution on a missing scikit-learn dependency. External citations are not inherited as book evidence.",
+    "passage_review_limits": "The complete manuscript, code, data, run log, summaries, figures, and checksum package were reviewed. Formal results retain their stated assumptions. The August intake stopped before execution. A local December rerun reproduced the three toy campaigns without establishing external replication. External citations are not inherited as book evidence.",
     "published": "2026-08-14",
     "updated": "2026-08-14",
     "citation_label": "Sorenson (2026), Reflexive Model-World Systems"

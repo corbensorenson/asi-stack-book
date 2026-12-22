@@ -5,6 +5,7 @@ from collections import defaultdict
 from gzip import GzipFile
 from hashlib import sha256
 from io import BytesIO
+import current_support as support
 import json
 
 import book_knowledge_graph as kg
@@ -34,7 +35,7 @@ RELATION_FILE_LIMIT = 96 * 1024
 
 def input_paths(read):
     manifest = json.loads(read(kg.READER_MANIFEST))
-    return (*COMPILER_INPUTS, *(r["module_path"] for r in json.loads(read(kg.DECLARATIONS))), *(kg.READER + row["source_file"] for row in manifest["units"]),
+    return (*COMPILER_INPUTS, *support.inputs(read), *(r["module_path"] for r in json.loads(read(kg.DECLARATIONS))), *(kg.READER + row["source_file"] for row in manifest["units"]),
             *(path for row, identity in kg.citation_inputs(read)
               for path in (row["run"], identity["transition_path"])))
 

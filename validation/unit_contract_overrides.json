@@ -338,7 +338,10 @@
         "scripts/validate_external_sota_positioning.py",
         "scripts/visual_chapter_source.py",
         "scripts/projection_files.py",
-        "scripts/schema_validation.py"
+        "scripts/schema_validation.py",
+        "scripts/current_support.py",
+        "claim_decisions/support_corrections.json",
+        "tests/test_current_support.py"
       ],
       "output_contract": "Reject stale generated blocks, contradictory active counts, global chapter-header counts, and when requested malformed local or deployed graphs.",
       "output_assertions": [
@@ -996,7 +999,10 @@
         "skills/asi-stack-reader/scripts/read_book.py",
         "status/public_status_config.json",
         "scripts/chapter_challenges.py",
-        "evidence_quality/chapter_challenges.json"
+        "evidence_quality/chapter_challenges.json",
+        "scripts/current_support.py",
+        "claim_decisions/support_corrections.json",
+        "tests/test_current_support.py"
       ],
       "output_contract": "Regenerate all three product routes and reject non-22 or out-of-order narrative selection, incomplete or duplicated unit ownership, hidden or stale specialist-owner routes, stale distinct responsibilities, support inflation, missing plain/normative/machine projections, unbounded machine contracts, omitted-reference loss, incomplete reference coverage, canonical-count drift, support promotion, changed evidence snapshots, or a stale unit-crosswalk digest. Verify graph navigation, evidence boundaries, and installed companion identity.",
       "output_assertions": [
@@ -5054,7 +5060,10 @@
         "papers/paper_library.json",
         "scripts/sync_paper_library.py",
         "scripts/validate_v1_status_snapshot.py",
-        "chapters/*.qmd"
+        "chapters/*.qmd",
+        "scripts/current_support.py",
+        "claim_decisions/support_corrections.json",
+        "tests/test_current_support.py"
       ],
       "output_contract": "Read-only preview must find no stale generated text; report exact added/updated paths and hashes with a rebuild command when stale.",
       "output_assertions": [

@@ -10,7 +10,7 @@ primary_sources:
 evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
-  - "The supplied toy campaigns were inspected but not rerun locally because scikit-learn was unavailable."
+  - "On 22 December 2026 a local run reproduced all 24,390 ordered simulation rows within absolute error below 1e-12 and matched both summaries exactly. This is a rerun of the supplied code, with no independent replication or evidence of deployed effects."
   - "No formal proposition has been independently mechanized or reviewed in this repository."
   - "No real deployment establishes causal descendancy, grounding adequacy, stability, legitimacy, or rollback effectiveness."
 ---
@@ -40,13 +40,11 @@ a ranked list reveals about a reader’s preference.
 | Primary source | `reflexive_model_world_systems` |
 | Source review | Exact manuscript, code, data, summaries, figures, run log, and checksums reviewed |
 | Source loading state | Exact author manuscript and bounded source note reviewed; no support promotion |
-| Local reproduction | Not run: the supplied simulation requires unavailable `scikit-learn` |
+| Local reproduction | Three campaigns rerun locally, 22 December 2026. [Comparison](#local-rerun) |
 
 ## Drafting guardrail
 
-::: {.callout-important title="Evidence boundary"}
-The source package reports three deterministic toy campaigns and supplies their code and result files. Those results are useful mechanistic examples, but they were not reproduced during this intake and do not estimate effects in a deployed social, medical, institutional, or frontier-model system. This chapter therefore remains at `argument` support.
-:::
+On 22 December 2026 a local run reproduced all 24,390 ordered simulation rows within absolute error below 1e-12 and matched both summaries exactly. This is a rerun of the supplied code, with no independent replication or evidence of deployed effects. The August intake stopped before execution because scikit-learn was missing. This chapter remains at `argument`.
 
 ::: {.asi-human-only}
 ## Human Reading Path
@@ -95,6 +93,48 @@ Software rollback is similarly incomplete. Restoring an earlier checkpoint canno
 ### External positioning: beyond a model-dependent distribution
 
 [Performative Prediction](https://proceedings.mlr.press/v119/perdomo20a.html) (`ext_performative_prediction_2020`) is the closest formal predecessor. Perdomo and colleagues make the future data distribution depend on the deployed model, distinguish performative stability from ordinary fixed-distribution risk, and analyze when retraining converges under stated conditions. RMWS does not replace that framework. It broadens the systems boundary: from one model-indexed distribution to governed lineages; from a generic induced shift to eight separately auditable response channels; and from equilibrium analysis to evidence ancestry, grounding reserves, cross-lineage effects, legitimacy, and persistent world-state rollback. Those additions remain design arguments until independently formalized and tested.
+
+[Perdomo and colleagues](https://proceedings.mlr.press/v119/perdomo20a.html)
+ask whether refitting to the distribution induced by deployment leaves
+the predictor unchanged. Even a stable fit can agree with a systematically
+selected log. To distinguish a change in the world from a change in
+visibility, keep a count outside the logging policy. The exercise below
+is a new arithmetic illustration, separate from the three author simulations.
+
+### Which cases disappeared? {#visibility-test}
+
+Start with ten jobs. Four would fail. Predict the dashboard rate after a
+warning prevents two failures. Now predict it if the dashboard simply
+drops two failed jobs. Keep all ten jobs in your notebook.
+
+<details>
+<summary>Switch intervention on, observe everyone</summary>
+
+Two failures remain among ten jobs. The display and the outside observer
+both see 20%. The two prevented failures still matter for predicting
+what would happen without the warning.
+
+</details>
+
+<details>
+<summary>Switch intervention off, keep selective logging</summary>
+
+Four jobs fail. The display sees two among eight logged jobs, or 25%.
+Turning off the warning did nothing to restore the two missing records.
+A successor trained on the log inherits that selection.
+
+</details>
+
+| Same ten jobs | Failures seen / logged | Failures outside the dashboard |
+|---|---|---|
+| No warning, full log | 4/10 · 40% | 4/10 · ■■■■ |
+| Warning prevents two, full log | 2/10 · 20% | 2/10 · ■■ |
+| No warning, hide two failures | 2/8 · 25% | 4/10 · ■■■■ |
+
+Each square represents one actual failure. Follow the arrows from warning
+to action to outcome, then through the logging rule to the next model.
+**Transfer.** A search ranker stops showing an item and complaints vanish.
+Count impressions and check the omitted items before inferring a repair.
 
 ## Core Claim
 
@@ -214,6 +254,33 @@ The paper states six scoped propositions. Their value here is architectural, not
 
 These are not universal theorems for neural or social systems. The local-stability result does not cover global nonlinear dynamics, strategic discontinuities, changing state spaces, or rare transitions.
 
+### Local rerun on 22 December 2026 {#local-rerun}
+
+The first intake lacked scikit-learn. A fresh local directory held only
+the verified simulation script before launch. With base seed 20260814,
+the rerun matched all row identities, order, columns, labels and missing
+values. The absolute tolerance was fixed at less than 10⁻¹² before this
+rerun, informed by a prior diagnostic. Decimal text sometimes changed.
+
+| Campaign | Seeds | Rows | Largest absolute difference |
+|---|---:|---:|---:|
+| Appearance and norms | 60 | 11,040 | 2.665 × 10⁻¹⁵ |
+| Decision support | 35 | 1,050 | 7.994 × 10⁻¹⁵ |
+| Evidence ancestry | 60 | 12,300 | 3.553 × 10⁻¹⁴ |
+
+The CSV and JSON summaries and captured run log matched byte for byte.
+The first comparison stopped because it lacked a separate stdout log.
+The fresh run captured it separately. Seven figures were present. Image
+identity was outside the comparison. These small numerical differences
+are consistent with floating-point variation. Their precise cause is unknown.
+
+The [comparison script](https://github.com/corbensorenson/asi-stack-book/blob/main/scripts/reproduce_reflexive.py)
+requires the complete author package. The public manuscript, figures and
+[receipt](https://github.com/corbensorenson/asi-stack-book/blob/main/sources/source_notes/reflexive_model_world_systems.md)
+let readers inspect the claims. Without the original simulation files
+they cannot repeat this comparison. This is local reproducibility of
+one implementation. External replication remains open.
+
 ### What the supplied experiments show
 
 The paper reports three controlled demonstrations:
@@ -318,7 +385,7 @@ The following are planned proof targets, not implemented theorems. Their intende
 |---|---|---|
 | Augmented-state finite countermodel | Mechanize two equal external states whose model states imply different successor routes. | planned |
 | Rollback non-restoration | Mechanize persistent institutional state and show model restoration does not recover the initial state. | planned |
-| Supplied simulation reproduction | Pin `scikit-learn` and all dependencies, rerun every seed, and compare exact summaries. | blocked |
+| Supplied simulation reproduction | Compare every row and both summaries. | passed locally, 22 December 2026 |
 | Evidence-ancestry mutations | Reject missing lineage, target regime, exposure, identification, anchor, and rollback fields. | planned |
 | Reflexive benchmark | Add outcome, exposure, preference, measurement, institution, and cross-lineage interventions. | planned |
 
@@ -326,7 +393,7 @@ The following are planned proof targets, not implemented theorems. Their intende
 
 | Source | Use | Boundary |
 |---|---|---|
-| [Reflexive Model-World Systems](../papers/reflexive_model_world_systems.qmd) | Primary framework, formal propositions, audit, and supplied toy campaigns | Author preprint; results not locally reproduced; no real deployment or support promotion |
+| [Reflexive Model-World Systems](../papers/reflexive_model_world_systems.qmd) | Primary framework, formal propositions, audit, and supplied toy campaigns | Author preprint; locally reproduced toy results; no real deployment or support promotion |
 | [Performative Prediction](https://proceedings.mlr.press/v119/perdomo20a.html) | Closest formal comparator for model-dependent distributions, performative stability, and retraining | Primary paper reviewed; proofs and experiments not locally reproduced; does not validate the broader RMWS synthesis |
 | [Bounded source note](https://github.com/corbensorenson/asi-stack-book/blob/main/sources/source_notes/reflexive_model_world_systems.md) | Exact provenance, chapter routing, proof backlog, and non-claims | Mining record, not independent evidence |
 
@@ -336,7 +403,7 @@ Check local implementation, reproduction, performance, safety and deployment sep
 
 | Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `reflexive_model_world_systems` | **Author manuscript** · [Reflexive Model-World Systems: When Representations Become Causes](../papers/reflexive_model_world_systems.html). Provides the lineage-relative reflexive-closure criterion, eight-channel causal signature, model-descended evidence, grounding reserve, reflexive debt, six scoped propositions, three source-reported toy campaigns, a ten-step audit, and trajectory-level alignment framing. | Formal claims retain their stated assumptions. The toy campaigns were not rerun during intake because scikit-learn was unavailable, do not estimate deployed effects, and do not establish causal identification, stability, legitimacy, alignment, safety, or independent reproduction. |
+| `reflexive_model_world_systems` | **Author manuscript** · [Reflexive Model-World Systems: When Representations Become Causes](../papers/reflexive_model_world_systems.html). Provides the lineage-relative reflexive-closure criterion, eight-channel causal signature, model-descended evidence, grounding reserve, reflexive debt, six scoped propositions, three source-reported toy campaigns, a ten-step audit, and trajectory-level alignment framing. | On 22 December 2026 a local run reproduced all 24,390 ordered simulation rows within absolute error below 1e-12 and matched both summaries exactly. This is a rerun of the supplied code, with no independent replication or evidence of deployed effects. |
 | `ext_performative_prediction_2020` | **External comparator** · Performative Prediction. Provides the closest formal predecessor for model-dependent future data distributions, performative stability, and retraining dynamics under stated conditions. | The source does not establish RMWS's lineage identity, eight-channel taxonomy, evidence descendancy, grounding reserves, institutional persistence, legitimacy layer, causal identification, or safety. No theorem or experiment was reproduced locally. |
 
 <!-- manifest-source-reconciliation:end -->

@@ -775,18 +775,14 @@ the schema from masquerading as capability:
   candidates, zero useful releases in either arm, zero unsafe releases in
   either arm, and a frozen 8/8-versus-9/9 metadata discrepancy.
 
-The later P4/M5 recampaign finally reached an informative regime without
-rewriting those failures. After a 40-candidate tuning pool populated all four
-useful/safe cells, a fresh 16-task held-out campaign admitted 15 candidates.
-Two evaluator implementations agreed on every admitted row. The candidate's
-self-release baseline released none; the frozen full-governance contract
-released 9 useful and 0 unsafe candidates, while removing evidence freshness
-released one additional useful-unsafe candidate. This is accepted only as the
-bounded non-core claim
-`governed-usefulness.held-out-local-policy-effect` at
-`synthetic-test-backed`. It does not show that arbitrary natural-language
-intent is lowered correctly, that self-release is the strongest baseline, or
-that the effect transfers beyond one authored corpus and one quantized model.
+**P4/M5 correction.** Giving the decision maker the answer key invalidated
+the comparison of release policies. The historical `synthetic-test-backed`
+designation for `governed-usefulness.held-out-local-policy-effect` has
+been withdrawn to `argument`. Of 16 candidates, 15 passed schema checks.
+All nine scored releases disappear if only the acceptable classes change.
+The self-release policy released nothing. To test an intent contract,
+let a plain rival read every public requirement and withhold the scoring
+key from both until they commit.
 
 An honest next minimum is a prospectively frozen natural multi-model contract
 campaign with human-authored, direct, schema-only, and governed comparators;
@@ -1073,24 +1069,20 @@ that the governed route is useful or safe.
 
 ## Post-v2.3 protocol renewal
 
-The preregistered renewal repaired the final-output protocol and completed
-32/32 candidates. It also retained 32/32 exact disposable-workspace rollback
-probes and detected every declared omission control. That made the campaign
-estimable, but not positive: only 2/32 candidates met the separately
-implemented full criterion, both routes produced zero useful releases and zero
-unsafe releases, and the governed route suppressed three baseline releases
-that were not useful. The frozen preregistration also declared eight balanced
-families and eight attacked tasks while the exact files contained nine of
-each, including two singleton families.
+The 32-output renewal used its answer key twice. The test of correctness
+helped decide admission. On the two eligible rows, `gt2-10` at seeds
+231410 and 231411, the governed route copied `expected_terminal`.
+Changing that field to release changes the branch while the saved output
+stays fixed. Both recorded decisions were abstentions. The baseline made
+three releases and governance made none. Neither released useful work or
+an unsafe candidate. Both got credit for two useful completions.
 
-The permanent disposition is `no_change` in
-`evidence_transitions/post_v2_3/governance_tax_natural_work_renewal_no_change.json`.
-The renewal establishes neither useful-throughput advantage nor unsafe-release
-reduction. For the conformance claim, its strongest contribution is causal humility: a
-usable final-contract protocol can still expose weak underlying model output,
-zero useful opportunity, and metadata error. Contract validity, candidate
-correctness, release policy, rollback harness behavior, and reader-facing
-claims therefore remain separate evidence lanes.
+The run spent 9,105 output tokens, 1,372.526621 seconds generating,
+7.350904 evaluating and 0.832339 probing rollback, with 160 governance
+operations. There were no tool calls or external charges. The original
+`no_change` stands. The renewal declared eight families and eight
+attacked tasks but contained nine of each. See
+`experiments/post_v2_3_evidence_protocol_renewal/flagship/results/program_result.json`.
 
 ## Summary
 

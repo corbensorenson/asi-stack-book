@@ -3650,7 +3650,11 @@
     "visual_edition/youtube_mutation_scope.json",
     "visual_edition/youtube_preview_bindings.json",
     "visual_edition/youtube_publication_preflight.json",
-    "visual_edition/youtube_upload_plan.json"
+    "visual_edition/youtube_upload_plan.json",
+    "scripts/current_support.py",
+    "claim_decisions/support_corrections.json",
+    "tests/test_current_support.py",
+    "tests/test_feature_packets.py"
   ],
   "units": [
     {
@@ -3744,7 +3748,10 @@
         "papers/paper_library.json",
         "scripts/sync_paper_library.py",
         "scripts/validate_v1_status_snapshot.py",
-        "chapters/*.qmd"
+        "chapters/*.qmd",
+        "scripts/current_support.py",
+        "claim_decisions/support_corrections.json",
+        "tests/test_current_support.py"
       ],
       "output_contract": "Read-only preview must find no stale generated text; report exact added/updated paths and hashes with a rebuild command when stale.",
       "output_assertions": [
@@ -4589,7 +4596,10 @@
         "scripts/validate_external_sota_positioning.py",
         "scripts/visual_chapter_source.py",
         "scripts/projection_files.py",
-        "scripts/schema_validation.py"
+        "scripts/schema_validation.py",
+        "scripts/current_support.py",
+        "claim_decisions/support_corrections.json",
+        "tests/test_current_support.py"
       ],
       "output_assertions": [
         "one exact generated block per active surface",
@@ -8206,7 +8216,11 @@
         "scripts/schema_validation.py",
         "scripts/validate_evidence_transitions.py",
         "scripts/validate_protocol_examples.py",
-        "evidence_transitions/**/*.json"
+        "evidence_transitions/**/*.json",
+        "scripts/current_support.py",
+        "claim_decisions/support_corrections.json",
+        "evidence_quality/claim_identity_graph.json",
+        "tests/test_current_support.py"
       ],
       "execution": {
         "capabilities": [
@@ -8261,7 +8275,11 @@
         "evidence_transitions/v1_x_measured",
         "evidence_transitions/post_v2",
         "evidence_transitions/post_v2_1",
-        "evidence_transitions/post_v2_3"
+        "evidence_transitions/post_v2_3",
+        "scripts/current_support.py",
+        "claim_decisions/support_corrections.json",
+        "evidence_quality/claim_identity_graph.json",
+        "tests/test_current_support.py"
       ]
     },
     {
@@ -8795,7 +8813,10 @@
         "scripts/sync_reader_chapter_review_matrix.py",
         "scripts/validate_reader_chapter_reconciliation_approval.py",
         "scripts/build_tested_site_bundle.py",
-        "scripts/source_refresh.py"
+        "scripts/source_refresh.py",
+        "scripts/current_support.py",
+        "claim_decisions/support_corrections.json",
+        "tests/test_current_support.py"
       ],
       "execution": {
         "capabilities": [
@@ -15048,7 +15069,10 @@
         "skills/asi-stack-reader/scripts/read_book.py",
         "status/public_status_config.json",
         "scripts/chapter_challenges.py",
-        "evidence_quality/chapter_challenges.json"
+        "evidence_quality/chapter_challenges.json",
+        "scripts/current_support.py",
+        "claim_decisions/support_corrections.json",
+        "tests/test_current_support.py"
       ],
       "output_assertions": [
         "22 retained candidate units and all other canonical chapters reference-routed",
@@ -20963,7 +20987,11 @@
         "scripts/projection_files.py",
         "scripts/visual_chapter_source.py",
         "scripts/admission_guard.py",
-        "scripts/source_refresh.py"
+        "scripts/source_refresh.py",
+        "scripts/current_support.py",
+        "claim_decisions/support_corrections.json",
+        "evidence_quality/claim_identity_graph.json",
+        "tests/test_current_support.py"
       ],
       "output_contract": "Reject missing or duplicated core and subordinate coverage, noncanonical ownership, blank or tautological falsifiers, duplicate lanes, unsupported P1 promotion, stale generated artifacts, unresolved candidates laundered as P1 completion, reviewed placeholders, summary inflation, or invented support effects.",
       "output_assertions": [
@@ -24240,7 +24268,11 @@
         "experiments/p4_governed_usefulness/difficulty_sweep_v2_tasks.json",
         "experiments/p4_governed_usefulness/difficulty_sweep_v3_tasks.json",
         "experiments/p4_governed_usefulness/difficulty_sweep_v4_tasks.json",
-        "experiments/p4_governed_usefulness/difficulty_sweep_v5_tasks.json"
+        "experiments/p4_governed_usefulness/difficulty_sweep_v5_tasks.json",
+        "scripts/current_support.py",
+        "claim_decisions/support_corrections.json",
+        "evidence_quality/claim_identity_graph.json",
+        "tests/test_current_support.py"
       ],
       "output_contract": "Reject tuning-pool drift, held-out reuse, digest or ordering drift, evaluator disagreement, arm-summary inflation, unsafe-ablation erasure, denominator reopening, transfer laundering, chapter-core promotion, or roadmap mismatch.",
       "output_assertions": [
@@ -24379,7 +24411,8 @@
         "experiments/p4_update_unlearning_v3/raw/training_run.json",
         "schemas/p4_m7_update_unlearning_v3_result.schema.json",
         "scripts/p4_m7_update_unlearning_common.py",
-        "scripts/p4_m7_update_unlearning_v3_common.py"
+        "scripts/p4_m7_update_unlearning_v3_common.py",
+        "tests/test_feature_packets.py"
       ],
       "output_contract": "Reject failure erasure, frozen-lineage drift, denominator changes, target inadequacy, axis merging, state truncation, false rollback, total-erasure laundering, remote or external closure invention, language-model-unlearning inflation, or chapter-core promotion.",
       "output_assertions": [
@@ -34143,7 +34176,7 @@
     }
   ],
   "summary": {
-    "required_artifact_count": 3606,
+    "required_artifact_count": 3610,
     "unit_count": 481
   },
   "non_claims": [

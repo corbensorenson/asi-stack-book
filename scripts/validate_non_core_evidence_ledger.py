@@ -8,6 +8,7 @@ visible without letting them read as chapter-core support-state promotions.
 from __future__ import annotations
 
 import hashlib
+import current_support as support
 import json
 import sys
 from pathlib import Path
@@ -365,6 +366,13 @@ def main() -> None:
         if required.lower() not in text.lower():
             errors.append(f"{name} does not expose the current transition count: {required}")
 
+    reviews = support.current_support()
+    if support.summary(reviews) not in LEDGER.read_text() or any(
+            review["scope"] not in LEDGER.read_text() for review in reviews.values() if review["decision"] != "retain"):
+        errors.append("ledger missing a current decision")
+    if set(reviews) != set(EXPECTED):
+        errors.append("unreviewed upward transition")
+    print(support.summary(reviews))
     if errors:
         fail(errors)
 

@@ -73,6 +73,8 @@ def build_block(chapter_id: str, family_id: str, rows: list[dict], bundle: dict)
             "source envelope; no local reproduction, candidate comparison, Pareto result, "
             "or SOTA result follows.\n"
         )
+    if bundle["bundle_name"] == "Governed usefulness confirmatory campaign":
+        bundle = dict(bundle, terminal_boundary="Policy inference withdrawn. The selector read the scoring key. Only the scored fixture counts survive.")
     return f"""{START}
 ## Evidence reconciliation (2026-07-16)
 

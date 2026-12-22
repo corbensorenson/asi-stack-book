@@ -680,6 +680,13 @@ no-quiescence ablation rewrote rules silently 34 times in the workshop and 44
 times in the service mesh. The no-consolidation ablation reset its predictive
 tables at the frozen boundaries and lost 0.0367 and 0.0700 held-out accuracy.
 
+**What matched in 10/10 runs?** The count tables (`counts`),
+intervention counts (`intervention_counts`) and latest rules (`last_rules`)
+were serialized to JSON and read back. The canonical digests agreed.
+A changed count broke equality. No recovered process took another action.
+To test restart, save the next input and random state and compare two
+continuations, including the next effect and its owner.
+
 This result sharpens the mechanism: consolidation is not a summary-writing
 event. It is a candidate state transition with evidence references,
 contradictions, lineage, a quiescence condition, replacement conformance, and a

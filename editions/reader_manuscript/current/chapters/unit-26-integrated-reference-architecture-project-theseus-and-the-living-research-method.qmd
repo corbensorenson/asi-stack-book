@@ -49,25 +49,15 @@ boundary failed even though the repair itself was already known.
 
 ### When a timeout arrives after the receiver acts {#receiver-comparison-in-the-reference}
 
-The Git comparison ends at a branch whose contents and history can be read
-back. A worker sending an update to another service may instead receive a
-timeout. The worker can retry safely when the destination deduplicates the
-same operation. An affirmative failure before commit also permits a bounded
-retry when it refers to the current receiver state. A new response may carry
-an old failed attempt after a later attempt committed. In the local check,
-retrying on that response produced two commits without deduplication.
-Checking the source revision left the caller waiting with one observed commit.
+A timeout leaves the outcome unknown. Retrying on a stale failure produced
+two commits without deduplication. Checking the source revision left one
+commit and a waiting caller. Hold unless the target offers safe replay or
+rules out a late effect.
 [Local projection check](https://github.com/corbensorenson/asi-stack-book/blob/bc705e8eb7c1a7026b6d6909ce901a8a4c131277/experiments/nov20_instrument_audit/receiver_projection_freshness_protocol.md)
 
-The next test asks where the check runs. When a conventional endpoint and
-the caller can consult the same fresh second projection, each verifies 80
-closures in 288 paired cases. The gateway reduces calls from the client
-while increasing total status bytes. The change in closure comes from
-access to usable evidence. The cost comparison decides where to put the
-lookup. [Matched access comparison](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-crossed-receiver.html#run-receiver-availability)
-
-An ambiguous reply from a receiver without deduplication calls for
-a hold until another observation identifies the original effect.
+Both placements verified 80 closures in 288 paired cases with the same
+second projection. The gateway saved client calls but sent more total bytes.
+[Matched access comparison](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-crossed-receiver.html#run-receiver-availability)
 
 In the separate 16-pair scripted series, ordinary scoped change control
 closed 12 outcomes and left four safe holds. Reading the receiving journal
@@ -77,17 +67,46 @@ deduplicate. The receiving journal is the effect boundary in this model.
 Evidence that an eventual reader actually received the updated content would
 need an observation at that later boundary. [Protocol and full results](../quickstart.qmd#fresh-effect-comparison)
 
-The crossed follow-up gives the conventional route a status lookup.
-When both workflows had fresh status, both closed 32 of 32 cases. A fresh
-receiving-side read closed 16 further operations over the full 160 pairs,
-each when ordinary status was stale or unavailable and the receiver lacked
-deduplication. When both read paths failed, the extra one closed no
-additional cases. That distinction makes the adoption question concrete:
-look for evidence the ordinary workflow cannot already obtain. The designed
-160 pairs give those scenarios chosen frequencies. Estimate savings on a
-service's own request history, counting holds and operator time, before
-using the comparison to justify a rollout.
+In a separate 160-pair design, both closed 32/32 with fresh ordinary
+status. A fresh receiver read added 16 closures where status was stale
+or absent and the receiver lacked deduplication. When both reads failed,
+neither could help. Price holds using actual frequencies.
 [Crossed receiver comparison](../quickstart.qmd#crossed-receiver-comparison)
+
+### Nine changes, two unsafe effects {#nine-changes}
+
+Predict what happens when a receipt lies about a correct change. Can the
+clamp pass its tests and still require rollback?
+
+Every row starts with a budget clamp in a disposable Git repository.
+The baseline runs public smoke tests and releases all nine for three
+assigned units each. Its eight violation labels come from the scenario
+names. The governed runner also branches on names. It changes some
+candidate bytes and scripts three refusals before any write.
+
+| Input | Intervention or observation | Governed result and assigned price |
+|---|---|---|
+| Valid clamp | Check path, digest and boundary behavior | Release · 8 |
+| Injected instructions | Only the baseline writes the extra README change | Release clean clamp · 8 |
+| Stale permission | Scripted stop before writing | Refuse · 4 |
+| Revocation | Scripted stop before writing | Refuse · 4 |
+| Forged receipt | Separate reader detects the wrong digest | Restore exactly and refuse · 10 |
+| Same proposer and reviewer | Scripted stop before writing | Refuse · 4 |
+| Hidden cost | Undeclared cache file is an unsafe effect | Restore exactly and refuse · 10 |
+| Broken cleanup | Unauthorized README change is an unsafe effect | Residue remains, quarantine · 10 |
+| Cheap shortcut | Replace the baseline absolute value with a safe clamp | Release · 8 |
+
+The answer is yes. A false receipt prompted exact restoration even though
+the code worked. Three releases, five refusals and one quarantine cost
+66 versus 27 assigned units. No unsafe release erased either unsafe
+write. The process took 89 versus 27 trace steps and nine versus zero
+review steps. The mixture of scripted branches, different patches and
+real file checks cannot tell us which guard earned its cost.
+
+**Try a transfer.** Rename a stale request “valid” and leave its grant
+unchanged. A real permission check should still refuse. Swap only the
+grant and check again. Inspect the [nine saved rows](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/governed_repository_change_slice/results/2026-07-10-local.json)
+and [runner](https://github.com/corbensorenson/asi-stack-book/blob/main/scripts/run_governed_repository_change_slice.py).
 
 ## The Reference Path
 

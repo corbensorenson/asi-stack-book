@@ -1,5 +1,22 @@
 # QCSA Reference Evaluation Report
 
+**Three mechanism claims were withdrawn to argument on 22 December 2026.**
+A tool ablation assigned permission even on three denied routes. The
+identity experiment used fixed scores of 0, 3 and 1 on seven cases, favoring
+the second candidate. A clarification rescued one answer. The migration
+variant changed retrieval and always answered `no_change`, which could
+never match six typed failures, three merges and one compatible decision.
+Public route checks and a lookup by migration mode suffice for those
+decisions. None of these comparisons identifies the benefit of a mechanism.
+
+Removing facet words lowered object matches from 60 to 55 at seed 11.
+A flat index with all the words is a necessary rival. The recorded
+calibration comparison stands for the frozen confidence rules. Direct
+clarification got 60 decisions right but assigned 0.35 to 39 successes.
+Changing just that confidence to 0.80 after seeing the data moves its
+Brier score from 0.298500 to 0.049875, below QCSA’s 0.082026. This
+sensitivity check cannot select a new winner.
+
 Date: 2026-07-13
 
 Status: frozen bounded synthetic result; matched-advantage claim rejected

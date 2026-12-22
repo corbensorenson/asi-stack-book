@@ -945,6 +945,13 @@ ablations, a result schema, code and environment hashes, an independent scorer,
 and a no-repair-after-outcome rule existed before the result. A validator then
 recomputed the central metrics and rejected ten laundering mutations.
 
+**What matched in 10/10 runs?** The count tables (`counts`),
+intervention counts (`intervention_counts`) and latest rules (`last_rules`)
+were serialized to JSON and read back. The canonical digests agreed.
+A changed count broke equality. No recovered process took another action.
+To test restart, save the next input and random state and compare two
+continuations, including the next effect and its owner.
+
 Every integrity and baseline gate passed, and six of six preregistered aggregate
 ablation signatures moved in the declared direction. The resulting review
 accepted one `synthetic-test-backed` non-core transition. The ratchet still

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import current_support as support
 import json
 from pathlib import Path
 import sys
@@ -110,6 +111,10 @@ def main() -> None:
                 errors.append(f"{relative}: duplicate transition_id {transition_id!r}")
             seen_ids.add(transition_id)
 
+    if not errors:
+        reviewed = support.current_support()
+        if not {r["event"] for r in reviewed.values()} <= seen_ids:
+            errors.append("review references unavailable transitions")
     if errors:
         print("Evidence transition validation failed:")
         for error in errors:

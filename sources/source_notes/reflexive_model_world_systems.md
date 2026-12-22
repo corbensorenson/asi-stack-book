@@ -13,7 +13,7 @@
 - **Exact Markdown SHA-256:** `6b30990f2d22d409b1f0e5823f7aef41b5de6040a5c63bb74b5ca6e39c7a95e9`
 - **Exact Markdown bytes:** 99,480
 - **Package contents reviewed:** Markdown, DOCX metadata, simulation and replot scripts, raw per-seed CSV outputs, summary CSV/JSON, run log, seven figures, requirements, README, and checksum file
-- **Local reproduction status:** Not reproduced during intake. The first local rerun stopped before any simulation because `scikit-learn` was unavailable. The supplied result files and checksums remain source-reported package artifacts, not locally reproduced evidence.
+- **Local reproduction status:** Not reproduced during intake. The first local rerun stopped before any simulation because `scikit-learn` was unavailable. On 22 December 2026 a local run reproduced all 24,390 ordered simulation rows within absolute error below 1e-12 and matched both summaries exactly. This is a rerun of the supplied code, with no independent replication or evidence of deployed effects.
 
 ## Thesis
 
@@ -72,7 +72,7 @@ The package reports three deterministic toy campaigns:
 - 35-seed self-negating decision support comparing naive and causal-aware retraining; and
 - 60-seed recursive evidence ancestry comparing independent real, independent synthetic, model-generated, model-selected human-origin, and replacement regimes.
 
-The supplied data, code, figures, and checksums make those source-reported runs inspectable. Intake did not reproduce them because the local environment lacked `scikit-learn`; therefore the book may report them only as source-reported mechanistic demonstrations, not as locally reproduced or externally validated findings.
+On 22 December 2026 a local run reproduced all 24,390 ordered simulation rows within absolute error below 1e-12 and matched both summaries exactly. This is a rerun of the supplied code, with no independent replication or evidence of deployed effects.
 
 ## Failure Modes
 
@@ -101,3 +101,89 @@ The supplied data, code, figures, and checksums make those source-reported runs 
 ## Support-state disposition
 
 `argument` for the chapter architecture. The source-reported toy results may be described with explicit source attribution and limits, but no local synthetic-test-backed or empirical promotion is accepted during intake.
+
+
+### Local rerun on 22 December 2026
+
+The first intake lacked scikit-learn. A fresh local directory held only
+the verified simulation script before launch. With base seed 20260814,
+the rerun matched all row identities, order, columns, labels and missing
+values. The absolute tolerance was fixed at less than 10⁻¹² before this
+rerun, informed by a prior diagnostic. Decimal text sometimes changed.
+
+| Campaign | Seeds | Rows | Largest absolute difference |
+|---|---:|---:|---:|
+| Appearance and norms | 60 | 11,040 | 2.665 × 10⁻¹⁵ |
+| Decision support | 35 | 1,050 | 7.994 × 10⁻¹⁵ |
+| Evidence ancestry | 60 | 12,300 | 3.553 × 10⁻¹⁴ |
+
+The CSV and JSON summaries and captured run log matched byte for byte.
+The first comparison stopped because it lacked a separate stdout log.
+The fresh run captured it separately. Seven figures were present. Image
+identity was outside the comparison. These small numerical differences
+are consistent with floating-point variation. Their precise cause is unknown.
+
+The [comparison script](https://github.com/corbensorenson/asi-stack-book/blob/main/scripts/reproduce_reflexive.py)
+requires the complete author package. The public manuscript, figures and
+[receipt](https://github.com/corbensorenson/asi-stack-book/blob/main/sources/source_notes/reflexive_model_world_systems.md)
+let readers inspect the claims. Without the original simulation files
+they cannot repeat this comparison. This is local reproducibility of
+one implementation. External replication remains open.
+
+With the complete package use `python3 scripts/reproduce_reflexive.py PACKAGE NEW_DIRECTORY`. Use a new destination on every run.
+
+```json
+{
+  "script": "a2a49177561287f1834c452565154e4aa469bb73d435be2cbabf82e350e6bea8",
+  "manifest": "ceb120a000b70cf665a2aba7a0ed4c46b6c1508cb7d33b0555dcec03fd1d8831",
+  "base_seed": 20260814,
+  "python": "3.12.5 (v3.12.5:ff3bc82f7c9, Aug  7 2024, 05:32:06) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "absolute_limit": 1e-12,
+  "packages": {
+    "numpy": "2.4.2",
+    "scipy": "1.15.2",
+    "pandas": "3.0.0",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.8"
+  },
+  "data": {
+    "experiment_a_beauty.csv": {
+      "source": "2d4a2b50c39595467c564df3e2e222fd13decfe406ac724592f016b7c700fd4d",
+      "reproduced": "3ceb37578c2da42f53719b8650c65897137f6ccb3ec7c09cd106a176b8d3d3c0",
+      "rows": 11040,
+      "columns": 8,
+      "changed_strings": 23271,
+      "max_abs": 2.6645352591003757e-15
+    },
+    "experiment_b_decision_support.csv": {
+      "source": "fa9f463386723469e5b5219fb37b6bd99ccb963426f3091e042068885d2c6745",
+      "reproduced": "d91d7498ff327a88ae019c9caf144948c3bb5a71656d92691bfbb3de301f91c9",
+      "rows": 1050,
+      "columns": 11,
+      "changed_strings": 1467,
+      "max_abs": 7.993605777301127e-15
+    },
+    "experiment_c_evidence_ancestry.csv": {
+      "source": "69cd442fe008506514b71a5caaebe1d2ec06ae403fcbb6baa31e99743e0637fd",
+      "reproduced": "ac6140c4e0b8dd8cb431b4228d6f271fa27385a77bc8354d1c38fcc8a00099f0",
+      "rows": 12300,
+      "columns": 7,
+      "changed_strings": 4337,
+      "max_abs": 3.552713678800501e-14
+    },
+    "run_log.txt": {
+      "source": "21553a005c417f02e683183993620a4150ba806ba878d940928942c0bbccd6ad",
+      "reproduced": "21553a005c417f02e683183993620a4150ba806ba878d940928942c0bbccd6ad"
+    },
+    "summary_results.csv": {
+      "source": "1cd1c8650c3c56136e846c8ab477dd7aa2598e27a7eb221d07f2a6028ddea027",
+      "reproduced": "1cd1c8650c3c56136e846c8ab477dd7aa2598e27a7eb221d07f2a6028ddea027"
+    },
+    "summary_results.json": {
+      "source": "13a5de18bb5be5a483724713672ac11dd5bcfe3be2d8381cc4e54084b2951202",
+      "reproduced": "13a5de18bb5be5a483724713672ac11dd5bcfe3be2d8381cc4e54084b2951202"
+    }
+  }
+}
+```

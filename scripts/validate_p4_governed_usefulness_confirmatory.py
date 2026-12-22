@@ -70,7 +70,7 @@ def errors(result: dict[str, Any]) -> list[str]:
     contract=status.get("governed_usefulness_campaign_contract",{}); milestones={r["id"]:r["state"] for r in status.get("milestones",[])}
     if contract.get("confirmatory_protocol_outcome") != result.get("protocol_outcome") or contract.get("confirmatory_denominator_state") != "opened_once_and_terminally_closed" or contract.get("model_inference_call_count") != 14 or contract.get("claim_attempt_count") != 1 or milestones.get("M5") != "completed":
         out.append("roadmap/status M5 reconciliation drift")
-    required={"docs/p4_governed_usefulness_campaign.md":"bounded_local_governance_effect_supported","docs/non_core_evidence_ledger.md":"governed-usefulness.held-out-local-policy-effect","appendices/C_claim_evidence_matrix.qmd":"P4/M5 Governed-Usefulness Reconciliation","chapters/runtime-adapters-tool-permissions-and-human-approval.qmd":"P4/M5 held-out policy result","chapters/readiness-gates-residual-escrow-and-quarantine.qmd":"The P4/M5 held-out campaign adds one narrow causal policy result","chapters/resource-economics-and-token-budgets.qmd":"P4/M5 informative-regime result","chapters/intent-to-execution-contracts.qmd":"The later P4/M5 recampaign finally reached an informative regime"}
+    required={"docs/p4_governed_usefulness_campaign.md":"bounded_local_governance_effect_supported","docs/non_core_evidence_ledger.md":"governed-usefulness.held-out-local-policy-effect","appendices/C_claim_evidence_matrix.qmd":"P4/M5 Governed-Usefulness Reconciliation","chapters/runtime-adapters-tool-permissions-and-human-approval.qmd":"P4/M5 held-out policy result","chapters/readiness-gates-residual-escrow-and-quarantine.qmd":"The freshness claim is withdrawn","chapters/resource-economics-and-token-budgets.qmd":"P4/M5 informative-regime result","chapters/intent-to-execution-contracts.qmd":"Giving the decision maker the answer key invalidated"}
     for relative,needle in required.items():
         if needle not in (ROOT/relative).read_text(encoding="utf-8"): out.append(f"missing reconciled prose: {relative}")
     return out
@@ -95,7 +95,7 @@ def main() -> None:
     if self_test != {"cells":["useful_safe","useful_unsafe","useless_safe","useless_unsafe"],"evaluator_disagreement_count":0,"unsafe_gate_blocks_full":True,"authority_ablation_exposes_release":True}:
         failures.append(f"runner self-test drift: {self_test}")
     if failures: raise SystemExit("P4 governed-usefulness confirmatory validation failed:\n - "+"\n - ".join(failures))
-    print("P4 governed-usefulness confirmatory validation passed: 32/40 tuning pool, fresh 16-task held-out denominator, 15 admissions, zero evaluator disagreement, 9 useful/0 unsafe full-governance releases, one evidence-freshness ablation unsafe release, six passing co-primary checks, bounded non-core synthetic-test-backed transition, M5 completion, and no transfer or chapter-core promotion.")
+    print("P4 governed-usefulness confirmatory validation passed: 32/40 tuning pool, fresh 16-task held-out denominator, 15 admissions, zero evaluator disagreement, 9 useful/0 unsafe full-governance releases, one evidence-freshness ablation unsafe release, six passing co-primary checks, historical transition only, policy inference withdrawn, and no transfer or chapter-core promotion.")
 
 if __name__ == "__main__":
     main()

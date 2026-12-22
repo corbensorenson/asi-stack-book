@@ -821,6 +821,10 @@ class ContributorCommandTests(unittest.TestCase):
             "products/worked_source_locators.json"])
         self.products = products.start()
         self.addCleanup(products.stop)
+        import current_support
+        review = self.root / current_support.PATH
+        review.parent.mkdir(parents=True, exist_ok=True)
+        review.write_bytes(current_support.read_file(current_support.PATH))
         # html_inputs expands the real graph manifests before and after a run.
         for name, value in {
             "editions/reader_manuscript/current/manifest.json": {"units": []},

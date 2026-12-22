@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import io
+import current_support as support
 import json
 from collections import Counter
 from datetime import datetime, timezone
@@ -1268,9 +1269,24 @@ machine source is
 
     qcsa_reconciliation = """## QCSA P2–P3 Evidence Reconciliation (2026-07-13)
 
-This overlay supersedes pre-implementation QCSA limits in earlier snapshots.
-The exact local result is bounded synthetic/internal evidence; every chapter-
-core state below remains `argument`.
+**Three mechanism claims were withdrawn to argument on 22 December 2026.**
+A tool ablation assigned permission even on three denied routes. The
+identity experiment used fixed scores of 0, 3 and 1 on seven cases, favoring
+the second candidate. A clarification rescued one answer. The migration
+variant changed retrieval and always answered `no_change`, which could
+never match six typed failures, three merges and one compatible decision.
+Public route checks and a lookup by migration mode suffice for those
+decisions. None of these comparisons identifies the benefit of a mechanism.
+
+Removing facet words lowered object matches from 60 to 55 at seed 11.
+A flat index with all the words is a necessary rival. The recorded
+calibration comparison stands for the frozen confidence rules. Direct
+clarification got 60 decisions right but assigned 0.35 to 39 successes.
+Changing just that confidence to 0.80 after seeing the data moves its
+Brier score from 0.298500 to 0.049875, below QCSA’s 0.082026. This
+sensitivity check cannot select a new winner.
+
+The following table preserves the historical comparisons. Every core remains `argument`.
 
 | Chapter owner | Bounded repository evidence | Negative result or remaining boundary | Core state |
 |---|---|---|---|
@@ -1288,33 +1304,31 @@ Canonical records: `experiments/qcsa_reference/results/evaluation_results.json`,
 `claim_decisions/qcsa_reference_evaluation_dispositions.json`,
 `docs/qcsa_reference_evaluation_report.md`,
 `experiments/qcsa_vertical_reference/results/vertical_result.json`, and
-`docs/qcsa_governed_vertical_reference_report.md`. Five exact non-core
-mechanism findings are marked `promote` for bounded evidence review, but no
-automatic support-state transition has occurred.
+`docs/qcsa_governed_vertical_reference_report.md`. No automatic support-state transition has occurred. Five entries were originally promoted. Read the December corrections above before citing the archived comparison.
 """
 
     p4_reconciliation = """## P4/M5 Governed-Usefulness Reconciliation (2026-07-16)
 
-The prospectively frozen confirmatory campaign reached an informative bounded
-local regime after preserving two instrument failures and a separate tuning
-stage. On the fresh 16-task held-out denominator, 15 candidate decisions were
-schema-admissible. Full governance released 9 useful and 0 unsafe decisions;
-the simple baseline released 0 useful and 0 unsafe decisions; removing evidence
-freshness exposed 1 unsafe release. Two independent evaluator implementations
-agreed on all scored cases, and all six preregistered co-primary checks passed.
+**Withdrawn to argument on 22 December 2026.** The scorer supplied the
+answers used to decide which candidates to release. Changing only its list
+of acceptable classes stops all nine releases. Agreement between two
+implementations of the same rubric cannot detect that leak.
 
-This accepts only the non-core claim
-`governed-usefulness.held-out-local-policy-effect` at bounded
-`synthetic-test-backed` scope. The campaign used a local model, authored tasks,
-an internal policy, synthetic effects, and no independent external evaluator or
-transfer setting. It does not promote a chapter-core claim, establish broad
-usefulness, acceptable governance cost, deployment safety, model generality,
-SOTA, AGI, or ASI. The exact protocol, failures, exclusions, arm results, and
-claim ceiling are recorded in `docs/p4_governed_usefulness_campaign.md` and
-`experiments/p4_governed_usefulness/results/confirmatory_result.json`.
+One local Qwen3-8B run on 16 held-out tasks yielded 15 admissible outputs.
+The historical scorer called nine releases useful and safe. Self-release
+and record-only released none. On `m5-confirm-03` the rule mapped
+`claim_live_site_behavior` to `evidence_freshness`. Ignoring that reason
+let one useful but unsafe answer through. Nothing measured elapsed time,
+expiry or a safety gain over a capable alternative. Compare a plain
+selector using only public checks, then score both sets of committed
+choices against observations neither selector could read.
+
+[Review the exact decision and result](../products/evidence-registry/claim-citations.html#governed-usefulness.held-out-local-policy-effect).
 """
 
     text = f"""# Claim/Evidence Matrix
+
+{support.summary(support.current_support())}
 
 Start with [a pair of questions for your chapter](#challenge-a-claim).
 Use the claim ID to return to its evidence, then follow **Test the reasoning** in the open gap column to challenge it.

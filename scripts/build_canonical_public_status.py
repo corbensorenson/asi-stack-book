@@ -13,6 +13,7 @@ import argparse
 from collections import Counter
 from datetime import datetime, timezone
 import hashlib
+import current_support as support
 import json
 import os
 from pathlib import Path
@@ -169,7 +170,7 @@ def public_path(source_path: str) -> str:
 
 
 def identity_inputs() -> list[Path]:
-    return [CLAIM_IDENTITY_GRAPH, ROOT / "scripts/build_claim_identity_graph.py",
+    return [*(ROOT / path for path in support.inputs()), CLAIM_IDENTITY_GRAPH, ROOT / "scripts/build_claim_identity_graph.py",
             ROOT / "scripts/validate_evidence_transitions.py", transitions.SCHEMA,
             ROOT / "scripts/validate_non_core_evidence_ledger.py", *ledger.CIRCLE_SCOPE_INPUTS,
             identities.REGISTRY, *identities.ADDENDA, *identities.transition_paths()]
@@ -202,6 +203,9 @@ def verified_identity() -> tuple[dict, str, tuple[int, int]]:
         "proxy_relation_count": int(identity_summary["relation_counts"]["proxy_for"]),
         "parent_support_movements": 0,
     }
+    views = support.current_support()
+    if set(views) != {row["claim_id"] for _, row, _ in accepted if row["transition_effect"] == "upward"}:
+        raise ValueError("incomplete review of the upward population")
     # The historical public counters refer to the two measured collections only.
     measured = [row for path, row, _ in accepted if path.parent in TRANSITION_DIRS]
     upward = sum(row["transition_effect"] == "upward" for row in measured)
@@ -218,6 +222,9 @@ def check_supplied_identity(status: dict) -> None:
     identity, digest, (upward, blocks) = verified_identity()
     counts = status["transition_counts"]
     if (status["claim_identity"] != identity or status["digests"]["claim_identity_graph_sha256"] != digest
+            or counts["whole_book_upward"] != support.totals(support.current_support())["upward"]
+            or counts["withdrawals"] != support.totals(support.current_support())["withdrawn"]
+            or status["digests"]["support_review_sha256"] != support.DIGEST
             or counts["accepted_non_core_upward_transitions"] != upward
             or counts["accepted_blocks_promotion_decisions"] != blocks):
         raise ValueError("supplied status disagrees with current claim identity or transition counts")
@@ -306,6 +313,8 @@ def build_status(
             "support_states": dict(sorted(Counter(str(chapter.get("evidence_level")) for chapter in chapters).items())),
         },
         "transition_counts": {
+            "whole_book_upward": support.totals(support.current_support())["upward"],
+            "withdrawals": support.totals(support.current_support())["withdrawn"],
             "core_no_change_dispositions": int(summary["accepted_core_transition_dispositions"]),
             "core_no_promotion_dispositions": int(summary["accepted_no_promotion_dispositions"]),
             "promoted_core_claims": int(summary["promoted_core_claims"]),
@@ -314,6 +323,7 @@ def build_status(
         },
         "claim_identity": identity,
         "digests": {
+            "support_review_sha256": support.DIGEST,
             "book_structure_sha256": sha256_file(STRUCTURE),
             "source_inventory_sha256": sha256_file(INVENTORY),
             "claim_dispositions_sha256": sha256_file(DISPOSITIONS),
