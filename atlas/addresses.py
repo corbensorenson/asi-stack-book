@@ -148,6 +148,17 @@ def pack_rules(s):
     return ''.join(out)
 
 
+def pack_evidence(record):
+    """Share repeated explanation text. Keep the edition readable before decoding."""
+    payload={k:v for k,v in record.items() if k!='book'}
+    raw=json.dumps(payload,ensure_ascii=True,separators=(',',':'))
+    if 256<len(raw)<=64**3:
+        packed=pack_rules(raw)
+        if len(json.dumps(packed))+20<len(json.dumps(payload,ensure_ascii=False).encode()):
+            return dict(book=record['book'],evidenceWire=packed)
+    return record
+
+
 def pack_postings(index):
     """Two base-80 digits per section. Retain JSON lists if a future book outgrows them."""
     if 'members' not in index or 'subjects' not in index:return

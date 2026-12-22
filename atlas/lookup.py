@@ -835,6 +835,20 @@ def comparison_reading(rows,d,raw,terms,postings,alphabet):
     return pair+rows
 
 
+def decode_rules(source):
+    alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
+    decoded=''
+    for part in re.finditer(r'[^@]+|@@|@.{4}|@',source):
+        token=part[0]
+        if token=='@@':decoded+='@'
+        elif token.startswith('@'):
+            a,b,c,n=map(alphabet.index,token[1:])
+            start=a*4096+b*64+c
+            if start+n+6>len(decoded):raise ValueError('Invalid search reference')
+            decoded+=decoded[start:start+n+6]
+        else:decoded+=token
+    return json.loads(decoded)
+
 def unpack_search(index):
     if 'vocabulary' not in index:return
     if 'postings80' in index:
@@ -856,21 +870,8 @@ def unpack_search(index):
             else:k=number(pair)
             index['subjects'].append([k,digits.index(keys[i+2])])
         if used!=len(names):raise ValueError('Unused subject name')
-    def decode(source):
-        alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
-        decoded=''
-        for part in re.finditer(r'[^@]+|@@|@.{4}|@',source):
-            token=part[0]
-            if token=='@@':decoded+='@'
-            elif token.startswith('@'):
-                a,b,c,n=map(alphabet.index,token[1:])
-                start=a*4096+b*64+c
-                if start+n+6>len(decoded):raise ValueError('Invalid search reference')
-                decoded+=decoded[start:start+n+6]
-            else:decoded+=token
-        return json.loads(decoded)
-    if 'wire' in index:index['intents'].update(decode(index.pop('wire')))
-    if 'routesWire' in index:index.update(decode(index.pop('routesWire')))
+    if 'wire' in index:index['intents'].update(decode_rules(index.pop('wire')))
+    if 'routesWire' in index:index.update(decode_rules(index.pop('routesWire')))
     words=index.pop('vocabulary').split()
     def expand(value):
         if isinstance(value,str):
@@ -904,6 +905,8 @@ class Reader:
             obj=json.loads(data)
             if obj.get('source_commit',obj.get('book'))!=PIN['book']:raise ValueError('Revision mismatch')
             if path=='explore/seek.json':unpack_search(obj)
+            if path.startswith('explore/senses/evidence-') and 'evidenceWire' in obj:
+                obj.update(decode_rules(obj.pop('evidenceWire')))
             self.cache[path]=obj
         return self.cache[path]
     def get(self,path):

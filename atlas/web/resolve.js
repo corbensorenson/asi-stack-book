@@ -1359,6 +1359,21 @@ function digestBase64(bytes){
  }
  return text;
 }
+function decodeRules(source){
+  const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
+  let decoded='';
+  for(const token of source.match(/[^@]+|@@|@.{4}|@/g)){
+    if(token==='@@')decoded+='@';
+    else if(token.startsWith('@')){
+      const digits=Array.from(token.slice(1),c=>alphabet.indexOf(c));
+      const [a,b,c,n]=digits,start=a*4096+b*64+c;
+      if(digits.length!==4||digits.includes(-1)||start+n+6>decoded.length)throw Error('Invalid search reference');
+      decoded+=decoded.slice(start,start+n+6);
+    }else decoded+=token;
+  }
+  return JSON.parse(decoded);
+}
+
 function unpackSearch(index){
  if(!Object.hasOwn(index,'vocabulary'))return;
  if(Object.hasOwn(index,'postings80')){
@@ -1380,26 +1395,12 @@ function unpackSearch(index){
    if(used!==names.length)throw Error('Subject name count mismatch');
    delete index.postings80;
  }
- function decode(source){
-   const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
-   let decoded='';
-   for(const token of source.match(/[^@]+|@@|@.{4}|@/g)){
-     if(token==='@@')decoded+='@';
-     else if(token.startsWith('@')){
-       const digits=Array.from(token.slice(1),c=>alphabet.indexOf(c));
-       const [a,b,c,n]=digits,start=a*4096+b*64+c;
-       if(digits.length!==4||digits.includes(-1)||start+n+6>decoded.length)throw Error('Invalid search reference');
-       decoded+=decoded.slice(start,start+n+6);
-     }else decoded+=token;
-   }
-   return JSON.parse(decoded);
- }
  if(Object.hasOwn(index,'routesWire')){
-   Object.assign(index,decode(index.routesWire));
+   Object.assign(index,decodeRules(index.routesWire));
    delete index.routesWire;
  }
  if(Object.hasOwn(index,'wire')){
-   index.intents={...index.intents,...decode(index.wire)};
+   index.intents={...index.intents,...decodeRules(index.wire)};
    delete index.wire;
  }
  const words=index.vocabulary.split(' ');
@@ -1435,6 +1436,10 @@ async function verifiedRead(path,revision,read) {
    const obj=JSON.parse(new TextDecoder().decode(bytes));
    if((obj.source_commit||obj.book)!==revision)throw Error('Revision mismatch');
    if(file==='explore/seek.json')unpackSearch(obj);
+   if(file.startsWith('explore/senses/evidence-')&&Object.hasOwn(obj,'evidenceWire')){
+     Object.assign(obj,decodeRules(obj.evidenceWire));
+     delete obj.evidenceWire;
+   }
    return obj;
  }
  const k=path.startsWith('agent/sections/')?'s'+bucket(path,trustedEdition.sectionBuckets)

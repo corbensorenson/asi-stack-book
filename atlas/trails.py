@@ -4,6 +4,7 @@ from html import escape as esc, unescape
 from pathlib import Path
 import re
 import lexicon
+from addresses import pack_evidence
 
 HERE = Path(__file__).parent
 LIMIT = 'A guided reading. The separate practice files exercise a related mechanism. Their checks cannot establish transfer to your setting.'
@@ -322,8 +323,8 @@ def install(src,out,volumes,book,page,read,save):
             links.append([subject,metric,[v['id']+'#'+s['anchor'],s['heading'],
                           '/'+v['path']+'#'+s['anchor'],'Passage',v['title'],'passage']])
         save(out/'senses'/f'evidence-{label}.json',
-             dict(book=book,details=details,outcomes=outcomes[label],related=links,reasons=language[label],
-                  **({'joint':joint[label]} if label in joint else {})))
+             pack_evidence(dict(book=book,details=details,outcomes=outcomes[label],related=links,reasons=language[label],
+                  **({'joint':joint[label]} if label in joint else {}))))
     # Bind each unsupported extrapolation to the passage describing the
     # narrower observation. Keep the full explanations off ordinary requests.
     bounds=[]
