@@ -75,13 +75,27 @@ Run these tests on disposable, verified inputs. Use the current test scripts, a 
 ~~~sh
 TRAINING_SITE="$BUNDLE/site" INFERENCE_SITE="$BUNDLE/site" python3 -B -m unittest discover -s tests -p 'test_*.py' -v
 python3 -ISB atlas/tests/origin_inventory.py "$READING/site" "$RELEASE" "$OUT/origins.csv"
+python3 -ISB atlas/tests/origin_rehearsal.py "$RELEASE" "$OUT/fields.csv"
 python3 -ISB atlas/tests/bridge_inventory.py "$BUNDLE" "$READING/site" "$RELEASE" "$OUT/moves.json"
 node atlas/tests/bridge_all.cjs "$OUT/moves.json"
 node atlas/tests/worker_recovery.cjs "$RELEASE"
 python3 -B atlas/tests/maintenance_replay.py "$BUNDLE/site" "$READING/site" "$RELEASE"
 ~~~
 
-The origin check models crawler access on a reserved placeholder. It verifies the complete proposed sitemap set, including pages without an explicit head, and checks URL destinations from current JSON files. Keep note text, historical citations, client defaults, archived packages and signed release records under separate review. The browser test intercepts both origins and sends a synthetic query with repeated keys. A preserved anchor can still point to a changed meaning. Keep the separate comparisons of folded chapters, quickstart lines and Unit 19. The Worker test interrupts the largest ZIP from the kits page and verifies a fresh script-free download. It simulates unavailable citation data and clipboard denial.
+The first origin check models crawler access on a reserved placeholder. The second needs the owner-only host and account receipts in the retained release directory. It checks the confirmed hostname in memory, resolves links in current JSON fields and embedded citation text, and records which generators to inspect. It tests the private Worker headers and a simulated indexing flag against the original private bytes. The separate page check models crawler directives and canonical destinations. Neither check creates a public build. Rebuild current packets and client defaults at their sources before promotion. Keep original citations, archived packages and signed release records intact.
+
+The browser test intercepts both origins and sends a synthetic query with repeated keys. A preserved anchor can still point to a changed meaning. Keep the separate comparisons of folded chapters, quickstart lines and Unit 19. The Worker test interrupts the largest ZIP from the kits page and verifies a fresh script-free download. It simulates unavailable citation data and clipboard denial.
+
+For a reading edition, serve the verified restore at a loopback URL ending in a slash. Use a fresh output directory per engine and the rejected import fixture from the release. The checks use isolated browser contexts. Repeat with Chromium, Firefox and WebKit.
+
+~~~sh
+for engine in chromium firefox webkit; do
+  mkdir "$OUT/$engine"
+  cp "$RELEASE/bounded.json" "$OUT/$engine/"
+  node atlas/tests/use.cjs "$LOOPBACK" "$OUT/$engine" "$engine" reading
+  node atlas/tests/paper_figures.cjs "$LOOPBACK" "$OUT/$engine/figures.json" "$engine"
+done
+~~~
 
 For corrections, the evidence reviewer checks the original event, scope and disposition against the registry. For model updates, the model reviewer checks the date, exact upstream revision, configuration and layer counts. Make the change once in the reviewed Git inputs. Regenerate Pages, the reader, the CLI records and the Site from those inputs. Compare the affected claims and profile calculations across outputs. The replay changes two synthetic inputs after source verification to exercise propagation and reversal. Never introduce those markers or invented dates into a real release.
 
