@@ -115,8 +115,11 @@ jobs:
           python3 scripts/validate_live_human_view_browser_report.py --site _site
 
       - name: Build and verify tested artifact
+        env:
+          NODE_PATH: ${{ github.workspace }}/ci/browser/node_modules
         run: |
-          python3 scripts/build_tested_site_bundle.py --site _site --output build/pages-tested
+          python3 scripts/build_tested_site_bundle.py --site _site --output build/pages-tested --with-reader
+          node atlas/tests/pages.cjs build/pages-tested/site
           python3 scripts/validate_tested_site_bundle.py --bundle build/pages-tested --expected-commit "$GITHUB_SHA"
 
       - name: Upload commit-bound tested artifact

@@ -2205,7 +2205,11 @@ adding a sentence to the planning chapter passed the older check.
 Comparing bytes identified just that page. The unchanged set passed.
 
 The [build](../.github/workflows/build-pages-artifact.yml) requires the
-complete browser report before packaging. The [publication job](../.github/workflows/publish.yml)
+complete browser report before packaging. The `--with-reader` step checks
+the original Quarto selection, builds the public interface from that verified
+copy and runs browser tests at the GitHub project prefix. The final inventory
+binds the reader and original canonical status to the same commit. See the
+[free publication work order](free-pages-work-order.md). The [publication job](../.github/workflows/publish.yml)
 selects a successful run still at the head of main. It downloads from
 that run, verifies the commit and the entire inventory, then uploads the
 site without rendering again. It checks the upload ID and rechecks

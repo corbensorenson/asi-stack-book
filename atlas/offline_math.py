@@ -3,6 +3,7 @@ import html
 import json
 import re
 import subprocess
+import shutil
 
 EQUATION = re.compile(r'<span class="math (inline|display)">(.*?)</span>',re.S)
 
@@ -15,7 +16,7 @@ def equations(src):
             formulas[match[0]]=(match[1],html.unescape(match[2][2:-2]))
     if not formulas:return {}
     def pandoc(args,data):
-        return subprocess.run(['pandoc',*args],input=data,capture_output=True,check=True,timeout=80).stdout
+        return subprocess.run([*(['pandoc'] if shutil.which('pandoc') else ['quarto','pandoc']),*args],input=data,capture_output=True,check=True,timeout=80).stdout
     doc=json.loads(pandoc(['-f','markdown','-t','json'],b''))
     def display(mode,text):
         # Two manuscripts double-escaped every command. Preserve the source in the annotation.

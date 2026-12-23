@@ -1,6 +1,6 @@
 // The reply contains only named, bounded assumptions and a recomputable outcome.
 (async()=>{
- const data=await (await fetch('/explore/paths.json')).json();
+ const data=await (await fetch(asiMount+'/explore/paths.json')).json();
  if(data.book!==document.querySelector('[name=book-revision]').content)return;
  for(const form of document.querySelectorAll('[data-lab]')){
    const id=form.dataset.lab,spec=data.controls[id],key='asi.lab.1.'+data.book+'.'+id;

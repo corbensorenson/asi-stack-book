@@ -77,10 +77,16 @@ def tree(rows):
     return h.hexdigest()
 
 
-def outputs(src, root, book):
+def outputs(src, root, book, base='/'):
     """Compute after presentation changes. Include explicit transport metadata for the Site."""
     raw = (src/INVENTORY).read_bytes()
     data, roles = project(raw, json.loads((root/'explore/sources.json').read_bytes()), book)
+    if base != '/':
+        projected=json.loads(data)
+        for source in projected:
+            if source['id'] in roles:
+                source['url']=base+source['url'].lstrip('/')
+        data=encode(projected)
     registry = json.loads((src/REGISTRY).read_bytes())
     entries = [r for group in registry['groups'] for r in group['entries']
                if r['canonical_path'] == CANONICAL]
@@ -111,10 +117,10 @@ def outputs(src, root, book):
     return result
 
 
-def install(src, root, book):
+def install(src, root, book, base='/'):
     for prefix in ('', 'latest/'):
         index = root/prefix/INDEX
         index.write_text(label(index.read_text()))
-    for name, data in outputs(src, root, book).items():
+    for name, data in outputs(src, root, book, base).items():
         for prefix in ('', 'latest/'):
             (root/prefix/name).write_bytes(data)

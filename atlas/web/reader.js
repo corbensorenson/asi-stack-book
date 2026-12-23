@@ -45,7 +45,7 @@
     else tell('Temporary bookmark. Export before closing this page.');
   }
   function copy(){
-    const url=new URL(address(book()),location.origin);
+    const url=new URL(asiMount+address(book()),location.origin);
     navigator.clipboard?.writeText(url.href).then(()=>tell('Copied · '+url.hash),()=>tell(url.href))??tell(url.href);
   }
   const modal=document.createElement('dialog');modal.className='atlas-modal';document.body.append(modal);
@@ -145,7 +145,7 @@
       const question=button(editionBox,'Ask privately about this passage',async()=>{
         choose(s);
         const passage=snapshot(book());
-        location.href='/explore/notebook/?from=passage#'+encodeURIComponent(JSON.stringify([passage.edition,passage.release,passage.id]));
+        location.href=asiMount+'/explore/notebook/?from=passage#'+encodeURIComponent(JSON.stringify([passage.edition,passage.release,passage.id]));
       });
       button(editionBox,'Copy citation',async()=>{
         choose(s);const r=snapshot(book());

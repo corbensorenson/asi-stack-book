@@ -133,9 +133,12 @@ def guide(src, out, volumes, models):
     save(out/'guide.json',dict(index=index,units=units,map=mapping,models=models,technical=tech))
     return nodes
 
-def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=None, reading=False, last=None, compatible=None, v29=None, v31=None):
+def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=None, reading=False, last=None, compatible=None, v29=None, v31=None, *, pages_site=False):
     import origin,offline_math
     delivery=origin.policy()
+    if pages_site:
+        import public_pages
+        delivery=public_pages.policy()
     out=dest/'explore'
     shutil.copytree(HERE/'web',out,ignore=shutil.ignore_patterns('.DS_Store'))
     init=(src/'site_libs/quarto-diagram/mermaid-init.js').read_text()
@@ -244,12 +247,18 @@ def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=
         path.write_text(content.replace('In the installed app,','Search here accepts an exact identifier or full title. For wording within a volume use <a href="/explore/search/">book text search</a>. In the installed app,').replace('lookup.py . "Shaw"', 'lookup.py . "asi-is-a-stack-not-a-model#core-claim"'))
         release=read(out/'release.json')
         save(out/'release.json',dict(release,search='literal-and-identifiers'))
+    if pages_site:
+        public_pages.prepare(src, dest, BOOK)
     addresses.bind(out,save,BOOK,reading=reading,frontend=ui)
     island.isolate(dest)
     bind_browser_assets(dest,ui)
+    if pages_site:
+        public_pages.mount(dest)
     if reading:
         import source_delivery
-        source_delivery.install(src,dest,BOOK)
+        source_delivery.install(src,dest,BOOK, base=delivery["base"])
+    if pages_site:
+        public_pages.delivery(src,dest,BOOK)
     rows={}
     for p,f in files(dest):
         key=p.removeprefix('latest/')

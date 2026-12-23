@@ -2,6 +2,7 @@
 // Keep the source available if the reader is offline or a download fails.
 (() => {
   const runtime = document.currentScript.dataset.runtime;
+  const renderer = new URL('render-diagrams.js',document.currentScript.src);
   const diagrams = [...document.querySelectorAll('pre.mermaid-js')];
   if (!diagrams.length) return;
   const script = src => new Promise((resolve, reject) => {
@@ -18,7 +19,7 @@
     observer?.disconnect();
     try {
       await script(runtime);
-      await script('/explore/render-diagrams.js');
+      await script(renderer.href);
       window.dispatchEvent(new Event('atlas-diagrams'));
     } catch {
       for (const diagram of diagrams) {

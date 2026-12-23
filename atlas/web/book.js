@@ -1,6 +1,9 @@
+// Public Pages uses a project prefix. Stored citations stay relative to the book.
+const asiMount=document.querySelector('meta[name="book-root"]')?.content||'';
 (() => {
   "use strict";
   const revision = document.querySelector('meta[name="book-revision"]')?.content;
+  const localPath = location.pathname.slice(asiMount.length);
   // Fixed reading and disclosure IDs only. The search text never enters the address.
   const revealed=new Set();
   function revealReading(){
@@ -60,12 +63,12 @@
       } else demand(args.length===0);
       return url;
   }
-  if(location.pathname.startsWith('/explore/backup/'))window.resolveLegacy=resolveLegacy;
+  if(localPath.startsWith('/explore/backup/'))window.resolveLegacy=resolveLegacy;
   async function legacy() {
     if (!/^#(read|map|compare|home)(\/|$)/.test(location.hash)) return;
     try {
-      const data = await (await fetch('/explore/data/legacy.json')).json();
-      location.replace(resolveLegacy(location.hash,data));
+      const data = await (await fetch(asiMount+'/explore/data/legacy.json')).json();
+      location.replace(asiMount+resolveLegacy(location.hash,data));
     } catch {
       const banner=document.createElement('div');
       banner.setAttribute('role','alert');
@@ -74,7 +77,7 @@
       document.body.prepend(banner);
     }
   }
-  if (['/','/index.html','/explore/','/explore/index.html'].includes(location.pathname)) {
+  if (['/','/index.html','/explore/','/explore/index.html'].includes(localPath)) {
     addEventListener('hashchange',legacy);
     legacy();
   }
@@ -163,7 +166,7 @@ if(document.getElementById('all-tokens')){
     if(/^papers\/[a-zA-Z0-9_.-]+\.html$/.test(saved)){
       const side=document.createElement('aside');side.className='paper-side';side.hidden=true;
       side.innerHTML='<button type="button">Close</button> <button type="button">Unpin</button><iframe title="Pinned manuscript" loading="lazy"></iframe>';
-      const b=add('Read beside paper',()=>{side.hidden=false;side.lastChild.src='/'+saved;side.firstChild.focus()});
+      const b=add('Read beside paper',()=>{side.hidden=false;side.lastChild.src=asiMount+'/'+saved;side.firstChild.focus()});
       side.firstChild.onclick=()=>{side.hidden=true;b.focus()};
       side.children[1].onclick=()=>{try{localStorage.removeItem('atlas.paper');b.remove();side.remove()}catch{}};
       document.body.append(side);
@@ -203,7 +206,7 @@ if(document.getElementById('all-tokens')){
      const fragment='#'+encodeURIComponent(section.id);
      history.replaceState(history.state,'',fragment);
      if(document.querySelector('.atlas-reader')){
-       try{sessionStorage.setItem('asi.from.'+a.pathname,location.pathname+fragment)}catch{}
+       try{sessionStorage.setItem('asi.from.'+a.pathname,location.pathname.slice(asiMount.length)+fragment)}catch{}
      }
    }
  });
@@ -243,7 +246,7 @@ if(document.querySelector('.u-contents')){
    const source=address();
    try{
      if(typeof researchStore==='undefined')await new Promise((ok,fail)=>{
-       const script=document.createElement('script');script.src='/explore/store.js';script.onload=ok;script.onerror=fail;document.head.append(script);
+       const script=document.createElement('script');script.src=asiMount+'/explore/store.js';script.onload=ok;script.onerror=fail;document.head.append(script);
      });
      const store=researchStore(),claim=document.title;
      const original={source,id:'page:'+source,claim,finding:'Page bookmark · '+source,limit:'Location only. Check the linked edition before citing.'};
@@ -301,7 +304,16 @@ if(document.querySelector('.u-contents')){
     if(a.hasAttribute('href')){
       let url;
       try{url=new URL(a.getAttribute('href'),location.href)}catch{return}
-      if(url.origin===location.origin||['blob:','data:'].includes(url.protocol))return;
+      if(url.origin===location.origin){
+        // Data records contain book-relative paths. Keep these stable across
+        // hosting prefixes and only mount the link at the point of display.
+        if(asiMount && !url.pathname.startsWith(asiMount+'/')){
+          url.pathname=asiMount+url.pathname;
+          a.href=url.href;
+        }
+        return;
+      }
+      if(['blob:','data:'].includes(url.protocol))return;
       a.dataset.reference=a.getAttribute('href');
       a.removeAttribute('href');
     }

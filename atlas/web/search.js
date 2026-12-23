@@ -4,7 +4,7 @@
  rev=document.querySelector('[name=book-revision]').content,resources=new Map();
  async function get(file){
    if(!resources.has(file))resources.set(file,verifiedRead('explore/'+file,rev,async path=>{
-     const r=await fetch('/'+path);if(!r.ok)throw Error();return r.arrayBuffer();
+     const r=await fetch(asiMount+'/'+path);if(!r.ok)throw Error();return r.arrayBuffer();
    }).catch(e=>{resources.delete(file);throw e}));
    return resources.get(file);
  }
@@ -65,7 +65,7 @@
    if(!Object.hasOwn(pins,prefix))throw Error('Unknown volume');
    const path='/'+prefix+'search.json';
    if(!resources.has(path))resources.set(path,(async()=>{
-     const response=await fetch(path);if(!response.ok)throw Error('No index');
+     const response=await fetch(asiMount+path);if(!response.ok)throw Error('No index');
      const bytes=await response.arrayBuffer();
      const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
      if(hash!==pins[prefix])throw Error('Wrong edition');

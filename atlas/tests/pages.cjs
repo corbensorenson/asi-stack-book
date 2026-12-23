@@ -1,0 +1,111 @@
+// Exercise the actual GitHub project path, including sites with no outside access.
+const {chromium}=require('playwright'), fs=require('node:fs'), assert=require('node:assert/strict');
+const path=require('node:path'),http=require('node:http');
+const [root,previous]=process.argv.slice(2);
+const prefix='/asi-stack-book/';
+const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.png':'image/png'};
+function serve(dir,mount){
+  const server=http.createServer((req,res)=>{
+    const url=new URL(req.url,'http://localhost');
+    if(!url.pathname.startsWith(mount))return res.writeHead(404).end();
+    const name=decodeURIComponent(url.pathname.slice(mount.length));
+    const file=path.resolve(dir,name+(url.pathname.endsWith('/')?'index.html':''));
+    if(!file.startsWith(path.resolve(dir)+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())
+      return res.writeHead(404).end();
+    res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});
+    fs.createReadStream(file).pipe(res);
+  });
+  return new Promise(resolve=>server.listen(0,'127.0.0.1',()=>resolve([server,'http://127.0.0.1:'+server.address().port+mount])));
+}
+async function backup(p,base){
+  await p.goto(base+'chapters/asi-is-a-stack-not-a-model.html#core-claim');
+  await p.click('#core-claim > .atlas-actions summary');
+  await p.locator('#core-claim > .atlas-actions').getByText('Save passage',{exact:true}).click();
+  await p.goto(base+'explore/decisions/governed-usefulness.held-out-local-policy-effect/');
+  await p.getByText('Save with a note').click();
+  await p.locator('#fields textarea').nth(1).fill('synthetic transfer sentinel');
+  await p.click('#note button.primary');await p.waitForSelector('#shelf button');
+  await p.goto(base+'explore/backup/');
+  await p.locator('#backup-summary').filter({hasText:/marks/}).waitFor();
+  const [dl]=await Promise.all([p.waitForEvent('download'),p.click('#download-all')]);
+  const packet=JSON.parse(fs.readFileSync(await dl.path()));
+  assert.equal(packet.data.marks.length,1);
+  assert.equal(packet.data.notes.length,1);
+  return packet;
+}
+(async()=>{
+const [server,base]=await serve(root,prefix);
+const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE});
+const faults=[];
+try{
+ const make=async(base,width,javaScriptEnabled=true)=>{
+  const p=await browser.newPage({viewport:{width,height:850},javaScriptEnabled,serviceWorkers:'block'});
+  p.setDefaultTimeout(12000);
+  p.on('pageerror',e=>faults.push(e.message));
+  p.on('response',r=>{if(r.status()>=400)faults.push([r.url(),r.status()])});
+  p.on('console',m=>{if(m.type()==='error')faults.push(m.text().slice(0,180))});
+  await p.route('**/*',route=>{
+    const url=route.request().url();
+    if(url.startsWith(base)||/^(data|blob):/.test(url))return route.continue();
+    faults.push('outside '+url.slice(0,120));return route.abort();
+  });
+  return p;
+ };
+ let packet;
+ if(previous){
+   const [old,from]=await serve(previous,'/');
+   try{const p=await make(from,1366);packet=await backup(p,from);await p.close()}finally{old.close()}
+ }
+ const p=await make(base,1366);
+ const visit=async name=>{
+   const r=await p.goto(base+name);
+   assert.equal(r.status(),200,name);await p.evaluate(()=>document.fonts.ready);
+   assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('a[href]')].map(x=>x.href).filter(u=>typeof u==='string'&&/^https?:/.test(u)&&!u.startsWith(location.origin+'/asi-stack-book/')).slice(0,3)),[],name);
+ };
+ await visit('');
+ assert.equal(await p.title(),'The ASI Stack');
+ for(const name of ['read','learn','reference','systems','research','build','agents','notes','library','backup','map','kits','notebook','evidence','train','move']){
+   await visit('explore/'+name+'/');
+   assert(await p.locator('h1').count(),name);
+ }
+ await p.fill('#old-links','https://corbensorenson.github.io/asi-stack-book/appendices/B_glossary.html#abc');
+ await p.click('#convert');assert.equal(await p.locator('#moved a').first().getAttribute('href'),base+'appendices/B_glossary.html#abc');
+ await visit('explore/search/');await p.selectOption('[name=within]','Graph');
+ await p.fill('#question','concept:attention-head');await p.press('#question','Enter');
+ await p.locator('#hits h2 a').first().click();await p.waitForURL(base+'products/evidence-registry/knowledge-graph/?node=concept%3Aattention-head');
+ await visit('explore/train/');await p.check('input[value=different]');await p.fill('#label','8');
+ await p.getByRole('button',{name:'Run both clerks'}).click();await p.click('#save-ticket');
+ await p.locator('#trip-message').filter({hasText:'Saved'}).waitFor();
+ await visit('architecture/#compare');await p.click('#save-pair');
+ await p.locator('#pair-status').filter({hasText:'Saved'}).waitFor();
+ await visit('appendices/A_source_matrix.html');await p.locator('a[data-reference]:visible').first().press('Enter');
+ await p.locator('dialog.source-address').waitFor();await p.keyboard.press('Escape');
+ await p.close();
+ if(!packet){const a=await make(base,1280);packet=await backup(a,base);await a.close()}
+ const q=await make(base,390);
+ await q.goto(base+'explore/backup/');await q.locator('#backup-summary').filter({hasText:/marks/}).waitFor();
+ async function preview(obj,expect){
+   await q.evaluate(()=>document.querySelector('#pending-summary').textContent='');
+   await q.setInputFiles('#restore-all',{name:'test.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(obj))});
+   await q.waitForFunction(()=>!!document.querySelector('#pending-summary').textContent);
+   const msg=await q.innerText('#pending-summary');console.log(msg);assert.match(msg,expect);
+ }
+ const changed=structuredClone(packet.data.marks);changed[0].excerpt+=' wrong';
+ await preview(changed,/1 rejected/);assert(await q.isHidden('#confirm-all'));
+ await preview(packet,/0 rejected/);
+ await q.click('#confirm-all');await q.locator('#pending-summary').filter({hasText:/Merged/}).waitFor();
+ await q.reload();await q.locator('#saved-all a').first().waitFor();
+ await q.goto(base+'explore/notebook/');await q.waitForSelector('#shelf button');
+ await q.goto(base+'explore/backup/');await q.locator('#backup-summary').filter({hasText:/marks/}).waitFor();
+ const [dl]=await Promise.all([q.waitForEvent('download'),q.click('#download-all')]);
+ const again=JSON.parse(fs.readFileSync(await dl.path()));
+ assert.deepEqual(again.data.notes,packet.data.notes);assert.deepEqual(again.data.marks,packet.data.marks);
+ await q.close();
+ const plain=await make(base,390,false);
+ for(const route of ['','explore/read/','reader/first-lesson.html','chapters/asi-is-a-stack-not-a-model.html','papers/','appendices/B_glossary.html']){
+   await plain.goto(base+route);assert((await plain.innerText('body')).length>300,route);
+ }
+ await plain.close();assert.deepEqual(faults,[]);
+ console.log('Public navigation, text, local graphs, notebook, two exercises, citations, backup and script-free reading passed.');
+}finally{if(faults.length)console.error(faults.slice(0,8));await browser.close();server.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

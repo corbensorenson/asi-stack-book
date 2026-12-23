@@ -6,7 +6,7 @@
   if (document.querySelector('[name="book-revision"]').content !== citation.edition) return;
   const form = byId("predict"), input = byId("label"), output = byId("outcomes");
   const message = byId("trip-message"), copyBox = byId("manual-copy");
-  const link = new URL(citation.url, location.origin);
+  const link = new URL(asiMount+citation.url, location.origin);
   const cite = 'Corben Sorenson, The ASI Stack, “' + citation.title + '”. Book ' +
     citation.edition + '. ' + link + ' · Section SHA-256 ' + citation.section;
   let day, result;

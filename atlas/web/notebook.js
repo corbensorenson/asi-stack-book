@@ -20,7 +20,7 @@
      status('Rejected. '+error.message+' Saved records were not replaced. '+(dirty?'Unsaved draft. Export it before leaving.':''));
    }finally{busy=false}
  };
- const get=async k=>{const r=await fetch('/explore/'+k+'.json');if(!r.ok)throw Error('Missing '+k);return r.json()};
+ const get=async k=>{const r=await fetch(asiMount+'/explore/'+k+'.json');if(!r.ok)throw Error('Missing '+k);return r.json()};
  try{
    const front=await citations.load('frontier'),edition=await citations.load('citation-index');
    if(front.book!==revision)throw Error('Wrong edition');
@@ -167,7 +167,7 @@
      for(const k of ['repair','copies','subset'])$(k).disabled=true;
      const {valid,invalid,count}=await store.decode(raw);
      if(valid.some(r=>r.data.citation)){
-       const routes=await get('routes'),archive=await citations.history();
+       const routes=await get('routes');
        if(routes.source_commit!==revision)throw Error('Refresh this edition before importing.');
        for(let i=valid.length-1;i>=0;i--){
          const c=valid[i].data.citation;

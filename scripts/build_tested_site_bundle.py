@@ -500,7 +500,7 @@ def check_public_inputs(site: Path, rows: list[dict]) -> None:
         raise ValueError(f"no public producer or source identity for {extra[:6]}")
 
 
-def build_bundle(site: Path, output: Path, *, allow_local: bool) -> dict[str, Any]:
+def build_bundle(site: Path, output: Path, *, allow_local: bool, with_reader: bool = False) -> dict[str, Any]:
     ordinary_path(site)
     ordinary_path(output)
     if site.is_symlink() or output.is_symlink():
@@ -510,10 +510,10 @@ def build_bundle(site: Path, output: Path, *, allow_local: bool) -> dict[str, An
         raise ValueError("site and bundle directories must be disjoint, without ancestor overlap")
     output.parent.mkdir(parents=True, exist_ok=True)
     with bundle_lock(output):
-        return stage_bundle(site, output, allow_local=allow_local)
+        return stage_bundle(site, output, allow_local=allow_local, with_reader=with_reader)
 
 
-def stage_bundle(site: Path, output: Path, *, allow_local: bool) -> dict[str, Any]:
+def stage_bundle(site: Path, output: Path, *, allow_local: bool, with_reader: bool = False) -> dict[str, Any]:
     ordinary_path(site)
     ordinary_path(output)
     if output.is_symlink() or output.exists() and (
@@ -531,12 +531,16 @@ def stage_bundle(site: Path, output: Path, *, allow_local: bool) -> dict[str, An
         previous_rows = None
     expected = build_manifest(site, allow_local=allow_local)
     check_public_inputs(site, expected["site"]["files"])
-    if previous_rows is not None and previous == expected:
+    if not with_reader and previous_rows is not None and previous == expected:
         if file_rows(output) != previous_rows or build_manifest(site, allow_local=allow_local) != expected:
             raise ValueError("bundle or source changed during unchanged-output inspection")
         print(f"Verified unchanged bundle at {output}", file=sys.stderr)
         return expected
     size = payload_size(expected["site"]["files"]) + len((json.dumps(expected, indent=2, ensure_ascii=False) + "\n").encode())
+    # Reserve separately for the verified input and expanded reader. Leave
+    # the public source allowlist and prior-bundle ownership checks intact.
+    if with_reader and shutil.disk_usage(output.parent).free < FREE_RESERVE + size + 1_000_000_000:
+        raise ValueError("insufficient space for a staged reader")
     container = stage_directory(output.parent, f".{output.name}-stage-", size, payload_size(previous_rows or []))
     attempted = installed = durable = False
     try:
@@ -556,6 +560,21 @@ def stage_bundle(site: Path, output: Path, *, allow_local: bool) -> dict[str, An
         manifest = build_manifest(stage / "site", allow_local=allow_local)
         if manifest != expected:
             raise ValueError("source changed while the site bundle was being staged")
+        if with_reader:
+            import subprocess
+            verified = container / "quarto"
+            (stage / "site").rename(verified)
+            subprocess.run([sys.executable, "-B", str(ROOT / "atlas/public_pages.py"),
+                            str(verified), str(stage / "site"), *(["--allow-local"] if allow_local else [])],
+                           cwd=ROOT, check=True)
+            if build_manifest(verified, allow_local=allow_local) != expected:
+                raise ValueError("reader assembly changed the verified input")
+            manifest = build_manifest(stage / "site", allow_local=allow_local)
+            if manifest["canonical_status"] != expected["canonical_status"]:
+                raise ValueError("reader assembly changed the canonical book identity")
+            if manifest["site"]["total_bytes"] >= 900_000_000:
+                raise ValueError("reader exceeds the 900 MB safety budget")
+            shutil.rmtree(verified)
         (stage / MANIFEST_NAME).write_text(
             json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
@@ -576,7 +595,7 @@ def stage_bundle(site: Path, output: Path, *, allow_local: bool) -> dict[str, An
         installed = True
         if previous_rows is not None and file_rows(stage) != previous_rows:
             raise ValueError("concurrently changed prior bundle is retained for inspection")
-        if file_rows(output) != staged_rows or build_manifest(output / "site", allow_local=allow_local) != expected:
+        if file_rows(output) != staged_rows or build_manifest(output / "site", allow_local=allow_local) != manifest:
             raise ValueError("installed bundle changed before acceptance")
         if build_manifest(site, allow_local=allow_local) != expected:
             raise ValueError("bundle source changed before acceptance; prior bundle retained")
@@ -596,11 +615,13 @@ def main() -> None:
     parser.add_argument("--site", type=Path, default=Path("_site"))
     parser.add_argument("--output", type=Path, default=Path("build/pages-tested"))
     parser.add_argument("--allow-local", action="store_true")
+    parser.add_argument("--with-reader", action="store_true",
+                        help="Build the public reader from the verified Quarto selection")
     args = parser.parse_args()
     site = args.site if args.site.is_absolute() else ROOT / args.site
     output = args.output if args.output.is_absolute() else ROOT / args.output
     try:
-        manifest = build_bundle(site, output, allow_local=args.allow_local)
+        manifest = build_bundle(site, output, allow_local=args.allow_local, with_reader=args.with_reader)
     except (OSError, TypeError, ValueError) as exc:
         raise SystemExit(f"could not build tested site bundle: {exc}") from exc
     print(

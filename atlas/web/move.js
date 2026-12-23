@@ -57,7 +57,9 @@ else (async()=>{
     for(const value of values){
       if(!value.trim())continue;
       const item=migrateLink(value,files,location.origin);
-      if(!item||seen.has(item.url))continue;
+      if(!item)continue;
+      if(asiMount)item.url=location.origin+asiMount+item.url.slice(location.origin.length);
+      if(seen.has(item.url))continue;
       seen.add(item.url);
       if(item.review)review++;
       const url=new URL(item.url);
@@ -80,7 +82,7 @@ else (async()=>{
     a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
   }
   try {
-    const r=await fetch('/explore/moves.json',{redirect:'error'});
+    const r=await fetch(asiMount+'/explore/moves.json',{redirect:'error'});
     const b=await r.arrayBuffer();
     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),n=>n.toString(16).padStart(2,'0')).join('');
     if(!r.ok||hash!==document.querySelector('[data-index].u-move').dataset.index)throw Error();

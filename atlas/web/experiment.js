@@ -26,7 +26,7 @@
     try{
       check(f.size<128000);
       const record=JSON.parse(await f.text()),{tokens:t,retention:r}=record;
-      const [legacyMap,catalog]=await Promise.all(['data/legacy','v1-models'].map(async path=>(await fetch('/explore/'+path+'.json')).json()));
+      const [legacyMap,catalog]=await Promise.all(['data/legacy','v1-models'].map(async path=>(await fetch(asiMount+'/explore/'+path+'.json')).json()));
       check(record.source_commit===legacyMap.source_commit && Number.isInteger(t)&&t>0&&t<=1048576&&['full','bounded'].includes(r));
       const pair=record.profiles.map(({id})=>catalog.models.find(m=>m.id===id));
       check(pair.length===2&&pair.every(Boolean)&&pair[0]!==pair[1]);

@@ -43,4 +43,5 @@ Build and compare publication outputs, run book, browser, URL, accessibility, se
 ## Evidence and progress
 
 - M1 baseline verified on 23 December. Public main matched the attested build. Anonymous checks passed on nine public endpoints. The private feature reference is owner-only. Its retained pack and offline copy passed integrity and recovery checks. The new Explore route was absent on the original Pages site.
-- M2–M7 remain open until the corresponding checks above pass.
+- M2 reader integrated into tested packaging. The first public projection reproduced 142 original citation tables, with 4,258 saved passage fingerprints. A synthetic transfer between separate origins preserved a mark and note and quarantined an altered excerpt. Run `node atlas/tests/pages.cjs build/pages-tested/site` with the pinned browser runtime for the public journey. Hosted verification remains in M7.
+- M3–M7 remain open until the corresponding checks above pass.

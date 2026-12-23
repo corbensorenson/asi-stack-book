@@ -18,6 +18,16 @@ const citations=(()=>{
      link(p,'/'+r.page+'#'+encodeURIComponent(r.heading),'Current heading');
      return;
    }
+   if(asiMount){
+     await validate(r);
+     p.append(' Saved in '+r.edition.slice(0,9)+'. '+(r.excerpt||''));
+     try{
+       const now=await read(r.page,r.heading);
+       link(p,'/'+r.page+'#'+encodeURIComponent(r.heading),
+         now.section===r.section?'Read matching section':'Compare changed section');
+     }catch{p.append(' No current heading verified.')}
+     return;
+   }
    const h=await archive(r.edition);
    const page=h.pages[r.page],entry=page?.entries[r.heading];
    if(!entry||r.edition!==h.previous){
@@ -40,7 +50,7 @@ const citations=(()=>{
  const cache=new Map();
  function load(name){
    if(!cache.has(name))cache.set(name,verifiedRead('explore/'+name+'.json',rev,async path=>{
-     const response=await fetch('/'+path);if(!response.ok)throw Error('Missing citation');
+     const response=await fetch(asiMount+'/'+path);if(!response.ok)throw Error('Missing citation');
      return response.arrayBuffer();
    }).catch(e=>{cache.delete(name);throw e}));
    return cache.get(name);
@@ -62,6 +72,13 @@ const citations=(()=>{
    return r;
  }
  async function archive(edition){
+   if(asiMount){
+     const index=await load('citation-index');
+     if(index.transfer!==edition)throw Error('Unknown edition. Keep the original backup.');
+     const {previous}=await load('citations/transfer');
+     if(previous.book!==edition)throw Error('Transfer edition mismatch');
+     return previous;
+   }
    const h=await history();
    if(h.previous===edition)return h;
    const other=await load('history-v6');
@@ -104,7 +121,17 @@ const citations=(()=>{
      if(now.unit!==c.unit)throw Error('Moved unit');
      return null;
    }
+   if(asiMount&&c.edition===(await load('citation-index')).transfer){
+     const previous=await archive(c.edition);
+     if(c.release===previous.release){
+       const {position,...record}=c;
+       if(c.schema!=='passage/1'||!Object.hasOwn(previous.rows,c.id)||
+          previous.rows[c.id]!==await digest(JSON.stringify(record)))throw Error('Changed saved passage');
+       return record;
+     }
+   }
    if(c.edition!==rev){
+     if(asiMount)throw Error('Unverified edition or release');
      const h=await archive(c.edition),p=h.pages[c.page];
      if(c.schema==='passage/1'){
        const entry=p?.entries?.[c.heading];
