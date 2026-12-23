@@ -29,6 +29,35 @@
    if(type==='Model'||type==='Proof'||type==='Case')li.append(document.createTextNode(' '+id));
    results.append(li);
  }
+ const mode=form.elements.mode,volume=form.elements.volume;
+ const pins=JSON.parse(document.getElementById('text-pins').textContent);
+ function controls(){
+   kind.hidden=mode.value!=='leads';volume.hidden=mode.value!=='text';
+   document.getElementById('lead-limit').hidden=mode.value!=='leads';
+ }
+ for(const r of mode)r.onchange=controls;
+ // Filter the selected Quarto volume in its existing document order.
+ async function literal(text,prefix){
+   if(!Object.hasOwn(pins,prefix))throw Error('Unknown volume');
+   const path='/'+prefix+'search.json';
+   if(!resources.has(path))resources.set(path,(async()=>{
+     const response=await fetch(path);if(!response.ok)throw Error('No index');
+     const bytes=await response.arrayBuffer();
+     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+     if(hash!==pins[prefix])throw Error('Wrong edition');
+     return JSON.parse(new TextDecoder().decode(bytes));
+   })().catch(err=>{resources.delete(path);throw err}));
+   const docs=await resources.get(path),found=[],phrase=text.toLowerCase();
+   for(const item of docs){
+     const pos=(item.text||'').toLowerCase().indexOf(phrase);
+     if(pos===-1&&!(item.title||'').toLowerCase().includes(phrase))continue;
+     const url=new URL(item.href,location.origin+'/'+prefix);
+     if(url.origin!==location.origin)continue;
+     const start=Math.max(0,pos-64);
+     found.push([item.objectID,item.section||item.title,url.pathname+url.hash,'Text',(item.text||'').slice(start,start+250)]);
+   }
+   return {rows:found,why:'Literal match'};
+ }
  let run=0;
  async function search(){
    const seq=++run,query=q.value.trim(),v=key(query),lower=query.toLowerCase();
@@ -36,8 +65,18 @@
    if(!v||query.length>320){state.textContent='Enter a question or identifier up to 320 characters.';return}
    state.textContent='Looking in this edition…';
    try{
-     const d=await get('seek.json');if(seq!==run)return;
-     const {gap,rows:selected,why,change}=await resolveQuery(query,d,get,kind.value);
+     let d={lessons:{}},reply;
+     if(mode.value==='leads'){
+       d=await get('seek.json');
+       reply=await resolveQuery(query,d,get,kind.value);
+     }else{
+       const exact=mode.value==='exact'||/^(?:[a-z][a-z_-]*:|[a-z0-9_-]+[#.])|^ext_/i.test(query);
+       if(exact){
+         const rows=await addresses(query,get);
+         reply={rows,why:'Exact address',gap:!rows.length?'Unknown identifier in this edition. Check spelling or browse the source and study indexes.':rows.length>1?'Ambiguous address. Check the identity before citing.':''};
+       }else reply=await literal(query,volume.value);
+     }
+     const {gap,rows:selected,why,change}=reply;
      if(seq!==run)return;
      const notice=gap||(selected.length?why.replace(/\.$/,'')+'. Check the evidence label before citing.':'No matching record in this edition. Try a title or explicit ID.');
      state.textContent=notice;
@@ -74,12 +113,18 @@
    const saved=!preset&&history.state?.atlasSearch;
    q.value=saved?.text||p.get('q')||'';
    kind.value=saved?.collection||p.get('kind')||'';
+   mode.value=saved?.mode||(preset?'leads':'text');
+   volume.value=saved?.volume||'';controls();
    if(q.value)search();else{++run;results.replaceChildren();state.textContent=''}
  }
  form.onsubmit=e=>{
    e.preventDefault();
-   history.pushState({atlasSearch:{text:q.value,collection:kind.value}},'',location.pathname);
+   history.pushState({atlasSearch:{text:q.value,collection:kind.value,mode:mode.value,volume:volume.value}},'',location.pathname);
    search();
+ };
+ form.onreset=()=>{
+   ++run;results.replaceChildren();state.textContent='';
+   history.replaceState(null,'',location.pathname);setTimeout(()=>{controls();q.focus()},0);
  };
  addEventListener('popstate',restore);
  if(typeof resolveQuery==='function'){

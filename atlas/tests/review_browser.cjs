@@ -23,10 +23,10 @@ assert.equal(new URL(base).hostname,'127.0.0.1');
      const extra=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
      if(extra>2)errors.push({where,width,extra});
    }
-   await open('explore/');
-   const intro=await p.locator('.hero').innerText();
-   assert.ok(intro.includes('people and agents')&&intro.includes('hypothetical'));
-   const lesson=p.locator('.hero a[href$="#train-puzzle"]').first();
+   await open('');
+   const intro=await p.locator('.u-hero').innerText();
+   assert.ok(intro.includes('Build, study and test')&&intro.includes('hypothetical'));
+   const lesson=p.locator('.u-hero a[href="/explore/train/"]').first();
    const y=(await lesson.boundingBox()).y;
    if(text===100)assert.ok(y<808,'First task below first screen');
    await layout('home');
@@ -35,6 +35,7 @@ assert.equal(new URL(base).hostname,'127.0.0.1');
    if(js){
     await open('explore/search/');
     await p.waitForFunction(()=>!!document.querySelector('#ask').onsubmit);
+    await p.check('#ask input[value=exact]');
     for(const [key,r] of Object.entries(records)){
       const field=p.locator('#question');
       await field.fill(width===360?key:width===720?'claim:'+key:r.event);

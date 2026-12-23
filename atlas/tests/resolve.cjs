@@ -29,6 +29,7 @@ const errors=report.failures;
  try{
   const p=await b.newPage();await p.goto(base+'explore/search/');
   await p.waitForFunction(()=>!!document.querySelector('#ask').onsubmit);
+  await p.check('#ask input[value=exact]');
   const seen=new Set();
   for(let i=0;i<rows.length;i+=200){
     const group=rows.slice(i,i+200);

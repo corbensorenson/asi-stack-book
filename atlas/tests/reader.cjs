@@ -25,10 +25,10 @@ const data=value=>({name:'data.json',mimeType:'application/json',buffer:Buffer.f
  const puzzle=p.locator('#train-puzzle details').first();assert.ok(!await puzzle.evaluate(x=>x.open));
  await puzzle.locator('summary').focus();await p.keyboard.press('Enter');assert.ok(await puzzle.evaluate(x=>x.open));await p.keyboard.press('Space');assert.ok(!await puzzle.evaluate(x=>x.open));
  await visit(p,'reader/quickstart.html');assert.ok((await p.locator('main').innerText()).length>200);
- await visit(p,reader);await size(p,'reader');await p.click('button:text("Larger")');
+ await visit(p,reader);await size(p,'reader');await p.getByText('Reading options',{exact:true}).click();await p.click('button:text("Larger")');
  await p.click('#atlas-bar button:text("Dark")');await p.setViewportSize({width:844,height:390});await size(p,'rotated');
  const unit=await p.locator('.atlas-reader').getAttribute('data-unit');assert.equal(unit,'unit-19');
- await p.click('.atlas-reader summary');assert.ok(await p.locator('.atlas-reader details a').count()>=3);
+ await p.locator('.atlas-reader summary').first().click();assert.ok(await p.locator('.atlas-reader details a').count()>=3);
  await p.locator('.atlas-reader details a').first().click();await p.waitForURL('**/chapters/routing-heads-and-specialist-cores.html*');await p.waitForSelector('.atlas-reader');assert.equal(await p.locator('.atlas-reader').getAttribute('data-unit'),unit);
  console.log('from',p.url());await p.goBack();console.log('back',p.url());assert.ok(p.url().endsWith('#parameter-history-reader'));await p.close();
  const denied=await open();await denied.addInitScript(()=>{Storage.prototype.setItem=()=>{throw Error('Unavailable')}});
@@ -38,7 +38,7 @@ const data=value=>({name:'data.json',mimeType:'application/json',buffer:Buffer.f
  assert.match(await denied.textContent('#reading-tools'),/Temporary/);
  const download=async(p,selector,name)=>{const d=p.waitForEvent('download');await p.click(selector);await (await d).saveAs(dir+'/'+name);return load(dir+'/'+name)};
  const marks=await download(denied,'button:text("Export bookmarks")','bookmarks.json');assert.equal(marks.marks.length,1);
- await visit(denied,'explore/search/');await denied.route('**/seek.json',r=>r.abort());await denied.fill('#question','gemma');await denied.click('#ask button');await denied.waitForSelector('#search-status:text("unavailable")');
+ await visit(denied,'explore/search/');await denied.check('#ask input[value=leads]');await denied.route('**/seek.json',r=>r.abort());await denied.fill('#question','gemma');await denied.click('#ask button');await denied.waitForSelector('#search-status:text("unavailable")');
  await denied.unroute('**/seek.json');await denied.click('#ask button');await denied.waitForSelector('#hits h2');await denied.close();
  const js=await open({javaScriptEnabled:false});
  for(const path of [reader,'reader/first-lesson.html','architecture/','explore/','papers/viea.html','explore/map/','explore/evidence/']){await visit(js,path);assert.ok((await js.innerText('body')).length>260,path)}
