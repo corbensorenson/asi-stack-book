@@ -3,16 +3,18 @@ const operations={
   search:['Find a lesson or identify missing evidence',{query:'string'}],
   passage:['Read one public passage by volume and heading ID',{id:'string'}],
   inspect_claim:['Read the qualification and next test of a claim, study or forecast',{id:'string'}],
-  trace_correction:['Trace the original and revised Atlas decision',{}],
+  trace_correction:['Trace a claim or decision by id. Omit id for the baseline correction.',{}],
   compare_checkpoints:['Compare distinct checkpoints at an explicit retention and token budget',{first:'string',second:'string',tokens:'integer',retention:'string'}],
-  validate_result:['Recompute a public architecture/2 result',{scenario:'object'}],
+  validate_result:['Verify an evidence-1 packet or recompute a public architecture/2 result',{scenario:'object'}],
   prepare_replay:['Get the exact public replay path and digest by filename or path',{id:'string'}],
 };
 const descriptions=Object.entries(operations).map(([name,[description,fields]])=>{
   const properties={revision:{type:'string',description:'Full book commit from search'}};
   for(const [k,type]of Object.entries(fields))properties[k]={type};
   if(name==='search')properties.offset={type:'integer',minimum:0};
-  return {name,description,inputSchema:{type:'object',properties,additionalProperties:false,required:Object.keys(properties).filter(k=>!['revision','offset'].includes(k)||name!=='search')},annotations:{readOnlyHint:true,destructiveHint:false}};
+  const required=Object.keys(properties).filter(k=>!['revision','offset'].includes(k)||name!=='search');
+  if(name==='trace_correction')properties.id={type:'string'};
+  return {name,description,inputSchema:{type:'object',properties,additionalProperties:false,required},annotations:{readOnlyHint:true,destructiveHint:false}};
 });
 async function research(name,args,book,read){
   const spec=descriptions.find(x=>x.name===name)?.inputSchema;
@@ -26,12 +28,15 @@ async function research(name,args,book,read){
   if((name!=='search'||args.revision!==undefined)&&args.revision!==book)throw Error('Revision mismatch');
   if(!/^[0-9a-f]{40}$/.test(book))throw Error('Revision mismatch');
   let bytes=0,requests=0;
+  const expires=Date.now()+12000;
   // A query may revisit a bucket for a title, a quote and a follow-up
   // match. Share its read within this call only. Verify every use.
   const reads=new Map();
   const get=path=>verifiedRead(path,book,file=>{
     if(!reads.has(file))reads.set(file,Promise.resolve(read(file)).then(data=>{
-      bytes+=data.byteLength;requests++;return data;
+      bytes+=data.byteLength;requests++;
+      if(bytes>8000000||requests>256||Date.now()>expires)throw Error('Transport failure');
+      return data;
     }));
     return reads.get(file);
   });
@@ -71,7 +76,10 @@ async function research(name,args,book,read){
       const reviewed=url.startsWith('/products/evidence-registry/claim-citations.html#');
       const doc=await local(reviewed?'reviews.json':kind==='Claim'?'claims.json':'frontier.json');
       const record=doc.records.find(d=>d.id===key);
-      if(record)return answer(record.source,{...info,...record,id},record.limit,record.next);
+      if(record){
+        const packet=record.finding&&(reviewed||kind!=='Claim')?await local('evidence-'+key+'.json'):undefined;
+        return answer(record.source,{...info,...record,id,packet},record.limit,record.next);
+      }
     }
     if(kind==='Source'&&trustedEdition.library){
       const source=(await local('sources/'+bucket(id.slice(7))+'.json')).entries[id.slice(7)];
@@ -110,7 +118,38 @@ async function research(name,args,book,read){
   }
   if(name==='trace_correction'){
     const f=await local('frontier.json');
-    return answer(f.records[1].source,{history:f.records.slice(0,2),change:f.changes[0]},f.records[1].limit,f.records[1].next);
+    const id=args.id??'atlas-corrected-decision';
+    const changes=f.changes.filter(c=>[c.previous,c.current].includes(id));
+    const reviews=args.id?(await local('reviews.json')).records.filter(r=>r.finding&&
+      [r.id,'claim:'+r.id,r.event,r.source,r.citation].includes(id)):[];
+    if(changes.length+reviews.length>1)throw Error('Ambiguous record');
+    if(reviews.length){
+      const r=reviews[0];
+      return answer(r.source,{history:[{id:r.event,state:r.recorded,scope:r.recorded_scope,sha256:r.original_sha256},r],
+        change:{previous:r.event,current:r.id,type:r.decision}},r.limit,r.next);
+    }
+    if(!changes.length)throw Error('Missing record');
+    const [change]=changes,history=[change.previous,change.current].map(key=>{
+      const matches=f.records.filter(r=>r.id===key);
+      if(matches.length!==1)throw Error('Changed input');
+      return matches[0];
+    });
+    const current=history[1];
+    return answer(current.source,{history,change},current.limit,current.next);
+  }
+  if(name==='validate_result'&&args.scenario.schema==='asi-stack/evidence-1'){
+    const s=args.scenario;
+    const conflict='Evidence conflict. Check release, study, arm, scope and quotation.';
+    if(s.book!==book)throw Error('Revision mismatch');
+    if(typeof s.id!=='string'||!/^[a-z0-9_.-]{1,240}$/i.test(s.id))throw Error(conflict);
+    const expected=await local('evidence-'+s.id+'.json');
+    function equal(a,b){
+      if(a===b)return true;
+      if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;
+      return Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>Object.hasOwn(b,k)&&equal(a[k],b[k]));
+    }
+    if(!equal(expected,s))throw Error(conflict);
+    return answer(expected.source,expected,expected.boundary,expected.next);
   }
   if(name==='prepare_replay'){
     const d=(await get('explore/downloads.json')).records.filter(x=>x.path===args.id||x.title===args.id);
@@ -134,7 +173,7 @@ async function rpc(body,book,read){
     if(text.length>62000)throw Error();
     return result({content:[{type:'text',text}]});
   }catch(e){
-    const reason=['Revision mismatch','Missing record','Transport failure','Changed input','Unsupported operation','Ambiguous record','Invalid arguments'].includes(e.message)?e.message:
+    const reason=['Evidence conflict. Check release, study, arm, scope and quotation.','Revision mismatch','Missing record','Transport failure','Changed input','Unsupported operation','Ambiguous record','Invalid arguments'].includes(e.message)?e.message:
       (params?.name==='validate_result'||params?.name==='compare_checkpoints'?'Invalid scenario':'Unsupported operation');
     return result({isError:true,content:[{type:'text',text:reason}]});
   }

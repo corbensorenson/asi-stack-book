@@ -95,7 +95,7 @@ def install(out, book, ui):
         page = f'''<article class="trip u-verdict"><a href="{ROOT}">All decisions</a>
 <p class="u-kicker">{label} · {date}</p><h1>{e(title)}</h1>
 <p class="u-limit">{e(r['limit'])}</p>{observed}
-<h2>What the record shows</h2><p>{e(r['finding'])}</p>
+<h2 id="finding">What the record shows</h2><p>{e(r['finding'])}</p>
 <details><summary>Original assessment · historical</summary><p><a href="https://github.com/corbensorenson/asi-stack-book/blob/{book}/{r['original']}">Original decision</a> → {date} · {label}</p><p>{e(r['recorded_scope'])}</p></details>
 <h2>What would change the decision?</h2><p><strong>Proposed test.</strong> {e(test)}</p>
 <h2>Check the evidence</h2><p>{links} · <a href="record.txt">Plain text citation</a></p>

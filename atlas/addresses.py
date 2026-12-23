@@ -265,7 +265,7 @@ def bind(out,save,book):
     # The path used to read and shard a resource stays unchanged.
     folders=['explore','explore/terms','explore/addresses','explore/landing','explore/senses',
              'explore/sources','explore/records','explore/guides','explore/citations']
-    for path in ['senses/*.json','guides/*.json','terms/*.json','landing/*.json','topics.json','citations/*.json','citation-index.json','seek.json','addresses/*.json','records/*.json','frontier.json','claims.json','reviews.json',
+    for path in ['senses/*.json','guides/*.json','terms/*.json','landing/*.json','topics.json','citations/*.json','citation-index.json','seek.json','addresses/*.json','records/*.json','frontier.json','claims.json','reviews.json','evidence-*.json',
                  'sources.json','sources/*.json','calculator.json','downloads.json','paths.json','history.json','history-v6.json','bookmark-map.json']:
         for f in out.glob(path):
             name=f.relative_to(out.parent).as_posix()

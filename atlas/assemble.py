@@ -154,6 +154,8 @@ def build(src, dest, manifest, history=None, baseline=None):
     train.install(out,BOOK,ui)
     addresses.install(out,save,BOOK)
     decisions.install(out,BOOK,ui)
+    import packets
+    packets.install(out,save,BOOK,ui)
     import evolution
     evolution.install(out,BOOK,ui)
     for file in out.rglob('*.html'):
