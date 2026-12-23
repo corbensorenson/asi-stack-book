@@ -82,6 +82,11 @@ body .toc-actions a.toc-action,body .page-navigation a.pagination-link{display:i
 body:has(.u-bar) .math.inline{display:inline-block;max-width:100%;vertical-align:middle;overflow-x:auto}
 body:has(.u-bar) .math.inline math[display=inline]{max-width:none;overflow:visible}
 
+/* The upstream gray for quotes and figure captions misses 4.5:1 on both surfaces. */
+html:not([data-theme=dark]) body:has(.u-bar) :is(blockquote,figcaption) {
+  color:#41536a;
+}
+
 /* Linked titles in the paper catalog use the body-text contrast threshold. */
 html:has(meta[name="atlas-path"][content="papers/index.html"]):not([data-theme=dark]) body:has(.u-bar) #quarto-document-content :is(h2,h3,h4) a {
   color: #1546b4;
@@ -136,7 +141,7 @@ article#main,article#main :is(h1,h2,h3,code,.cap){overflow-wrap:anywhere}
     --bs-emphasis-color:var(--u-ink); --bs-heading-color:var(--u-ink);
   }
   body.atlas-night :is(.header-section-number,.toc-section-number,.asi-edition-switch__label,
-    figcaption,caption,small,.minor,.meta,.eyebrow,.lead,dt,.callout-title-container,
+    blockquote,figcaption,caption,small,.minor,.meta,.eyebrow,.lead,dt,.callout-title-container,
     .asi-reading-mode__label,.asi-reading-mode button:not([aria-pressed=true])) {
     color:var(--u-muted)!important;
   }
