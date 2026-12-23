@@ -49,7 +49,9 @@ def styles(src,out):
     for sheet in sorted(src.rglob('bootstrap-*.min.css')):
         if sheet.relative_to(src).parts[0]=='latest':continue
         raw=sheet.read_text()
-        clean=re.sub(r'@import\s*["\']https://fonts.googleapis.com/[^;]+;', '',raw)
+        clean=re.sub(r'@import\s*"https://fonts\.googleapis\.com/[^"]+"\s*;', '',raw)
+        if 'fonts.googleapis.com' in clean or clean[clean.index('*/')+2:].lstrip()[:6]!=':root,':
+            raise ValueError('Review imported fonts and Bootstrap root declaration')
         if clean==raw:continue
         if re.search(r'url\((?!["\']?data:)',clean):raise ValueError('Review relative stylesheet URLs')
         names.add(sheet.name)

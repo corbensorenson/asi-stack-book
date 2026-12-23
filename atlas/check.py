@@ -31,6 +31,8 @@ def audit(root,src,auditdir,output):
     def parse(doc):
         text=re.sub(r'<!--.*?-->|<(script|style)\b[^>]*>.*?</\1>', '',doc,flags=re.I|re.S)
         text=re.sub(r'<link rel="canonical" href="https://corbensorenson.github.io/asi-stack-book/[^"]*">','',text)
+        # Metadata names are not HTML anchors. Keep all other checks intact.
+        text=re.sub(r'<meta\s[^>]*>', '', text, flags=re.I)
         ids=set(html.unescape(id) for _,id in re.findall(r'''\s(?:id|name)=(["'])(.*?)\1''',text))
         return ids,[html.unescape(href)for _,href in re.findall(r'''\s(?:href|src|poster)=(["'])(.*?)\1''',text)]
     for p,(fingerprint,size,typ,owner) in data.items():

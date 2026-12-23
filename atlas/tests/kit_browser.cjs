@@ -20,6 +20,7 @@ async function invoke(name,args){
  });
  await p.goto(base+'explore/search/');
  await p.waitForFunction(()=>!!document.querySelector('#ask').onsubmit);
+ await p.check('#ask input[value=leads]');
  async function browser(q){
    return p.evaluate(async q=>{
      const form=document.querySelector('#ask'),status=document.querySelector('#search-status');

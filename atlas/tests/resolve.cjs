@@ -94,6 +94,7 @@ const errors=report.failures;
   for(const query of ['unknown:notice-skill','unit-19#gone','google/gemma-4-12B-typo']){
     const got=await call('search',{query});assert.equal(got.record.length,0);assert.match(got.limit,/identifier/);
   }
+  await p.check('#ask input[value=leads]');
   await p.selectOption('select[name=collection]','Paper');await p.fill('#question','asi-is-a-stack-not-a-model#failure-modes');await p.click('#ask button');
   await p.click('#search-status button');await p.waitForSelector('#hits a');
   assert.equal(await p.locator('#hits a').first().getAttribute('href'),ids.get('asi-is-a-stack-not-a-model#failure-modes'));
