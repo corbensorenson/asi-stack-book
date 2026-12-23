@@ -84,6 +84,8 @@ try{
  }
  await p.fill('#old-links','https://corbensorenson.github.io/asi-stack-book/appendices/B_glossary.html#abc');
  await p.click('#convert');assert.equal(await p.locator('#moved a').first().getAttribute('href'),base+'appendices/B_glossary.html#abc');
+ await visit('explore/agents/');
+ await require('./public_tools.cjs')(p,root);
  await visit('explore/search/');await p.selectOption('[name=within]','Graph');
  await p.fill('#question','concept:attention-head');await p.press('#question','Enter');
  await p.locator('#hits h2 a').first().click();await p.waitForURL(base+'products/evidence-registry/knowledge-graph/?node=concept%3Aattention-head');

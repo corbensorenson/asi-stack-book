@@ -50,7 +50,10 @@ def prepare(src, root, revision):
     doc = doc.replace('The connected edition may be older. ', '')
     doc = doc.replace('A connected Site can offer the same calls at <code>/mcp</code>. Authentication is separate from the book client.',
                       'All seven operations run on your machine. This static website has no server endpoint.')
-    page.write_text(doc)
+    heading='<h1>Verify one answer</h1>'
+    book.require(doc.count(heading)==1,'Check public agent entry')
+    panel=(book.HERE/'operations.html').read_text()
+    page.write_text(doc.replace(heading,heading+panel,1).replace('complete local Site tree','local book directory'))
     # The original front page is retained inside the reader. Restore public
     # discovery on the landing page and keep one canonical address per page.
     for path in [root/'index.html',root/'latest/index.html',*out.rglob('*/index.html'),out/'index.html']:
@@ -80,9 +83,29 @@ def mount(root):
 
 def delivery(src, root, revision):
     for prefix in ('','latest'):
+        index = root/prefix/'agent-index.json'
+        info = book.read(index)
+        info['delivery']['operations'] = dict(
+            directory='explore/operations.json', browser='explore/agents/#try-tools',
+            client='explore/research.cjs', command='node explore/research.cjs . < request.json',
+            transport='local-stdin', path_base=book.PUBLIC)
+        book.save(index,info)
         llms = root/prefix/'llms.txt'
-        llms.write_text(llms.read_text().replace('](/explore/read_book.py)',']('+BASE+'explore/read_book.py)')
+        llms.write_text(llms.read_text().replace('# The ASI Stack\n', '# The ASI Stack\n\n[Seven local research operations]('+BASE+'explore/operations.json) · [Interactive examples]('+BASE+'explore/agents/#try-tools)\n',1).replace('](/explore/read_book.py)',']('+BASE+'explore/read_book.py)')
                         .replace('](/agent-index.json)',']('+BASE+'agent-index.json)'))
+
+    import subprocess, json
+    client=root/'explore/research.cjs'
+    req=dict(jsonrpc='2.0',id=1,method='tools/list')
+    result=json.loads(subprocess.check_output(['node',str(client),str(root)],input=book.encode(req)))
+    tools=result['result']['tools']
+    book.require(len(tools)==7,'Unexpected tool inventory')
+    book.save(root/'explore/operations.json',dict(
+        book=revision, base=book.PUBLIC, transport='local-stdin', tools=tools,
+        client='explore/research.cjs',sha256=book.sha(client.read_bytes()),
+        command='node explore/research.cjs . < request.json',
+        example=dict(jsonrpc='2.0',id=1,method='tools/call',params=dict(
+            name='search',arguments=dict(query='asi-is-a-stack-not-a-model#core-claim')))))
 
 
 def main():

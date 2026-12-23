@@ -1,0 +1,23 @@
+<section id="try-tools" aria-labelledby="try-heading">
+<h2 id="try-heading">Try a research tool</h2>
+<p>Read a passage, trace a correction or test a calculation. Your request runs in this tab using files from this edition. No account or API key is needed.</p>
+<form id="tool-form" hidden>
+<label for="tool-name">Operation</label>
+<select id="tool-name"></select>
+<p id="tool-help"></p>
+<label for="tool-input">Arguments in JSON</label>
+<textarea id="tool-input" rows="7" maxlength="90000" spellcheck="false" autocomplete="off"></textarea>
+<div class="row"><button type="submit" class="btn primary">Run locally</button>
+<button type="button" class="btn" id="tool-reset">Load example</button>
+<button type="button" class="btn" id="tool-follow" hidden>Check this result</button></div>
+<p id="tool-status" role="status"></p>
+<pre id="tool-result" tabindex="0" hidden></pre>
+<details><summary>Repeat this request offline</summary>
+<p>Run <code>node explore/research.cjs . &lt; request.json</code> from the extracted offline edition with Node.js 22 or newer. Save the following as <code>request.json</code>. A replay lookup returns the download location and checksum. It never executes a kit.</p>
+<pre id="tool-rpc" tabindex="0"></pre></details>
+</form>
+<p id="tool-fallback">Enable JavaScript to use the tools here, or use the local client below.</p>
+<p>Compare the two checkpoints, then choose <strong>Check this result</strong>. Change the token count by one without changing the recorded calculation. Why should validation fail?</p>
+<details><summary>Worked answer</summary><p>The inputs and reported outputs now describe different runs. The verifier recomputes the comparison under the declared inputs. A matching result checks the calculation. It cannot establish which model will answer a question better.</p></details>
+</section>
+<script defer src="/explore/tools.js"></script><script defer src="/explore/operations.js"></script>

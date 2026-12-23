@@ -1587,3 +1587,33 @@ header nav a{height:auto}
 #ask [hidden]{display:none!important}
 
 #old-route label,#old-route input{display:block;min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+
+#try-tools {
+  margin-block: 2rem;
+  max-width: 48rem;
+}
+#tool-form {
+  border-block: 1px solid currentColor;
+  padding-block: 1.25rem;
+}
+#tool-form label { display:block; font-weight:600; margin:1rem 0 .4rem }
+#tool-form select, #tool-input, #tool-form pre {
+  border: 1px solid currentColor;
+  border-radius: .4rem;
+  color: inherit;
+  background: transparent;
+  padding: .65rem;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#tool-input, #tool-form pre {
+  width: 100%;
+  font: 1rem/1.5 ui-monospace,monospace;
+  white-space: pre-wrap;
+  overflow-wrap:anywhere;
+  max-height: 28rem;
+  overflow: auto;
+}
+#tool-form .row { flex-wrap:wrap }
+#tool-form [hidden] { display:none }
+#tool-status { font-weight:600 }
