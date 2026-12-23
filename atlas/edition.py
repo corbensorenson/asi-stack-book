@@ -31,12 +31,18 @@ _V6_STYLES = (
     'reader/site_libs/bootstrap/bootstrap-25d41b4dafbbcd7b6fc2ea3a1d1d7457.min.css',
     'papers/site_libs/bootstrap/bootstrap-2fcca83e8ddcdc6daa376ea923afaa8f.min.css',
 )
+# The public root stylesheet changed since v6. Keep both the Linux release
+# name and its macOS equivalent when Quarto generates the other one.
+_PAGES_STYLES = (
+    'site_libs/bootstrap/bootstrap-ad7c51cbb36304dcd572cfaa02f291dd.min.css',
+    'site_libs/bootstrap/bootstrap-86f8e1d13dbc029c3b0ee692ed55d3f6.min.css',
+)
 _TOURNAMENT = 'agent/compact/unit-19/architecture-tournaments-need-full-costs.json'
 
 def compatibility(paths):
     existing=set(paths)
     aliases=styles(existing)
-    for key in _V6_STYLES:
+    for key in _V6_STYLES + _PAGES_STYLES:
         if key in existing:continue
         folder=key.rsplit('/',1)[0]
         aliases[key]=_stylesheet(existing,folder)

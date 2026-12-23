@@ -73,6 +73,16 @@ def audit(src,root):
         return json.loads((root/name).read_bytes())
     manifest=load('explore/manifest.json')
     files=manifest['files']
+    # Check the names from the published Linux build even on a Mac.
+    for folder,token in (('', 'ad7c51cbb36304dcd572cfaa02f291dd'),
+                         ('reader/', 'b8aeb1c9362ec33f08ab6c25ee243fb0'),
+                         ('papers/', '5e48fc81158f764ddbe3b5eecda07dca')):
+        key = folder+'site_libs/bootstrap/bootstrap-'+token+'.min.css'
+        source, = (src/folder/'site_libs/bootstrap').glob('bootstrap-*.min.css')
+        digest = sha256(source.read_bytes()).hexdigest()
+        for prefix in ('', 'latest/'):
+            if files[prefix+key][0]!=digest:
+                raise ValueError('Legacy stylesheet does not match its volume '+prefix+key)
     release=manifest['release']
     assert release==load('explore/release.json') and release['access']=='public'
     assert release['source_commit']==load('agent-index.json')['source_commit']==load('status/canonical-public-status.json')['source_commit']
