@@ -119,7 +119,7 @@
         check((await store.seal(input.data)).checksum===input.checksum,'Backup checksum mismatch');
         data=input.data;
         check(encode(counts(data))===encode(data.counts),'Section counts changed');
-        check(data.edition===edition||[ (await citations.history()).previous,(await citations.load('history-v6')).previous ].includes(data.edition),'Unknown source edition');
+        if(data.edition!==edition)await citations.archive(data.edition);
       }else if(input?.bookmarks&&Array.isArray(input.bookmarks)){
         data.marks=input.bookmarks;
         const {last,size,mode,sans}=input;

@@ -109,7 +109,7 @@ def guide(src, out, volumes, models):
     save(out/'guide.json',dict(index=index,units=units,map=mapping,models=models,technical=tech))
     return nodes
 
-def build(src, dest, manifest, history=None, baseline=None):
+def build(src, dest, manifest, history=None, baseline=None, preview=None):
     import origin,offline_math
     delivery=origin.policy()
     out=dest/'explore'
@@ -183,6 +183,7 @@ def build(src, dest, manifest, history=None, baseline=None):
         from history import install
         install(src,out,history,save,BOOK)
         if baseline:install(src,out,baseline,save,BOOK,'history-v6')
+        if preview:install(src,out,preview,save,BOOK,'history-preview')
     save(out/'origin.json',dict(book=BOOK,**delivery))
     addresses.bind(out,save,BOOK)
     rows={}

@@ -1,4 +1,4 @@
-"""Retain verified historical passages. Only content from the reviewed v4 manifest can enter this archive."""
+"""Retain verified historical passages. Each edition must match its reviewed manifest."""
 from pathlib import Path
 from html import escape
 from edition import read, sha, check
@@ -37,6 +37,8 @@ def install(src,out,old,save,book,edition='history',moves=None):
         check(sha(old/path)==manifest['files'][path][0],path)
         return read(old/path)
     previous=manifest['release']['source_commit']
+    if edition=='history-preview':
+        check(sha(old/'explore/manifest.json')==read(Path(__file__).with_name('change.json'))['preview'],'preview baseline')
     verified('reader/conclusion-claim-crosswalk.json')
     oldPages=crosswalk(old);newPages=crosswalk(src)
     display = {}
@@ -57,6 +59,11 @@ def install(src,out,old,save,book,edition='history',moves=None):
         target=out/'archive'/previous/path
         target.parent.mkdir(exist_ok=True,parents=True)
         sections=[]; entries={}
+        if edition=='history-preview':
+            # Keep the original digest-verified records separate from today's citations.
+            original=verified('explore/citations/'+v['id']+'.json')
+            check(original['book']==previous,'preview citation revision')
+            save(out/'citations'/('preview-'+v['id']+'.json'),dict(book=book,records=original['records']))
         for section in v['sections']:
             item=verified(section['file'])
             anchor=section['anchor']

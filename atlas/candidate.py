@@ -56,9 +56,12 @@ def build(a):
     counts=edition.inventory(src,a.history,a.book)
     require(not git('diff','--name-only',a.book,a.adapter,'--','assets/architecture','papers/paper_library.json','docs/builder_curriculum/chapters.csv','sources/source_inventory.json','book_structure.json'),'Editorial inputs must match the book')
     require(a.baseline and identity(a.baseline/'explore/manifest.json')==read(HERE/'change.json')['v6'],'Missing trusted v6')
+    preview=getattr(a,'preview',None)
+    if preview:
+        require(identity(preview/'explore/manifest.json')==read(HERE/'change.json')['preview'],'Unknown preview')
     assemble.BOOK=a.book
     site=a.out/'site'
-    assemble.build(src,site,manifest,history=a.history,baseline=a.baseline)
+    assemble.build(src,site,manifest,history=a.history,baseline=a.baseline,preview=preview)
     store=a.out/'objects';store.mkdir()
     directory=edge.blocks(site,store)
     stage=a.out/'stage';(stage/'.openai').mkdir(parents=True)
@@ -66,7 +69,7 @@ def build(a):
     edge.worker(store,stage,store,False)
     descriptor=dict(schema='atlas-local/1',book=a.book,adapter=a.adapter,book_pin=a.pin,source_tree=manifest['site']['tree_sha256'],
        baseline=identity(a.baseline/'explore/manifest.json'),previous=identity(a.history/'explore/manifest.json'),clean=True,counts=counts,frontend=read(site/'explore/release.json')['frontend'],
-       inputs=inputs,
+       inputs=inputs,preview=identity(preview/'explore/manifest.json') if preview else None,
        environment=dict(python=platform.python_version(),node=subprocess.check_output(['node','-v'],text=True).strip(),system=platform.system()),
        worker=identity(stage/'dist/server/index.js'),directory=identity(store/'edition.json'),objects=directory['blocks'],
        manifest=directory['id'],audience='local',eligible_for_deployment=False,ci=None,provenance='Local render of verified merge. No hosted release.')
@@ -88,6 +91,7 @@ if __name__=='__main__':
     sub=parser.add_subparsers(dest='mode',required=True)
     builder=sub.add_parser('build')
     builder.add_argument('--baseline',type=Path)
+    builder.add_argument('--preview',type=Path,help='Pinned integrated edition for preview bookmark recovery')
     for x in ('bundle','out','history','book','adapter','pin'):
         builder.add_argument('--'+x,required=True,type=Path if x in ('bundle','out','history') else str)
     for command in ['verify','restore']:

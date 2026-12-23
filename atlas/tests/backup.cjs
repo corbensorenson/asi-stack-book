@@ -53,6 +53,11 @@ async function confirm(p){
  const mixed={schema:'passages/3',marks:[...marks,...[{section:'f'.repeat(64)},{excerpt:'foreign'},{edition:'0'.repeat(40)},{unit:'unit-99'},{heading:'absent'}].map(x=>({...marks[1],...x}))]};
  c=await chromium.launchPersistentContext(profile,{...cfg,viewport:{width:390,height:844}});
  let p=await start(c);
+ if(marks[2].edition!==await p.locator('meta[name=book-revision]').getAttribute('content')){
+   for(const patch of [{release:'0'.repeat(64)},{packet_sha256:'f'.repeat(64)},{excerpt:'tampered'}]){
+     await restore(p,{schema:'passages/3',marks:[{...marks[2],...patch}]},/1 rejected/);
+   }
+ }
  await restore(p,mixed,/3 marks.*5 rejected/);
  assert.equal(JSON.parse(await grab(p,'#rejected-all')).length,5);
  assert.match(await p.innerText('#backup-summary'),/0 marks/);
