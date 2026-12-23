@@ -74,3 +74,7 @@ body:has(.u-bar) main :is(th,td){vertical-align:top}
 .u-drawer span{overflow-wrap:anywhere}
 .old-line{scroll-margin-top:7rem}
 .old-line:target{outline:3px solid currentColor}
+@media(min-width:70rem){#atlas-bar .u-menu{display:block}#atlas-bar .u-bound{gap:.5rem}#atlas-bar .u-nav{gap:.4rem}}
+body:has(.u-bar) .math.display{display:block;overflow:auto;padding-block:.4rem}
+body:has(.u-bar) .math.inline{overflow-wrap:anywhere}
+body:has(.u-bar) math[display=inline]{max-width:100%;overflow-x:auto}

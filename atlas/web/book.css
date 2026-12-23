@@ -67,3 +67,15 @@ body .atlas-actions details[open]{background:var(--u-wash);padding:1rem;min-widt
 #compare-rows button{font:inherit;min-height:32px;background:transparent;color:var(--u-link);padding:0;border:none;text-decoration:underline;text-align:left;white-space:normal}
 #compare-rows :is(thead,.u-different){background:var(--u-wash)}
 #inspect-field a,#kv-fit{display:block;overflow-wrap:anywhere;margin:.45em 0;color:var(--u-link)}
+#quarto-sidebar .sidebar-item-container :is(a,button){display:flex;align-items:center;min-height:28px;min-width:26px}
+#years button{min-height:32px}
+#compare .atlas-lab{color:#fff;background:#0b3236;padding:1rem;border-radius:.5rem}
+#compare .atlas-lab a{color:#abf5f0;text-underline-offset:.18em}
+#compare .atlas-lab :focus-visible{outline:3px solid #ffd36a}
+#compare .atlas-lab button{color:#102444;background:white}
+#compare .atlas-lab button:hover{color:#102444;background:#d6e8ff}
+#quarto-document-content [data-scroll-help]:focus-visible{outline:3px solid var(--u-link);outline-offset:2px}
+body .toc-actions a.toc-action,body .page-navigation a.pagination-link{display:inline-flex;align-items:center;min-width:28px;min-height:32px;line-height:1.5}
+#compare .flex a[href="#loop"]{background:#0b3236;color:#abf5f0;padding:.2rem .4rem}
+body:has(.u-bar) .math.inline{display:inline-block;max-width:100%;vertical-align:middle;overflow-x:auto}
+body:has(.u-bar) .math.inline math[display=inline]{max-width:none;overflow:visible}

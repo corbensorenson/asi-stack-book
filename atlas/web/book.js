@@ -253,3 +253,31 @@ if(document.querySelector('.u-contents')){
  });
  drawer.append(status);
 })();
+
+// Give keyboard access to overflow only while the contents exceed the viewport.
+(()=>{
+ const nodes=document.querySelectorAll('main :is(table,pre,figure,.math.inline,.math.display,.table-responsive),.u-cover pre');
+ if(!nodes.length||!window.ResizeObserver)return;
+ let hint;
+ const observer=new ResizeObserver(entries=>{
+   for(const {target:el} of entries){
+     const css=getComputedStyle(el);
+     const wide=el.clientWidth>0&&['auto','scroll'].includes(css.overflowX)&&el.scrollWidth>el.clientWidth;
+     if(wide&&!el.hasAttribute('tabindex')){
+       if(!hint){
+         hint=document.createElement('span');hint.hidden=true;hint.id='horizontal-help';
+         hint.textContent='Use the left and right arrow keys to read across.';document.body.append(hint);
+       }
+       el.dataset.scrollHelp=el.getAttribute('aria-describedby')||'';
+       el.setAttribute('tabindex','0');
+       el.setAttribute('aria-describedby',(el.dataset.scrollHelp+' horizontal-help').trim());
+     }else if(!wide&&el.hasAttribute('data-scroll-help')){
+       el.removeAttribute('tabindex');
+       if(el.dataset.scrollHelp)el.setAttribute('aria-describedby',el.dataset.scrollHelp);
+       else el.removeAttribute('aria-describedby');
+       delete el.dataset.scrollHelp;
+     }
+   }
+ });
+ for(const el of nodes)observer.observe(el);
+})();

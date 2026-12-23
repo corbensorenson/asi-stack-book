@@ -1,6 +1,6 @@
 const pw=require('playwright'),assert=require('assert/strict'),fs=require('fs');
 const [base,out,tag='chromium']=process.argv.slice(2);
-const paths=['','reader/first-lesson.html#train-puzzle','explore/','explore/search/','explore/gemma/','explore/paths/','explore/library/','explore/frontier/','explore/notebook/','explore/map/','explore/evidence/','architecture/','chapters/learning-theory-generalization-and-scaling-science.html#parity-start','reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#parameter-history-reader'];
+const paths=['','reader/first-lesson.html#train-puzzle','explore/','explore/search/','explore/gemma/','explore/paths/','explore/library/','explore/frontier/','explore/notebook/','explore/map/','explore/evidence/','architecture/','chapters/learning-theory-generalization-and-scaling-science.html#parity-start','reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#parameter-history-reader','explore/train/','explore/decisions/','explore/evolution/','explore/backup/','explore/kits/','explore/agents/','explore/decisions/governed-usefulness.held-out-local-policy-effect/','explore/library/list-04.html','papers/viea.html'];
 const errors=[],results=[],interactions=[],prints=[];
 (async()=>{
  const b=await pw[tag].launch(tag==='chromium'?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{});
@@ -48,7 +48,7 @@ const errors=[],results=[],interactions=[],prints=[];
    await key('#'+id+' summary');await key('#'+id+' details details summary');assert.ok(await p.locator('#'+id+' details details').evaluate(e=>e.open));
  }
  await nav('explore/search/');await p.route('**/addresses/*.json',r=>r.abort());
- await p.fill('#question','parity-start');await key('#ask button');await p.waitForSelector('#search-status:text("unavailable")');
+ await p.check('[value=leads]');await p.fill('#question','parity-start');await key('#ask button');await p.waitForSelector('#search-status:text("unavailable")');
  assert.equal(await p.inputValue('#question'),'parity-start');await p.unroute('**/addresses/*.json');await key('#ask button');await key('#hits h2 a');
  await p.waitForSelector('#parity-start .atlas-actions');await key('#parity-start .atlas-actions summary');await key('#parity-start .atlas-actions button:text("Ask privately")');
  await p.waitForURL(u=>u.search==='?from=passage'&&decodeURIComponent(u.hash).includes('#parity-start'));await p.waitForSelector('#citation a');await key('#note button.primary');await p.waitForSelector('#shelf button');await key('#citation a');await p.waitForSelector('#parity-start');
@@ -58,7 +58,7 @@ const errors=[],results=[],interactions=[],prints=[];
  await p.waitForSelector('a:text("Return to reading connections")');await key('a:text("Return to reading connections")');
  await p.waitForURL('**/explore/map/');
  await nav('explore/search/');await p.route('**/seek.json',async r=>{const d=await (await r.fetch()).json();d.book='0'.repeat(40);await r.fulfill({json:d})});
- await p.fill('#question','Gemma');await key('#ask button');await p.waitForSelector('#search-status:text("unavailable")');
+ await p.check('[value=leads]');await p.fill('#question','Gemma');await key('#ask button');await p.waitForSelector('#search-status:text("unavailable")');
  await p.unroute('**/seek.json');
  await p.route('**/calculator.json',r=>r.abort());await nav('explore/notebook/?id=gemma-budget');
  await p.waitForSelector('#note:visible');await p.locator('#fields textarea').first().fill('Keep this synthetic draft');

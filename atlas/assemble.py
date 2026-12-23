@@ -110,10 +110,12 @@ def guide(src, out, volumes, models):
     return nodes
 
 def build(src, dest, manifest, history=None, baseline=None):
-    import origin
+    import origin,offline_math
     delivery=origin.policy()
     out=dest/'explore'
     shutil.copytree(HERE/'web',out,ignore=shutil.ignore_patterns('.DS_Store'))
+    table=offline_math.equations(src)
+    styles=offline_math.styles(src,out)
     volumes=read(src/'agent/sections.json')['volumes']
     models=read(src/'architecture/layers.json')
     require([m['id'] for m in models['models']]==read(src/'agent-index.json')['investigations']['checkpoints'],'profile order or identity')
@@ -137,6 +139,9 @@ def build(src, dest, manifest, history=None, baseline=None):
             doc=re.sub(r'''(<(?:a|area)\b[^>]*?\bhref=["'])'''+re.escape(PUBLIC),r'\g<1>/',doc,flags=re.I)
             if not re.search('http-equiv="refresh"',doc,re.I):
                 doc=decisions.annotate(p,enhance(p,doc,ui,src,nodes))
+            doc=offline_math.render(doc,table)
+            doc=re.sub(r'href="[^"]*?site_libs/bootstrap/(bootstrap-[a-f0-9]+.min.css)"',
+                       lambda m:'href="/explore/'+m[1]+'"' if m[1] in styles else m[0],doc)
             if p=='reader/quickstart.html':
                 doc=origin.restore_lines(doc)
                 routes[p]+= ['cb10-'+str(i) for i in range(2,7)]
