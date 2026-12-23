@@ -22,6 +22,7 @@ Serve only the candidate's site directory on loopback. Set the browser executabl
 
 ```sh
 python3 -B atlas/candidate.py verify "$READING" --digest "$DESCRIPTOR_SHA256"
+node atlas/tests/paper_figures.cjs "$BASE" "$EVIDENCE/figures.json"
 node atlas/tests/reading_scope.cjs "$BASE" "$READING/site"
 node atlas/tests/backup.cjs "$BASE" "$RECOVERY" "$EVIDENCE" "$V9" "$V11" "$V13" "$V15" "$V17" "$V19" "$V21" "$V23" "$V25"
 node atlas/tests/edition_switch.cjs "$PREVIOUS" "$READING"
@@ -58,6 +59,8 @@ python3 -ISB atlas/tests/source_access.py "$RELEASE" "$TESTED_ZIP"
 For the new reading profile also run `python3 -ISB atlas/tests/source_projection.py "$RELEASE"`. Keep the original inventory checksum in source, graph and status records. The reader inventory substitutes site paths or revision-pinned notes only in the URL field. The registry identifies the substitutions and the download checksum. The product receipt describes the delivered tree. Do not substitute either receipt for the canonical input. A change in the source inventory requires renewed review. Preserve older snapshots under their existing audience. A rollback to an unfiltered edition requires continued private access.
 
 Check each registered source against its pinned note. Recheck the original destinations before restoring a restricted or unavailable link in either appendix. Review the raw inventory separately. A citation, an accessible original, permission to comment and permission to redistribute have different meanings. Keep the access review private. The trace matches exact Git bytes and static data URIs. Inspect transformed assets, document internals and indirect dependencies separately.
+
+Check the image names with scripts enabled on the direct paths and disabled on the aliases. Review the image and its surrounding explanation before changing any digest in `paper-figures.json`. Preserve the caption. A description should convey the mechanism or quantitative relationship that a reader would otherwise have to see. Run `inclusive.cjs` with the paper paths after its output filename to supplement the template checks.
 
 Use the project Playwright and axe-core installations for both theme runs. Inspect the uncertain entries manually, including gradients, occluded text and math. Automated scans alone cannot establish conformance.
 
@@ -100,19 +103,19 @@ Check for the completion message before accepting a report. An interrupted run c
 2. Prepare only the enumerated object digests behind owner access. Keep serving the predecessor until every digest has been read back. Switch to the read-only Worker with an empty preparation map. Recheck denied calls and malformed requests.
 3. Treat a version switch as transitional until two successive sets of page, notebook, script, index, metadata and raw file probes agree. Reject a mixed response even when it returns 200. Preserve failures. Test a stale browser tab, saved work, a new session and a deliberately obsolete revision. Never save over existing notes as a recovery strategy.
 4. Use the actual connected app for all seven calls. Protected MCP can return 401 to the browser service credential. Verify explicit refusals through authenticated app calls. Check original bytes separately when the host inserts browser markup.
-5. Rehearse reverting to the prior version with its object set and returning to the candidate. Confirm the same storage, saved note and chapter identity. Review live samples with `python3 -B atlas/tests/launch_gate.py "$EVIDENCE"` for the retained version 11, 13, 15, 17, 19, 21, 23 and 25 receipts. This is an offline consistency check. Keep operator records private.
+5. Rehearse reverting to the prior version with its object set and returning to the candidate. Confirm the same storage, saved note and chapter identity. Review live samples with `python3 -B atlas/tests/launch_gate.py "$EVIDENCE"` for the retained version 11, 13, 15, 17, 19, 21, 23, 25 and 27 receipts. This is an offline consistency check. Keep operator records private.
 
-### Version 25 recovery boundary
+### Version 27 recovery boundary
 
-Keep the [recorded identities](STATUS.md) and both sets of objects. Version 24 prepared objects and is ineligible as a recovery target. Version 23 serves the older inventory with personal sharing links. Verify owner-only access before any rollback to 23 and keep it restricted throughout. Require a cleared fallback before opening. The next build pins version 25 and includes its reader in the bookmark rehearsal.
+Keep the [recorded identities](STATUS.md) and both sets of objects. Versions 24 and 26 only prepared objects. Neither is a recovery target. Version 25 is the tested private fallback for 27. Version 23 serves the older inventory with personal sharing links. Verify owner-only access before any rollback to 23 and keep it restricted throughout. Require a cleared fallback before opening. The version 27 build pins version 25. When preparing a successor, pin 27 and add it to the bookmark rehearsal.
 
-After the initial switch and again after recovery, require two distinct successful surveys of the full route plan (167 destinations for version 25). Check both the direct path and its `latest/` alias for each of these files.
+After the initial switch and again after recovery, require two distinct successful surveys of the full route plan (195 destinations for version 27, including both routes to each illustrated paper and the source PDF, plus the book stylesheet). Check both the direct path and its `latest/` alias for each of these files.
 
 - `products/evidence-registry/artifacts/sources/source_inventory.json`
 - `products/evidence-registry/manifest.json`
 - `products/projection-install-manifest.json`
 
-Compare response bytes against the intended edition directory. The version 25 inventory SHA-256 is `e6432f54592822a851135576cd80f1da8ee5581e3480d266d03303c440e760b3`. If any path returns a different body, an older release or a conflict on the original HTML request, keep access restricted and restart the consecutive checks. Do not rely on a fixed delay or a successful home page.
+Compare response bytes against the intended edition directory. The inventory SHA-256 for versions 25 and 27 is `e6432f54592822a851135576cd80f1da8ee5581e3480d266d03303c440e760b3`. If any path returns a different body, an older release or a conflict on the original HTML request, keep access restricted and restart the consecutive checks. Do not rely on a fixed delay or a successful home page.
 
 ## Decisions before opening
 

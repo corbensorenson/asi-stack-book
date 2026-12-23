@@ -1,6 +1,7 @@
 """Validate private operational receipts. No account or access changes."""
 import gzip
 import hashlib
+from html import escape
 import re
 import json
 from pathlib import Path
@@ -131,6 +132,24 @@ def main(folder):
         for name in READER_PRODUCTS:
             if not {name, 'latest/' + name} <= required:
                 raise ValueError('Missing reader product or latest alias: ' + name)
+    if host['version'] >= 27:
+        ledger = Path(__file__).resolve().parents[1]/'paper-figures.json'
+        if digest(ledger) != candidate['inputs']['paper-figures.json']:
+            raise ValueError('Use the figure descriptions from the recorded adapter')
+        figures = read(ledger)
+        papers = {}
+        for name, item in figures.items():
+            page = 'papers/' + name.split('/')[1] + '.html'
+            if page not in papers:
+                papers[page] = asset(store, edition, page).decode()
+            expected = f'<img alt="{escape(item["alt"])}" src="{name}"'
+            if (not item['alt'].strip() or papers[page].count(expected) != 1
+                    or edition['files']['papers/' + name][-1] != item['sha256']):
+                raise ValueError('Figure or description mismatch: ' + name)
+        papers = set(papers)
+        papers.add('papers/source/answerability_atlas_synthesis.pdf')
+        if not (papers | {'latest/' + p for p in papers} | {'explore/book.css'}) <= required:
+            raise ValueError('Missing figure or stylesheet checks')
     lengths = {name: len(asset(store, edition, name)) for name in map(asset_name, required)}
     require_raw = host['version'] >= 21
     if len(required) < 104 or not {'','agent-index.json','explore/manifest.json','explore/release.json'} <= required:
@@ -143,10 +162,14 @@ def main(folder):
         if sample in surveys[:i]:
             raise ValueError('Repeated receipt')
         check_samples(sample, edition, required, lengths, require_raw)
-    bad = [read(folder/'early-readback.json'), rows[:-1], rows+[rows[0]],
+    bad = [rows[:-1], rows+[rows[0]],
            [dict(rows[0],release='0'*64),*rows[1:]], [dict(rows[0],status=503),*rows[1:]],
            [dict(rows[0],bytes=0), *rows[1:]],
            [dict(x,revision=None) if x['path']=='agent-index.json' else x for x in rows]]
+    # Preserve observed mixed rollouts. A successful first survey is valid evidence too.
+    early = folder/'early-readback.json'
+    if host['version'] < 27 or early.exists():
+        bad.append(read(early))
     if require_raw:
         if not any('insertion' in item for item in rows):
             raise ValueError('Missing expected host markup checks')
