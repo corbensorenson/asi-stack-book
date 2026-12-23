@@ -13,6 +13,12 @@ The reading profile offers literal search within one volume and exact directory 
 
 Two builds agreed. Ten older readers exported bookmarks for recovery. Local checks compared 457 native equations and 519 course link destinations against the Pages bundle. The initial dark-mode audit identified 2,193 low-contrast instances across 36 route and viewport combinations in version 21. Repeated controls account for many of these instances. Version 23 passed automated checks on 35 routes at two widths in each theme. Some backgrounds remain unresolved by the scanner. Scripted keyboard and enlarged-text checks passed. Physical device and assistive technology reviews remain open.
 
+## Local successor awaiting review
+
+The hosted adapter passed 155 local PR checks and 1,260 unit tests. The separately tested local adapter `974372534` produced identical builds with manifest `fedccfc5868a849c7fd721f0011beb68b97e17b4ba031dbab020e4d545274131`. It adds pinned source notes for 34 references. Two appendices now lead to these notes for eight restricted originals and one unavailable original. The catalogue, 1,574 assignments, 541 historical paths and download bytes were preserved. The local Worker passed 25,861 route checks. Bookmark recovery included all 11 earlier readers through version 23.
+
+Review source access separately from citation availability. The unchanged evidence inventory and its alias retain 52 Drive and shared conversation identifiers, including ten Drive sources without an anyone permission at review time. One other original permitted comments by link. Confirm the intended audience and terms before opening. The local build has no hosted CI or connected app receipt. The current Site retains the earlier links.
+
 ## Switching editions
 
 Version 19 produced mixed responses during rollout, including HTTP 200 responses. A separate replay showed that a matching pair of scripts and data from another version could enable saving a citation against the wrong page. Version 21 pins direct client scripts and styles and checks the frontend identity for citation reads. Four mixed-version cases kept the chapter readable and withheld those actions. A coherent reload restored them.
@@ -23,7 +29,7 @@ A native rollback to 21 and return to 23 preserved a disposable note across the 
 
 Use the [operating checklist](PRIVATE-RELEASE.md). Retain the full collection within its existing terms. The owner authorizes original portions and requires zero incremental spending. Review mixed works, model and task inputs, quotations and previously excluded sources including the two raw inventory copies. Confirm provider retention and overage prevention, incident coverage, accessibility and independent visitor access.
 
-Keep the version 23 manifest and release objects. Before building a successor, pin this version and add its reader to bookmark recovery tests. Public access, canonical promotion and retirement of Pages each need a separate decision.
+Keep the version 23 manifest and release objects. The local builder pins version 23 and the recovery suite includes its reader. Public access, canonical promotion and retirement of Pages each need a separate decision.
 
 ## Superseded U planning record
 
