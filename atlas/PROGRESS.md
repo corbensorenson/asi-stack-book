@@ -1,5 +1,11 @@
 # Private Site migration
 
+**[Current release status and safety checks · 22 December 2026](STATUS.md)**
+
+## Historical record
+
+The remaining instructions and addresses describe the earlier build. Use the current status above for operational decisions.
+
 21 December 2026. Work order M01–M16, with M12 throughout. The editorial roadmap and public delivery settings remain unchanged.
 
 * Baseline. Main, Pages root and latest at 9dc787ac7689b98563782e649a5ab4a42f7c58e8. The audit compares dc027be19 to that P01–P10 revision. The original owner-only Site has one version, c003040f82e3091d0eee8954cdb7a8cb8864e6e8. Preserved its Git bundle and audit package in build/asi-migration with checksums.

@@ -1,5 +1,11 @@
 # The ASI Stack · private Site
 
+**[Current release status and safety checks · 22 December 2026](STATUS.md)**
+
+## Historical record
+
+The remaining instructions and addresses describe the earlier build. Use the current status above for operational decisions.
+
 The book repository remains the editorial source. See [the local Shaw revision](REVISION.md) for the current candidate and its verification procedure. The instructions below describe historical v4. The owner-only Site uses the verified production book from Actions run 50792995182 at `9dc787ac7689b98563782e649a5ab4a42f7c58e8`. The official index lives at the root and the new interface and its distinct index live under `/explore/`. See [progress](PROGRESS.md) and [launch decisions](LAUNCH.md). No deployment is performed by the verification workflow.
 
 ## Restore the working build

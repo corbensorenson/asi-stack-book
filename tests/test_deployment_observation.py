@@ -209,7 +209,7 @@ class PublicationObservation(unittest.TestCase):
         for text in ("--require-handoff", "TESTED_PAGES: ${{ needs.deploy.outputs.observations }}",
                      "observations: ${{ steps.verified.outputs.observations }}", "Publication uncertain",
                      "timeout-minutes: 30", " --retry-delay 10", "id: pending", "id: verified",
-                     "OBSERVE_URL: ${{ steps.deployment.outputs.page_url }}", "ref: ${{ github.event.workflow_run.head_sha }}"):
+                     "OBSERVE_URL: ${{ steps.deployment.outputs.page_url }}", "ref: ${{ github.sha }}"):
             with self.subTest(text=text):
                 self.assertIn(text, deploy)
                 self.assertTrue(workflow.validate_text(build, deploy.replace(text, "")))

@@ -38,15 +38,13 @@ BUILD_REQUIRED = (
 )
 
 DEPLOY_REQUIRED = (
-    "workflow_run:",
-    'workflows: ["Build tested Pages artifact"]',
-    "github.event.workflow_run.conclusion == 'success'",
-    "github.event.workflow_run.head_branch == 'main'",
-    "ref: ${{ github.event.workflow_run.head_sha }}",
+    "workflow_dispatch:",
+    "run: python3 scripts/authorize_pages_run.py",
+    "ref: ${{ github.sha }}",
     "uses: actions/download-artifact@",
-    "run-id: ${{ github.event.workflow_run.id }}",
-    "name: pages-tested-${{ github.event.workflow_run.head_sha }}",
-    'python3 scripts/validate_tested_site_bundle.py --bundle build/pages-tested --expected-commit "${{ github.event.workflow_run.head_sha }}"',
+    "run-id: ${{ inputs.tested_run }}",
+    "name: pages-tested-${{ github.sha }}",
+    'python3 scripts/validate_tested_site_bundle.py --bundle build/pages-tested --expected-commit "${{ github.sha }}"',
     "uses: actions/upload-pages-artifact@",
     "path: build/pages-tested/site",
     "uses: actions/deploy-pages@",
@@ -101,11 +99,11 @@ def validation_gate_errors(build: str, deploy: str, validation: str) -> list[str
             and checked[0]["run"].strip().splitlines() == [
                 'test "$(git rev-parse HEAD)" = "$GITHUB_SHA"',
                 'echo "revision=$GITHUB_SHA" >> "$GITHUB_OUTPUT"']
+            and set(publisher['on']) == {'workflow_dispatch'}
+            and set(publisher['on']['workflow_dispatch']['inputs']) == {'approved_sha','tested_run'}
             and publisher["jobs"]["deploy"]["if"].strip() == (
-                "github.event.workflow_run.conclusion == 'success' && "
-                "github.event.workflow_run.head_branch == 'main' && "
-                "github.event.workflow_run.head_repository.full_name == github.repository && "
-                "(github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')")
+                "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && "
+                "github.run_attempt == 1 && inputs.approved_sha == github.sha")
         )
         if valid:
             return check_tier("pr", reusable)
@@ -143,6 +141,12 @@ def workflow_selection_errors(build: str, deploy: str) -> list[str]:
         selection = by_id["selection"]
         final_selection = by_id["final-selection"]
         deployment = by_id["deployment"]
+        auth_index, auth = by_id["authorization"]
+        if (auth_index >= selection[0] or "if" in auth or "continue-on-error" in auth
+                or auth["run"] != "python3 scripts/authorize_pages_run.py"
+                or auth["env"] != {"TESTED_RUN":"${{ inputs.tested_run }}",
+                                   "APPROVED_SHA":"${{ inputs.approved_sha }}","GH_TOKEN":"${{ github.token }}"}):
+            return ["must authorize the selected build before promotion"]
     except (yaml.YAMLError, KeyError, TypeError, AttributeError) as error:
         return [f"deployment selection structure is invalid: {error}"]
     source_steps = [step for step in build_steps if step.get("name") == "Validate book publication sources"]
@@ -159,7 +163,7 @@ def workflow_selection_errors(build: str, deploy: str) -> list[str]:
         errors.append("a late older completion must not cancel an active current deployment")
     for _, step in (selection, final_selection):
         command = step.get("run", "")
-        if not command.startswith("python3 scripts/select_tested_site_deployment.py ") or '--candidate "${{ github.event.workflow_run.head_sha }}"' not in command or '--github-output "$GITHUB_OUTPUT"' not in command:
+        if not command.startswith("python3 scripts/select_tested_site_deployment.py ") or '--candidate "${{ github.sha }}"' not in command or '--github-output "$GITHUB_OUTPUT"' not in command:
             errors.append("selection must invoke the exact candidate/main selector and publish its decision")
     if not selection[0] < final_selection[0] < deployment[0]:
         errors.append("candidate selection and final selection must precede deployment")
@@ -220,13 +224,13 @@ def handoff_errors(jobs: dict, steps: list, by_id: dict) -> list[str]:
         crawl, = [s for s in attest["steps"] if "validate_public_status_consistency.py" in s.get("run", "")]
         target, = [s for s in steps if "OBSERVE_URL" in s.get("env", {})]
         command, summary = crawl["run"].replace("\\\n", " ").strip().splitlines()
-        tested = "${{ github.event.workflow_run.head_sha }}"
+        tested = "${{ github.sha }}"
         outputs = "${{ steps.verified.outputs.observations }}"
         verify_args = shlex.split(verified["run"])
         observe_args = shlex.split(command)
         valid = (
             download_index < verified_index < upload_index < by_id["final-selection"][0] < pending_index < deploy_index
-            and steps[download_index]["with"]["run-id"] == "${{ github.event.workflow_run.id }}"
+            and steps[download_index]["with"]["run-id"] == "${{ inputs.tested_run }}"
             and steps[download_index]["with"]["name"] == "pages-tested-" + tested
             and steps[download_index]["with"]["path"] == "build/pages-tested"
             and verify_args == ["python3", "scripts/validate_tested_site_bundle.py", "--bundle", "build/pages-tested",
@@ -265,8 +269,8 @@ def negative_controls(build: str, deploy: str) -> list[str]:
         "wrong SHA": (build.replace("revision == github.sha", "revision != github.sha"), deploy),
         "cancelled tier": (build.replace("result == 'success'", "result == 'cancelled'"), deploy),
         "manual bypass": (build.replace("github.ref ==", "github.event_name == 'workflow_dispatch' || github.ref =="), deploy),
-        "foreign source": (build, deploy.replace("head_repository.full_name == github.repository", "head_repository.full_name != github.repository")),
-        "PR deployment": (build, deploy.replace("event == 'push'", "event == 'pull_request'")),
+        "foreign source": (build, deploy.replace("run: python3 scripts/authorize_pages_run.py", "run: true")),
+        "PR deployment": (build, deploy.replace("workflow_dispatch:", "pull_request:")),
         "missing source check": (build.replace("          python3 scripts/validate_book.py\n", "", 1), deploy),
         "decorative source check": (build.replace("          python3 scripts/validate_book.py", "          echo python3 scripts/validate_book.py", 1), deploy),
         "conditional source checks": (build.replace("      - name: Validate book publication sources\n", "      - name: Validate book publication sources\n        if: 'false'\n", 1), deploy),
@@ -276,8 +280,8 @@ def negative_controls(build: str, deploy: str) -> list[str]:
         "unguarded canonical render": (build.replace("python3 scripts/admission_guard.py --run quarto render --to html", "quarto render --to html", 1), deploy),
         "decorative canonical render guard": (build.replace("python3 scripts/admission_guard.py --run quarto render --to html", "echo python3 scripts/admission_guard.py --run quarto render --to html", 1), deploy),
         "missing rendered paper validation": (build.replace("          python3 scripts/validate_paper_library.py --site _site\n", "", 1), deploy),
-        "current-run artifact": (build, deploy.replace("run-id: ${{ github.event.workflow_run.id }}", "run-id: ${{ github.run_id }}", 1)),
-        "unbound commit": (build, deploy.replace("--expected-commit \"${{ github.event.workflow_run.head_sha }}\"", "", 1)),
+        "current-run artifact": (build, deploy.replace("run-id: ${{ inputs.tested_run }}", "run-id: ${{ github.run_id }}", 1)),
+        "unbound commit": (build, deploy.replace("--expected-commit \"${{ github.sha }}\"", "", 1)),
         "late-run cancellation": (build, deploy.replace("cancel-in-progress: false", "cancel-in-progress: true")),
         "ignored eligibility": (build, deploy.replace("if: steps.final-selection.outputs.eligible == 'true'", "if: always()")),
         "decorative selection": (build, deploy.replace("run: python3 scripts/select_tested_site_deployment.py", "run: echo python3 scripts/select_tested_site_deployment.py")),

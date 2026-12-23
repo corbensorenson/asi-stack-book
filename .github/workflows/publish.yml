@@ -1,9 +1,16 @@
 name: Deploy tested Quarto site
 
 on:
-  workflow_run:
-    workflows: ["Build tested Pages artifact"]
-    types: [completed]
+  workflow_dispatch:
+    inputs:
+      tested_run:
+        description: Successful Build tested Pages artifact run ID (first attempt)
+        type: string
+        required: true
+      approved_sha:
+        description: Full current main SHA explicitly approved for Pages
+        type: string
+        required: true
 
 permissions:
   actions: read
@@ -18,10 +25,10 @@ concurrency:
 jobs:
   deploy:
     if: >-
-      github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.head_branch == 'main' &&
-      github.event.workflow_run.head_repository.full_name == github.repository &&
-      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      github.run_attempt == 1 &&
+      inputs.approved_sha == github.sha
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -34,33 +41,41 @@ jobs:
       - name: Check out tested source
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ github.sha }}
 
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.11"
 
+      - name: Require authorized build and exact repository
+        id: authorization
+        env:
+          TESTED_RUN: ${{ inputs.tested_run }}
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/authorize_pages_run.py
+
       - name: Install pinned publication validation runtime
         run: python3 -m pip install --disable-pip-version-check -r ci/publication_requirements.txt
 
       - name: Select current main artifact
         id: selection
-        run: python3 scripts/select_tested_site_deployment.py --candidate "${{ github.event.workflow_run.head_sha }}" --github-output "$GITHUB_OUTPUT"
+        run: python3 scripts/select_tested_site_deployment.py --candidate "${{ github.sha }}" --github-output "$GITHUB_OUTPUT"
 
       - name: Download successful tested artifact
         if: steps.selection.outputs.eligible == 'true'
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
-          name: pages-tested-${{ github.event.workflow_run.head_sha }}
+          name: pages-tested-${{ github.sha }}
           path: build/pages-tested
-          run-id: ${{ github.event.workflow_run.id }}
+          run-id: ${{ inputs.tested_run }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Verify commit-bound artifact without rebuilding
         id: verified
         if: steps.selection.outputs.eligible == 'true'
-        run: python3 scripts/validate_tested_site_bundle.py --bundle build/pages-tested --expected-commit "${{ github.event.workflow_run.head_sha }}" --github-output "$GITHUB_OUTPUT"
+        run: python3 scripts/validate_tested_site_bundle.py --bundle build/pages-tested --expected-commit "${{ github.sha }}" --github-output "$GITHUB_OUTPUT"
 
       - name: Upload already-tested Pages artifact
         if: steps.selection.outputs.eligible == 'true'
@@ -90,7 +105,7 @@ jobs:
       - name: Recheck selection after artifact preparation
         if: steps.selection.outputs.eligible == 'true'
         id: final-selection
-        run: python3 scripts/select_tested_site_deployment.py --candidate "${{ github.event.workflow_run.head_sha }}" --github-output "$GITHUB_OUTPUT"
+        run: python3 scripts/select_tested_site_deployment.py --candidate "${{ github.sha }}" --github-output "$GITHUB_OUTPUT"
 
       - name: Record pending publication before requesting deployment
         id: pending
@@ -136,12 +151,20 @@ jobs:
       - name: Check out tested source
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ github.sha }}
 
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.11"
+
+      - name: Require authorized build and exact repository
+        id: authorization
+        env:
+          TESTED_RUN: ${{ inputs.tested_run }}
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/authorize_pages_run.py
 
       - name: Install pinned publication validation runtime
         run: python3 -m pip install --disable-pip-version-check -r ci/publication_requirements.txt
@@ -156,4 +179,4 @@ jobs:
             --attempts 12 \
             --retry-delay 10 \
             --require-handoff
-          echo "Observed the tested status, landing page and chapter bytes for ${{ github.event.workflow_run.head_sha }}." >> "$GITHUB_STEP_SUMMARY"
+          echo "Observed the tested status, landing page and chapter bytes for ${{ github.sha }}." >> "$GITHUB_STEP_SUMMARY"

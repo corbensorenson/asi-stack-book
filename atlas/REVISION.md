@@ -1,5 +1,11 @@
 # R01–R14 private revision
 
+**[Current release status and safety checks · 22 December 2026](STATUS.md)**
+
+## Historical record
+
+The remaining instructions and addresses describe the earlier build. Use the current status above for operational decisions.
+
 The base is the two-parent Shaw integration 970684fc6. Work on codex/atlas-r14 is local. No access or publication change. Inputs are the original review and the verified v4 package. Preserve them.
 
 * 21 December 2026. Repeated the supplied inspect, exact, records and bench probes in a separate profile against the verified v4 restoration. Saved in build/atlas-r14/before. Both loss cases and the exact-ID failures reproduced. The initial panel remained 3/12 and 2/3 explicit limits. These are development fixtures.

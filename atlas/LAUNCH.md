@@ -1,5 +1,11 @@
 # Owner decision record
 
+**[Current release status and safety checks · 22 December 2026](STATUS.md)**
+
+## Historical record
+
+The remaining instructions and addresses describe the earlier build. Use the current status above for operational decisions.
+
 The private target is https://asi-stack-research.corben-workmail.chatgpt.site/. It serves the current book at the root and an additional field guide at /explore/. The original Atlas, the repository, historical releases and GitHub Pages remain in place. The private host uses the Sites access boundary. It requires sign-in or authorized service access. No new subscription, domain or paid service is part of the trial. Storage and request charges at public traffic levels haven't been established.
 
 ## Four independent decisions
