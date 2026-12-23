@@ -64,7 +64,7 @@ def build(a):
     require(prior and identity(prior/'explore/manifest.json')==read(HERE/'change.json')['v9'],'Missing trusted v9')
     import history
     compatible=[]
-    for key in ('v13','v15','v17'):
+    for key in ('v13','v15','v17','v19'):
         successor=getattr(a,key)
         require(successor,'Missing trusted '+key)
         compatible.append(history.equivalent_frontend(last,successor,key,compatible))
@@ -78,7 +78,7 @@ def build(a):
     edge.worker(store,stage,store,False)
     descriptor=dict(schema='atlas-local/1',book=a.book,adapter=a.adapter,book_pin=a.pin,source_tree=manifest['site']['tree_sha256'],
        baseline=identity(a.baseline/'explore/manifest.json'),previous=identity(a.history/'explore/manifest.json'),clean=True,counts=counts,frontend=read(site/'explore/release.json')['frontend'],
-       inputs=inputs,v17=identity(a.v17/'explore/manifest.json'),v15=identity(a.v15/'explore/manifest.json'),v13=identity(a.v13/'explore/manifest.json'),v9=identity(prior/'explore/manifest.json'),v11=identity(last/'explore/manifest.json'),preview=identity(preview/'explore/manifest.json') if preview else None,
+       inputs=inputs,v19=identity(a.v19/'explore/manifest.json'),v17=identity(a.v17/'explore/manifest.json'),v15=identity(a.v15/'explore/manifest.json'),v13=identity(a.v13/'explore/manifest.json'),v9=identity(prior/'explore/manifest.json'),v11=identity(last/'explore/manifest.json'),preview=identity(preview/'explore/manifest.json') if preview else None,
        environment=dict(python=platform.python_version(),node=subprocess.check_output(['node','-v'],text=True).strip(),system=platform.system()),
        worker=identity(stage/'dist/server/index.js'),directory=identity(store/'edition.json'),objects=directory['blocks'],
        manifest=directory['id'],audience='local',eligible_for_deployment=False,ci=None,provenance='Local render of verified merge. No hosted release.')
@@ -100,6 +100,7 @@ if __name__=='__main__':
     sub=parser.add_subparsers(dest='mode',required=True)
     builder=sub.add_parser('build')
     builder.add_argument('--baseline',type=Path)
+    builder.add_argument('--v19',type=Path,help='Pinned reading profile with enlarged text support')
     builder.add_argument('--v17',type=Path,help='Pinned reading profile with component notices')
     builder.add_argument('--v15',type=Path,help='Pinned reading profile after desktop accessibility fixes')
     builder.add_argument('--v13',type=Path,help='Pinned reading profile with the same book as v11')

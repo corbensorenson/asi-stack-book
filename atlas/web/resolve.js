@@ -1729,6 +1729,11 @@ function unpackSearch(index){
  }
 }
 async function verifiedRead(path,revision,read) {
+ // A coherent set of files from another rollout can share this book SHA.
+ // Check the page as well as the pinned data, including on older open pages.
+ if(typeof document!=='undefined'&&trustedEdition.frontend&&
+    document.querySelector('meta[name="atlas-build"]')?.content!==trustedEdition.frontend)
+   throw Error('Page version changed. Reload before continuing.');
  if(revision!==trustedEdition.book)throw Error('Revision mismatch');
  async function checked(file,digest,compact=false){
    if(!digest)throw Error('Changed input');

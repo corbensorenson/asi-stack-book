@@ -57,6 +57,26 @@ def files(root):
 def media(p):
     return {'.py':'text/x-python','.gz':'application/gzip','.lean':'text/plain','.bib':'application/x-bibtex','.json':'application/json','.jsonl':'application/x-ndjson','.ndjson':'application/x-ndjson','.md':'text/markdown','.js':'text/javascript'}.get(Path(p).suffix, mimetypes.guess_type(p)[0] or 'application/octet-stream')
 
+
+def bind_browser_assets(dest,ui):
+    """Bind each active document to its own generated code and styles during switches."""
+    from base64 import b64encode
+    from hashlib import sha256
+    assets={f.name:'sha256-'+b64encode(sha256(f.read_bytes()).digest()).decode()
+            for f in (dest/'explore').iterdir() if f.suffix in ('.js','.css') and f.is_file()}
+    tag=re.compile(r'''<(?:script|link)\b[^>]*?\s(?:src|href)=["'](?:\.\./)*?/?explore/([\w.-]+\.(?:js|css))["'][^>]*>''')
+    def pin(match):
+        require(match[1] in assets and 'integrity=' not in match[0],match[0])
+        return match[0][:-1]+' integrity="'+assets[match[1]]+'">'
+    for path in dest.rglob('*.html'):
+        page=path.read_text()
+        if '<meta name="atlas-build" content="'+ui+'">' not in page:
+            continue
+        updated=tag.sub(pin,page)
+        require(updated!=page,str(path))
+        path.write_text(updated)
+
+
 def source_id():
     # A change to a task, alias or ranking table changes what the reader
     # sees even when neither the executable nor the book has changed.
@@ -205,7 +225,8 @@ def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=
         path.write_text(content.replace('In the installed app,','Search here accepts an exact identifier or full title. For wording within a volume use <a href="/explore/search/">book text search</a>. In the installed app,').replace('lookup.py . "Shaw"', 'lookup.py . "asi-is-a-stack-not-a-model#core-claim"'))
         release=read(out/'release.json')
         save(out/'release.json',dict(release,search='literal-and-identifiers'))
-    addresses.bind(out,save,BOOK,reading=reading)
+    addresses.bind(out,save,BOOK,reading=reading,frontend=ui)
+    bind_browser_assets(dest,ui)
     rows={}
     for p,f in files(dest):
         key=p.removeprefix('latest/')
