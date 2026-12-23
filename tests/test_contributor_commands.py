@@ -839,6 +839,8 @@ class ContributorCommandTests(unittest.TestCase):
         path.parent.mkdir(parents=True)
         steps = [{"name": script, "run": " ".join(["node" if script.endswith((".js", ".cjs")) else "python3", book.html_check_path(script), *args])}
                  for script, args in book.HTML_INTERFACES.items()]
+        from validate_tested_artifact_deployment import BUNDLE_COMMANDS
+        steps.append({"name": "Build and verify tested artifact", "run": "\n".join(BUNDLE_COMMANDS)})
         steps.insert(0, {"name": "Render", "run": book.HTML_RENDER})
         steps.insert(0, {"name": "Source", "run": "python3 scripts/validate_book.py"})
         path.write_text(yaml.safe_dump({"jobs": {"build": {"steps": steps}}}))
@@ -888,21 +890,37 @@ class ContributorCommandTests(unittest.TestCase):
                 route = next(step for step in steps if "validate_public_reading_routes_browser.js" in step["run"])
                 route["run"] = route["run"].replace(" _site", " --site _site")
             elif kind == "missing":
-                steps.pop()
+                steps.pop(-2)
             elif kind == "duplicate":
-                steps.append(steps[-1])
+                steps.insert(-1, steps[-2])
             elif kind == "weakened":
                 browser = next(step for step in steps if "validate_live_human_view_browser.js" in step["run"])
                 browser["run"] = browser["run"].replace(" --strict", "")
             elif kind == "conditional":
-                steps[-1]["if"] = "false"
+                steps[-2]["if"] = "false"
             elif kind == "ignored":
-                steps[-1]["continue-on-error"] = True
+                steps[-2]["continue-on-error"] = True
             else:
-                steps.append({"name": "New check", "run": "python3 scripts/validate_new_layout.py"})
+                steps.insert(-1, {"name": "New check", "run": "python3 scripts/validate_new_layout.py"})
             path.write_text(yaml.safe_dump(data))
             with self.assertRaises(ValueError):
                 book.html_plan(self.root, self.root / "_site", local=True)
+
+    def test_html_plan_checks_the_exact_bundle_boundary(self):
+        import yaml
+        path = self.workflow()
+        original = yaml.safe_load(path.read_text())
+        block = original["jobs"]["build"]["steps"][-1]
+        run = block["run"]
+        for change in ({"run": run.replace("-ISB", "-O")}, {"run": run.replace(" --sweep", "")},
+                       {"run": run.replace("build/pages-tested/site", "_site")},
+                       {"run": run + "\npython3 -ISB atlas/tests/unknown.py"},
+                       {"if": "false"}, {"continue-on-error": True}):
+            with self.subTest(change=change):
+                original["jobs"]["build"]["steps"][-1] = {**block, **change}
+                path.write_text(yaml.safe_dump(original))
+                with self.assertRaisesRegex(ValueError, "tested bundle"):
+                    book.html_plan(self.root, self.root / "_site", local=True)
 
     def diagnostic_fixture(self):
         self.workflow()

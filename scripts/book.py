@@ -56,6 +56,7 @@ def html_plan(root: Path, site: Path, *, local: bool) -> dict:
     if error := capability_error("module:yaml"):
         raise ValueError(error)
     import yaml
+    from validate_tested_artifact_deployment import BUNDLE_COMMANDS
     workflow = root / ".github/workflows/build-pages-artifact.yml"
     workflow_bytes = workflow.read_bytes()
     data = yaml.safe_load(workflow_bytes)
@@ -72,7 +73,14 @@ def html_plan(root: Path, site: Path, *, local: bool) -> dict:
     render_step = commands[boundary][0]
     if "if" in render_step or render_step.get("continue-on-error", False):
         raise ValueError("main HTML render is conditional or ignores failure")
-    for step, line in commands[boundary + 1:]:
+    # These checks consume the assembled reader, not the supplied Quarto tree.
+    # Verify the whole block before excluding it from a local HTML-only run.
+    bundle = commands[-1][0]
+    if (bundle.get("name") != "Build and verify tested artifact" or "if" in bundle
+            or bundle.get("continue-on-error", False)
+            or tuple(bundle.get("run", "").strip().splitlines()) != BUNDLE_COMMANDS):
+        raise ValueError("missing or changed tested bundle checks in canonical workflow")
+    for step, line in commands[boundary + 1:-len(BUNDLE_COMMANDS)]:
         tokens = shlex.split(line, comments=True)
         if not tokens:
             continue
@@ -82,12 +90,9 @@ def html_plan(root: Path, site: Path, *, local: bool) -> dict:
         if (script in {"build_human_reader_public_site.py", "finalize_public_reading_routes.py"}
                 and tokens == ["python3", f"scripts/{script}", "--site", "_site"]):
             continue  # The corresponding --check invocation is required below.
-        if script == "validate_tested_site_bundle.py":
-            continue  # Final clean bundle custody.
         if script not in HTML_INTERFACES:
             if script not in {"admission_guard.py", "build_canonical_public_status.py",
-                              "build_product_projections.py", "build_release_channels.py",
-                              "build_tested_site_bundle.py"}:
+                              "build_product_projections.py", "build_release_channels.py"}:
                 raise ValueError(f"workflow has an unreviewed HTML check interface: {script}")
             continue
         if "if" in step or step.get("continue-on-error", False):
@@ -146,6 +151,7 @@ def html_inputs(root: Path, checks: list[dict]) -> dict:
               "_quarto.yml", "assets/filters/chapter-freshness.lua", "scripts/chapter_freshness.py",
               ".github/workflows/build-pages-artifact.yml",
               "editions/reader_manuscript/current/conclusion_claim_crosswalk.json",
+              "scripts/validate_tested_artifact_deployment.py",
               "scripts/book.py", "scripts/validation_runtime.py", "scripts/schema_validation.py", "scripts/admission_guard.py",
               "scripts/build_product_projections.py", "scripts/generated_directory.py", "scripts/projection_files.py",
               "scripts/book_semantic_diff.py", "scripts/book_rehearsal.py", "scripts/repository_custody.py",

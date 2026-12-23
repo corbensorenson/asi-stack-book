@@ -25,12 +25,7 @@ PUBLICATION_SOURCE_CHECKS = (
     "python3 scripts/validate_claim_atom_registry.py",
 )
 
-BUILD_REQUIRED = (
-    "name: Build tested Pages artifact",
-    *PUBLICATION_SOURCE_CHECKS,
-    "python3 scripts/admission_guard.py --run quarto render --to html",
-    "python3 scripts/admission_guard.py --run quarto render papers --to html",
-    "python3 scripts/validate_paper_library.py --site _site",
+BUNDLE_COMMANDS = (
     "python3 scripts/build_tested_site_bundle.py --site _site --output build/pages-tested --with-reader",
     "python3 -ISB atlas/tests/pages_budget.py build/pages-tested/site",
     "python3 -ISB atlas/tests/public_inventory.py _site build/pages-tested/site",
@@ -38,6 +33,15 @@ BUILD_REQUIRED = (
     "python3 -ISB atlas/tests/public_offline.py build/pages-tested/site",
     "node atlas/tests/pages.cjs build/pages-tested/site --sweep",
     'python3 scripts/validate_tested_site_bundle.py --bundle build/pages-tested --expected-commit "$GITHUB_SHA"',
+)
+
+BUILD_REQUIRED = (
+    "name: Build tested Pages artifact",
+    *PUBLICATION_SOURCE_CHECKS,
+    "python3 scripts/admission_guard.py --run quarto render --to html",
+    "python3 scripts/admission_guard.py --run quarto render papers --to html",
+    "python3 scripts/validate_paper_library.py --site _site",
+    *BUNDLE_COMMANDS,
     "name: pages-tested-${{ github.sha }}",
     "uses: actions/upload-artifact@",
 )
@@ -198,6 +202,10 @@ def workflow_selection_errors(build: str, deploy: str) -> list[str]:
     if (actual != guarded_renders or not render_steps or "if" in render_steps[0]
             or render_steps[0].get("continue-on-error", False)):
         errors.append("canonical renders must hold the source read lease and require failures")
+    bundles = [step for step in build_steps if step.get("name") == "Build and verify tested artifact"]
+    if (len(bundles) != 1 or "if" in bundles[0] or bundles[0].get("continue-on-error", False)
+            or tuple(bundles[0].get("run", "").strip().splitlines()) != BUNDLE_COMMANDS):
+        errors.append("require the complete, unconditional tested bundle and reader checks in order")
     browser_steps = [step for step in build_steps if "validate_live_human_view_browser.js" in step.get("run", "")]
     expected_browser = [
         ["node", "scripts/validate_live_human_view_browser.js", "--strict", "--all-chapters", "--all-viewports"],
