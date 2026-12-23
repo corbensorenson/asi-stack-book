@@ -23,6 +23,9 @@ Serve only the candidate's site directory on loopback. Set the browser executabl
 ```sh
 python3 -B atlas/candidate.py verify "$READING" --digest "$DESCRIPTOR_SHA256"
 node atlas/tests/reading_scope.cjs "$BASE" "$READING/site"
+node atlas/tests/backup.cjs "$BASE" "$RECOVERY" "$EVIDENCE" "$V9" "$V11" "$V13"
+node atlas/tests/evidence.cjs "$READING/site"
+python3 -ISB atlas/tests/kit_routes.py "$READING/site"
 node atlas/tests/search_privacy.cjs "$BASE" chromium
 node atlas/tests/traffic.mjs "$READING"
 node atlas/tests/worker_parity.mjs "$READING" "$EVIDENCE"
@@ -38,7 +41,7 @@ The migration test generates a plan and five sample handoffs in an isolated dire
 2. Prepare only the enumerated object digests behind owner access. Keep serving the predecessor until every digest has been read back. Switch to the read-only Worker with an empty preparation map. Recheck denied calls and malformed requests.
 3. Treat a version switch as transitional until two successive sets of page, notebook, script, index, metadata and raw file probes agree. Reject a mixed response even when it returns 200. Preserve failures. Test a stale browser tab, saved work, a new session and a deliberately obsolete revision. Never save over existing notes as a recovery strategy.
 4. Use the actual connected app for all seven calls. Protected MCP can return 401 to the browser service credential. Verify explicit refusals through authenticated app calls. Check original bytes separately when the host inserts browser markup.
-5. Rehearse reverting to the prior version with its object set and returning to the candidate. Confirm the same storage, saved note and chapter identity. Review live samples with `python3 -B atlas/tests/launch_gate.py "$EVIDENCE"` for the v11 receipt format. This is an offline consistency check. Keep operator records private.
+5. Rehearse reverting to the prior version with its object set and returning to the candidate. Confirm the same storage, saved note and chapter identity. Review live samples with `python3 -B atlas/tests/launch_gate.py "$EVIDENCE"` for the retained version 11, 13 and 15 receipts. This is an offline consistency check. Keep operator records private.
 
 ## Decisions before opening
 

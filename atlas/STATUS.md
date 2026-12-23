@@ -1,19 +1,23 @@
-# Release status · private version 11
+# Release status · private version 15
 
 The retained [Site](https://the-asi-stack.corben-workmail.chatgpt.site/) uses owner-only access. [GitHub Pages](https://corbensorenson.github.io/asi-stack-book/) remains public and canonical. Do not infer access approval from a successful build or a connection to the app.
 
 | Item | Verified identity |
 |---|---|
 | Book and current Pages artifact | `de1a358337ed5a1d206d3b6e47c2c0433f0b26e5` from [run 51230562681](https://github.com/corbensorenson/asi-stack-book/actions/runs/51230562681) |
-| Private application adapter | `135a3f617845ad702b772578ee1c41170f9d7b4a` |
-| Private application manifest | `902295f5debee7e29b6b9e0a5897c9dd9250c22b865a874224876da16f06b871` |
-| Recovery target | Version 9, manifest `35e8a56f67624d7f4e9db6e6853025491a86e613bd8f18a1ec5724459e29f75e` |
+| Private application adapter | `97bc06e487cccfe254882c684ae062de9d380a78` |
+| Private application manifest | `d77f84cdbc158451c184a87b2167262581121b5dc5ed355e8b509e03055db50a` |
+| Recovery target | Version 13, manifest `7240942f48735ab4981203e74a605d94680527141b188fb99047ad28961d20c5` |
 
-A native rollback and reapplication preserved a synthetic note in the same browser session. The connected app matched 14 expected responses across seven operations. An early read during deployment mixed versions. Require repeated, consistent live receipts before accepting a switch. Retain the previous complete object set. A successful platform status alone is insufficient.
+The private reading profile has literal search within a volume and exact directory lookup, including complete kit filenames. The connected app matched 14 responses across seven tools. The full discovery experiment remains unqualified. Preserve its records and confirm the applicable scope before opening.
 
-## Preparing the next edition
+A native rollback to version 13 and reapplication of version 15 preserved a synthetic note in the same browser. Three transitional probes on the return failed the consistency check. Two subsequent sets of 104 hosted samples passed. Use repeated release and byte checks before accepting a switch. Preserve both object sets. A successful deployment status alone is insufficient.
 
-Use the [operating checklist](PRIVATE-RELEASE.md). Public access, canonical promotion and retiring the full Pages edition require separate decisions. The private edition retains experimental discovery. The narrower reading profile has a separate manifest and needs its own hosted checks before opening. Neither the original discovery qualification nor a participant study has passed.
+## Before opening
+
+Use the [operating checklist](PRIVATE-RELEASE.md). The owner requests retention of all original and sourced material under existing terms. Third-party notices, embedded material, privacy and provider retention, account overages, real-device accessibility and independent visitor testing remain open. The incremental spending limit is zero. No participant study or broader search qualification follows from private testing.
+
+Keep the private version 15 manifest and release objects for the next source change. Include its bookmarks when testing predecessor mappings. Public access, canonical promotion and retiring the full Pages edition each require a separate decision.
 
 ## Superseded U planning record
 
