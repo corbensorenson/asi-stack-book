@@ -1,0 +1,48 @@
+# Private release and migration checks
+
+The source of the book remains in Git. Never upload an operator directory, browser profile, backup, access credential, unreviewed original or search panel to the Site. Use the native owner-private deployment operation on the retained project. Stop if its identity, audience, served manifest or source commit has changed.
+
+## Build a reproducible candidate
+
+Use the successful main artifact, verify its ZIP against the artifact digest and validate the extracted bundle with the expected commit. Review the changes against the edition ledger in `change.json`. Each prior directory below must contain its original verified manifest. Supply a fresh destination and a clean, committed adapter.
+
+```sh
+python3 -B atlas/candidate.py build --bundle "$BUNDLE" --history "$V4" --baseline "$V6" \
+  --preview "$INTEGRATED" --v9 "$V9" --book "$BOOK" --adapter "$ADAPTER" \
+  --pin "$BUNDLE_MANIFEST_SHA256" --out "$READING" --reading
+```
+
+Omitting `--reading` preserves the full private research interface. The reading profile offers literal search in one volume and direct directory matches for agents. Do not present open-ended suggestions, unanswered questions or ambiguous terms as qualified discovery. Retain the [frozen thresholds](tests/SEARCH_PROTOCOL.md) and all unsuccessful trials. The profile changes which features are exposed. It cannot satisfy a discovery requirement. Confirm applicable scope before opening.
+
+Repeat from fresh outputs. Compare descriptor, file hashes, directory, code, frontend and objects. Check that a change to a frontend on the same book revision cannot invalidate existing bookmarks without an explicit verified migration. Before advancing the book again add a pinned predecessor mapping for v11 and repeat mixed-backup tests. Each new origin needs a reader-initiated export and verified import. Never transfer browser state implicitly.
+
+## Test without external traffic
+
+Serve only the candidate's site directory on loopback. Set the browser executable and Playwright module path for the test environment. Create a new private evidence directory and keep it outside the web root.
+
+```sh
+python3 -B atlas/candidate.py verify "$READING" --digest "$DESCRIPTOR_SHA256"
+node atlas/tests/reading_scope.cjs "$BASE" "$READING/site"
+node atlas/tests/search_privacy.cjs "$BASE" chromium
+node atlas/tests/traffic.mjs "$READING"
+node atlas/tests/worker_parity.mjs "$READING" "$EVIDENCE"
+python3 -B atlas/tests/cutover.py "$BUNDLE" "$READING" "$EVIDENCE/migration"
+node atlas/tests/bridge.cjs "$EVIDENCE/migration/samples" "$READING/site"
+```
+
+The migration test generates a plan and five sample handoffs in an isolated directory. Machine clients need original bytes at their old addresses. A redirect page cannot replace a JSON, script, archive or checksum. Keep the full Pages service operating until the compatibility plan has been approved. Preserve archived dates, original citations and immutable downloads. Rebuild active URLs at their sources, including CLI roots, agent continuations, allowlists, structured metadata, crawler directives, sitemap and feed. Recompute all dependent hashes and recheck links with Pages unavailable. The rehearsal does not enable indexing.
+
+## Private deployment and recovery
+
+1. Verify the native version and permissions and read back the current release, book, agent index and a current file. Retain both matching native versions and all storage packs. Stop on any mismatch.
+2. Prepare only the enumerated object digests behind owner access. Keep serving the predecessor until every digest has been read back. Switch to the read-only Worker with an empty preparation map. Recheck denied calls and malformed requests.
+3. Treat a version switch as transitional until two successive sets of page, notebook, script, index, metadata and raw file probes agree. Reject a mixed response even when it returns 200. Preserve failures. Test a stale browser tab, saved work, a new session and a deliberately obsolete revision. Never save over existing notes as a recovery strategy.
+4. Use the actual connected app for all seven calls. Protected MCP can return 401 to the browser service credential. Verify explicit refusals through authenticated app calls. Check original bytes separately when the host inserts browser markup.
+5. Rehearse reverting to the prior version with its object set and returning to the candidate. Confirm the same storage, saved note and chapter identity. Review live samples with `python3 -B atlas/tests/launch_gate.py "$EVIDENCE"` for the v11 receipt format. This is an offline consistency check. Keep operator records private.
+
+## Decisions before opening
+
+- **Distribution.** Retain all authorized original work. Track third-party permissions, scope, copies, notices, quotes and attribution by digest and source, including archive members. Resolve mixed material before widening access. A source link or a historical tag cannot grant permission for changed bytes.
+- **Accessibility.** Review contrast and diagrams, physical phones, zoom, keyboard-only operation and two real assistive technology pairings. Exercise finding evidence, saving and restoring, download interruption and reporting a correction.
+- **Operations.** Require zero additional spending. Verify the account allowance, other Sites' consumption, storage, overage protection and provider retention. [OpenAI's published estimates](https://learn.chatgpt.com/docs/sites/usage-and-cost) are planning inputs. Do not authorize a paid upgrade. When a hard limit cannot be assured, hold public access. Name the incident and correction owners. Use aggregate counts only. Never retain raw queries, full URLs, identities, credentials, notes or exports in application telemetry.
+- **Approval.** Keep the private audience until approved. After opening verify anonymous browsing on a clean network, account-only actions, callbacks, external app access, downloads, errors, bookmarks and costs. Promote canonical signals only after a separate approval. Preserve GitHub Pages through an agreed overlap, then require a separate disposition and acceptance of any lost links. Keep repository history and recovery artifacts. Record checks at launch, 24 hours, seven days and the end of the overlap. These are post-launch observations.

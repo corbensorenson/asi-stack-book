@@ -1,6 +1,6 @@
 # Owner decision record
 
-**[Current release status and safety checks · 22 December 2026](STATUS.md)**
+**[Current release status and safety checks](STATUS.md)**
 
 ## Historical record
 

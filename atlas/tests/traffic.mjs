@@ -1,0 +1,27 @@
+// Exercise the emitted Worker with a partial request and a failed object store.
+import {pathToFileURL} from 'node:url';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const folder=process.argv[2];
+const app=(await import(pathToFileURL(folder+'/stage/dist/server/index.js'))).default;
+const edition=JSON.parse(readFileSync(folder+'/objects/edition.json'));
+let reads=0;
+const env={BUCKET:{get:async()=>{reads++;throw new Error('overload')}}};
+const call=(url,init)=>app.fetch(new Request('https://book.invalid/'+url,init),env);
+const post=body=>({method:'POST',body});
+assert.equal((await call('asi-stack-book?x=1')).headers.get('location'),'https://book.invalid/asi-stack-book/?x=1');
+assert.equal((await call('asi-stack-book/mcp',post('{}'))).status,405);
+assert.equal((await call('_stage/'+edition.blocks[0],post('x'))).status,404);
+const data=new ReadableStream({start(c){c.enqueue(new Uint8Array(60000));c.enqueue(new Uint8Array(30001));c.close()}});
+assert.equal((await call('mcp',{...post(data),duplex:'half'})).status,413);
+assert.equal((await call('mcp',post('☼'.repeat(30001)))).status,413);
+assert.equal((await call('mcp',post('{'))).status,400);
+const response=await call('mcp',post(JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/list'})));
+assert.equal((await response.json()).result.tools.length,7);
+assert.equal(reads,0);
+const down=await call('index.html');
+assert.equal(down.status,503);
+assert.equal(down.headers.get('cache-control'),'no-store');
+assert.equal((await down.json()).edition,edition.id);
+assert.equal(reads,1);
+console.log('Private routing, ingestion denial, stream and byte caps, malformed RPC, seven read-only tools and one unavailable-store response passed.');
