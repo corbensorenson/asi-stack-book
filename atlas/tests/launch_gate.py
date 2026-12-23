@@ -1,5 +1,7 @@
 """Validate private operational receipts. No account or access changes."""
+import gzip
 import hashlib
+import re
 import json
 from pathlib import Path
 import sys
@@ -17,21 +19,62 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def check_samples(rows, edition, required):
+def asset(store, edition, name):
+    i, offset, size, _, expected = edition['files'][name]
+    with (store/edition['blocks'][i]).open('rb') as stream:
+        stream.seek(offset)
+        data = gzip.decompress(stream.read(size))
+    if hashlib.sha256(data).hexdigest() != expected:
+        raise ValueError('Invalid retained bytes')
+    return data
+
+
+def check_deployments(host, events):
+    ids = [e.get('id', e.get('deployment')) for e in events]
+    versions = [e.get('version_id', e.get('version')) for e in events]
+    if (host['audienceRevision'] != 1 or len(ids) < 4 or len(set(ids)) != len(ids)
+            or not all(e['status'] == 'succeeded' and e['url'] == URL for e in events)
+            or not all(v.startswith(PROJECT+'~') for v in versions)
+            or ids[-1] != host['deployment_id'] or versions[-1] != host['version_id']
+            or versions[1] != versions[-1] or versions[-2] == versions[-1]):
+        raise ValueError('Unconfirmed rollback or return')
+
+
+def asset_name(path):
+    name = path.removeprefix('asi-stack-book/').removeprefix('latest/')
+    return name + 'index.html' if not name or name.endswith('/') else name
+
+
+def check_samples(rows, edition, required, lengths, require_raw):
     if {item['path'] for item in rows} != required or len(rows) != len(required):
         raise ValueError('Incomplete or repeated paths')
     for item in rows:
-        name = item['path'].removeprefix('asi-stack-book/').removeprefix('latest/')
-        if not name or name.endswith('/'):
-            name += 'index.html'
+        name = asset_name(item['path'])
         mime, expected = edition['files'][name][-2:]
         if item['release'] != edition['id'] or item.get('revision', edition['book']) != edition['book']:
             raise ValueError('Mixed release')
         if item['status'] != 200 or item['type'] != mime or not item['ok']:
             raise ValueError('Unavailable or incorrect media type')
-        if item['sha'] != expected:
+        if name in ('explore/release.json','agent-index.json','status/canonical-public-status.json'):
+            if item.get('revision') != edition['book']:
+                raise ValueError('Missing revision')
+        if (not re.fullmatch('[a-f0-9]{64}', item['sha'])
+                or item['match'] is not (item['sha'] == expected)):
+            raise ValueError('Inconsistent body digest')
+        if item['sha'] == expected:
+            if item['bytes'] != lengths[name] or 'insertion' in item:
+                raise ValueError('Inconsistent response size')
+        else:
             if mime != 'text/html' or not item.get('raw_ok') or not item.get('insertion'):
                 raise ValueError('Unverified bytes')
+            start, size, checksum = item['insertion']
+            if (not 0 <= start <= lengths[name] or size < 1 or
+                    size + lengths[name] != item['bytes'] or not re.fullmatch('[a-f0-9]{64}',checksum)):
+                raise ValueError('Inconsistent HTML insertion')
+            if require_raw and (
+                    item.get('raw_digest') != expected or item.get('raw_status') != 200 or
+                    item.get('raw_release') != edition['id']):
+                raise ValueError('Wrong raw HTML copy')
 
 
 def main(folder):
@@ -39,6 +82,7 @@ def main(folder):
     host = read(folder/'host.json')
     if host['id'] != PROJECT or host['url'] != URL or host['status'] != 'succeeded' or host['access'] != 'custom, owner only':
         raise ValueError('Unexpected hosting target')
+    check_deployments(host, read(folder/'deployments.json'))
     if digest(folder/'candidate.json') != (folder/'descriptor').read_text().strip():
         raise ValueError('Changed local descriptor')
     store = folder/'objects'
@@ -59,21 +103,51 @@ def main(folder):
         [r['status'] for r in tests] != ['pass']*11+['Revision mismatch','Invalid scenario','Missing record'] or
         not all(r['exact_match'] for r in tests)):
         raise ValueError('Unverified connector')
-    required = set(read(folder/'required-samples.json'))
+    observed = read(folder/'observations.json')
+    if len(observed) != len(tests):
+        raise ValueError('Missing actual tool responses')
+    for i,(case,result) in enumerate(zip(tests,observed),1):
+        if (case['case'] != i or result['method'] != case['operation']
+                or result['error'] is not (i > 11)
+                or case['sha256'] != hashlib.sha256(result['raw'].encode()).hexdigest()):
+            raise ValueError('Inconsistent tool receipt')
+    plan = read(folder/'required-samples.json')
+    required = set(plan)
+    if len(plan) != len(required):
+        raise ValueError('Duplicate planned route')
+    downloads = json.loads(asset(store,edition,'explore/downloads.json'))
+    if downloads['book'] != edition['book'] or not {r['path'] for r in downloads['records']} <= required:
+        raise ValueError('Missing download checks')
+    if host['version'] >= 21:
+        clients = {n for n in edition['files'] if n.startswith('explore/') and n.count('/') == 1
+                   and n.endswith(('.py','.js','.cjs','.css'))}
+        if not clients | {'explore/citation-index.json','explore/downloads.json'} <= required:
+            raise ValueError('Missing clients')
+    lengths = {name: len(asset(store, edition, name)) for name in map(asset_name, required)}
+    require_raw = host['version'] >= 21
     if len(required) < 104 or not {'','agent-index.json','explore/manifest.json','explore/release.json'} <= required:
         raise ValueError('Incomplete sampling plan')
-    for file in ['second-restore.json','readback.json']:
-        check_samples(read(folder/file),edition,required)
+    previous = read(folder/'second-restore.json')
     rows = read(folder/'readback.json')
+    if previous == rows:
+        raise ValueError('Repeated receipt')
+    for sample in (previous,rows):
+        check_samples(sample, edition, required, lengths, require_raw)
     bad = [read(folder/'early-readback.json'), rows[:-1], rows+[rows[0]],
-           [dict(rows[0],release='0'*64),*rows[1:]], [dict(rows[0],status=503),*rows[1:]]]
+           [dict(rows[0],release='0'*64),*rows[1:]], [dict(rows[0],status=503),*rows[1:]],
+           [dict(rows[0],bytes=0), *rows[1:]],
+           [dict(x,revision=None) if x['path']=='agent-index.json' else x for x in rows]]
+    if require_raw:
+        if not any('insertion' in item for item in rows):
+            raise ValueError('Missing expected host markup checks')
+        bad.append([dict(x, raw_digest='0'*64) if 'insertion' in x else x for x in rows])
     for altered in bad:
         try:
-            check_samples(altered,edition,required)
+            check_samples(altered, edition, required, lengths, require_raw)
         except ValueError:
             continue
         raise ValueError('Accepted stale, incomplete or damaged samples')
-    print(f"Private v{host['version']} · {len(edition['blocks'])} objects · 2 × {len(required)} samples · 14 tool cases · 5 negative controls")
+    print(f"Private v{host['version']} · {len(edition['blocks'])} objects · 2 × {len(required)} samples · 14 tool cases · {len(bad)} negative controls")
     print('Receipt checks only. No authorization for public access or canonical changes.')
 
 
