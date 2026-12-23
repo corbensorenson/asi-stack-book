@@ -101,3 +101,21 @@ body:not(.atlas-size) main.content:has(.atlas-reader){font-size:110%}
   body:has(.atlas-reader) #edition-link{display:none}
   .u-course .course-state{min-height:1lh}
 }
+
+/* Quarto's tablet grid reserves 500px for the text plus four em-based gutters.
+   Preserve named tracks and keep the contents column beside the text. */
+@media(min-width:768px) and (max-width:991.98px){
+ body.floating #quarto-content.page-columns{
+   --atlas-gutter:min(1.5em,3.5vw);
+   grid-template-columns:[screen-start] var(--atlas-gutter) [screen-start-inset] 0px
+     [page-start page-start-inset body-start-outset body-start] var(--atlas-gutter)
+     [body-content-start] minmax(0,1fr) [body-content-end] var(--atlas-gutter)
+     [body-end] 50px [body-end-outset] minmax(75px,15vw) [page-end-inset] 25px
+     [page-end] 0px [screen-end-inset] var(--atlas-gutter) [screen-end];
+ }
+}
+article#main,article#main :is(h1,h2,h3,code,.cap){overflow-wrap:anywhere}
+.nav-footer .nav-footer-center,.nav-footer :is(.toc-actions,li,a),.asi-reading-mode{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.nav-footer .toc-actions ul,.asi-reading-mode{flex-wrap:wrap}
+.asi-reading-mode .asi-reading-mode__reader-link{white-space:normal}
+#quarto-margin-sidebar #TOC a{white-space:normal;overflow-wrap:anywhere;word-break:normal}

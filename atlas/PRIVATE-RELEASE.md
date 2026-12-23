@@ -8,13 +8,13 @@ Use the successful main artifact, verify its ZIP against the artifact digest and
 
 ```sh
 python3 -B atlas/candidate.py build --bundle "$BUNDLE" --history "$V4" --baseline "$V6" \
-  --preview "$INTEGRATED" --v9 "$V9" --v11 "$V11" --v13 "$V13" --v15 "$V15" --book "$BOOK" --adapter "$ADAPTER" \
+  --preview "$INTEGRATED" --v9 "$V9" --v11 "$V11" --v13 "$V13" --v15 "$V15" --v17 "$V17" --book "$BOOK" --adapter "$ADAPTER" \
   --pin "$BUNDLE_MANIFEST_SHA256" --out "$READING" --reading
 ```
 
 Omitting `--reading` preserves the full private research interface. The reading profile offers literal search in one volume and direct directory matches for agents. Do not present open-ended suggestions, unanswered questions or ambiguous terms as qualified discovery. Retain the [frozen thresholds](tests/SEARCH_PROTOCOL.md) and all unsuccessful trials. The profile changes which features are exposed. It cannot satisfy a discovery requirement. Confirm applicable scope before opening.
 
-Repeat from fresh outputs. Compare descriptor, file hashes, directory, code, frontend and objects. Check that a change to a frontend on the same book revision cannot invalidate existing bookmarks without an explicit verified migration. Restore the private v11, v13 and v15 archives using their separate descriptor digests. Require complete agreement of their citation fields except frontend identity before sharing a passage archive. On the same book the builder compares all v11 passages before allowing the earlier frontend. On a different book it keeps the original records and passages in the historical archive. Repeat mixed-backup tests with the v9, v11, v13 and v15 directories. Each new origin needs a reader-initiated export and verified import. Never transfer browser state implicitly.
+Repeat from fresh outputs. Compare descriptor, file hashes, directory, code, frontend and objects. Check that a change to a frontend on the same book revision cannot invalidate existing bookmarks without an explicit verified migration. Restore the private v11, v13, v15 and v17 archives using their separate descriptor digests. Require complete agreement of their citation fields except frontend identity before sharing a passage archive. On the same book the builder compares all v11 passages before allowing the earlier frontend. On a different book it keeps the original records and passages in the historical archive. Repeat mixed-backup tests with the v9, v11, v13, v15 and v17 directories. Each new origin needs a reader-initiated export and verified import. Never transfer browser state implicitly.
 
 ## Test without external traffic
 
@@ -23,7 +23,8 @@ Serve only the candidate's site directory on loopback. Set the browser executabl
 ```sh
 python3 -B atlas/candidate.py verify "$READING" --digest "$DESCRIPTOR_SHA256"
 node atlas/tests/reading_scope.cjs "$BASE" "$READING/site"
-node atlas/tests/backup.cjs "$BASE" "$RECOVERY" "$EVIDENCE" "$V9" "$V11" "$V13" "$V15"
+node atlas/tests/backup.cjs "$BASE" "$RECOVERY" "$EVIDENCE" "$V9" "$V11" "$V13" "$V15" "$V17"
+node atlas/tests/reading_stress.cjs "$BASE" "$READING/site" "$EVIDENCE/enlargement.json"
 node atlas/tests/evidence.cjs "$READING/site"
 python3 -ISB atlas/tests/kit_routes.py "$READING/site"
 python3 -ISB atlas/tests/component_notices.py "$READING/site"
@@ -34,6 +35,8 @@ python3 -B atlas/tests/cutover.py "$BUNDLE" "$READING" "$EVIDENCE/migration"
 node atlas/tests/bridge.cjs "$EVIDENCE/migration/samples" "$READING/site"
 ```
 
+The text stress test doubles computed text sizes in Chromium across seven widths. It checks for horizontal page overflow and a contents panel covering the text, with forced colors and reduced motion. It also interrupts a loopback ZIP download and verifies the retry in a separate context. Record real zoom, reading order, assistive technology and physical device findings separately.
+
 The migration test generates a plan and five sample handoffs in an isolated directory. Machine clients need original bytes at their old addresses. A redirect page cannot replace a JSON, script, archive or checksum. Keep the full Pages service operating until the compatibility plan has been approved. Preserve archived dates, original citations and immutable downloads. Rebuild active URLs at their sources, including CLI roots, agent continuations, allowlists, structured metadata, crawler directives, sitemap and feed. Recompute all dependent hashes and recheck links with Pages unavailable. The rehearsal does not enable indexing.
 
 ## Private deployment and recovery
@@ -42,7 +45,7 @@ The migration test generates a plan and five sample handoffs in an isolated dire
 2. Prepare only the enumerated object digests behind owner access. Keep serving the predecessor until every digest has been read back. Switch to the read-only Worker with an empty preparation map. Recheck denied calls and malformed requests.
 3. Treat a version switch as transitional until two successive sets of page, notebook, script, index, metadata and raw file probes agree. Reject a mixed response even when it returns 200. Preserve failures. Test a stale browser tab, saved work, a new session and a deliberately obsolete revision. Never save over existing notes as a recovery strategy.
 4. Use the actual connected app for all seven calls. Protected MCP can return 401 to the browser service credential. Verify explicit refusals through authenticated app calls. Check original bytes separately when the host inserts browser markup.
-5. Rehearse reverting to the prior version with its object set and returning to the candidate. Confirm the same storage, saved note and chapter identity. Review live samples with `python3 -B atlas/tests/launch_gate.py "$EVIDENCE"` for the retained version 11, 13 and 15 receipts. This is an offline consistency check. Keep operator records private.
+5. Rehearse reverting to the prior version with its object set and returning to the candidate. Confirm the same storage, saved note and chapter identity. Review live samples with `python3 -B atlas/tests/launch_gate.py "$EVIDENCE"` for the retained version 11, 13, 15 and 17 receipts. This is an offline consistency check. Keep operator records private.
 
 ## Decisions before opening
 
