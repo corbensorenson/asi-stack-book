@@ -70,7 +70,7 @@ const data=value=>({name:'data.json',mimeType:'application/json',buffer:Buffer.f
  await m.setViewportSize({width:820,height:1080});await visit(m,'explore/map/');await size(m,'tablet');await snap(m,'tablet');
  await m.click('a[href="#unit-01"]');await m.click('#unit-01 a:text("Typed research graph")');
  await m.waitForSelector('.relations details');await m.goBack();
- await visit(m,'papers/viea.html');await m.click('button:text("Pin paper")');await visit(m,reader);await m.click('button:text("Read beside paper")');await m.waitForSelector('.paper-side iframe');await m.click('.paper-side button:text("Unpin")');
+ await visit(m,'papers/viea.html');await m.click('button:text("Pin paper")');await visit(m,reader);await m.getByText('Reading options',{exact:true}).click();await m.click('button:text("Read beside paper")');await m.waitForSelector('.paper-side iframe');await m.click('.paper-side button:text("Unpin")');
  await visit(m,reader);await m.emulateMedia({media:'print'});assert.ok(!await m.locator('#atlas-bar').isVisible());
  await m.pdf({path:dir+'/reader-print.pdf',format:'A4'});console.log('issues',issues);assert.deepEqual(issues,[]);
  } finally{await b.close()}

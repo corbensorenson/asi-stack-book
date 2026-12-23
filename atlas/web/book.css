@@ -79,3 +79,8 @@ body .toc-actions a.toc-action,body .page-navigation a.pagination-link{display:i
 #compare .flex a[href="#loop"]{background:#0b3236;color:#abf5f0;padding:.2rem .4rem}
 body:has(.u-bar) .math.inline{display:inline-block;max-width:100%;vertical-align:middle;overflow-x:auto}
 body:has(.u-bar) .math.inline math[display=inline]{max-width:none;overflow:visible}
+
+/* Linked titles in the paper catalog use the body-text contrast threshold. */
+html:has(meta[name="atlas-path"][content="papers/index.html"]):not([data-theme=dark]) body:has(.u-bar) #quarto-document-content :is(h2,h3,h4) a {
+  color: #1546b4;
+}

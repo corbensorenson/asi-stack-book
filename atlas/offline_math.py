@@ -41,6 +41,8 @@ def equations(src):
 
 def render(doc,table):
     doc=re.sub(r'<script [^>]*src="https://(?:cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js\?features=es6|cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js)"[^>]*></script>', '',doc)
+    # Both diagram scripts run in document order after the article can paint.
+    doc=re.sub(r'<script src="([^"]*quarto-diagram/mermaid[^"]*)"', r'<script defer fetchpriority="low" src="\1"', doc)
     return EQUATION.sub(lambda m:table.get(m[0],m[0]),doc)
 
 
