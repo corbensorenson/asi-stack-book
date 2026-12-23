@@ -51,6 +51,8 @@ async function confirm(p){
    assert.equal(packet.marks.length,1);marks.push(packet.marks[0]);await p.close();
  }
  console.log('Captured',marks.length,'bookmarks with their original readers');
+ // Force a layout difference even if the headless browsers happened to align.
+ if(v11&&v13&&v15)marks.at(-1).position=marks.at(-3).position+317;
  const mixed={schema:'passages/3',marks:[...marks,...[{section:'f'.repeat(64)},{excerpt:'foreign'},{edition:'0'.repeat(40)},{unit:'unit-99'},{heading:'absent'}].map(x=>({...marks[1],...x}))]};
  c=await chromium.launchPersistentContext(profile,{...cfg,viewport:{width:390,height:844}});
  let p=await start(c);
@@ -59,15 +61,20 @@ async function confirm(p){
      const r=await p.evaluate(m=>citations.resolve('#'+encodeURIComponent(JSON.stringify([m.edition,m.release,m.id]))),mark);
      assert.equal(r.excerpt,mark.excerpt);
    }
-   for(const patch of [{release:'0'.repeat(64)},{packet_sha256:'f'.repeat(64)},{excerpt:'tampered'}]){
+   for(const patch of [{position:0.25},{release:'0'.repeat(64)},{packet_sha256:'f'.repeat(64)},{excerpt:'tampered'}]){
      await restore(p,{schema:'passages/3',marks:[{...mark,...patch}]},/1 rejected/);
    }
  }
  const duplicates=marks.length-new Set(marks.map(m=>[m.edition,m.page,m.heading].join('/'))).size;
  await restore(p,mixed,new RegExp((marks.length-duplicates)+' marks.*'+duplicates+' duplicates.*5 rejected'));
+ if(v11&&v13&&v15)assert.match(await p.innerText('#preview-all'),/first saved position/);
  assert.equal(JSON.parse(await grab(p,'#rejected-all')).length,5);
  assert.match(await p.innerText('#backup-summary'),/0 marks/);
  await confirm(p);
+ if(v11&&v13&&v15){
+   const saved=JSON.parse(await grab(p,'#download-all')).data.marks;
+   assert.deepEqual(saved.find(m=>m.release===marks.at(-3).release),marks.at(-3));
+ }
  await p.locator('#saved-all a[data-archive]').first().waitFor();
  assert.match(await p.innerText('#saved-all'),/Original excerpt/);
  await restore(p,mixed,new RegExp(marks.length+' duplicates.*5 rejected'));

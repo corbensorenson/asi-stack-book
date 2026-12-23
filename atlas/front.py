@@ -129,6 +129,21 @@ def home(original, diagram, book, ui):
 
 def about(out,book,ui):
     repo='https://github.com/corbensorenson/asi-stack-book'
+    import hashlib, json
+    from pathlib import Path
+    figures=json.loads(Path(__file__).with_name('component-notices.json').read_bytes())['figures_v2_3_0']
+    credits=[]
+    for path,digest in figures.items():
+        f=out.parent/path
+        if f.is_file() and hashlib.sha256(f.read_bytes()).hexdigest()==digest:
+            label=f.stem.replace('-',' ').replace('asi ','ASI ').replace('ai ','AI ')
+            credits.append(f'<li><a href="/{path}">{label[0].upper()+label[1:]}</a></li>')
+    figure_note=''
+    if credits:
+        figure_note=f'''<details><summary>Which figures can I reuse under CC BY 4.0?</summary>
+<p>These files match the <a href="{repo}/blob/v2.3.0/licensing/final_release_rights_routing.json">version 2.3.0 rights record</a>. Credit them as follows.</p>
+<p>“The ASI Stack: A Governed Systems Architecture for Advanced AI, with ASI as the Stress Case,” Corben Sorenson, <a href="{repo}/tree/v2.3.0">version 2.3.0</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<ul>{''.join(credits)}</ul></details>'''
     folder=out/'about'
     folder.mkdir()
     body=f'''<article class="trip u-verdict"><p class="u-kicker">About the book</p>
@@ -141,9 +156,11 @@ def about(out,book,ui):
 <h2>Attribution and reuse</h2>
 <p>Credit the author, book, section and revision. Check the <a href="{repo}/blob/{book}/LICENSE.md">license for the exact release and file</a>. A grant for a tagged file does not automatically cover a revised text or download. Other authors retain their rights. Check the original licenses before redistributing papers, figures, model data or code.</p>
 <p>The <a href="/explore/library/">library</a> records each contribution and points to the original. The interface uses Inter by the Inter Project Authors and IBM Plex Mono by IBM. <a href="/explore/fonts/licenses.txt">Read the font and icon licenses</a> or <a href="/explore/software-notices.txt">check the software credits and license terms</a> for the reader, search tools and diagrams.</p>
+{figure_note}
 <h2>Accessibility</h2>
 <p>Use Skip to content, the heading links and the text choices below the diagram. Read the model table for exact values. Scroll wide tables using the arrow keys. On a small screen, some equations in the training guide may be hard to navigate with a keyboard. Original TeX is available in the MathML annotation. Assistive technology coverage remains under review.</p>
 <h2>What stays private?</h2>
+<p>ChatGPT Sites records visits and page views automatically. The <a href="https://learn.chatgpt.com/docs/sites/managing-a-site">hosting guide</a> explains which traffic counts site owners can see. The book’s search runs in your browser. Loading a chapter or an index still makes requests to the host. Avoid putting personal information in searches or shared URLs.</p>
 <p>Notes and bookmarks stay in this browser profile until you export them. A private backup can include predictions, answers and reading history. Keep it off public issue trackers and agent connections. The <a href="/explore/notebook/">notebook</a> shows what a public export contains. An authenticated tool sends its arguments to the service. Leave personal details out.</p>
 <h2 id="contact">Report a correction or access problem</h2>
 <p>Copy the section address, revision and a short description of the expected and observed behavior. Remove private material. <a href="{repo}/issues/new">Open a public issue on GitHub</a> only when the report is safe to publish. For sensitive reports, use the repository’s <a href="{repo}/security">security contact options</a>.</p></article>'''

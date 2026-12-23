@@ -48,7 +48,7 @@
     const known=new Map(personal().marks.map(x=>[key(x),x]));
     const seen=new Map(db.notes.map(x=>[x.data.uid,x.checksum]));
     const next=structuredClone(db),added={marks:[],notes:[],preferences:{}};
-    let same=0;
+    let same=0,positions=0;
     const checkItem=async(kind,x,fn)=>{
       try{await fn()}catch(e){rejected.push({kind,reason:e.message,original:x})}
     };
@@ -61,8 +61,11 @@
         // leave the first saved copy intact, including its original release.
         if(encode(prior)!==encode(m)){
           await citations.validate(prior);
-          check(m.schema==='passage/1'&&encode({...prior,release:m.release})===encode(m),
-            'Conflicting saved position or record');
+          // The same heading can sit at a different pixel offset on each screen.
+          const fields=({release,position,...record})=>record;
+          check(m.schema==='passage/1'&&encode(fields(prior))===encode(fields(m)),
+            'Conflicting saved record');
+          if(prior.position!==m.position)positions++;
         }
         same++;return;
       }
@@ -102,6 +105,7 @@
     const c=counts(added);
     message('Preview · '+describe(c)+' · '+same+' duplicates · '+rejected.length+' rejected. Nothing changed.');
     const preview=$('preview-all');
+    if(positions)line(preview,'Matching passages with different scroll positions keep the first saved position.');
     for(const r of added.marks)line(preview,r.title+' · '+r.edition.slice(0,9));
     for(const r of added.notes)line(preview,r.data.fields[0].slice(0,120)||'Untitled note');
     for(const r of rejected.slice(0,12))line(preview,r.kind+' · '+r.reason);

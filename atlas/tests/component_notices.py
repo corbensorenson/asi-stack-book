@@ -34,6 +34,11 @@ def validate(site):
         return raw
     text = verified('explore/software-notices.txt').decode()
     about = verified('explore/about/index.html').decode()
+    require('version 2.3.0' in about and 'creativecommons.org/licenses/by/4.0/' in about,
+            'missing figure attribution')
+    for path, digest in ledger['figures_v2_3_0'].items():
+        require(files[path][0] == digest and f'href="/{path}"' in about, 'recheck figure ' + path)
+        verified(path)
     for file in ('software-notices.txt', 'fonts/licenses.txt'):
         require('href="/explore/' + file + '"' in about, 'missing link ' + file)
     rows = ledger['assets']
