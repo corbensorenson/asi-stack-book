@@ -119,3 +119,70 @@ article#main,article#main :is(h1,h2,h3,code,.cap){overflow-wrap:anywhere}
 .nav-footer .toc-actions ul,.asi-reading-mode{flex-wrap:wrap}
 .asi-reading-mode .asi-reading-mode__reader-link{white-space:normal}
 #quarto-margin-sidebar #TOC a{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+
+/* Quarto, the registry and the architecture guide each ship their own light palette.
+   Keep the reader's dark surfaces and text paired, including inline code and tables. */
+@media screen {
+  html[data-theme=dark]:root {
+    --ink:var(--u-ink); --muted:var(--u-muted); --paper:var(--u-page);
+    --wash:var(--u-wash); --rule:var(--u-line); --hair:var(--u-line);
+    --accent:var(--u-link); --trace:#ffbb98; --blue:var(--u-link);
+    --warm:#ffbb98; --sea:#8de2d5;
+  }
+  body.atlas-night {
+    --bs-body-bg:#101727; --bs-body-color:var(--u-ink);
+    --bs-secondary-color:var(--u-muted); --bs-secondary-bg:var(--u-wash);
+    --bs-tertiary-bg:var(--u-wash); --bs-border-color:var(--u-line);
+    --bs-emphasis-color:var(--u-ink); --bs-heading-color:var(--u-ink);
+  }
+  body.atlas-night :is(.header-section-number,.toc-section-number,.asi-edition-switch__label,
+    figcaption,caption,small,.minor,.meta,.eyebrow,.lead,dt,.callout-title-container,
+    .asi-reading-mode__label,.asi-reading-mode button:not([aria-pressed=true])) {
+    color:var(--u-muted)!important;
+  }
+  body.atlas-night :is(.asi-reading-mode,.asi-edition-switch,.toc-actions,.quarto-secondary-nav,
+    .quarto-title-banner,.callout,.callout-header,#paper-filters,.table-scroll,.sourceCode,
+    .sidebar-item-container,.sidebar-navigation .sidebar-item a.active) {
+    color:var(--u-ink)!important;
+    background-color:var(--u-wash)!important;
+  }
+  body.atlas-night :is(.toc-action,.asi-reading-mode a,.sidebar-link,.asi-edition-switch a) {
+    background-color:transparent!important;
+    color:var(--u-link)!important;
+  }
+  body.atlas-night :is(#TOC,.sidebar-navigation) :is(a,a.active,.menu-text) {
+    color:var(--u-link)!important;
+  }
+  body.atlas-night :is(#paper-filters,article) :is(select,input:not([type=range]),textarea),
+  body.atlas-night #paper-filters button {
+    color:var(--u-ink)!important; background:var(--u-page)!important;
+    border-color:#879bbd;
+  }
+  body.atlas-night code { background-color:var(--u-wash)!important; }
+  body.atlas-night pre code span { color:var(--u-ink)!important; }
+  body.atlas-night pre code :is(.st,.ss,.sc,.vs) { color:#a7ecbc!important; }
+  body.atlas-night pre code :is(.cf,.kw,.bu,.im,.fu,.ex) { color:#b7ceff!important; }
+  body.atlas-night pre code :is(.at,.dv,.fl,.cn) { color:#ffce92!important; }
+  body.atlas-night pre code :is(.co,.do,.an) { color:#bdcdea!important; }
+
+  body.atlas-night:has(#snapshot) :is(input,select,.limit) {
+    background:var(--u-wash); color:var(--u-ink);
+  }
+  body.atlas-night:has(#snapshot) main button { background:var(--u-press); color:white; }
+  body.atlas-night :is(#years button,button[id^=fam],#catalog button) {
+    background-color:var(--u-page); color:var(--u-ink);
+  }
+  body.atlas-night :is(#years button,button[id^=fam],#catalog button):is(:hover,[aria-pressed=true]) {
+    background-color:var(--u-link); color:var(--u-page);
+  }
+  body.atlas-night #chartNote strong {
+    display:inline-block; background:#fffef9; padding:.08em .32em; border-radius:.25em;
+  }
+
+  /* Layer colors and the plot have their own keys. Only recolor the surrounding text. */
+  html:has(meta[name="atlas-path"][content="architecture/index.html"]) body.atlas-night
+    :is(article section[id]:not(.compare),.panel,.inside,figure>div,#catalog th) {
+    background-color:var(--u-wash)!important; color:var(--u-ink)!important;
+  }
+  body.atlas-night .panel :is(label,.cap) { color:#ffbb98; }
+}
