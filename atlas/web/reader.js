@@ -77,10 +77,60 @@
     if(!modal.open) modal.showModal();
   }
   function choose(s,mark=false){
+    try{localStorage.setItem('atlas.last','/'+page+'#'+s.id)}catch{}
     chosen=s;history.replaceState(null,'','#'+encodeURIComponent(s.id));
     if(mark)save();else tell('Selected · '+text(s));
   }
   if(!sections.length)return;
+  const nav=JSON.parse(document.getElementById('u-depth').textContent);
+  const options=panel.querySelector('.reading-options');
+  const limit='When logging hides two failures, the visible 2/8 does not replace the full 4/10. Check an independent ledger covering all ten jobs.';
+  const terms=[
+    ['baseline','The alternative against which the proposed method is judged.'],
+    ['authority','The actions a person or system has permission to take.'],
+    ['observation','A recorded event. Its interpretation depends on how the event was selected and measured.'],
+    ['ablation','A comparison that removes or changes a component to test its contribution.'],
+    ['counterfactual','What would have happened under a different choice.'],
+    ['inference','Using a trained model to compute an output.'],
+    ['calibration','How closely stated probabilities match observed frequencies.']
+  ];
+  function depth(box,s){
+    const precise=nav.pairs[s.id],choices=precise||nav.choices;
+    const note=document.createElement('p');
+    note.textContent=precise?'Continue at a related passage.':'This section has no direct match. Read the broader argument in '+(page.startsWith('reader/')?'the technical book.':'the Human Reader.');
+    box.append(note);
+    for(const [url,why] of choices){
+      const a=citations.link(note,'/'+url,why);
+      a.dataset.depth='true';
+    }
+    const passage=pages[s.id];
+    const definitions=terms.filter(([word])=>passage.excerpt.toLowerCase().includes(word));
+    for(const [word,text] of definitions){
+      const line=document.createElement('p');
+      line.textContent=word[0].toUpperCase()+word.slice(1)+' · '+text;box.append(line);
+    }
+    if(passage.uses.length)citations.load('sources').then(data=>{
+      const group=document.createElement('div');
+      for(const use of passage.uses){
+        const record=data.records.find(x=>'source:'+x.id===use.id);
+        if(!record)continue;
+        const p=document.createElement('p');citations.link(p,record.path,record.title);
+        p.append(' · '+use.limit);group.append(p);
+      }
+      box.prepend(group);
+    }).catch(()=>note.append(' Sources offline. See the chapter bibliography.'));
+    button(box,'Report an error',()=>{
+      choose(s);
+      const report=document.createElement('textarea');
+      report.setAttribute('aria-label','Public locator and description of the error');
+      report.value=passage.canonical+'\nBook '+rev+' · '+passage.section+'\nWhat needs correction? ';
+      const hint=document.createElement('p');
+      hint.textContent='Copy this draft into a repository issue. Leave out any private information. Nothing is sent automatically.';
+      box.append(hint,report);
+      citations.link(hint,'https://github.com/corbensorenson/asi-stack-book/issues/new','Open a blank issue');
+      report.focus();
+    });
+  }
   for(const s of sections){
     const h=s.querySelector(':scope > :is(h2,h3,h4,h5)');
     if(!h)continue;
@@ -90,6 +140,7 @@
     const label=document.createElement('summary');label.textContent='Source, question and evidence';editionBox.append(label);
     editionBox.addEventListener('toggle',()=>{
       if(!editionBox.open||editionBox.dataset.ready)return;editionBox.dataset.ready='yes';
+      depth(editionBox,s);
       const copy=panel.querySelector('details').cloneNode(true);copy.open=true;editionBox.append(copy);
       const question=button(editionBox,'Ask privately about this passage',async()=>{
         choose(s);
@@ -98,7 +149,7 @@
       });
       button(editionBox,'Copy citation',async()=>{
         choose(s);const r=snapshot(book());
-        const citation=[r.title,document.title,r.canonical,'Book '+r.edition,'Source '+r.source,'Section '+r.section].join(' · ');
+        const citation=[r.title,document.title,r.canonical,'Book '+r.edition,'Source '+r.source,'Section '+r.section].join(' · ')+(s.id==='visibility-test'?' · '+limit:'');
         try{await navigator.clipboard.writeText(citation);tell('Copied citation for '+r.title)}
         catch{const t=document.createElement('textarea');t.readOnly=true;t.value=citation;t.setAttribute('aria-label','Citation');editionBox.append(t);t.select()}
       });
@@ -110,10 +161,18 @@
       editionBox.querySelectorAll('a').forEach(a=>a.onclick=()=>choose(s));
     });
     actions.append(editionBox);h.after(actions);
+    if(s.id==='visibility-test'){
+      const aside=document.createElement('aside');aside.className='u-reality';
+      aside.textContent=limit+' A second dashboard fed by the same incomplete log will miss the same jobs.';
+      const a=nav.pairs[s.id]?.[0];if(a)citations.link(aside,'/'+a[0],a[1]);
+      s.append(aside);
+    }
   }
-  button(box,'Smaller',()=>{size=zoom(Math.max(90,size-10));keep('atlas.size',size)});
-  button(box,'Larger',()=>{size=zoom(Math.min(180,size+10));keep('atlas.size',size)});
-  button(box,'Reset size',()=>{size=zoom(110);keep('atlas.size',size)});
+  button(options,'Print',()=>window.print());
+  button(options,'Change text width',()=>document.body.classList.toggle('u-narrow'));
+  button(options,'Smaller',()=>{size=zoom(Math.max(90,size-10));keep('atlas.size',size)});
+  button(options,'Larger',()=>{size=zoom(Math.min(180,size+10));keep('atlas.size',size)});
+  button(options,'Reset size',()=>{size=zoom(110);keep('atlas.size',size)});
   button(box,'Saved passages',library);
   citations.link(box,'/explore/backup/','Move saved work');
   modal.setAttribute('aria-label','Saved passages');
@@ -150,6 +209,11 @@
     clearTimeout(timer);timer=setTimeout(()=>{const s=current();keep(progress,[s.id,Math.round(s.getBoundingClientRect().top)]);
       try{localStorage.setItem('atlas.last','/'+page+'#'+s.id)}catch{}},220);
   }
+  addEventListener('pagehide',()=>{
+    clearTimeout(timer);
+    const s=chosen||current();
+    try{localStorage.setItem('atlas.last','/'+page+'#'+s.id)}catch{}
+  });
   addEventListener('scroll',scroll,{passive:true});
   const saved=read(progress,null);
   if(!location.hash&&saved&&Array.isArray(saved))addEventListener('load',()=>{const s=sections.find(x=>x.id===saved[0]);if(s&&scrollY<10)scrollBy(0,s.getBoundingClientRect().top-saved[1])},{once:true});

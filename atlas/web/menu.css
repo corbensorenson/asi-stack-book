@@ -59,3 +59,13 @@ body:has(.u-bar) #quarto-sidebar{top:0!important}
 @media print{#atlas-bar.u-bar,.u-skip{display:none}}
 body .u-withdrawal{display:block;position:static;max-width:none;width:auto;padding:.68rem 5%;font:1rem/1.5 StackText,sans-serif;background:var(--u-wash);color:var(--u-ink);text-align:center}
 body .u-withdrawal a,body a.u-review{color:var(--u-link);font-weight:650;text-decoration:underline;text-underline-offset:.17em}
+@media(max-width:38rem){
+ #atlas-bar.u-bar button.u-theme{font-size:0;gap:0}
+ #atlas-bar.u-bar .u-theme:before{content:"◐";font:1.4rem/1 system-ui}
+}
+@media(max-width:22rem){#atlas-bar.u-bar :is(button,summary,.u-actions a){min-width:33px;padding:.18rem}}
+body:has(.u-bar) main :is(a,summary,input,textarea,button,select):focus-visible{outline:3px solid var(--u-link);outline-offset:3px}
+body:has(.u-bar) main :is(figure,pre,.math.display,.table-responsive){max-width:100%;overflow-x:auto}
+body:has(.u-bar) main :is(img,video){max-width:100%;height:auto}
+body:has(.u-bar) main :is(code,cite,figcaption){overflow-wrap:anywhere}
+body:has(.u-bar) main :is(th,td){vertical-align:top}

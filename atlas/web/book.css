@@ -34,3 +34,26 @@ body:has(.paper-side:not([hidden])){margin-right:min(45vw,720px)}
 @media(max-width:760px){.asi-edition-switch{max-width:100%;flex-wrap:wrap!important;white-space:normal!important}.asi-edition-switch>*{white-space:normal!important;min-width:0}#atlas-bar{gap:.45rem .8rem;font-size:14px}}
 
 main section > [data-worked]{scroll-margin-top:80px}
+body:has(.atlas-reader) .asi-edition-switch{display:none!important}
+body:has(.atlas-reader) main :is(h1,h2,h3,h4){font-family:StackText,system-ui,sans-serif;letter-spacing:-.034em;text-wrap:balance}
+.atlas-reader,.atlas-actions,#reading-tools,.reading-options,.atlas-modal,.u-steps{font:400 .95rem/1.5 StackText,system-ui,sans-serif;color:var(--u-ink)}
+.atlas-reader,.reading-options,.u-steps{display:flex;gap:.6rem 1.1rem;align-items:baseline;flex-wrap:wrap}
+.atlas-reader{padding:.8rem 0}
+.atlas-reader>details[open],#reading-tools{flex-basis:100%}
+#reading-tools,.atlas-actions{gap:.2rem .8rem;margin:.2rem 0 .6rem;align-items:baseline}
+#reading-tools{margin:0}
+body :is(#reading-tools,.atlas-actions,.reading-options) :is(button,summary,a){color:var(--u-link);box-shadow:none;background:transparent;border:0;padding:.15rem 0;min-height:28px;font:500 .9rem/1.45 StackText,system-ui,sans-serif;cursor:pointer;text-underline-offset:.2em}
+body :is(#reading-tools,.atlas-actions,.reading-options) button:hover{text-decoration:underline}
+body .atlas-actions details[open]{background:var(--u-wash);padding:1rem;min-width:0}
+.atlas-actions details a[data-depth]{display:block;padding-block:.35rem}
+.atlas-actions textarea{min-height:10rem}
+.u-steps{justify-content:space-between;margin:2rem 0;border-block:1px solid var(--u-line);padding:1rem 0}
+.u-steps a{flex:1 1 15em}
+.u-reality{padding:1rem;background:var(--u-wash);color:var(--u-ink);border-inline-start:3px solid var(--u-link);margin-block:1rem}
+.u-narrow main.content{max-width:36rem!important;justify-self:center}
+@media print{.u-steps,.reading-options{display:none}.u-reality{break-inside:avoid}}
+.u-course{display:block;max-width:100%;padding:.8rem 1rem;margin-block:1rem;border-left:3px solid var(--u-link);background:var(--u-wash);color:var(--u-ink);font:1rem/1.55 StackText,system-ui,sans-serif}
+.u-course p{margin:.45em 0 0}
+.u-course a{color:var(--u-link);text-underline-offset:.2em}
+.u-course button{background:var(--u-press);color:white;border:none;border-radius:.4rem;padding:.7rem;margin-right:1rem}
+@media print{.u-course button,.course-state{display:none}}

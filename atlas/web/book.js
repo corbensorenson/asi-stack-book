@@ -91,12 +91,17 @@
   });
   const actions=bar.querySelector('.u-actions')||bar;
   const drawer=bar.querySelector('.u-drawer');
-  const resize=()=>{
-    const mobile=matchMedia('(max-width:38rem)').matches;
-    const host=mobile&&drawer?drawer:actions;
-    if(theme.parentElement!==host)host.append(theme);
-  };
-  resize();addEventListener('resize',resize);
+  actions.append(theme);theme.className='u-theme';
+  const resume=document.querySelector('.u-resume');
+  if(resume)try{
+    const last=localStorage.getItem('atlas.last');
+    if(/^\/(reader\/)?chapters\/[a-z0-9_-]+\.html#[a-z0-9_.-]+$/i.test(last)&&last!==localStorage.getItem('atlas.dismiss')){
+      const a=resume.querySelector('a');
+      a.href=last;a.textContent='Continue reading · '+last.split('#')[1].replaceAll('-',' ');
+      resume.hidden=false;
+      resume.querySelector('button').onclick=()=>{resume.hidden=true;try{localStorage.setItem('atlas.dismiss',last)}catch{}};
+    }
+  }catch{}
   const menu=bar.querySelector('.u-menu');
   if(menu){
     menu.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}});
@@ -104,10 +109,14 @@
     menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))menu.open=false});
   }
   theme.onclick=()=>{dark=!dark;apply(dark);try{localStorage.setItem('atlas.theme',dark?'dark':'light')}catch{}};
-  const prev=document.referrer;
-  if(prev && !document.body.matches('.u-cover') && new URL(prev).origin===location.origin && new URL(prev).pathname!==location.pathname){
+  // Only a public, same-origin reading location survives a reload.
+  const originKey='asi.from.'+location.pathname;
+  let prev;
+  try{prev=sessionStorage.getItem(originKey)}catch{}
+  if(prev&&/^\/(reader\/)?(chapters|appendices)\/[a-z0-9_.-]+\.html#[a-z0-9_.-]+$/i.test(prev)){
     const a=document.createElement('a');a.textContent='Return to passage';a.href=prev;
-    a.onclick=e=>{if(history.length>1){e.preventDefault();history.back()}};(document.querySelector(".atlas-reader")||drawer||bar).append(a);
+    const target=document.querySelector('.atlas-reader')||document.querySelector('main');
+    if(target)target.prepend(a);
   }
 })();
 if(document.getElementById('all-tokens')){
@@ -139,7 +148,9 @@ if(document.getElementById('all-tokens')){
   const zoom=document.getElementById('mapzoom');
   if(zoom)zoom.oninput=()=>{document.querySelector('#overview svg').style.width=zoom.value+'%'};
   if(!bar)return;
-  const add=(t,fn)=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;bar.append(b);return b};
+  const shelf=document.querySelector('.reading-options')||document.querySelector('main')||bar;
+  const drawer=bar.querySelector('.u-drawer');
+  const add=(t,fn)=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;shelf.prepend(b);return b};
   const isPaper=/^papers\/[a-zA-Z0-9_.-]+\.html$/.test(page)&&page!=='papers/index.html';
   if(isPaper){
     const b=add('Pin paper',()=>{
@@ -158,7 +169,7 @@ if(document.getElementById('all-tokens')){
       document.body.append(side);
     }
   }
-  if(page?.startsWith('reader/chapters/')){
+  if(page?.startsWith('reader/chapters/')||page?.startsWith('chapters/')){
     const b=add('Quiet reading',()=>{b.textContent=document.body.classList.toggle('quiet-book')?'Show contents':'Quiet reading'});
   }
   if(page==='products/evidence-registry/knowledge-graph/index.html'){
@@ -188,8 +199,13 @@ if(document.getElementById('all-tokens')){
  const target=document.querySelector('main');
  if(target)target.addEventListener('click',e=>{
    const a=e.target.closest('a'),section=a?.closest('section[id]');
-   if(a&&section&&a.origin===location.origin&&a.pathname!==location.pathname)
-     history.replaceState(history.state,'','#'+encodeURIComponent(section.id));
+   if(a&&section&&a.origin===location.origin&&a.pathname!==location.pathname){
+     const fragment='#'+encodeURIComponent(section.id);
+     history.replaceState(history.state,'',fragment);
+     if(document.querySelector('.atlas-reader')){
+       try{sessionStorage.setItem('asi.from.'+a.pathname,location.pathname+fragment)}catch{}
+     }
+   }
  });
  addEventListener('beforeprint',()=>document.querySelectorAll('main details:not([open])').forEach(el=>{el.dataset.printOpen='';el.open=true}));
  addEventListener('afterprint',()=>document.querySelectorAll('[data-print-open]').forEach(el=>{el.open=false;delete el.dataset.printOpen}));

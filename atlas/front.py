@@ -82,6 +82,10 @@ def contents(original):
 
 
 def home(original, diagram, book, ui):
+    layers = (('Reasoning',13),('Planning',12),('Memory',14),('Perception',10),('Compute',24))
+    for label,n in layers:
+        diagram = diagram.replace(f'href="#map/{n}"',f'href="/explore/map/#unit-{n:02}"')
+    text = ' '.join(f'<a href="/explore/map/#unit-{n:02}">{label}</a>' for label,n in layers)
     body = f'''<section class="u-hero"><div class="u-bound u-split">
 <div class="u-copy"><p class="u-kicker">A book &amp; hands-on lab</p>
 <h1>How do you know an AI learned <em>the right rule?</em></h1>
@@ -89,15 +93,17 @@ def home(original, diagram, book, ui):
 <div class="u-cta"><a class="u-primary" href="{TRAIN}">{icon("train")}Try the train puzzle</a>
 <a href="/reader/">{icon("book")}Read the book</a></div>
 <p class="u-start">New here? Start with the two-minute puzzle.</p>
-</div><figure class="u-stack">{diagram}<figcaption>Choose a layer to explore its role in the system.</figcaption></figure>
+</div><figure class="u-stack">{diagram}<figcaption>Choose a layer to explore its role in the system.<span class="u-layer-links">{text}</span></figcaption></figure>
 </div></section>
 <div class="u-bound">
+<div class="u-resume" hidden><a>Continue reading</a><button type="button">Dismiss</button></div>
 <div class="u-result"><div><p class="u-kicker">A result worth questioning</p>
 <h2><a href="{GIT}">When plain Git tied our method</a></h2>
 <p>On a known repair, Git with restricted permissions made the same decisions with 14 fewer receipts. What did the extra checks buy?</p></div>
 <a class="u-rowlink" href="{GIT}">Inspect the comparison</a></div>
 <section class="u-journeys"><h2>Choose a question</h2>
-<a href="/inference/guide.html#ticket-bridge"><span>For builders</span>Why can a valid ticket still send you to the wrong stop?</a>
+<a href="/training/guide.html"><span>Learn training</span>How does a model acquire a new skill?</a>
+<a href="/inference/guide.html#ticket-bridge"><span>Learn inference</span>Why can a valid ticket still send you to the wrong stop?</a>
 <a href="/architecture/"><span>For model developers</span>How does a model’s design change its memory cost?</a>
 <a href="{REFLEX}"><span>For researchers</span>What if the system changes the evidence used to judge it?</a>
 <a href="/explore/agents/"><span>For agents</span>How can I retrieve and verify one passage?</a></section>

@@ -1,7 +1,7 @@
 """Project an approved, fully tested book onto the private Sites installation."""
 import argparse, hashlib, html, json, mimetypes, os, re, shutil, subprocess, sys
 from pathlib import Path
-import front, decisions
+import front, decisions, courses
 import edition, addresses, reader, discover, collections_site, research, augment
 from urllib.parse import urlsplit, unquote, urlencode
 
@@ -187,7 +187,7 @@ def enhance(p,doc,ui,src,nodes):
         doc=Disclosures(doc).bind(doc)
     if p=='reader/first-lesson.html':
         doc=doc.replace('<p>A flexible ticket says', '<p><a href="/explore/train/">Predict the outcome in the interactive puzzle</a> before reading the rules.</p><p>A flexible ticket says',1)
-    doc=reader.augment(src,p,doc,BOOK)
+    doc=courses.insert(src,p,reader.augment(src,p,doc,BOOK))
     head=f'<meta name="book-revision" content="{BOOK}"><meta name="atlas-build" content="{ui}"><link rel="stylesheet" href="/explore/book.css"><link rel="stylesheet" href="/explore/menu.css"><script defer src="/explore/book.js"></script>'
     if 'rel="canonical"' not in doc: head+=f'<link rel="canonical" href="{PUBLIC+p}">'
     head+='<meta name="atlas-path" content="'+esc(p)+'">'

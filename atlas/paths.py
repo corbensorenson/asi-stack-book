@@ -101,13 +101,18 @@ def install(src,out,page,save,book,models,branches):
     shutil.copy(Path(__file__),out/'paths.py')
     body='<script defer src="/explore/labs.js"></script><p>Pick a problem. Write down a prediction before opening each comparison. All three work on paper.</p>'
     body+=' · '.join(link('#'+p['id'],p['id'].title()) for p in data['paths'])
+    exits={'newcomer':('/explore/train/','/training/guide.html#ticket-bridge'),
+           'builder':('/inference/attention-and-state.html#kv-bytes','/architecture/#compare'),
+           'researcher':('/explore/decisions/','/explore/frontier/#atlas-corrected-decision')}
     for p in data['paths']:
+        intro,build=exits[p['id']]
         body+=f'''<article id="{p['id']}"><small>{p['id'].title()}</small><h2>{e(p['title'])}</h2><p>{e(p['predict'])}</p>
 {render_lab(p['id'],data['controls'][p['id']],e)}
 <details id="{p['id']}-transfer"><summary>Check the rule and change one assumption</summary><p>{e(p['worked'])}</p><p>{e(p['change'])}</p>
 <h3>Try a different case</h3><p>{e(p['transfer'])}</p><details><summary>Compare your reasoning</summary><p>{e(p['answer'])}</p></details></details>
-<p>{e(p['scope'])}</p><p>{' · '.join(link(v,k) for k,v in p['links'].items())}</p></article>'''
-    body+='<h2>Work offline</h2><p>Save <a href="/explore/paths.py" download>paths.py</a> and <a href="/explore/paths.json" download>paths.json</a> in one folder. Run <code>python3 -ISB paths.py</code> with Python 3.12. Use <code>--verify builder.json</code> to verify an exported calculation. Change the filename for another exercise. Use <code>--check</code> to check the arithmetic against the receipt below.</p><details><summary>Expected check</summary><pre>'+e(json.dumps(data['receipt'],indent=2))+'</pre></details>'
+<p>{e(p['scope'])}</p><p>{' · '.join(link(v,k) for k,v in p['links'].items())}</p>
+<p><a href="{intro}">Learn the idea</a> · <a href="{build}">Inspect the mechanism</a> · <a href="#offline-lab">Replay or hand off the calculation</a></p></article>'''
+    body+='<h2 id="offline-lab">Work offline</h2><p>Share the exported JSON with the checker or an agent. Your prediction and notes stay private. The terminal steps require Python 3.12.</p><p>Save <a href="/explore/paths.py" download>paths.py</a> and <a href="/explore/paths.json" download>paths.json</a> in one folder. Run <code>python3 -ISB paths.py</code> with Python 3.12. Use <code>--verify builder.json</code> to verify an exported calculation. Change the filename for another exercise. Use <code>--check</code> to check the arithmetic against the receipt below.</p><details><summary>Expected check</summary><pre>'+e(json.dumps(data['receipt'],indent=2))+'</pre></details>'
     courses={}
     for key,lab,script,why in [('training','training_journeys','verify.py','Compare 27 correctly formatted responses with five correct destinations for seed 13 after supervised fine-tuning.'),('inference','inference_lab','audit.py','Separate repeatability of the recorded answer from latency on your own device.')]:
         files=sorted('/'+f.relative_to(src).as_posix() for f in (src/key).glob('*.html'))
