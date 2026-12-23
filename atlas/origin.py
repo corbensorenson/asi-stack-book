@@ -3,6 +3,7 @@ from urllib.parse import urlsplit
 import re
 
 PAGES = 'https://corbensorenson.github.io/asi-stack-book/'
+SITEMAPS = ('sitemap.xml', 'reader/sitemap.xml', 'papers/sitemap.xml', 'explore/collections.xml')
 
 
 def policy(mode='private', origin=PAGES):
@@ -45,3 +46,43 @@ def restore_lines(doc):
             raise ValueError('Check quickstart line '+str(i))
         doc=doc.replace(row,row+f'<span class="old-line" id="cb10-{i}"></span>')
     return doc
+
+
+def preview_metadata(name, data, config, listed):
+    """Offline only. Model the proposed sitemap set without enabling a real host."""
+    if config != policy(config['mode'], config['canonical']) or config['mode'] == 'private':
+        raise ValueError('Require an offline projection')
+    if name.startswith(('versions/', 'explore/archive/')):
+        return data
+    if name in ('reader/robots.txt', 'papers/robots.txt'):
+        if not config['index']:
+            return config['robots'].encode()
+        return ('Sitemap: '+config['canonical']+name.replace('robots.txt', 'sitemap.xml')+'\n').encode()
+    if name == 'robots.txt' and config['index']:
+        return ''.join('Sitemap: '+config['canonical']+item+'\n' for item in SITEMAPS).encode()
+    result = present(name, data, config)
+    if not name.endswith('.html'):
+        return result
+    doc = result.decode()
+    active = name in listed and not name.startswith('latest/')
+    if not active or not config['index']:
+        # Some generated documents use the HTML implicit head.
+        if 'name="robots"' not in doc:
+            doc = doc.replace('</title>', '</title><meta name="robots" content="noindex,nofollow">', 1)
+        if 'noindex' not in doc:
+            raise ValueError('Missing exclusion for '+name)
+    if not active:
+        return doc.encode()
+    if 'http-equiv="refresh"' in doc.lower() or name == '404.html':
+        raise ValueError('A redirect or error page entered the sitemap')
+    wanted = '<link rel="canonical" href="'+config['canonical']+name+'">'
+    if name == 'index.html' and 'rel="canonical"' not in doc:
+        doc = doc.replace('</head>', wanted+'</head>', 1)
+    if doc.count('rel="canonical"') != 1 or wanted not in doc:
+        raise ValueError('Unexpected canonical destination for '+name)
+    # Remove only the known private directive on deliberately listed documents.
+    if config['index']:
+        doc = doc.replace('<meta name="robots" content="noindex,nofollow">', '')
+        if 'name="robots"' in doc.lower():
+            raise ValueError('Review explicit crawler instructions for '+name)
+    return doc.encode()

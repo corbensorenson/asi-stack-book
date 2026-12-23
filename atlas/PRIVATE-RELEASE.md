@@ -47,6 +47,25 @@ The keyboard test uses Tab, the chapter skip link and keyboard actions at mobile
 
 The migration test generates a plan and five sample handoffs in an isolated directory. Machine clients need original bytes at their old addresses. A redirect page cannot replace a JSON, script, archive or checksum. Keep the full Pages service operating until the compatibility plan has been approved. Preserve archived dates, original citations and immutable downloads. Rebuild active URLs at their sources, including CLI roots, agent continuations, allowlists, structured metadata, crawler directives, sitemap and feed. Recompute all dependent hashes and recheck links with Pages unavailable. The rehearsal does not enable indexing.
 
+## Rehearse maintenance and the compatibility bridge
+
+Run these tests on disposable, verified inputs. Use the current test scripts, a restored Site directory and the tested Pages bundle. The retained release directory needs the descriptor, candidate, packed objects, staged Worker and original migration/bridge.csv. Supply an empty output directory outside either document root. Run the unit suite in the foreground so the interruption test can receive SIGINT.
+
+~~~sh
+TRAINING_SITE="$BUNDLE/site" INFERENCE_SITE="$BUNDLE/site" python3 -B -m unittest discover -s tests -p 'test_*.py' -v
+python3 -ISB atlas/tests/origin_inventory.py "$READING/site" "$RELEASE" "$OUT/origins.csv"
+python3 -ISB atlas/tests/bridge_inventory.py "$BUNDLE" "$READING/site" "$RELEASE" "$OUT/moves.json"
+node atlas/tests/bridge_all.cjs "$OUT/moves.json"
+node atlas/tests/worker_recovery.cjs "$RELEASE"
+python3 -B atlas/tests/maintenance_replay.py "$BUNDLE/site" "$READING/site" "$RELEASE"
+~~~
+
+The origin check models crawler access on a reserved placeholder. It verifies the complete proposed sitemap set, including pages without an explicit head, and checks URL destinations from current JSON files. Keep note text, historical citations, client defaults, archived packages and signed release records under separate review. The browser test intercepts both origins and sends a synthetic query with repeated keys. A preserved anchor can still point to a changed meaning. Keep the separate comparisons of folded chapters, quickstart lines and Unit 19. The Worker test interrupts the largest ZIP from the kits page and verifies a fresh script-free download. It simulates unavailable citation data and clipboard denial.
+
+For corrections, the evidence reviewer checks the original event, scope and disposition against the registry. For model updates, the model reviewer checks the date, exact upstream revision, configuration and layer counts. Make the change once in the reviewed Git inputs. Regenerate Pages, the reader, the CLI records and the Site from those inputs. Compare the affected claims and profile calculations across outputs. The replay changes two synthetic inputs after source verification to exercise propagation and reversal. Never introduce those markers or invented dates into a real release.
+
+The release operator owns broken links and the switch. Preserve the last sound version, classify the impacted destinations, compare manifest and response digests and suppress the affected action if the release cannot be established. Roll back the whole version and packs for inconsistent data. Retain the incident, check both browser and agent paths on the recovered version and require review before reapplying. Confirm people for each role and a correction channel before widening access.
+
 ## Private deployment and recovery
 
 1. Verify the native version and permissions and read back the current release, book, agent index and a current file. Retain both matching native versions and all storage packs. Stop on any mismatch.
