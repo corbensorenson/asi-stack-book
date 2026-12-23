@@ -1,5 +1,7 @@
 # One home for The ASI Stack
 
+> **Current decision.** [GitHub Pages is the permanent public home](../docs/free-pages-work-order.md). Keep the Site owner-only. The earlier migration and opening instructions below are historical.
+
 The intended end state is a single public book on ChatGPT Sites and a public GitHub repository for source, history, review and reproduction. Keep the Site owner-only, Pages live and canonical, and incremental spending at zero during this work. The owner will decide when to change access and retire Pages. Never use a deployment by itself as proof of readiness.
 
 ## Starting point and acceptance

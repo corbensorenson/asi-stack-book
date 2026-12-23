@@ -1,0 +1,46 @@
+# A permanent, free public home for The ASI Stack
+
+**Active work order • 23 December 2026** · [Public book](https://corbensorenson.github.io/asi-stack-book/) · [Source](https://github.com/corbensorenson/asi-stack-book)
+
+Make the book useful to a reader with a browser and an agent with a local checkout, without a subscription, sign-in, paid API, paid runner, custom domain or added hosting spend. Keep the existing GitHub Pages address and public repository. This decision supersedes the proposal to open ChatGPT Sites and retire Pages in [the previous transfer plan](../atlas/SUPERSESSION.md). The private Site remains owner-only through acceptance. Never route public readers through it.
+
+[GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) currently allow 1 GB published with a soft 100 GB monthly bandwidth limit. Limits can affect availability. No provider promises free service forever. If terms change, retain the last free build, review alternatives and stop before incurring charges. [Sites pricing](https://learn.chatgpt.com/docs/sites/usage-and-cost) includes traffic and storage. Privacy and a local build cutoff alone cannot cap charges.
+
+## Baseline and release controls
+
+[Published build](https://github.com/corbensorenson/asi-stack-book/actions/runs/51329073287) and [attestation](https://github.com/corbensorenson/asi-stack-book/actions/runs/51337636924) at `beadd0809` cover 15,034 paths and 576,829,504 uncompressed bytes. Half are `latest/` aliases. Retain direct downloads, machine formats, fragments, queries and old citations. Do not deploy a second copy of the entire book. Version 33 is the private feature reference. Its 26,760 files, operator records, personal data and historical packs are **not** publication inputs. Use current public source and reviewed, redistributable dependencies. Preserve original licenses, historical findings, evidence states and unsuccessful checks.
+
+Work in order, recording changed paths, runnable checks and failures. Use disposable output, reuse the verified input and remove temporary trees after checks. Continue independent tasks while a release or owner decision is pending.
+
+## M1 · Establish the permanent address
+
+Document the decision in the repository and publication guidance. Confirm public repository, owner-only Site, successful Pages revision, old URL inventory and backup. Retain Quarto, the public host, Git history and tested deployment with attestation. Reject a replacement origin, private production dependencies or a broken legacy address. Verify anonymous access to chapters, reader, both short courses, glossary, graph, papers and agent index.
+
+## M2 · Transfer the reading experience
+
+Integrate the reader into the actual build at the project subpath. Expose Read, Learn, Reference, Explore, Research, Build and Agents from existing entry points. Preserve 89 technical chapters, 26 units, 14 appendices, both courses, 68 papers, 701 sources, graph, dictionary, model tools, exercises, notebook, citations, search, settings, bookmarks and backup. Provide a deliberate local export/import route for private saved work. Test unknown and stale records without silently accepting a changed passage. Compare real reader journeys including mobile, keyboard, large text, print, dark mode and script-free reading. Document any feature that cannot transfer.
+
+## M3 · Keep the book independent
+
+Serve scripts, fonts, styles, math, figures, diagrams, search and examples locally. Keep source addresses available for copying. Do not contact remote sites, analytics, trackers or remote execution services during reading or exercises. Limit network access to the public origin, verify links at the project prefix and inspect actual requests with outside access blocked. Preserve plain reading and recovery when dependencies are missing or from another revision.
+
+## M4 · Bound the size and cost
+
+Inventory bytes by family, duplication, largest files and first-load requests. Load heavy references on demand. Keep full machine responses at old URLs. Enforce a conservative ceiling below the provider limit on the final uncompressed publication and validate failing fixtures. Keep workflow inputs public and runners standard, avoid recurring paid resources, and report bandwidth as a planning estimate. Do not promise unlimited traffic or rely on metering alerts for cost control.
+
+## M5 · Keep all seven agent functions
+
+Expose public discovery and versioned static inputs with a documented local entry point for search, claim inspection, passage lookup, correction tracing, checkpoint comparison, replay preparation and result validation. Exercise the seven functions against expected outputs, including stale versions, missing records and invalid scenarios. Retain provenance and explicit refusals. GitHub Pages cannot operate a remote MCP server. No hidden proxy or required hosted account.
+
+## M6 · Provide offline reading
+
+Review scope against LICENSE.md, NOTICE.md, routing records and third-party notices. Ship a clearly scoped public offline download with release identity, attribution, file digests and startup instructions. Exclude uncertain materials, identify omissions and keep the private recovery archive separate. Demonstrate clean extraction, local reading and agent use with the network disconnected, integrity rejection and a usable fallback. Include the download in the size and release checks.
+
+## M7 · Verify the public transfer and retire hosted resources
+
+Build and compare publication outputs, run book, browser, URL, accessibility, security, budget, rights, offline and agent checks. Publish the tested exact revision only through the authorized workflow. Verify anonymous hosted responses against the artifact and repeat the transfer checks after deployment. Preserve a rollback package and prove restore including an exported test note. Check that old citations work without ChatGPT. Confirm transfer of owner data or explicit disposition before any destructive action. Only then retire the private runtime and billable storage, with express approval for irreversible deletion. Verify provider state and remaining cost exposure. Do not mark retirement complete on the basis of a private flag, archived source, proposed procedure or unverified deletion.
+
+## Evidence and progress
+
+- M1 baseline verified on 23 December. Public main matched the attested build. Anonymous checks passed on nine public endpoints. The private feature reference is owner-only. Its retained pack and offline copy passed integrity and recovery checks. The new Explore route was absent on the original Pages site.
+- M2–M7 remain open until the corresponding checks above pass.

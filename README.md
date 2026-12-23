@@ -1,5 +1,7 @@
 # The ASI Stack
 
+[Read the free public book](https://corbensorenson.github.io/asi-stack-book/) without an account. GitHub Pages is the permanent address for links and citations. See the [publication work order](docs/free-pages-work-order.md) for the transfer and offline edition.
+
 **An AI says the job is done. Would you let it ship?** This book is for people and agents building and checking AI systems. We use **artificial superintelligence (ASI)** for a hypothetical system that far exceeds human experts across many kinds of cognitive work. At high speed, one shared mistake can spread before anyone can intervene.
 
 [Read a case](https://corbensorenson.github.io/asi-stack-book/chapters/reflexive-model-world-systems.html) · [Learn training](https://corbensorenson.github.io/asi-stack-book/training/guide.html#ticket-bridge) and [inference](https://corbensorenson.github.io/asi-stack-book/inference/guide.html) · [Build a scoped writer](https://corbensorenson.github.io/asi-stack-book/reader/quickstart.html#scoped-writer) · [Inspect results](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/research-studies.json) · [Start as an agent](https://corbensorenson.github.io/asi-stack-book/llms.txt)

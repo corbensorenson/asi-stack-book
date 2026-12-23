@@ -1,5 +1,7 @@
 # Release status · private version 31 · 23 December 2026
 
+> **Current decision.** [GitHub Pages is the permanent public home](../docs/free-pages-work-order.md). Keep the Site owner-only. The earlier migration and opening instructions below are historical.
+
 The [Site](https://the-asi-stack.corben-workmail.chatgpt.site/) remains owner-only. [GitHub Pages](https://corbensorenson.github.io/asi-stack-book/) remains public and canonical. **Hold public access.**
 
 | Item | Verified identity |
