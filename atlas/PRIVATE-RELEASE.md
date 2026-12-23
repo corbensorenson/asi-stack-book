@@ -8,7 +8,7 @@ Use the successful main artifact, verify its ZIP against the artifact digest and
 
 ```sh
 python3 -B atlas/candidate.py build --bundle "$BUNDLE" --history "$V4" --baseline "$V6" \
-  --preview "$INTEGRATED" --v9 "$V9" --v11 "$V11" --v13 "$V13" --v15 "$V15" --v17 "$V17" --v19 "$V19" --v21 "$V21" --v23 "$V23" --v25 "$V25" --v27 "$V27" --book "$BOOK" --adapter "$ADAPTER" \
+  --preview "$INTEGRATED" --v9 "$V9" --v11 "$V11" --v13 "$V13" --v15 "$V15" --v17 "$V17" --v19 "$V19" --v21 "$V21" --v23 "$V23" --v25 "$V25" --v27 "$V27" --v29 "$V29" --book "$BOOK" --adapter "$ADAPTER" \
   --pin "$BUNDLE_MANIFEST_SHA256" --out "$READING" --reading
 ```
 

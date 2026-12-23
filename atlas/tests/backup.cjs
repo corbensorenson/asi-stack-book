@@ -1,6 +1,6 @@
 // Only ephemeral synthetic browser profiles and loopback data are used.
 const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('node:assert/strict'),os=require('node:os'),path=require('node:path');
-const [base,recovery,out,v9,v11,v13,v15,v17,v19,v21,v23,v25,v27]=process.argv.slice(2),cfg={executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE};
+const [base,recovery,out,v9,v11,v13,v15,v17,v19,v21,v23,v25,v27,v29]=process.argv.slice(2),cfg={executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE};
 const errors=[];
 const page='chapters/asi-is-a-stack-not-a-model.html',profile=fs.mkdtempSync(path.join(os.tmpdir(),'reading-test-'));
 const file=d=>({name:'test.json',mimeType:'application/json',buffer:Buffer.from(typeof d==='string'?d:JSON.stringify(d))});
@@ -42,7 +42,7 @@ async function confirm(p){
  const b=await chromium.launch(cfg);
  try{
  const marks=[];
- const versions=['v4','v6','integrated/site',v9,v11,v13,v15,v17,v19,v21,v23,v25,v27].filter(Boolean);
+ const versions=['v4','v6','integrated/site',v9,v11,v13,v15,v17,v19,v21,v23,v25,v27,v29].filter(Boolean);
  for(const old of versions){
    const p=await open(b,page+'#core-claim',old);
    await p.locator('#core-claim .atlas-actions button').first().click();
@@ -53,7 +53,7 @@ async function confirm(p){
  console.log('Captured',marks.length,'bookmarks with their original readers');
  const firstCompatible=marks[versions.indexOf(v11)];
  // Force a layout difference even if the headless browsers happened to align.
- if(v11&&v13&&v15)marks.at(-1).position=firstCompatible.position+317;
+ if(v11&&v13&&v15)marks[versions.indexOf(v15)].position=firstCompatible.position+317;
  const mixed={schema:'passages/3',marks:[...marks,...[{section:'f'.repeat(64)},{excerpt:'foreign'},{edition:'0'.repeat(40)},{unit:'unit-99'},{heading:'absent'}].map(x=>({...marks[1],...x}))]};
  c=await chromium.launchPersistentContext(profile,{...cfg,viewport:{width:390,height:844}});
  let p=await start(c);
@@ -75,6 +75,7 @@ async function confirm(p){
  if(v11&&v13&&v15){
    const saved=JSON.parse(await grab(p,'#download-all')).data.marks;
    assert.deepEqual(saved.find(m=>m.release===firstCompatible.release),firstCompatible);
+   if(v29)assert.deepEqual(saved.find(m=>m.release===marks.at(-1).release),marks.at(-1));
  }
  await p.locator('#saved-all a[data-archive]').first().waitFor();
  assert.match(await p.innerText('#saved-all'),/Original excerpt/);

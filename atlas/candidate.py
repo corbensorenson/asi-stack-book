@@ -68,9 +68,10 @@ def build(a):
         successor=getattr(a,key)
         require(successor,'Missing trusted '+key)
         compatible.append(history.equivalent_frontend(last,successor,key,compatible))
+    require(a.v29 and identity(a.v29/'explore/manifest.json')==read(HERE/'change.json')['v29'],'Missing trusted v29')
     assemble.BOOK=a.book
     site=a.out/'site'
-    assemble.build(src,site,manifest,history=a.history,baseline=a.baseline,preview=preview,prior=prior,last=last,compatible=compatible,reading=a.reading)
+    assemble.build(src,site,manifest,history=a.history,baseline=a.baseline,preview=preview,prior=prior,last=last,compatible=compatible,v29=a.v29,reading=a.reading)
     store=a.out/'objects';store.mkdir()
     directory=edge.blocks(site,store)
     stage=a.out/'stage';(stage/'.openai').mkdir(parents=True)
@@ -78,7 +79,7 @@ def build(a):
     edge.worker(store,stage,store,False)
     descriptor=dict(schema='atlas-local/1',book=a.book,adapter=a.adapter,book_pin=a.pin,source_tree=manifest['site']['tree_sha256'],
        baseline=identity(a.baseline/'explore/manifest.json'),previous=identity(a.history/'explore/manifest.json'),clean=True,counts=counts,frontend=read(site/'explore/release.json')['frontend'],
-       inputs=inputs,v27=identity(a.v27/'explore/manifest.json'),v25=identity(a.v25/'explore/manifest.json'),v23=identity(a.v23/'explore/manifest.json'),v21=identity(a.v21/'explore/manifest.json'),v19=identity(a.v19/'explore/manifest.json'),v17=identity(a.v17/'explore/manifest.json'),v15=identity(a.v15/'explore/manifest.json'),v13=identity(a.v13/'explore/manifest.json'),v9=identity(prior/'explore/manifest.json'),v11=identity(last/'explore/manifest.json'),preview=identity(preview/'explore/manifest.json') if preview else None,
+       inputs=inputs,v29=identity(a.v29/'explore/manifest.json'),v27=identity(a.v27/'explore/manifest.json'),v25=identity(a.v25/'explore/manifest.json'),v23=identity(a.v23/'explore/manifest.json'),v21=identity(a.v21/'explore/manifest.json'),v19=identity(a.v19/'explore/manifest.json'),v17=identity(a.v17/'explore/manifest.json'),v15=identity(a.v15/'explore/manifest.json'),v13=identity(a.v13/'explore/manifest.json'),v9=identity(prior/'explore/manifest.json'),v11=identity(last/'explore/manifest.json'),preview=identity(preview/'explore/manifest.json') if preview else None,
        environment=dict(python=platform.python_version(),node=subprocess.check_output(['node','-v'],text=True).strip(),system=platform.system()),
        worker=identity(stage/'dist/server/index.js'),directory=identity(store/'edition.json'),objects=directory['blocks'],
        manifest=directory['id'],audience='local',eligible_for_deployment=False,ci=None,provenance='Local render of verified merge. No hosted release.')
@@ -100,6 +101,7 @@ if __name__=='__main__':
     sub=parser.add_subparsers(dest='mode',required=True)
     builder=sub.add_parser('build')
     builder.add_argument('--baseline',type=Path)
+    builder.add_argument('--v29',type=Path,help='Pinned reader from the prior book revision')
     builder.add_argument('--v27',type=Path,help='Pinned reading profile with figure descriptions')
     builder.add_argument('--v25',type=Path,help='Pinned reading profile with projected source inventory')
     builder.add_argument('--v23',type=Path,help='Pinned reading profile with dark mode corrections')

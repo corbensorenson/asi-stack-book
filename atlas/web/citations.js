@@ -74,6 +74,8 @@ const citations=(()=>{
      const last=await load('history-v11');
      if(last.previous===edition)return last;
    }
+   const recent=await load('history-v29');
+   if(recent.previous===edition)return recent;
    throw Error('Unknown archive edition');
  }
  async function numeric(position){
@@ -108,7 +110,8 @@ const citations=(()=>{
          throw Error('Unverified historical passage');
        const volume=entry.id.split('#')[0];
        const preview=h.previous===(await load('history-preview')).previous;
-       const prefix=preview?'preview-':h.previous===(await load('history-v9')).previous?'v9-':'v11-';
+       const prefix=preview?'preview-':h.previous===(await load('history-v9')).previous? 'v9-':
+          h.previous===(await load('history-v29')).previous?'v29-':'v11-';
        const r=(await load('citations/'+prefix+volume)).records[c.heading];
        // The integrated and final preview used byte-identical citation fields
        // except for their frontend IDs. Never accept an arbitrary release.
