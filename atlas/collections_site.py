@@ -131,7 +131,24 @@ def views(src,out,page,nodes,save,book):
         if path.startswith('architecture/'):route='/architecture/'
         downloads.append(dict(path=path,anchor=kit_anchor(path),title=p.name,purpose=purpose,contents=contents,bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),check=check,guide=guide,route=route))
     save(out/'downloads.json',dict(book=book,records=downloads))
-    kits=''.join(f'''<article id="{r['anchor']}" class="kit">
+    tasks={
+        'architecture':'Compare model structures','decision lab':'Test a scoring rule',
+        'course lab':'Connect training to inference','training journeys':'Fit the ticket model',
+        'inference lab':'Check serving cost and output','last shift':'Recover a handoff',
+        'maintenance observation':'Check recovery after interruption','neural architecture diagnostics':'Diagnose a model component',
+        'review study':'Compare reviewers','review capacity':'Measure review queues',
+        'residency':'Check memory placement','precision':'Compare numerical precision',
+        'intelligence development':'Break a shortcut','builder transfer':'Try a new task',
+        'digits':'Check a small classifier','journey capstone':'Choose a ticket service',
+        'compression':'Test what survives a shorter message'}
+    by_task=defaultdict(list)
+    for r in downloads:
+        task=tasks.get(r['purpose'])
+        if not task:
+            task='Look up and cite a passage' if 'reader' in r['title'] or 'read_book' in r['title'] else 'Replay '+r['title'].split('.')[0].replace('-replay','').replace('-',' ')
+        by_task[task].append(link('#'+r['anchor'],r['title']))
+    catalog='<details><summary>Choose by task</summary>'+''.join(f'<p>{e(t)} · {" · ".join(by_task[t])}</p>' for t in sorted(by_task))+'</details>'
+    kits=catalog+''.join(f'''<article id="{r['anchor']}" class="kit">
 <h2>{e(r['title'])} · {e(r['purpose'])}</h2>
 <p>{link("/"+r["path"],"Download")} · {r["bytes"]:,} bytes · {link(r["route"],"Lesson or registry")}</p>
 <p>SHA-256 <code>{r["sha256"]}</code></p>
