@@ -32,6 +32,7 @@ BUILD_REQUIRED = (
     "python3 scripts/admission_guard.py --run quarto render papers --to html",
     "python3 scripts/validate_paper_library.py --site _site",
     "python3 scripts/build_tested_site_bundle.py --site _site --output build/pages-tested --with-reader",
+    "python3 -ISB atlas/tests/pages_budget.py build/pages-tested/site",
     "python3 -ISB atlas/tests/public_inventory.py _site build/pages-tested/site",
     "python3 -ISB atlas/tests/course_parity.py _site build/pages-tested/site",
     "node atlas/tests/pages.cjs build/pages-tested/site --sweep",

@@ -63,7 +63,20 @@ try{
    assert.equal(r.status(),200,name);await p.evaluate(()=>document.fonts.ready);
    assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('a[href]')].map(x=>x.href).filter(u=>typeof u==='string'&&/^https?:/.test(u)&&!u.startsWith(location.origin+'/asi-stack-book/')).slice(0,3)),[],name);
  };
+ const home=[];
+ const measure=r=>home.push(r.url());
+ p.on('request',measure);
  await visit('');
+ p.off('request',measure);
+ const sizes=home.map(url=>{
+   assert(url.startsWith(base),url);
+   const file=url.slice(base.length).split('?')[0]||'index.html';
+   assert(!/\.(zip|json|pdf)$/.test(file),file);
+   return fs.statSync(path.join(root,file)).size;
+ });
+ const bytes=sizes.reduce((a,b)=>a+b,0);
+ console.log('Opening screen, cold browser, requests and uncompressed bytes',home.length,bytes);
+ assert(home.length<=16&&bytes<950000,'Defer heavy book resources until requested');
  assert.equal(await p.title(),'The ASI Stack');
  for(const name of ['read','learn','reference','systems','research','build','agents','notes','library','backup','map','kits','notebook','evidence','train','move']){
    await visit('explore/'+name+'/');
