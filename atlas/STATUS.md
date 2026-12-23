@@ -1,29 +1,29 @@
-# Release status · private version 21
+# Release status · private version 23
 
 The [Site](https://the-asi-stack.corben-workmail.chatgpt.site/) remains owner-only. [GitHub Pages](https://corbensorenson.github.io/asi-stack-book/) remains public and canonical. **Hold public access.**
 
 | Item | Verified identity |
 |---|---|
 | Book and Pages artifact | `de1a358337ed5a1d206d3b6e47c2c0433f0b26e5` from [run 51230562681](https://github.com/corbensorenson/asi-stack-book/actions/runs/51230562681) |
-| Private application adapter | `bb8a32e7e61670a2c3d9ff555f12b6c2b8441d5b` |
-| Private application manifest | `eb33535501b9ad836eacd0081f05eb3cce48c81fbb68c5200d54a9ea9e7ada55` |
-| Recovery target | Version 19, manifest `b2ec7bec3e5b9523239630f90235a6a0edd143208d0ebf47e77a22617c581660` |
+| Private application adapter | `df7748f2989fc2ec7658f1a5fce6b6eeb6bf30db` |
+| Private application manifest | `0c0c314cc721940d4cdfd51c1187d72e296e61ad5af04cc1b9fe3bdaae36bb62` |
+| Recovery target | Version 21, manifest `eb33535501b9ad836eacd0081f05eb3cce48c81fbb68c5200d54a9ea9e7ada55` |
 
 The reading profile offers literal search within one volume and exact directory lookup, including kit filenames. The connected app matched 14 cases across all seven tools. The broader discovery experiment remains unqualified. Preserve its results and confirm the scope before opening.
 
-Two builds agreed. Nine older readers exported bookmarks for recovery. Local checks compared 457 native equations and 519 course link destinations against the Pages bundle. Scripted keyboard and enlarged-text checks passed. Physical device and assistive technology reviews remain open.
+Two builds agreed. Ten older readers exported bookmarks for recovery. Local checks compared 457 native equations and 519 course link destinations against the Pages bundle. The initial dark-mode audit identified 2,193 low-contrast instances across 36 route and viewport combinations in version 21. Repeated controls account for many of these instances. Version 23 passed automated checks on 35 routes at two widths in each theme. Some backgrounds remain unresolved by the scanner. Scripted keyboard and enlarged-text checks passed. Physical device and assistive technology reviews remain open.
 
 ## Switching editions
 
 Version 19 produced mixed responses during rollout, including HTTP 200 responses. A separate replay showed that a matching pair of scripts and data from another version could enable saving a citation against the wrong page. Version 21 pins direct client scripts and styles and checks the frontend identity for citation reads. Four mixed-version cases kept the chapter readable and withheld those actions. A coherent reload restored them.
 
-A native rollback to 19 and return to 21 preserved a disposable note across the switch and reload. Two subsequent samples of 137 paths passed. Keep both versions and object sets. Require repeated byte and revision checks before accepting any switch. Treat version 19 as a recovery option with the earlier limitation.
+A native rollback to 21 and return to 23 preserved a disposable note across the switch and reload. An early sample rejected 42 responses from the previous version despite HTTP 200. Two subsequent samples of 137 paths passed. Keep both versions and object sets. Require repeated byte and revision checks before accepting any switch. Version 21 has the earlier dark-mode limitations.
 
 ## Before opening
 
 Use the [operating checklist](PRIVATE-RELEASE.md). Retain the full collection within its existing terms. The owner authorizes original portions and requires zero incremental spending. Review mixed works, model and task inputs, quotations and previously excluded sources including the two raw inventory copies. Confirm provider retention and overage prevention, incident coverage, accessibility and independent visitor access.
 
-Keep the version 21 manifest and release objects. Before building a successor, pin this version and add its reader to bookmark recovery tests. Public access, canonical promotion and retirement of Pages each need a separate decision.
+Keep the version 23 manifest and release objects. Before building a successor, pin this version and add its reader to bookmark recovery tests. Public access, canonical promotion and retirement of Pages each need a separate decision.
 
 ## Superseded U planning record
 
