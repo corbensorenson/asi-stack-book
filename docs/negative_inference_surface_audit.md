@@ -1,6 +1,6 @@
 # Negative-Inference Surface Audit
 
-Current projection refreshed: 2026-12-22. Audit introduced July 17, 2026.
+Current projection refreshed: 2026-12-23. Audit introduced July 17, 2026.
 
 This current-prose audit covers 109 reader-facing
 surfaces, including all 89 live chapters. It
