@@ -1,6 +1,7 @@
 """Verify exact on-disk byte preservation and audit every internal HTML route."""
 from assemble import *
 from urllib.parse import urljoin
+import origin
 import csv,gzip,collections,zipfile,io
 def csvout(path,rows):
     with path.open('w',newline='') as f:
@@ -40,7 +41,7 @@ def audit(root,src,auditdir,output):
         if key in baseline:
             require(data['latest/'+key][0]==data[key][0],p)
             original=(src/aliases.get(key,key)).read_bytes()
-            if not key.endswith('.html'):require(b==edition.compatibility_bytes(key,original,BOOK),p)
+            if not key.endswith('.html'):require(b==origin.present(key,edition.compatibility_bytes(key,original,BOOK),origin.policy()),p)
         if key==p and p.endswith('.html'):
             anchors[p],links=parse(b.decode())
             targets.extend((p,h) for h in links)

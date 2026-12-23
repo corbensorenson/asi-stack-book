@@ -110,6 +110,8 @@ def guide(src, out, volumes, models):
     return nodes
 
 def build(src, dest, manifest, history=None, baseline=None):
+    import origin
+    delivery=origin.policy()
     out=dest/'explore'
     shutil.copytree(HERE/'web',out,ignore=shutil.ignore_patterns('.DS_Store'))
     volumes=read(src/'agent/sections.json')['volumes']
@@ -135,7 +137,12 @@ def build(src, dest, manifest, history=None, baseline=None):
             doc=re.sub(r'''(<(?:a|area)\b[^>]*?\bhref=["'])'''+re.escape(PUBLIC),r'\g<1>/',doc,flags=re.I)
             if not re.search('http-equiv="refresh"',doc,re.I):
                 doc=decisions.annotate(p,enhance(p,doc,ui,src,nodes))
+            if p=='reader/quickstart.html':
+                doc=origin.restore_lines(doc)
+                routes[p]+= ['cb10-'+str(i) for i in range(2,7)]
             data=doc.encode()
+        if p.endswith(('.html','.xml')) or p=='robots.txt':
+            data=origin.present(p,data,delivery)
         for key in (p,'latest/'+p):
             target=dest/key
             target.parent.mkdir(parents=True,exist_ok=True)
@@ -170,6 +177,7 @@ def build(src, dest, manifest, history=None, baseline=None):
         from history import install
         install(src,out,history,save,BOOK)
         if baseline:install(src,out,baseline,save,BOOK,'history-v6')
+    save(out/'origin.json',dict(book=BOOK,**delivery))
     addresses.bind(out,save,BOOK)
     rows={}
     for p,f in files(dest):

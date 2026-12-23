@@ -72,3 +72,5 @@ body:has(.u-bar) main :is(th,td){vertical-align:top}
 .u-drawer button{font:inherit;background:transparent;border:1px solid currentColor;border-radius:.4rem;color:inherit;padding:.6rem;cursor:pointer}
 .u-drawer{max-height:80dvh;overflow:auto}
 .u-drawer span{overflow-wrap:anywhere}
+.old-line{scroll-margin-top:7rem}
+.old-line:target{outline:3px solid currentColor}

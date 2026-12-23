@@ -19,6 +19,7 @@ async function serve(request,bucket) {
   const url=new URL(request.url);
   let path;
   try { path=decodeURIComponent(url.pathname.slice(1)); } catch { return failure(400,"Invalid path"); }
+  if(path.startsWith('asi-stack-book/')) path=path.slice('asi-stack-book/'.length);
   if (path==='mcp' && request.method==='POST'){
     if(+(request.headers.get('content-length')||0)>90000)return failure(413,'Too large');
     const raw=await request.text();if(raw.length>90000)return failure(413,'Too large');
@@ -53,7 +54,7 @@ async function serve(request,bucket) {
   if (missing && /\.[^/]+$/.test(path) && !path.endsWith('.html')) return failure(404,'Missing artifact');
   const [i,offset,length,type,hash]=edition.files[missing?'404.html':path];
   const headers={'Content-Type':type+(/^(text\/|application\/(json|javascript|xml))/.test(type)?'; charset=utf-8':''),
-    'X-Content-Type-Options':'nosniff','X-Book-Revision':edition.book,'X-Atlas-Release':edition.id,
+    'X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','X-Book-Revision':edition.book,'X-Atlas-Release':edition.id,
     'Cache-Control':missing?'no-store':'private, no-cache','ETag':'"'+hash+'"','Referrer-Policy':'same-origin'};
   if(!missing&&/\.(?:zip|py)$/.test(path))headers['Content-Disposition']='attachment; filename="'+path.split('/').pop()+'"';
   if (rawCopy && !missing){
