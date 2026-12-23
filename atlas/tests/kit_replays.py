@@ -17,8 +17,15 @@ import sys
 import tempfile
 import zipfile
 
-CATALOGUE = "d490fc7cde138e5737e7d98011c4909bd432de5034b07dbec155631dcefca64a"
-AGENT_INDEX = "4cd078751f6ac46a0f1f9b18009aabe60e00eab9e064f677563670bc0a4186a8"
+# Pair each reviewed download set with its own agent snapshot.
+# The 71 payload records are identical. The book revision and delivery metadata differ.
+SNAPSHOTS = {
+    "d490fc7cde138e5737e7d98011c4909bd432de5034b07dbec155631dcefca64a":
+        "4cd078751f6ac46a0f1f9b18009aabe60e00eab9e064f677563670bc0a4186a8",
+    "761c81ba77111ebbdef0e31f43254fb21ac8dcc1095edda33b8f36c1d66434ff":
+        "303b8b5e5993bb4ccff7ef47fae6f97cf16b6deb418e863da22352ec9d252386",
+}
+
 POLICY = """(version 1)
 (allow default)
 (deny network*)
@@ -207,14 +214,14 @@ def read_zip(file, lab):
                 )
 
 
-def prepare(rel, lab, site, cache):
+def prepare(rel, lab, site, cache, index_hash):
     if rel.endswith("/course-lab-v1.zip"):
         return lab / "course-lab-v1"
     if rel.endswith("/asi-stack-reader.zip"):
         offline = lab / "offline"
         offline.mkdir()
         index = (site / "agent-index.json").read_bytes()
-        require(digest(index) == AGENT_INDEX, "Unexpected offline snapshot")
+        require(digest(index) == index_hash, "Unexpected offline snapshot")
         (offline / "agent-index.json").write_bytes(index)
         shutil.copytree(site / "agent", offline / "agent", symlinks=True)
         require(
@@ -248,7 +255,7 @@ def replay(site, cache, report):
     node = shutil.which("node")
     require(node and shutil.which("z3"), "Install Node and Z3 before the offline check")
     raw = (site / "explore/downloads.json").read_bytes()
-    require(digest(raw) == CATALOGUE, "Re-review changed download set")
+    require(digest(raw) in SNAPSHOTS, "Re-review changed download set")
     records = json.loads(raw)["records"]
     require(
         {r["path"] for r in records if r["path"].endswith(".zip")} == set(STEPS),
@@ -306,7 +313,7 @@ def replay(site, cache, report):
                 )
                 if rel not in STEPS:
                     continue
-                cwd = prepare(rel, lab, site, cache)
+                cwd = prepare(rel, lab, site, cache, SNAPSHOTS[digest(raw)])
                 for step, expected in STEPS[rel]:
                     cmd = shlex.split(step)
                     exe = node if cmd[0].endswith(".cjs") else python

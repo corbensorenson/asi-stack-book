@@ -26,8 +26,11 @@ for(const width of [320,390,900,1024,1120,1366]){
 }
 for(const [type,phrase,route] of [['Dictionary','Ablation','dictionary.html#term-ablation'],['Graph','concept:attention-head','?node=concept%3Aattention-head'],['Reader','Make your first decision','first-lesson'],['Training','Train a model from scratch','training/guide'],['Inference','Run a model and improve it','inference/guide'],['Paper','Adjudicated Persistence','adjudicated_persistence'],['Study','How much cache','study%3A'],['Download','compare.py','#file-'],['Chapter','ASI Is a Stack','asi-is-a-stack']]){
  await p.goto(base+'explore/search/');
+ // WebKit can restore the last query and results when reloading this URL.
+ await p.waitForFunction(()=>!!document.querySelector('#ask').onsubmit);
+ await p.locator('#ask button[type=reset]').click();
  await p.selectOption('[name=within]',type);await p.fill('#question',phrase);await p.press('#question','Enter');
- await p.locator('#hits h2 a').first().waitFor();
+ await p.waitForFunction(path=>document.querySelector('#hits h2 a')?.getAttribute('href').includes(path),route);
  const url=await p.locator('#hits h2 a').first().getAttribute('href');assert(url.includes(route),type+url);
  console.log(type,url);
 }
