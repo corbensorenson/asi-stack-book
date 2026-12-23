@@ -146,7 +146,7 @@ def notes(out, book, ui):
                         ' · <a href="#main">All notes</a></p></section>')
     if len(menu) != 34:
         raise ValueError('Review registered reference coverage')
-    body = f"""<article class="u-bound u-hub"><h1>Source notes</h1>
+    body = f"""<article class="u-bound u-hub u-notes"><h1>Source notes</h1>
 <p>These summaries give the book’s reading of each source. They cannot establish what the original says
 or independently verify a result. Follow the attribution link to check the record before citing it.
 For full manuscripts available here, see the <a href="/explore/library/#hosted">paper collection</a>.</p>

@@ -136,3 +136,11 @@
 .u-hub .u-example{margin-top:2.5rem;padding:1.6rem;background:var(--u-wash);border-left:4px solid var(--u-link)}
 .u-hub .u-example h2{font-size:1.4rem;margin-bottom:.7rem}
 @media(max-width:46rem){.u-hub li{grid-template-columns:1fr;gap:.35rem}.u-tools{gap:.15rem 1rem}.u-tools a:first-child{flex-basis:100%}}
+.u-notes{max-width:48rem;overflow-wrap:anywhere}
+.u-notes ol{padding:0;margin:2rem 0}
+.u-notes ol li{display:block;padding:.8rem 0}
+.u-notes ol a{font-size:1.05rem}
+.u-notes section{padding-block:2rem;border-top:1px solid var(--u-line);scroll-margin-top:5rem}
+.u-notes section h2{font-size:1.7rem;line-height:1.25}
+.u-notes section p{margin-top:1rem;line-height:1.7}
+.u-notes section h2+p{font-size:.95rem;color:var(--u-muted)}

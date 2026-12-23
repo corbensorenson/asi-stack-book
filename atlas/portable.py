@@ -1,15 +1,15 @@
 """Rebase transport for the Site without changing frozen records or the original skill."""
 from hashlib import sha256
 
-SITE = 'https://the-asi-stack.corben-workmail.chatgpt.site/'
+SITE = './'
 SOURCE = 'products/evidence-registry/read_book.py'
 PIN = '148b5d47a0fa83986140360e34c6cbf422cc50af592b50b0c0ecc15267c8cdae'
 CLIENT = 'explore/read_book.py'
 
 HELP = """<p><a href="/explore/read_book.py" download>Download the Site reader</a> (Python 3.11+).
-It uses this Site by default. While access is private, use an authorized local copy.
+It reads a local copy by default. To use a server, pass its accessible root URL to <code>--base</code>.
 From the directory containing <code>agent-index.json</code>, try
-<code>python3 -ISB read_book.py --base ./ --scifact-example</code>.
+<code>python3 -ISB read_book.py --scifact-example</code>.
 Use <code>delivery_links</code> to open a citation on the selected copy.
 The original skill below retains its historical addresses.</p>"""
 
@@ -111,7 +111,7 @@ def discovery(src):
     index = json.loads((src/'agent-index.json').read_bytes())
     index['delivery'] = dict(base=SITE, client=CLIENT, sha256=sha256(build(src)).hexdigest(),
                              search='explore/collections.json', cases='explore/cases/{sha256}.json',
-                             usage='Resolve relative to the selected copy. book_url identifies historical citations.')
+                             usage='Resolve from the selected book root. book_url identifies historical citations.')
     intro = ('Use the [Site reader](/explore/read_book.py) and [delivery fields](/agent-index.json) '
              'on this host. Resolve book citations here by replacing the book_url prefix with this root. '
              'Preserve the cited revision. Use --base ./ from an authorized offline copy.\n\n')

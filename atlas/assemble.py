@@ -165,7 +165,7 @@ def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=
             # Keep canonical source references and archives. Rebase only live navigation.
             doc=re.sub(r'''(<(?:a|area)\b[^>]*?\bhref=["'])'''+re.escape(PUBLIC),r'\g<1>/',doc,flags=re.I)
             if not re.search('http-equiv="refresh"',doc,re.I):
-                doc=decisions.annotate(p,enhance(p,doc,ui,src,nodes))
+                doc=decisions.annotate(p,enhance(p,doc,ui,src,nodes,reading))
             doc=offline_math.render(doc,table)
             doc=re.sub(r'href="[^"]*?site_libs/bootstrap/(bootstrap-[a-f0-9]+.min.css)"',
                        lambda m:'href="/explore/'+m[1]+'"' if m[1] in styles else m[0],doc)
@@ -250,10 +250,10 @@ def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=
     save(out/'manifest.json',index)
     print('Release',sha(encode(index)),len(rows)+1,'files',sum(r[1] for r in rows.values())+len(encode(index)),'bytes')
 
-def enhance(p,doc,ui,src,nodes):
+def enhance(p,doc,ui,src,nodes,reading=False):
     from library import appendix_sources
     doc=appendix_sources(p,doc,BOOK)
-    if p=='products/evidence-registry/reader-skill.html':
+    if reading and p=='products/evidence-registry/reader-skill.html':
         import portable
         doc=doc.replace('<p><a href="asi-stack-reader.zip"',portable.HELP+'<p><a href="asi-stack-reader.zip"')
     if p.startswith('papers/') and p!='papers/index.html':
@@ -363,7 +363,7 @@ def pages(src,out,nodes,ui,models,volumes):
 <label><input type="radio" name="mode" value="exact"> Find an exact ID</label>
 <label><input type="radio" name="mode" value="leads"> Suggested readings</label></fieldset>
 <div class="row"><select hidden name="collection" aria-label="Collection"><option value="">All collections</option>'''+''.join(f'<option>{c}</option>' for c in ['Model','Reader','Chapter','Passage','Paper','Proof','Case','Term','Claim','Study','Run','Source','Guide','Essay','Activity'])+'''</select><select name="volume" aria-label="Volume"><option value="all">All collections</option><option value="">Technical book</option><option value="reader/">Human Reader</option><option value="papers/">Manuscripts</option></select>
-<label id="within-label">Show <select name="within"><option value="">Every type</option>''' + ''.join(f'<option>{kind}</option>' for kind in ['Dictionary','Reader','Chapter','Appendix','Book','Training','Inference','Paper','Source','Study','Run','Graph','Download','Guide']) + '''</select></label>
+<label id="within-label">Show <select name="within"><option value="">Every type</option>''' + ''.join(f'<option>{kind}</option>' for kind in ['Dictionary','Reader','Chapter','Appendix','Training','Inference','Paper','Source','Study','Run','Graph','Download','Guide']) + '''</select></label>
 <button class="btn primary" disabled>Search</button><button type="reset" class="btn">Clear</button></div></form>
 <p id="lead-limit" hidden>Suggestions are leads. Their reliability on unfamiliar questions remains unqualified. Check the cited passage and its limits.</p>
 <p><a href="/#contents">Contents</a> · <a href="/explore/library/">Sources</a> · <a href="/explore/evidence/">Studies</a> · <a href="/explore/decisions/">Current claim decisions</a></p>
