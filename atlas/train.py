@@ -69,7 +69,7 @@ def install(out, book, ui):
     <p><a href="/reader/first-lesson.html#first-sitting">Continue the first lesson</a> · <a href="/explore/paths/#newcomer">Change who holds the ticket</a></p>
     </div>
     <script id="trip-source" type="application/json">{packet}</script>
-    <script defer src="/explore/store.js"></script><script defer src="/explore/train.js"></script>
+    <script defer src="/explore/citations.js"></script><script defer src="/explore/store.js"></script><script defer src="/explore/train.js"></script>
     ''', book, ui)
     dest=out/'train'
     dest.mkdir(exist_ok=True)

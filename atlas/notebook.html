@@ -8,6 +8,11 @@
 <button id="repair" class="btn">Import checked rows</button>
 <button id="copies" class="btn">Import checked rows as new copies</button>
 <details><summary>Choose records</summary><div id="salvage"></div></details></aside>
+<h2>Saved on this device</h2>
+<label>Find a note or bookmark <input type="search" id="filter-saved"></label>
+<label>Order <select id="order-saved"><option>Saved order</option><option>Title</option></select></label>
+<button id="undo-note" class="btn" hidden>Undo deletion</button>
+<div id="bookmarks"></div>
 <div id="shelf"></div>
 <form id="note" hidden>
 <label>Source <select id="subject"></select></label>
@@ -28,7 +33,7 @@
 <h2>Hand to an agent</h2>
 <label><input type="checkbox" id="include"> Include the selected comparison</label>
 <pre id="preview"></pre>
-<button class="btn" id="packet">Download preview</button>
+<button class="btn" id="packet">Download JSON preview</button> <button class="btn" id="markdown">Download Markdown</button> <details><summary>Preview Markdown</summary><pre id="md-view"></pre></details><p><a href="/explore/kits/">Reproduce an experiment offline</a></p>
 <label>Check an agent’s returned comparison <input type="file" id="reply" accept=".json"></label>
 <p id="changes"></p><button class="btn" id="apply" hidden>Apply as a new note</button>
 <script src="/explore/citations.js" defer></script><script src="/explore/store.js" defer></script><script src="/explore/calculator.js" defer></script><script src="/explore/notebook.js" defer></script>

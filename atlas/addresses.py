@@ -286,7 +286,7 @@ def bind(out,save,book):
     binding=json.dumps(dict(book=book,pins=pins,folders=folders,searchDigest="base64",buckets=search_buckets,sectionBuckets=section_buckets,library=int((out/'sources.json').exists())),sort_keys=True,separators=(',',':'))
     js='const trustedEdition='+binding+';\n'+(here/'web/resolve.js').read_text()
     (out/'resolve.js').write_text(js)
-    (out/'citations.js').write_text(js+(here/'web/citations.js').read_text())
+    (out/'citations.js').write_text('const citations=(()=>{\n'+js+(here/'web/citations.js').read_text()+'\nreturn citations;})();\n')
     api=(out/'calculator.js').read_text()+js+(here/'edge/tools.js').read_text()
     (out/'tools.js').write_text(api)
     (out/'research.cjs').write_text(api+(here/'edge/cli.cjs').read_text())

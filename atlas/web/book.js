@@ -222,3 +222,34 @@ if(document.querySelector('.u-contents')){
   addEventListener('hashchange',reveal);
   reveal();
 }
+
+// Keep queries and free text out of saved links. Only retain a real page anchor.
+(()=>{
+ const drawer=document.querySelector('.u-drawer');
+ if(!drawer||!location.pathname.match(/^\/[a-zA-Z0-9_./-]+$/))return;
+ const revision=document.querySelector('[name=book-revision]')?.content;
+ if(!revision)return;
+ const address=()=>location.pathname+(/^#[a-z0-9_.-]+$/i.test(location.hash)&&document.getElementById(location.hash.slice(1))?location.hash:'');
+ const status=document.createElement('span');status.setAttribute('role','status');
+ function action(label,fn){
+   const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;drawer.append(b);
+ }
+ action('Copy page link',async()=>{
+   const url=location.origin+address();
+   try{await navigator.clipboard.writeText(url);status.textContent='Copied · '+revision.slice(0,9)}
+   catch{status.textContent=url}
+ });
+ action('Save this page',async()=>{
+   const source=address();
+   try{
+     if(typeof researchStore==='undefined')await new Promise((ok,fail)=>{
+       const script=document.createElement('script');script.src='/explore/store.js';script.onload=ok;script.onerror=fail;document.head.append(script);
+     });
+     const store=researchStore(),claim=document.title;
+     const original={source,id:'page:'+source,claim,finding:'Page bookmark · '+source,limit:'Location only. Check the linked edition before citing.'};
+     await store.mutate(null,await store.seal({uid:crypto.randomUUID(),version:1,fields:[claim,'',source,'','','','',''],revision,original,scenario:null,citation:null}));
+     status.textContent='Saved in the notebook · '+revision.slice(0,9);
+   }catch{status.textContent='Unable to save. Copy the link instead.'}
+ });
+ drawer.append(status);
+})();

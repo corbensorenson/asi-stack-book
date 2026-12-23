@@ -25,6 +25,10 @@
    const front=await citations.load('frontier'),edition=await citations.load('citation-index');
    if(front.book!==revision)throw Error('Wrong edition');
    const records=new Map(front.records.map(r=>[r.id,r]));
+   const reviews=await citations.load('reviews');
+   for(const r of reviews.records.filter(r=>r.finding))records.set(r.id,{...r,claim:r.decision+' · '+r.id});
+   const sources=await citations.load('sources');
+   for(const r of sources.records)records.set('source:'+r.id,{id:'source:'+r.id,claim:r.title,source:r.path,finding:r.credit,limit:r.status});
    const validate=async obj=>{validator??=calculator(await citations.load('calculator')).verify;return validator(obj)};
    for(const [id,r] of records)msg($('subject'),'option',r.claim).value=id;
    const subject=()=>passage?{id:passage.id,claim:passage.title,source:'/'+passage.page+'#'+passage.heading,
@@ -36,21 +40,30 @@
      const oldRevision=active?.data.revision||revision;
      if(passage?.edition===revision||oldRevision===revision&&records.get(r.id)?.source===r.source)msg($('original'),'a','Open citation').href=r.source;
      else msg($('original'),'span','Saved excerpt · '+oldRevision.slice(0,9)+' · '+r.source);
+     const pageLink=r.id==='page:'+r.source&&/^\/(?!\/)[a-zA-Z0-9_./#-]+$/.test(r.source)&&!r.source.includes('..');
+     if(pageLink&&oldRevision===revision)citations.link($('original'),r.source,'Return to page');
      const changes=current?[r.source!==current.source&&'source',r.state!==current.state&&'support or decision',r.finding!==current.finding&&'data or interpretation'].filter(Boolean):[];
      $('now').textContent=passage?.schema==='passage/1'?'Passage context only. Inspect the source and its limitations before drawing a conclusion.':!current?'Historical subject unavailable in this edition.':changes.length?'Changed '+changes.join(', ')+' · '+current.finding:'No recorded change in source, support or result. ';
-     if(current)msg($('now'),'a',' Current reading').href='/explore/frontier/#'+current.id;
+     if(pageLink)$('now').textContent='Location only. Check the linked edition before citing.';
+     if(current){
+       if(current.decision)msg($('now'),'strong',' '+current.decision+' · '+current.limit+' ');
+       msg($('now'),'a',' Current reading').href=current.source;
+     }
+     if(oldRevision!==revision&&!passage)$('now').prepend('Imported historical record. Read the current source separately. ');
      $('selected').textContent=selected?(verified?[...selected.pair,selected.tokens+' tokens',selected.retention].join(' · '):'Historical comparison retained. Cannot verify with this calculator.'):'No comparison attached.';
      $('include').disabled=!verified;
-     const entry=records.get(r.id);
+     const entry=oldRevision===revision?records.get(r.id):null;
      const packet=passage?.schema==='archived/1'?null:passage?{schema:'investigation/1',revision:passage.edition,release:passage.release,id:passage.id,
        source:r.source,scope:passage.evidence,passage,follow:passage.follow}:entry?{
        schema:'investigation/1',revision,release:edition.release,id:entry.id,source:entry.source,scope:entry.limit,
-       follow:{name:'inspect_claim',arguments:{id:entry.id,revision}}}:null;
-     $('packet').disabled=!packet;
+       follow:{name:entry.id.startsWith('source:')?'passage':'inspect_claim',arguments:{id:entry.id,revision}}}:null;
+     $('packet').disabled=$('markdown').disabled=!packet;
+     $('md-view').textContent='';
      if(!packet){$('preview').textContent='Unavailable. Keep the private backup.';return}
      if(passage)$('now').textContent=passage.uses.map(u=>u.limit).join(' ')||passage.evidence;
      if(verified&&selected&&$('include').checked)packet.scenario=selected;
      $('preview').textContent=JSON.stringify(packet,null,2);
+     $('md-view').textContent=['# The ASI Stack','',packet.id,'',packet.source,'','Book '+packet.revision,'Release '+packet.release,'',packet.scope,packet.scenario?'\n`'+JSON.stringify(packet.scenario)+'`':''].join('\n');
      $('apply').hidden=true;pending=null;
    }
    async function open(row,origin){
@@ -77,13 +90,25 @@
      if(selected)try{selected=await validate(selected);verified=true}catch{}
      summary();
    }
+   let bookmarks=[],removed;
    function render(){
+     const match=title=>title.toLowerCase().includes($('filter-saved').value.toLowerCase());
+     const sort=(items,title)=>$('order-saved').selectedIndex?[...items].sort((a,b)=>title(a).localeCompare(title(b))):items;
+     const list=$('bookmarks');list.replaceChildren();
+     for(const mark of sort(bookmarks,m=>m.title)){
+       if(!match(mark.title))continue;
+       const a=msg(list,'p',mark.edition.slice(0,9)+' · ');
+       if(mark.edition===revision)citations.link(a,'/'+mark.page+'#'+encodeURIComponent(mark.heading),mark.title);
+       else citations.link(a,'/explore/backup/',mark.title+' · View history');
+     }
      const shelf=$('shelf');shelf.replaceChildren();
      msg(shelf,'p',rows.length+' investigations · '+rows.filter(x=>x.data.fields[7]).length+' revisited');
      const next=new Set(rows.map(x=>x.data.uid));
      for(const k of checked)if(!next.has(k))checked.delete(k);
-     for(const row of rows){
-       const title=row.data.fields[0]||row.data.original.claim||'Untitled';
+     const name=r=>r.data.fields[0]||r.data.original.claim||'Untitled';
+     for(const row of sort(rows,name)){
+       const title=name(row);
+       if(!match(title))continue;
        const line=msg(shelf,'div',''),box=msg(line,'input','');
        box.type='checkbox';box.checked=checked.has(row.data.uid);box.setAttribute('aria-label','Back up '+title);
        box.onchange=()=>box.checked?checked.add(row.data.uid):checked.delete(row.data.uid);
@@ -112,7 +137,19 @@
    note.oninput=()=>{dirty=true;status('Unsaved changes.')};
    note.onsubmit=run(()=>save(false));
    $('fresh').onclick=run(async()=>{if(!dirty||confirm('Discard the unsaved draft?')){await open();fields[0].focus()}});
-   $('remove').onclick=run(async()=>{if(active){commit(await store.mutate(active,null));await open()}});
+   $('remove').onclick=run(async()=>{if(active){
+       commit(await store.mutate(active,null));removed=active;$('undo-note').hidden=false;await open()
+     }});
+   $('undo-note').onclick=run(async()=>{
+     if(!removed)return;
+     commit(await store.merge([removed]));removed=null;$('undo-note').hidden=true;
+   });
+   $('filter-saved').oninput=render;$('order-saved').onchange=render;
+   $('markdown').onclick=()=>{
+     const a=document.createElement('a');a.download='asi-public-context.md';
+     a.href=URL.createObjectURL(new Blob([$('md-view').textContent],{type:'text/markdown'}));
+     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+   };
    $('fork').onclick=run(()=>save(true));
    $('subject').onchange=summary;$('include').onchange=summary;
    $('backup').onclick=run(async()=>{
@@ -198,6 +235,16 @@
      const raw=store.legacy();
      if(raw){await recover(raw,false);status('Review the preserved version 4 collection before importing.')}
    }catch{status('Storage or original data unavailable. Use recovery or export your draft before leaving.')}
+   try{
+     const all=[...(await store.shelf()).reading.marks,...JSON.parse(localStorage.getItem('atlas.reading.v2')||'[]')];
+     const known=new Set();
+     for(const m of all){
+       const key=m.edition+m.page+'#'+m.heading;
+       if(known.has(key))continue;
+       known.add(key);
+       if(/^(?:[a-zA-Z0-9_-]+\/)+[a-zA-Z0-9_-]+\.html$/.test(m.page)&&typeof m.title==='string'&&typeof m.edition==='string')bookmarks.push(m);
+     }
+   }catch{status('Bookmarks unavailable. Keep the backup and check recovery.')}
    render();
    const from=new URLSearchParams(location.search).get('from')==='passage';
    const id=new URLSearchParams(location.search).get('id');

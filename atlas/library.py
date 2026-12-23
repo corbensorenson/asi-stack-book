@@ -129,7 +129,7 @@ def build(src,out,page,save,book,by,papers):
                 uses+=f'<li>{e(u["scope"])} · {lead} · {link(u["url"],u["title"])} · {link(u["bibliography"],"Bibliography")} {refs}{note}</li>'
             items+=f'''<article id="source-{i}"><small>{e(r['status'])} · {e(r['kind'])} · {e(r['year'] or 'Year unavailable')}</small>
 <h2>{e(r['title'])}</h2><p>{e(r['credit'])} · {e(r['version'])}</p><p>{' · '.join(actions)}</p>{detail}
-<p>{e(r['reuse'])}</p><p>{e(r['unmapped'])}</p><ol>{uses}</ol><p>{link(r['path'],'Permanent record')} · <a href="/explore/library/">Return to sources</a></p></article>'''
+<p>{e(r['reuse'])}</p><p>{e(r['unmapped'])}</p><ol>{uses}</ol><p>{link(r['path'],'Permanent record')} · <a href="/explore/notebook/?id=source:{i}">Save source</a> · <a href="/explore/library/">Return to sources</a></p></article>'''
         page(file.removeprefix('/explore/'),'Source register',box('Source register',link('/explore/library/','Find another source')+items+'<script defer src="/explore/library.js"></script>'))
     searches=json.dumps(search,ensure_ascii=False).replace('<','\\u003c')
     filters=''

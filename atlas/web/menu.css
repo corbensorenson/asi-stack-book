@@ -69,3 +69,6 @@ body:has(.u-bar) main :is(figure,pre,.math.display,.table-responsive){max-width:
 body:has(.u-bar) main :is(img,video){max-width:100%;height:auto}
 body:has(.u-bar) main :is(code,cite,figcaption){overflow-wrap:anywhere}
 body:has(.u-bar) main :is(th,td){vertical-align:top}
+.u-drawer button{font:inherit;background:transparent;border:1px solid currentColor;border-radius:.4rem;color:inherit;padding:.6rem;cursor:pointer}
+.u-drawer{max-height:80dvh;overflow:auto}
+.u-drawer span{overflow-wrap:anywhere}

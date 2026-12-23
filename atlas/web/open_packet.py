@@ -43,8 +43,13 @@ def resolve(root,pin,packet,expected=None):
         require(digest(canonical)==ref['section'])
         result.update(schema='passage-reply/1',section=ref['section'],heading=s['heading'],uses=ref['uses'],complete=file)
     else:
-        require(op['name']=='inspect_claim')
-        card=next(r for r in read('explore/frontier.json')['records'] if r['id']==identifier)
+        if identifier.startswith('source:'):
+            require(op['name']=='passage')
+            item=next(r for r in read('explore/sources.json')['records'] if 'source:'+r['id']==identifier)
+            card=dict(source=item['path'],limit=item['status'],finding=item['credit'],next='Inspect the original source and its assignments.')
+        else:
+            require(op['name']=='inspect_claim')
+            card=next(r for name in ['frontier','reviews'] for r in read('explore/'+name+'.json')['records'] if r['id']==identifier and r.get('finding'))
         require(card['source']==packet['source'] and card['limit']==packet['scope'])
         result.update(schema='study-reply/1',scope=card['limit'],finding=card['finding'],next=card['next'])
     if 'scenario' in packet:

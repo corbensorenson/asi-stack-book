@@ -138,3 +138,19 @@
  new MutationObserver(render).observe($('result'),{childList:true,subtree:true,characterData:true});
  render();
 })();
+
+$('save-pair').onclick=async()=>{
+ const line=$('pair-status');
+ try{
+   if(!$('exact').checkValidity()||!$('exact').value)throw Error();
+   const scenario=selected(),store=researchStore();
+   const citation=await citations.read('reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html','parameter-history-reader');
+   const original={id:citation.id,source:'/'+citation.page+'#'+citation.heading,claim:citation.title,
+     finding:citation.excerpt,limit:citation.evidence};
+   const fields=[scenario.pair.join(' vs ')+' · '+scenario.tokens+' tokens · '+scenario.retention,
+     '',citation.canonical,scenario.rows.map(x=>x.kv_bytes===null?'Unsupported':x.kv_bytes+' bytes').join(' vs '),
+     'The retention rule changes the estimate.','Verify this pair with the offline calculator.','Cache only. Measure throughput separately.',''];
+   await store.mutate(null,await store.seal({uid:crypto.randomUUID(),version:1,fields,revision:citation.edition,original,scenario,citation}));
+   line.textContent='Saved with the assumptions and a Unit 19 citation.';
+ }catch{line.textContent='Unable to save. Check the controls or export the comparison.'}
+};

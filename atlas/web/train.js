@@ -137,7 +137,7 @@
         "The clerks give "+(current.prediction==="same"?"the same answer.":"different answers."),cite,
         "A and B before: "+current.before.join(", ")+". After: "+current.after.join(", ")+".",
         "The lower number can coincide with the booked train.","Reverse which train ran.",template.scope,""];
-      const data={uid:crypto.randomUUID(),version:1,revision:citation.edition,original,fields,scenario:null,citation:null};
+      const data={uid:crypto.randomUUID(),version:1,revision:citation.edition,original,fields,scenario:null,citation:await citations.resolve("#"+encodeURIComponent(JSON.stringify([citation.edition,document.querySelector('[name="atlas-build"]').content,citation.id])))};
       await store.mutate(null,await store.seal(data));
       if(current===result)message.textContent="Saved to your notebook on this device.";
     } catch {
