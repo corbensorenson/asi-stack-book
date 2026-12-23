@@ -1,5 +1,6 @@
 (async() => {
   const panel=document.querySelector('.atlas-reader'), box=document.getElementById('reading-tools');
+  box.querySelector('[data-release-error]')?.remove();
   const rev=document.querySelector('[name=book-revision]').content;
   const {unit,page,source}=panel.dataset;
   const key='atlas.reading.v2', progress='atlas.scroll.'+rev+'.'+page;

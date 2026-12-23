@@ -19,11 +19,18 @@ def check_page(before, after):
     if '<main ' not in after or '</main>' not in after:
         raise ValueError("Missing course content")
 
+    prefix = '/asi-stack-book' if 'name="book-root"' in after else ''
     def links(html):
-        return set(LINK.findall(html.split('<main ', 1)[1].split('</main>', 1)[0]))
+        return {h.removeprefix(prefix) if prefix and h.startswith(prefix+'/') else h
+                for h in LINK.findall(html.split('<main ',1)[1].split('</main>',1)[0])}
 
     # The Site moves the skip link ahead of the main content.
-    if links(before) - links(after) - {'#quarto-document-content'}:
+    citations=set(re.findall(r'<a\b[^>]*? data-reference="([^"]+)"',after.split('<main ',1)[1].split('</main>',1)[0]))
+    if any(not (urlsplit(link).netloc or urlsplit(link).scheme) for link in citations):
+        raise ValueError("Lost local link")
+    if any(urlsplit(link).netloc or urlsplit(link).scheme for link in links(after)):
+        raise ValueError("Active external course destination")
+    if links(before) - links(after) - citations - {'#quarto-document-content'}:
         raise ValueError("Missing course links")
     if 'id="quarto-document-content"' not in after or 'href="#quarto-document-content"' not in after:
         raise ValueError("Missing skip destination or link")
@@ -34,7 +41,7 @@ def check_page(before, after):
 
 def compare(pages, site):
     index = {r["href"] for r in json.loads((site / 'search.json').read_bytes())}
-    home = {urljoin('/', href) for href in LINK.findall((site / 'index.html').read_text())}
+    home = {urljoin('/', href).removeprefix('/asi-stack-book') for href in LINK.findall((site / 'index.html').read_text())}
     for course, count in [('training', 9), ('inference', 13)]:
         lessons = sorted((pages / course).glob('*.html'))
         if len(lessons) != count or f'/{course}/guide.html' not in home:
@@ -67,6 +74,14 @@ def controls():
             '<span class="math inline"><math><mn>1</mn></math></span>'
             '<a href="guide.html">Guide</a></main>')
     check_page(page, page)
+    remote = page.replace('guide.html','https://example.org/')
+    check_page(remote,remote.replace('href="https','data-reference="https'))
+    try:
+        check_page(remote,remote)
+    except ValueError:
+        pass
+    else:
+        raise ValueError('Active external course link')
     for original, altered in [(page, page.replace('1', '2')),
                               (page, page.replace('href="guide.html"', '')),
                               (page, page.replace('</main>', '<span class="math inline">x</span></main>'))]:

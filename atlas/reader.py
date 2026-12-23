@@ -83,7 +83,7 @@ def augment(src,p,doc,revision):
 <details><summary>Reading options</summary><div class="reading-options"></div>
 <p><a href="/appendices/B_glossary.html">Glossary</a> · <a href="/#contents">Book contents</a></p></details>
 <script type="application/json" id="u-depth">{config}</script>
-<div id="reading-tools"></div></div><script defer src="/explore/citations.js"></script><script defer src="/explore/store.js"></script><script defer src="/explore/reader.js"></script>'''
+<div id="reading-tools"><span data-release-error>Reading tools unavailable. Reload this page or continue reading below.</span></div></div><script defer src="/explore/citations.js"></script><script defer src="/explore/store.js"></script><script defer src="/explore/reader.js"></script>'''
     doc=doc.replace('</header>\n\n', '</header>\n\n',1)
     marker=re.search(r'<header id="title-block-header".*?</header>',doc,re.S)
     if not marker: raise ValueError(p)

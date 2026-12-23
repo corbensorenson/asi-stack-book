@@ -1,7 +1,8 @@
 // Exercise the actual GitHub project path, including sites with no outside access.
 const {chromium}=require('playwright'), fs=require('node:fs'), assert=require('node:assert/strict');
 const path=require('node:path'),http=require('node:http');
-const [root,previous]=process.argv.slice(2);
+const [root,...options]=process.argv.slice(2);
+const previous=options.find(arg=>!arg.startsWith('--'));
 const prefix='/asi-stack-book/';
 const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.png':'image/png'};
 function serve(dir,mount){
@@ -106,6 +107,7 @@ try{
    await plain.goto(base+route);assert((await plain.innerText('body')).length>300,route);
  }
  await plain.close();assert.deepEqual(faults,[]);
+ if(options.includes('--sweep'))await require('./sweep.cjs')(base,root,process.env.ASI_SWEEP_REPORT);
  console.log('Public navigation, text, local graphs, notebook, two exercises, citations, backup and script-free reading passed.');
 }finally{if(faults.length)console.error(faults.slice(0,8));await browser.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

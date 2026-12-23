@@ -32,6 +32,8 @@ function load(root){
   ['earlier page',key=>key.endsWith('.html')?0:1],
  ]){
   const p=await b.newPage({serviceWorkers:'block'});p.setDefaultTimeout(5000);
+  const refused=[];
+  p.on('console',m=>{if(m.type()==='error'&&/integrity/i.test(m.text()))refused.push(m.text())});
   const errors=[];let chooseCurrent=false;
   await p.route('**/*',async route=>{
     const url=route.request().url();
@@ -41,7 +43,15 @@ function load(root){
     catch(e){errors.push(name+' '+e.message.slice(0,70));await route.abort()}
   });
   await p.goto(base+'chapters/asi-is-a-stack-not-a-model.html#core-claim');
-  await p.waitForFunction(()=>document.querySelector('#reading-tools button')||document.querySelector('[data-release-error]'));
+  const blocked=refused.some(x=>x.includes('/explore/reader.js'));
+  if(blocked){
+   assert(['earlier dependencies','earlier page'].includes(label));
+   assert.equal(await p.locator('#reading-tools button').count(),0);
+   const text=await p.locator('#reading-tools').innerText();
+   assert(!text||text.includes('Reload this page'));
+   assert.equal(await p.evaluate(()=>typeof citations),'undefined');
+   console.log(label,'Browser blocked mismatched reader with integrity error');
+  }else await p.waitForFunction(()=>document.querySelector('#reading-tools button')||document.querySelector('[data-release-error]'));
   const title=await p.locator('[name=atlas-build]').getAttribute('content');
   const state=await p.evaluate(async()=>{try{return (await citations.load('citation-index')).release}catch{return 'unavailable'}});
   assert.equal(title,label==='earlier page'?oldBuild:newBuild);
@@ -54,7 +64,7 @@ function load(root){
   }else{
    assert.equal(state,'unavailable');
    assert.equal(button,0);
-   assert.match(await p.innerText('#reading-tools'),/Reload citations/);
+   if(!blocked)assert.match(await p.innerText('#reading-tools'),/Reload citations/);
    assert.ok((await p.innerText('#core-claim')).length>100);
   }
   // Only the current page can rely on browser integrity checks. An older

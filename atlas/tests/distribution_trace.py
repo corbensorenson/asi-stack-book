@@ -137,7 +137,10 @@ def check_catalogue(out, fetch, sources, catalogue, book):
     def hrefs(body):
         return {html.unescape(x) for x in re.findall(r'href="([^"]+)"', body)}
 
-    appendices = [hrefs(page('appendices/'+name+'.html'))
+    def addresses(body):
+        return {html.unescape(x) for x in re.findall(r' data-reference="([^"]+)"',body)}
+
+    appendices = [addresses(page('appendices/'+name+'.html'))
                   for name in ('A_source_matrix', 'G_corben_source_corpus')]
     records, assignments = [], []
     for r in catalogue:
@@ -160,7 +163,7 @@ def check_catalogue(out, fetch, sources, catalogue, book):
         if r['hosted']:
             require(r['hosted'] in links and page(r['hosted']), 'Missing hosted manuscript')
         if r['original']:
-            require(r['original'] in links, 'Missing external destination')
+            require(r['original'] in addresses(article) and r['original'] not in links, 'Missing inert citation '+key)
         url = source['url']
         parsed = urlsplit(url)
         provider = parsed.hostname if parsed.scheme in ('http', 'https') else 'local record'
