@@ -154,6 +154,8 @@ def build(src, dest, manifest, history=None, baseline=None):
     train.install(out,BOOK,ui)
     addresses.install(out,save,BOOK)
     decisions.install(out,BOOK,ui)
+    import evolution
+    evolution.install(out,BOOK,ui)
     for file in out.rglob('*.html'):
         content=file.read_text()
         if '<link rel="canonical"' not in content:
@@ -196,7 +198,7 @@ def enhance(p,doc,ui,src,nodes):
         v1=(HERE/'v1/app.js').read_text()
         doc=doc.replace('</html>', '<script>'+v1[v1.index('function plain('):v1.index('const murl')]+'</script></html>')
         head+='<script defer src="/explore/experiment.js"></script>'
-        doc=doc.replace('<section class="compare" id="compare">','<section class="compare" id="compare"><div class="atlas-lab"><a href="/explore/gemma/">Predict the 12B result</a> · <a href="#branches">Inspect global keys</a> · <a href="/reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#parameter-history-reader">Return to Unit 19</a><div id="geometry"></div><details><summary>Restore a historical Atlas v1 file</summary><input type="file" id="historical" accept=".json" aria-label="Historical scenario"><p id="conversion" role="status"></p></details></div>')
+        doc=doc.replace('<section class="compare" id="compare">','<section class="compare" id="compare"><div class="atlas-lab"><a href="/explore/evolution/">Family timelines</a> · <a href="/explore/forecasts/">Forecasts</a> · <a href="/explore/gemma/">Predict the 12B result</a> · <a href="#branches">Inspect global keys</a> · <a href="/reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#parameter-history-reader">Return to Unit 19</a><div id="geometry"></div><details><summary>Restore a historical Atlas v1 file</summary><input type="file" id="historical" accept=".json" aria-label="Historical scenario"><p id="conversion" role="status"></p></details></div>')
     target=re.search(r'<main\b[^>]*\sid="([^"]+)"',doc)
     if not target:
         doc,count=re.subn(r'<main\b','<main id="main"',doc,count=1)

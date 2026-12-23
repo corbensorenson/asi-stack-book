@@ -57,3 +57,13 @@ body .atlas-actions details[open]{background:var(--u-wash);padding:1rem;min-widt
 .u-course a{color:var(--u-link);text-underline-offset:.2em}
 .u-course button{background:var(--u-press);color:white;border:none;border-radius:.4rem;padding:.7rem;margin-right:1rem}
 @media print{.u-course button,.course-state{display:none}}
+#compare .u-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:1rem auto}
+#compare .u-pair select{width:100%;max-width:100%;min-width:0}
+#layout-difference{max-width:100%;margin:1rem 0;padding:.8rem;background:var(--u-page);color:var(--u-ink);font:1rem/1.45 StackText,system-ui,sans-serif}
+#layout-difference p{color:inherit;font:inherit}
+#schedule>div{display:grid;height:1.15rem;margin:.3rem 0;gap:1px}
+#compare-rows table{table-layout:fixed;width:100%;min-width:0;color:inherit}
+#compare-rows :is(td,th){width:33%;overflow-wrap:anywhere;white-space:normal;vertical-align:middle;text-align:left;padding:.46rem .25rem;border-bottom:1px solid var(--u-line);color:inherit;font:500 .94rem/1.45 StackText,system-ui,sans-serif}
+#compare-rows button{font:inherit;min-height:32px;background:transparent;color:var(--u-link);padding:0;border:none;text-decoration:underline;text-align:left;white-space:normal}
+#compare-rows :is(thead,.u-different){background:var(--u-wash)}
+#inspect-field a,#kv-fit{display:block;overflow-wrap:anywhere;margin:.45em 0;color:var(--u-link)}

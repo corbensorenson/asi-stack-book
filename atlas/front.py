@@ -8,7 +8,7 @@ LINKS = (
     ("Read", "/reader/", ("reader/", "chapters/", "appendices/", "preface.")),
     ("Learn", "/explore/paths/", ("training/", "inference/", "explore/paths/", "reader/first-lesson", "explore/train/")),
     ("Investigate", "/explore/", ("explore/", "papers/", "products/")),
-    ("Compare", "/architecture/", ("architecture/", "explore/gemma/")),
+    ("Compare", "/architecture/", ("architecture/", "explore/gemma/", "explore/evolution/", "explore/forecasts/")),
     ("For agents", "/explore/agents/", ("explore/agents/",)),
 )
 TRAIN = "/explore/train/"
