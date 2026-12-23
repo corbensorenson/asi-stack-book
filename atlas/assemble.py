@@ -148,6 +148,7 @@ def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=
     allrows=discover.records(src,out,volumes,models,read,save,BOOK)
     save(out/'directory.json',dict(book=BOOK,rows=allrows))
     ui=sha(encode([source_id(),'reading'])) if reading else source_id()
+    figures=augment.PaperFigures(src)
     routes={}; originals={}
     for row in manifest['site']['files']:
         p=row['path']
@@ -157,6 +158,8 @@ def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=
         originals[p]=row['sha256']
         if p.endswith('.html'):
             doc=data.decode()
+            if p.startswith('papers/'):
+                doc=figures.describe(p,doc)
             ids=sorted(set(re.findall(r'''\sid=["']([^"']+)["']''',doc)))
             routes[p]=ids
             # Keep canonical source references and archives. Rebase only live navigation.
@@ -176,6 +179,7 @@ def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=
             target=dest/key
             target.parent.mkdir(parents=True,exist_ok=True)
             target.write_bytes(data)
+    figures.finish()
     augment.tabsets(src,dest)
     for old,new in edition.compatibility(originals).items():
         for prefix in ['','latest/']:

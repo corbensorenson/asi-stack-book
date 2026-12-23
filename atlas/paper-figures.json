@@ -1,0 +1,170 @@
+{
+  "assets/adjudicated_persistence/figures/figure1_commit_boundary.png": {
+    "alt": "An observation leads to an interpretation. A proposed lesson passes an evidence check before it can change memory, tools or weights. Drift or a counterexample sends it back for review.",
+    "sha256": "3919a7f5184d4098b302fa32827c1a5c35b75a2d04a5f129e758c202304b77e5"
+  },
+  "assets/adjudicated_persistence/figures/figure2_architecture.png": {
+    "alt": "A proposed lesson passes through eligibility review, placement, compilation and independent testing. Runtime monitoring can return it for review or trigger retirement.",
+    "sha256": "abadf0a4cf7bc0912b0f59f920880bf38619b3c9aa710725bedf7e0906f4f7b0"
+  },
+  "assets/adjudicated_persistence/figures/figure3_ecm_msp.png": {
+    "alt": "Compare the evidence with the requirements for the proposed change. If it falls short, narrow, investigate, quarantine or reject the change. Otherwise choose the least persistent sufficient option.",
+    "sha256": "979f6c06034cc452bef701f780ba79cfb5cf39274fc34d7b30958566a8931123"
+  },
+  "assets/adjudicated_persistence/figures/figure4_search_structure_ratchet.png": {
+    "alt": "Novelty prompts a search. The system judges the experience, chooses where to store the lesson, tests it and monitors it. Revising or revoking a lesson restarts the cycle.",
+    "sha256": "461ee7860826f98a96cb9fb7a38c4e354dff51afa8b8428ad771b42df21621ea"
+  },
+  "assets/adjudicated_persistence/figures/figure5_locusbench.png": {
+    "alt": "Different hidden causes produce the same visible failure. The benchmark varies where a repair is stored, then measures missed repairs, interference, cost and recovery as conditions change.",
+    "sha256": "0e92143155b666b67077e48fac2c38871fcbcea03d88daea1eeabb968a11464d"
+  },
+  "assets/answerability_atlas_synthesis/figures/deployment_funnel.png": {
+    "alt": "Out of 48 conditions, budgets 32, 64 and 128 bought both candidates in 38, 48 and 48 cases, measured both in 1, 25 and 48, and shortlisted both in 0, 14 and 43.",
+    "sha256": "8ce6269586f98dc96ff7c98daac261f74de3ae26c98490312ef7c44e9c7132ef"
+  },
+  "assets/answerability_atlas_synthesis/figures/headroom_correction.png": {
+    "alt": "At budgets 32 and 64 the two estimates coincide. At 128, adding two competitors lowers mean headroom from about 0.052 to 0.035, below the 0.04 threshold.",
+    "sha256": "9aaf481577a4e2720ca0373d53f8ef6f3716e0b26641d0c0a0d16870e8178ac5"
+  },
+  "assets/assurance_shift_learning/figures/figure_1_qualified_envelope.png": {
+    "alt": "Qualified use sits inside a ring of unresolved weaknesses. Beyond it, ability is unknown. Evidence can move the boundary, while authority or hazard can prohibit use independently.",
+    "sha256": "71fdbda68888bb96dfc23216fb7ef74c2db508729c3df96da887845cfb4a2709"
+  },
+  "assets/assurance_shift_learning/figures/figure_2_boundary_bundle.png": {
+    "alt": "Pair a near miss with its context and a minimal correction. Check which steps should stay unchanged, find a valid neighboring case, challenge the repair and specify when to undo it.",
+    "sha256": "5de91956b5d50cdf133550a0cc9f02d35c0dec7acb07418a7a5dc58421998545"
+  },
+  "assets/assurance_shift_learning/figures/figure_3_assurance_shift_curves.png": {
+    "alt": "In this illustration, more positive examples yield diminishing returns. Selection peaks midway, then boundary repair and assurance become the most valuable uses of effort.",
+    "sha256": "548fc613b9d315084ea2c22312774816bcce553a2531bf39a5025c8646026d18"
+  },
+  "assets/assurance_shift_learning/figures/figure_4_grbl_lifecycle.png": {
+    "alt": "An incident goes through quarantine, verification and attribution before repair. Challenge and shadow tests precede deployment. Monitoring can lead to recovery, revalidation or retirement.",
+    "sha256": "36a717b964656ca54dfe104d3d7823240c68b7c48b653fc8b8a6aaea155c7f29"
+  },
+  "assets/circle_certificates/figure.svg": {
+    "alt": "As the pool grows from 8 to 124 requests, the rounded mixture needs 3 to 32 disclosures. Exact completion needs one throughout.",
+    "sha256": "fac83eb805f63329c65fc7b1cb89636e0a02dd068754613d3b227ead5ea3afad"
+  },
+  "assets/circle_decisions/figure.svg": {
+    "alt": "As the perturbation grows, the conditional rule’s chance of picking the better action rises from near zero to about 83%. The sampled rule stays near 100% before dipping to about 94%.",
+    "sha256": "9b13ab4a93c21491bf051514e589ab8440f1dd7a14e9b6821806a9173888d4bf"
+  },
+  "assets/circle_feedback/memory.svg": {
+    "alt": "With zero, one and two bits of memory, fixed costs are 42, 27 and 27. Adaptive costs are 33, 27 and 25. The savings disappear at one bit and return at two.",
+    "sha256": "17b47cca68ce8e943e807d106bcc3d5cf17260d27fab13e489178cce102c9376"
+  },
+  "assets/circle_hindsight/figure.svg": {
+    "alt": "Pilot gains in millinats per token are 17.34 on the same path, 3.033 on fresh paths and 3.989 for the fixed choice. Replication gains of 0.1229 and 0.1024 both fall below 0.5.",
+    "sha256": "609d4f96ffecee09ed441f90dc540b8f3c21882f656fa10db35f5c24a19016b0"
+  },
+  "assets/circle_observation/figure.svg": {
+    "alt": "In the endpoint family, savings against immediate or never approach 100% while the best prefix closes the gap. In the prefix family both savings curves almost coincide near 10%.",
+    "sha256": "933a10423dbb9613b67f3b01f55816e49400655a53681d50f1d51c375ac378d9"
+  },
+  "assets/circle_screening/figure.svg": {
+    "alt": "The minimum label brackets lie below all three procedures for both models. The best subset needs 91 to 127 labels for Qwen2.5 and 48 to 61 for SmolLM2.",
+    "sha256": "8e8fa98f597991ea89058465a3ead0bd02c2f9583d151797186f2573f05f29db"
+  },
+  "assets/circle_selector/figure.svg": {
+    "alt": "Stopping covers 12 tasks with a fixed choice and adds 2 with hindsight. Routing covers 21 and adds 2. Neither menu covers all 32 tasks.",
+    "sha256": "925b30c4899cc0b214811b6a575492c3ff79f28c4314ffa8dd683aac1a8bb1ff"
+  },
+  "assets/compiling_civilization_cmtq/figures/figure_1_three_axes.png": {
+    "alt": "Three scales progress independently from unexamined to monitored use, advice to enforced checks, and reading data to changing protocols. Moving up one scale leaves the others open.",
+    "sha256": "11b0430f7d101875c840ab5b948f6163d5c3136c5970881b456067e8eb1db424"
+  },
+  "assets/compiling_civilization_cmtq/figures/figure_2_three_loop_architecture.png": {
+    "alt": "Inheritance records methods. Execution draws from a qualified registry. The evolution loop uses outcomes, costs and failures to test revisions and update the registry.",
+    "sha256": "3f83321f9377afefc4be72848a8c1bcfbe94e8c10a816ab681adb42eb77bee7e"
+  },
+  "assets/compiling_civilization_cmtq/figures/figure_3_control_envelope.png": {
+    "alt": "A central reasoner exchanges information with code, typed memory, independent verifiers and people. A runtime underneath coordinates selection, escalation and commitment.",
+    "sha256": "2dbe997926f4c18697314f98e972cf88bd2d02e440cf5e2831c3ecfe21f2706f"
+  },
+  "assets/compiling_civilization_cmtq/figures/figure_4_protocol_lifecycle.png": {
+    "alt": "A proposed protocol passes admission, sandbox tests, evaluation and qualification before staged use. Monitoring can send it through quarantine and rollback to a new evaluation.",
+    "sha256": "3d20eb1c729e7fc6ef85a2ffc2cd29c76b88855d05bf7d663ca2035446f2b5e2"
+  },
+  "assets/learning_compute_topology/figures/fig01_learning_execution_compute.png": {
+    "alt": "Learning decisions determine a graph of operations, which a scheduler places on physical hardware. Telemetry, capacity limits and failures can affect how the plan runs.",
+    "sha256": "0c78ee7ea152c105a639488115c4b30c04d691807819518ba3ee82e8a2d59156"
+  },
+  "assets/learning_compute_topology/figures/fig02_multiplex_semantic_topologies.png": {
+    "alt": "Two branches share a starting model and an evaluator. Their outputs, feedback, archived examples and the controller’s decisions travel along different paths.",
+    "sha256": "668956eb87866e4608a7d3058bd1a9f5f6571c391a14ad3e6ca16e95586a7823"
+  },
+  "assets/learning_compute_topology/figures/fig03_fork_vs_decompose.png": {
+    "alt": "Decomposition sends complementary parts to a router for joint use. Forking gives one parent several alternative futures that can compete.",
+    "sha256": "3f567a50444c9c66649a108e1275170f79caaf21243fd31bb08559cfe3af3811"
+  },
+  "assets/learning_compute_topology/figures/fig04_integration_forest.png": {
+    "alt": "Branches A and B merge, C supplies a distilled result and D becomes a tool. The routing system combines these outputs and tests them together.",
+    "sha256": "dc5a549011d1cd710d7f8b01ad924eda00d9c60f47b54941acf8407d995afd9d"
+  },
+  "assets/learning_compute_topology/figures/fig05_abvi_reference_architecture.png": {
+    "alt": "A controller allocates branches and schedules work. Evaluators judge candidates before integration. Retained knowledge, rejected results and hardware feedback inform later allocations.",
+    "sha256": "78229c9620d8d3a7feac64af197688d0249de185d452898cde759a32b03927e8"
+  },
+  "assets/learning_compute_topology/figures/fig06_topology_conditioned_scaling.png": {
+    "alt": "In the illustrative curves, sequential learning leads early, branching takes over and evaluator-balanced search leads at high budgets. The dashed frontier follows the best curve.",
+    "sha256": "e41ffbddb1df7ec63aba3add35e2ebb2683fe70ced17ab59b198f36d5af34eab"
+  },
+  "assets/learning_compute_topology/figures/fig07_lcnf_comparison.png": {
+    "alt": "Sequential training updates after one gradient. Parallel training aggregates gradients before updating. Federated averaging updates each client locally before merging.",
+    "sha256": "dd8c9ba536f8988c773d8f8b10ccf9f7cca55c72af5b0a26476c3073b5929ea7"
+  },
+  "assets/learning_compute_topology/figures/fig08_search_topology_phase.png": {
+    "alt": "In this toy grid, fork-and-select wins most cells. Serial search wins near low error and low ruggedness. Persistent islands and ABVI win in pockets and along the high-ruggedness edge.",
+    "sha256": "735ec1206991c8af074f8eb97164a0af60ddd742b911bf24bbf6c3128d0ef6cc"
+  },
+  "assets/learning_compute_topology/figures/fig09_synchronization_phase.png": {
+    "alt": "In the toy model, higher communication costs favor more local steps between synchronizations. Greater differences between clients generally favor fewer steps at a given cost.",
+    "sha256": "c56c5655159e539427be3025b2f72680765c3bd462eca3d5543d306462107adc"
+  },
+  "assets/learning_compute_topology/figures/fig10_integration_operator_phase.png": {
+    "alt": "The model favors merging compatible branches, distillation at intermediate incompatibility and modular composition when capacity permits. Selection occupies a small low-capacity region.",
+    "sha256": "944992c42ca66baa56153eff9d8e14f5100ddea656765bb19c1d7393858a1f16"
+  },
+  "assets/learning_compute_topology/figures/fig11_retained_learning_bottleneck.png": {
+    "alt": "If both evaluation and integration outpace discovery, discovery limits progress. Otherwise the slower stage constrains learning. A diagonal band marks a shared downstream bottleneck.",
+    "sha256": "2c4d9c021f549bddfe9a4e20ca9083fe1f4dfb2c90adbf2cfc8e5a93775310ec"
+  },
+  "assets/learning_compute_topology/figures/fig12_adaptive_causal_refinement.png": {
+    "alt": "The model favors coarse treatment at low benefit relative to cost and monitoring at intermediate benefit. At high benefit, concentrated uncertainty favors local refinement over a full branch.",
+    "sha256": "9d5cad831f89e6eaa2e9c2d0842eaf020071e39d3e64bf4b38757aa3d9cce93b"
+  },
+  "assets/learning_compute_topology/figures/fig13_reversible_integration.png": {
+    "alt": "Low confidence or high value in retaining alternatives favors archiving or composition. As confidence rises and that value falls, the policy moves through trials and reversible merges to commitment.",
+    "sha256": "8c4c0dd8ad76a19c14f186098740f4b560f6245e6b9bc9612e02c09e63ef5f3e"
+  },
+  "assets/reflexive_model_world_systems/figures/figure_1_reflexive_closure.png": {
+    "alt": "The world supplies observations for a model. Deploying it changes the world, which then supplies evidence to train the next model.",
+    "sha256": "ae63f2bca28aaaf432cfc0b84015cb246ff95b2aa770aa772a39f6671673c744"
+  },
+  "assets/reflexive_model_world_systems/figures/figure_2_beauty_diversity.png": {
+    "alt": "In the simulation, both single-score policies drive appearance diversity nearly to zero. Multiple models with exploration retain about 90% of the initial spread. Passive drift stays near 100%.",
+    "sha256": "07cff4dd5bed64132a69227da9a72b94ebb893aaf23bb40520fdf94bca512e45"
+  },
+  "assets/reflexive_model_world_systems/figures/figure_3_preference_diversity.png": {
+    "alt": "Preference diversity approaches zero when preferences adapt to the single score. With appearance changes alone it stays near 100%. Multiple models with exploration retain about 85%.",
+    "sha256": "503692ea9c14d13dc3101315597784da725b2f2969c7df24a3df4cd071594002"
+  },
+  "assets/reflexive_model_world_systems/figures/figure_4_counterfactual_label_mismatch.png": {
+    "alt": "After two deployment rounds, naive retraining raises excess Brier error for baseline risk to about 0.025. The causal adjustment keeps it near zero.",
+    "sha256": "eca3afa393f52a8fda4c81d1518c6826b00b005c31cc7715f6608e36fb299494"
+  },
+  "assets/reflexive_model_world_systems/figures/figure_5_baseline_risk_underestimation.png": {
+    "alt": "Mean predicted risk falls from about 0.415 to 0.312 after two rounds of naive retraining. The adjusted estimate tracks the original risk through round 14.",
+    "sha256": "a623a3b41e5d97a6c7c5f3bd79568ce165643ab0949add84e3496b020b7d1165"
+  },
+  "assets/reflexive_model_world_systems/figures/figure_6_evidence_ancestry_js.png": {
+    "alt": "Divergence stays near zero for independent observations and simulations. It levels off near 0.25 for model-generated data and 0.54 for model-selected human records and recursive replacement.",
+    "sha256": "984c0e60a25aa46179221a7bc2e8c7d46582bc7e3e7a13bad655360a09b2c7e3"
+  },
+  "assets/reflexive_model_world_systems/figures/figure_7_evidence_ancestry_tail.png": {
+    "alt": "Independent sources retain roughly the full tail. Model-generated data retain about a quarter. Model-selected human records and recursive replacement retain only a few percent.",
+    "sha256": "e276c3a0ca79d9aeb89f7eb19819f975b1c745d9359ce3b315d9a61ad67378d6"
+  }
+}
