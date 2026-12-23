@@ -1,5 +1,6 @@
 """Registered sources, assigned chapters and hosted manuscripts are different sets."""
 from pathlib import Path
+from urllib.parse import quote
 import json, re, collections, html
 from html import escape as e
 from addresses import shard
@@ -86,6 +87,9 @@ def build(src,out,page,save,book,by,papers):
         records.append(r);chunks[shard(i)][i]=r
     save(out/'sources.json',dict(book=book,records=records))
     for k,v in chunks.items():save(out/'sources'/(k+'.json'),dict(book=book,entries=v))
+    parts=load(ROOT/'book_structure.json')['parts']
+    families={c['id']:p['title'] for p in parts for c in p['chapters']}
+    owners={o['chapter_id']:o for u in load(src/'reader/conclusion-claim-crosswalk.json')['units'] for o in u['owners']}
     nav=[];search=[]
     for j in range(0,len(records),24):
         subset=records[j:j+24];file=subset[0]['path'].split('#')[0]
@@ -93,8 +97,14 @@ def build(src,out,page,save,book,by,papers):
         nav.append(link(file,label));items=''
         for r in subset:
             i=r['id']
-            search.append([r['title'],r['path'],r['kind'],r['credit'],r['year'],r['status'],[u['chapter'] for u in r['uses']],' '.join(r['aliases']+[u['url'] for u in r['uses']]),bool(r['hosted'])])
-            actions=[]
+            topics=sorted({families[u['chapter']] for u in r['uses']})
+            states=sorted({owners[u['chapter']]['support_state'] for u in r['uses']})
+            tasks=['Read manuscript'] if r['hosted'] else []
+            if any(u['passages'] for u in r['uses']):tasks.append('Trace a passage')
+            if r['original'] or r['doi'] or r['arxiv']:tasks.append('Check original')
+            search.append([r['title'],r['path'],r['kind'],r['credit'],r['year'],r['status'],[u['chapter'] for u in r['uses']],' '.join(r['aliases']+[u['url'] for u in r['uses']]),bool(r['hosted']),topics,states,tasks])
+            cite=' · '.join(filter(None,[r['credit'],r['title'],r['year'],r['version'],r['original'] or r['doi'] or r['arxiv'] or r['hosted'],i,book]))
+            actions=[f'<a download="{e(i)}.txt" href="data:text/plain;charset=utf-8,{quote(cite,safe="")}">Download citation</a>']
             if r['hosted']:actions.append(link(r['hosted'],'Read manuscript'))
             if r['original']:actions.append(link(r['original'],'External record'))
             if r['doi']:actions.append(link('https://doi.org/'+r['doi'],'DOI '+r['doi']))
@@ -107,9 +117,13 @@ def build(src,out,page,save,book,by,papers):
                 raw=(bib/'external.bib').read_text()
                 citation=re.search(r'^@\w+\{'+i+r',.*?^\}',raw,re.M|re.S)[0]
                 detail=f'<p>Reported measurements from the paper. The compiled start supplies a rule. Existence, discovery and the cost of sending a program are separate questions. The fourth condition is proposed and unobserved here.</p><details><summary>Copy BibTeX</summary><pre>{e(citation)}</pre><button class="btn" data-copy>Copy entry</button><span role="status"></span></details>'
+            if not (r['original'] or r['doi'] or r['arxiv'] or r['hosted']):
+                detail+='<p>No primary document linked. Inspect the assignment before using this record.</p>'
             uses=''
             for u in r['uses']:
                 refs=' · '.join(link(url,'PDF page '+url.split('=')[-1]) for url in u['locators'] if '#page=' in url)
+                for pos,url in enumerate(u['passages'][1:],2):
+                    refs+=' · '+link(url,f'Passage {pos}')
                 lead='Passage' if u['passages'] else 'Chapter'
                 note=''.join(f'<p><strong>{name}</strong> · {e(u[key])}</p>' for key,name in [('claim','Interpretation'),('result','Reported finding'),('limit','Limit'),('proposal','Try next')] if u.get(key))
                 uses+=f'<li>{e(u["scope"])} · {lead} · {link(u["url"],u["title"])} · {link(u["bibliography"],"Bibliography")} {refs}{note}</li>'
@@ -121,8 +135,13 @@ def build(src,out,page,save,book,by,papers):
     filters=''
     for k,options in [('kind',{r['kind'] for r in records}),('year',{r['year'] for r in records}),('status',{r['status'] for r in records}),('chapter',set(chapters))]:
         filters+=f'<label>{k.title()} <select name="{k}"><option value="">All</option>'+''.join(f'<option>{e(v)}</option>' for v in sorted(options) if v)+'</select></label>'
+    for name,title,j in [('family','Book part',9),('support','Associated chapter claim',10),('task','Task',11)]:
+        options=sorted({a for row in search for a in row[j]})
+        filters+=f'<label>{title} <select name="{name}"><option value="">All</option>'+''.join(f'<option>{e(v)}</option>' for v in options)+'</select></label>'
     page('library/index.html','Sources in context',box('Sources in context',f'''<p>{len(records)} registered sources · {len(external)} external references · {len(catalog)} hosted manuscripts. <a href="/products/evidence-registry/bibliographies/">Browse the chapter bibliographies</a> or <a href="/papers/">open the paper library</a>. A chapter use records where to read. Check the claim separately.</p>
-<form id="sources" hidden><label>Title, phrase or identifier <input name="words" type="search" class="field"></label><label>Author or credit <input name="credit" type="search"></label><div class="row">{filters}<label><input type="checkbox" name="hosted"> Available here</label><button type="reset" class="btn">Reset</button></div></form>
+<p>Chapter support describes the associated claim. A source assignment alone grants no support.</p>
+<form id="sources" hidden><label>Title, phrase or identifier <input name="words" type="search" class="field"></label><label>Author or credit <input name="credit" type="search"></label><div class="row">{filters}<label><input type="checkbox" name="hosted"> Available here</label><button type="reset" class="btn">Reset</button><button type="submit" class="btn">Show matches</button></div>
+<a id="share-filters" href="/explore/library/">Share these filters</a> · Includes the words and author you enter. Keep private queries off shared links.</form>
 <p id="found" role="status"></p><ol id="matches"></ol><script id="register" type="application/json">{searches}</script><script defer src="/explore/library.js"></script>
 <h2>Browse by title</h2><p>Each list contains up to 24 entries. <a href="/explore/sources.json">Download the register</a>.</p><div class="row">{' · '.join(nav)}</div>
 <h2>Hosted papers and their uses</h2><p>Pin a paper while reading. When credits or dates are missing, consult the title page.</p><div id="hosted">{papers}</div>'''))

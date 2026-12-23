@@ -100,7 +100,14 @@ def views(src,out,page,nodes,save,book):
                 end=items[edge[other]]
                 connected[edge[key]].append(f'<li>{word} · {e(items[edge["from"]]["title"])} {e(label)} {e(items[edge["to"]]["title"])} · {link(graph(end["id"]),"Inspect relationship")}</li>')
 
+    by_unit={u['unit_id']:u for u in load(src/'reader/conclusion-claim-crosswalk.json')['units']}
     for n in nodes:
+        unit=by_unit[n['id']]
+        first=arguments[unit['owners'][0]['core_claim_id']]
+        nearby=reading.get(f"unit-{int(n['id'][-2:])-1:02}") or reading['unit-02']
+        context=f'''<p>Background · {link('#'+nearby['id'],nearby['label'])}. {e(nearby['question'])}</p>
+<p>Challenge · {e(first['rival'])}</p><p>{link(first['exercise'],'Try a case')} · {e(first['question'])}</p>
+<p>{link('#'+n['id'],'Link to this unit')} · {link('/explore/evidence/#'+first['id'],'Inspect the related claim')}</p>'''
         x,y=n['x'],n['y']
         refs=''
         for dest in n['links']:
@@ -108,10 +115,10 @@ def views(src,out,page,nodes,save,book):
             why='Reading sequence' if abs(int(dest[-2:])-int(n['id'][-2:]))==1 else 'Cross-reference'
             refs+=f'<li>{why} to {link("#"+dest,other["label"])} · {e(other["question"])}</li>'
             mesh+=f'<line stroke="#93abd5" x1="{x}" y1="{y}" x2="{other["x"]}" y2="{other["y"]}"/>'
-        cards+=f'<details class="reading-group"><summary>{n["id"][-2:]} · {e(n["label"])}</summary><article id="{n["id"]}"><small>{e(n["group"])} · {n["id"]}</small><h2>{e(n["label"])}</h2><p>{e(n["question"])}</p>{link("/"+n["path"],"Read the unit")} · {link(graph("reader_unit:"+n["id"]),"Typed research graph")}<ul>{refs}</ul><details><summary>Research links and direction</summary><ul>{"".join(connected["reader_unit:"+n["id"]]) or "<li>No typed link recorded.</li>"}</ul></details><a href="#overview">Return to map</a></article></details>'
+        cards+=f'<details class="reading-group"><summary>{n["id"][-2:]} · {e(n["label"])}</summary><article id="{n["id"]}"><small>{e(n["group"])} · {n["id"]}</small><h2>{e(n["label"])}</h2><p>{e(n["question"])}</p>{link("/"+n["path"],"Read the unit")} · {link(graph("reader_unit:"+n["id"]),"Typed research graph")}{context}<ul>{refs}</ul><details><summary>Research links and direction</summary><ul>{"".join(connected["reader_unit:"+n["id"]]) or "<li>No typed link recorded.</li>"}</ul></details><a href="#overview">Return to map</a></article></details>'
     for n in nodes:
         mesh+=f'<a href="#{n["id"]}" aria-label="{e(n["label"])}"><circle fill="#244fe6" cx="{n["x"]}" cy="{n["y"]}" r="17"/><text x="{n["x"]}" y="{n["y"]+5}" fill="white" text-anchor="middle">{n["id"][-2:]}</text></a>'
-    page('map/index.html','Reading connections',box('Reading connections',f'<p>Choose a numbered unit. The list gives the direction of each reading link. The groups are editorial. Proximity carries no evidence weight.</p><p><a href="/{GRAPH}">Research graph</a> · <a href="/{GRAPH}dictionary.html">Dictionary</a> · <a href="/{GRAPH}works.html">Works</a> · <a href="/terminology/subject-index.html">Subjects</a> · <a href="/terminology/concordance.html">Concordance</a></p><details id="overview" open><summary>Map and zoom</summary><input type="range" id="mapzoom" aria-label="Map magnification" min="100" max="230" value="100"><div style="overflow:auto"><svg viewBox="25 25 970 700" aria-label="Reader unit connections">{mesh}</svg></div></details>'+cards))
+    page('map/index.html','Reading connections',box('Reading connections',f'<p>{ " · ".join(link("#unit-"+k,reading["unit-"+k]["label"]) for k in ("13","12","14","10","24")) }</p><p>Choose a numbered unit. The list gives the direction of each reading link. The groups are editorial. Proximity carries no evidence weight.</p><p><a href="/{GRAPH}">Research graph</a> · <a href="/{GRAPH}dictionary.html">Dictionary</a> · <a href="/{GRAPH}works.html">Works</a> · <a href="/terminology/subject-index.html">Subjects</a> · <a href="/terminology/concordance.html">Concordance</a></p><details id="overview" open><summary>Map and zoom</summary><input type="range" id="mapzoom" aria-label="Map magnification" min="100" max="230" value="100"><div style="overflow:auto"><svg viewBox="25 25 970 700" aria-label="Reader unit connections">{mesh}</svg></div></details>'+cards))
     downloads=[]
     for p in sorted(src.rglob('*')):
         if p.suffix not in ['.py','.zip'] or 'latest' in p.relative_to(src).parts:continue

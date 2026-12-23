@@ -242,6 +242,10 @@ def pages(src,out,nodes,ui,models,volumes):
 <p><a href="/training/guide.html#ticket-bridge">27 valid tickets, 22 wrong stops</a> · <a href="{front.REFLEX}">What if a system changes what we see?</a></p>
 <p><a href="/reader/quickstart.html#scoped-writer">Build a writer</a> · <a href="/reader/quickstart.html#retry-table">Decide whether to retry</a> · <a href="/llms.txt">Agent chapter index</a></p></div>
 <div class="wrap tiles">{tiles}</div>
+<section class="wrap story"><h2>Trace a result through the book</h2>
+<p>Start in the <a href="/products/narrative-book/">narrative book</a>, inspect the <a href="/products/architecture-reference/">architecture reference</a> for implementation details and use the <a href="/products/evidence-registry/">evidence registry</a> to check a case. All three views use this book revision.</p>
+<p><a href="/appendices/B_glossary.html">Glossary</a> · <a href="/terminology/subject-index.html">Subject index</a> · <a href="/chapters/open-research-agenda-and-bibliography-plan.html">Research agenda</a> · <a href="/appendices/J_release_editions.html">Release editions</a> · <a href="/versions/index.json">Version index</a></p>
+<p><a href="/explore/decisions/">Review decisions</a> · <a href="/explore/evolution/">Checkpoint families</a> · <a href="/explore/backup/">Recover an older link</a></p></section>
 <div class="wrap investigations"><h2>Continue investigating</h2>
 <a href="{pair('google/gemma-3-12b-pt','google/gemma-4-12B-it')}">Compare two 48-layer models</a>
 <a href="/training/guide.html">Train a model</a><a href="/inference/guide.html">Improve inference</a>
