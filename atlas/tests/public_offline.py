@@ -50,6 +50,13 @@ def check(site):
             doc = (root/'read'/(v['id']+'.html')).read_text()
             assert all(f'id="{s["anchor"]}"' in doc for s in v['sections'])
         assert len(rendered)==142
+        guide = (site/'explore/agents/index.html').read_text()
+        for obsolete in ('authenticated connection', 'installed app', 'trusted offline copy', 'Download the Site reader'):
+            assert obsolete not in guide
+        for args in (['asi-is-a-stack-not-a-model#core-claim'],
+                     ['--open','claim:governed-usefulness.held-out-local-policy-effect']):
+            reply = subprocess.check_output([sys.executable,'-ISB','explore/lookup.py','.',*args], cwd=root)
+            assert json.loads(reply)['queries'][0]['revision']==catalog['source_commit']
         subprocess.run(['node',HERE/'public_tools.cjs',root], check=True)
         subprocess.run(['node',HERE/'offline_browser.cjs',root], check=True)
         target = root/'agent/sections/asi-is-a-stack-not-a-model/core-claim.json'

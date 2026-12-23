@@ -60,6 +60,24 @@ def prepare(src, root, revision):
     doc = doc.replace('The connected edition may be older. ', '')
     doc = doc.replace('A connected Site can offer the same calls at <code>/mcp</code>. Authentication is separate from the book client.',
                       'All seven operations run on your machine. This static website has no server endpoint.')
+    doc = doc.replace('Use the command below offline or call <code>inspect_claim</code> with the same ID and revision through an authenticated connection.',
+                      'Choose <code>inspect_claim</code> above or repeat the request in the compact edition.')
+    # The older Python reader needs the full product tree. Never direct
+    # someone with the compact ZIP to files excluded from that edition.
+    start = doc.index('<p><a href="/explore/read_book.py" download>')
+    end = doc.index('<h2>Check a claim before citing it</h2>', start)
+    doc = doc[:start] + doc[end:]
+    start = doc.index('<h2>Resume an investigation</h2>')
+    end = doc.index('<p>Search here accepts', start)
+    doc = doc[:start] + ('''<h2>Resume an investigation</h2>
+<p>Keep a <a href="/explore/backup/">private backup</a> of your notebook. To check a citation offline, use the passage operation with its original revision and ID. Compare the returned excerpt with your saved text. Keep the original if they disagree.</p>
+<details><summary>Working with a full publication build?</summary>
+<p>Two additional Python tools need the complete tested site directory, including its manifest and evidence products. They are separate from the compact download. Use <a href="/explore/read_book.py" download>read_book.py</a> for the publication index and <a href="/explore/open_packet.py" download>open_packet.py</a> for an exported public context packet. Check the manifest digest independently before opening a packet. Never send your private backup.</p></details>''') + doc[end:]
+    doc = doc.replace('The book client searches the canonical publication. The file client adds this edition’s directory. ', '')
+    doc = doc.replace('Use the <a download href="/explore/lookup.py">standard-library client</a> from this edition.',
+                      'The compact download includes a <a download href="/explore/lookup.py">Python client</a>. From its extracted folder, use Python 3.11 or later.')
+    doc = doc.replace(' or supply an HTTP root in place of the directory.', '.')
+    doc = doc.replace('in this edition run <code>python3', 'in the extracted compact edition run <code>python3')
     heading='<h1>Verify one answer</h1>'
     book.require(doc.count(heading)==1,'Check public agent entry')
     panel=(book.HERE/'operations.html').read_text()
@@ -101,7 +119,7 @@ def delivery(src, root, revision):
             transport='local-stdin', path_base=book.PUBLIC)
         book.save(index,info)
         llms = root/prefix/'llms.txt'
-        llms.write_text(llms.read_text().replace('# The ASI Stack\n', '# The ASI Stack\n\n[Seven local research operations]('+BASE+'explore/operations.json) · [Interactive examples]('+BASE+'explore/agents/#try-tools)\n',1).replace('](/explore/read_book.py)',']('+BASE+'explore/read_book.py)')
+        llms.write_text(llms.read_text().replace('[Site reader]', '[full publication reader]').replace('# The ASI Stack\n', '# The ASI Stack\n\n[Seven local research operations]('+BASE+'explore/operations.json) · [Interactive examples]('+BASE+'explore/agents/#try-tools)\n',1).replace('](/explore/read_book.py)',']('+BASE+'explore/read_book.py)')
                         .replace('](/agent-index.json)',']('+BASE+'agent-index.json)'))
 
     import subprocess, json
