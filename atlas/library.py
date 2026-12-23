@@ -8,6 +8,39 @@ from collections_site import REG, link, box, load
 
 ROOT=Path(__file__).resolve().parents[1]
 SHAW='ext_shaw_transformer_mdl_2026'
+
+# Reader access observed for this edition. Keep the recorded origins intact in
+# the research inventory. Recheck access before linking a replacement original.
+RESTRICTED = frozenset({
+    'coilmoecot', 'moecot', 'moecot_md', 'orcp_moecot', 'road_to_agi',
+    'talos_md', 'coherence_exchange', 'vcm_editable',
+})
+MISSING = 'field_of_god_ai_constitution'
+
+
+def source_note(identifier, book):
+    if not re.fullmatch(r'[a-zA-Z0-9_-]+', identifier) or not re.fullmatch('[0-9a-f]{40}', book):
+        raise ValueError('Invalid source note destination')
+    path = f'sources/source_notes/{identifier}.md'
+    if not (ROOT/path).is_file():
+        raise ValueError('Missing source note for '+identifier)
+    return link(f'https://github.com/corbensorenson/asi-stack-book/blob/{book}/{path}',
+                'Read the book’s source note')
+
+
+def appendix_sources(path, doc, book):
+    if path not in ('appendices/A_source_matrix.html', 'appendices/G_corben_source_corpus.html'):
+        return doc
+    inventory = {r['id']: r for r in load(ROOT/'sources/source_inventory.json')}
+    for identifier in sorted(RESTRICTED | {MISSING}):
+        original = link(inventory[identifier]['url'], 'source')
+        if doc.count(original) != 1:
+            raise ValueError('Recheck source access for '+identifier)
+        label = 'Original link unavailable' if identifier == MISSING else 'Original has limited access'
+        doc = doc.replace(original, label+'. '+source_note(identifier, book))
+    return doc
+
+
 def build(src,out,page,save,book,by,papers):
     bib=src/REG/'bibliographies'
     catalog={r['source_id']:r for r in load(ROOT/'papers/paper_library.json')['records']}
@@ -118,7 +151,7 @@ def build(src,out,page,save,book,by,papers):
                 citation=re.search(r'^@\w+\{'+i+r',.*?^\}',raw,re.M|re.S)[0]
                 detail=f'<p>Reported measurements from the paper. The compiled start supplies a rule. Existence, discovery and the cost of sending a program are separate questions. The fourth condition is proposed and unobserved here.</p><details><summary>Copy BibTeX</summary><pre>{e(citation)}</pre><button class="btn" data-copy>Copy entry</button><span role="status"></span></details>'
             if not (r['original'] or r['doi'] or r['arxiv'] or r['hosted']):
-                detail+='<p>No primary document linked. Inspect the assignment before using this record.</p>'
+                detail+=f'<p>{source_note(i,book)} for context and limits. This record summarizes the source. It does not include the primary document.</p>'
             uses=''
             for u in r['uses']:
                 refs=' · '.join(link(url,'PDF page '+url.split('=')[-1]) for url in u['locators'] if '#page=' in url)

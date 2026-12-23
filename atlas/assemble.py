@@ -236,6 +236,8 @@ def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=
     print('Release',sha(encode(index)),len(rows)+1,'files',sum(r[1] for r in rows.values())+len(encode(index)),'bytes')
 
 def enhance(p,doc,ui,src,nodes):
+    from library import appendix_sources
+    doc=appendix_sources(p,doc,BOOK)
     if p.startswith('papers/') and p!='papers/index.html':
         doc=doc.replace('</head>','<meta name="atlas-paper" content="'+p+'"></head>')
     doc=doc.replace('return filterRegex.test(href) || localhostRegex.test(href)','return new URL(href, location.href).origin === location.origin || filterRegex.test(href) || localhostRegex.test(href)')
