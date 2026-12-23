@@ -52,7 +52,7 @@ body .atlas-actions details[open]{background:var(--u-wash);padding:1rem;min-widt
 .u-reality{padding:1rem;background:var(--u-wash);color:var(--u-ink);border-inline-start:3px solid var(--u-link);margin-block:1rem}
 .u-narrow main.content{max-width:36rem!important;justify-self:center}
 @media print{.u-steps,.reading-options{display:none}.u-reality{break-inside:avoid}}
-.u-course{display:block;max-width:100%;padding:.8rem 1rem;margin-block:1rem;border-left:3px solid var(--u-link);background:var(--u-wash);color:var(--u-ink);font:1rem/1.55 StackText,system-ui,sans-serif}
+.u-course{display:block;max-width:100%;padding:.8rem 1rem;margin-block:1rem;border-left:3px solid var(--u-link);background:var(--u-wash);color:var(--u-ink);font:1rem/1.55 system-ui,sans-serif}
 .u-course p{margin:.45em 0 0}
 .u-course a{color:var(--u-link);text-underline-offset:.2em}
 .u-course button{background:var(--u-press);color:white;border:none;border-radius:.4rem;padding:.7rem;margin-right:1rem}
