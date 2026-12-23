@@ -1,6 +1,24 @@
-# Release status · private version 29 · 23 December 2026
+# Release status · private version 31 · 23 December 2026
 
 The [Site](https://the-asi-stack.corben-workmail.chatgpt.site/) remains owner-only. [GitHub Pages](https://corbensorenson.github.io/asi-stack-book/) remains public and canonical. **Hold public access.**
+
+| Item | Verified identity |
+|---|---|
+| Book and Pages artifact | `a2bf992f9610d580439da106667181c9b23b30f9` from [run 51305764406](https://github.com/corbensorenson/asi-stack-book/actions/runs/51305764406) |
+| Application adapter | `816b5734db5451c3607577d4aa6833e7487cf428` |
+| Private release manifest | `a689d867e4f0d32fc1864a555113555c494cf05bc8d527a55bdafcc5ed49eb62` |
+| Site source | `bebba492eb7987619616d96a7d10c8a9c662cb70` |
+| Owner-only recovery target | Version 29, manifest `a816ef9884017f23664a7df5c3227677fe890fbd27e2059de46a219972508484` |
+
+[Private supersession work order](SUPERSESSION.md) · [Release and recovery checks](PRIVATE-RELEASE.md)
+
+Version 31 exposes the seven routes, a cross-collection search, 34 source summaries and a portable reader. Two builds agreed. Local checks covered 26,472 routes, 171,139 links, 15,263 search destinations and 14 previous readers. All 71 advertised download checks and 37 commands across 29 archives passed. A fresh recovery from the retained packs passed offline case replay.
+
+The 31 → 29 → 31 rehearsal preserved a synthetic note and restored the open tab. Four surveys each covered 251 destinations including the original responses behind 86 pages with provider markup. Signed-out controls were denied. Connected tools briefly returned a mix of old and new revisions. Reject such samples. All 14 responses from seven tools matched after stabilization and again after recovery, including three required refusals.
+
+**Still private.** Resolve the decisions [before opening](#before-opening). Zero pages were eligible in the private indexing test. The 356 eligible pages in the offline projection are a rehearsal. A different hostname cannot keep serving a github.io link once Pages is disabled.
+
+## Earlier verification · version 29
 
 | Item | Verified identity |
 |---|---|
@@ -58,7 +76,7 @@ A synthetic note survived the 27 → 25 → 27 recovery drill and the original t
 
 Follow the [operating checklist](PRIVATE-RELEASE.md). The owner wants the whole collection represented with existing licenses unchanged and zero additional spending. Resolve mixed works, model and task inputs, embedded material, notices and quotations. Verify platform retention, remix settings, overage prevention, incident coverage, independent access and accessibility.
 
-Retain versions 25, 27 and 29 with their verified object sets. Version 25 shares the filtered inventory but lacks the 42 descriptions. Older versions with unfiltered links must remain owner-only. Require a separately cleared fallback before public operation. Public access, canonical promotion and retirement of Pages each need a separate decision.
+Retain versions 25, 27, 29 and 31 with their verified object sets. Version 25 shares the filtered inventory but lacks the 42 descriptions. Older versions with unfiltered links must remain owner-only. Require a separately cleared fallback before public operation. Public access, canonical promotion and retirement of Pages each need a separate decision.
 
 ## Superseded U planning record
 

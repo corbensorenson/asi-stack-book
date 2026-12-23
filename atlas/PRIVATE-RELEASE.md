@@ -12,9 +12,15 @@ python3 -B atlas/candidate.py build --bundle "$BUNDLE" --history "$V4" --baselin
   --pin "$BUNDLE_MANIFEST_SHA256" --out "$READING" --reading
 ```
 
-Omitting `--reading` preserves the full private research interface. The reading profile offers literal search in one volume and direct directory matches for agents. Do not present open-ended suggestions, unanswered questions or ambiguous terms as qualified discovery. Retain the [frozen thresholds](tests/SEARCH_PROTOCOL.md) and all unsuccessful trials. The profile changes which features are exposed. It cannot satisfy a discovery requirement. Confirm applicable scope before opening.
+Omitting `--reading` preserves the full private research interface. The reading profile offers literal matches across collections, full text within a volume and direct directory matches for agents. Do not present open-ended suggestions, unanswered questions or ambiguous terms as qualified discovery. Retain the [frozen thresholds](tests/SEARCH_PROTOCOL.md) and all unsuccessful trials. The profile changes which features are exposed. It cannot satisfy a discovery requirement. Confirm applicable scope before opening.
 
-Repeat from fresh outputs. Compare descriptor, file hashes, directory, code, frontend and objects. Check that a change to a frontend on the same book revision cannot invalidate existing bookmarks without an explicit verified migration. Restore the private v11, v13, v15, v17, v19, v21, v23 and v25 archives using their separate descriptor digests. Require complete agreement of their citation fields except frontend identity before sharing a passage archive. On the same book the builder compares all v11 passages before allowing the earlier frontend. On a different book it keeps the original records and passages in the historical archive. Repeat mixed-backup tests with the v9, v11, v13, v15, v17, v19, v21, v23 and v25 directories. Each new origin needs a reader-initiated export and verified import. Never transfer browser state implicitly.
+Repeat from fresh outputs. Compare descriptor, file hashes, directory, code, frontend and objects. Check that a change to a frontend on the same book revision cannot invalidate existing bookmarks without an explicit verified migration. Restore the private v11, v13, v15, v17, v19, v21, v23, v25, v27 and v29 archives using their separate descriptor digests. Require complete agreement of their citation fields except frontend identity before sharing a passage archive. On the same book the builder compares all v11 passages before allowing the earlier frontend. On a different book it keeps the original records and passages in the historical archive. Repeat mixed-backup tests with the v9, v11, v13, v15, v17, v19, v21, v23, v25, v27 and v29 directories. Each new origin needs a reader-initiated export and verified import. Never transfer browser state implicitly.
+
+## Build without a Pages server
+
+Keep the tested artifact job separate from publication. The [build workflow](../.github/workflows/build-pages-artifact.yml) validates the book and creates the commit-bound bundle. The Site build consumes that bundle and the verified archives without fetching a live Pages URL. The [publication workflow](../.github/workflows/publish.yml) still runs independently. Leave both unchanged during private testing. Before retiring Pages, test that disabling its publisher preserves validation, artifact creation and recovery on the approved branch.
+
+For the Site reader use `agent-index.json` → `delivery`. Check the client digest, then use the selected book root for transport. Retain `book_url` and the original packet URLs as citation identities until the separately reviewed metadata rebuild. Use `delivery_links` to follow them on this copy. The unchanged reader skill and benchmark scripts remain reproducible historical downloads. The Site reader adds local case files verified by the recorded SHA-256. It never requires a bearer token in a command.
 
 ## Test without external traffic
 
@@ -23,14 +29,19 @@ Serve only the candidate's site directory on loopback. Set the browser executabl
 ```sh
 python3 -B atlas/candidate.py verify "$READING" --digest "$DESCRIPTOR_SHA256"
 node atlas/tests/paper_figures.cjs "$BASE" "$EVIDENCE/figures.json"
+python3 -ISB atlas/tests/collection.py "$READING/site"
+for browser in chromium firefox webkit; do
+  node atlas/tests/destinations.cjs "$BASE" "$EVIDENCE" "$browser" || exit 1
+done
 node atlas/tests/reading_scope.cjs "$BASE" "$READING/site"
-node atlas/tests/backup.cjs "$BASE" "$RECOVERY" "$EVIDENCE" "$V9" "$V11" "$V13" "$V15" "$V17" "$V19" "$V21" "$V23" "$V25"
+node atlas/tests/backup.cjs "$BASE" "$RECOVERY" "$EVIDENCE" "$V9" "$V11" "$V13" "$V15" "$V17" "$V19" "$V21" "$V23" "$V25" "$V27" "$V29"
 node atlas/tests/edition_switch.cjs "$PREVIOUS" "$READING"
 python3 -ISB atlas/tests/course_parity.py "$BUNDLE/site" "$READING/site"
 node atlas/tests/reading_keyboard.cjs "$BASE"
 for theme in light dark; do
   for width in 390 1440; do
     READING_WIDTH="$width" READING_THEME="$theme" node atlas/tests/inclusive.cjs "$BASE" "$EVIDENCE/$theme-$width.json" || exit 1
+    READING_WIDTH="$width" READING_THEME="$theme" node atlas/tests/inclusive.cjs "$BASE" "$EVIDENCE/new-$theme-$width.json" explore/read/ explore/learn/ explore/reference/ explore/systems/ explore/research/ explore/build/ explore/notes/ || exit 1
   done
 done
 node atlas/tests/reading_stress.cjs "$BASE" "$READING/site" "$EVIDENCE/enlargement.json"
@@ -123,13 +134,13 @@ Check for the completion message before accepting a report. An interrupted run c
 
 Keep the [recorded identities](STATUS.md) and both sets of objects. Versions 24, 26 and 28 only prepared objects. Use version 27 as the tested private fallback for 29. Version 25 is the tested private fallback for 27. Version 23 serves the older inventory with personal sharing links. Verify owner-only access before any rollback to 23 and keep it restricted throughout. Require a cleared fallback before opening. The version 27 build pins version 25. Version 29 pins version 27 and includes it in the bookmark rehearsal. Pin version 29 before building the next edition.
 
-After the initial switch and again after recovery, require two distinct successful surveys of the full route plan (200 destinations for version 29, including both routes to each illustrated paper and the source PDF, plus the book stylesheet). Check both the direct path and its `latest/` alias for each of these files.
+After the initial switch and again after recovery, require two distinct successful surveys of the full route plan (251 destinations for version 31, including both routes to each illustrated paper and the source PDF, plus the book stylesheet). Check both the direct path and its `latest/` alias for each of these files.
 
 - `products/evidence-registry/artifacts/sources/source_inventory.json`
 - `products/evidence-registry/manifest.json`
 - `products/projection-install-manifest.json`
 
-Compare response bytes against the intended edition directory. The inventory SHA-256 for versions 25 and 27 is `e6432f54592822a851135576cd80f1da8ee5581e3480d266d03303c440e760b3`. Version 29 uses `5051fc4508e96a7778b5c682da3c705e00854bf5bd115cdfa0324177fda6cbc4` for the reader inventory. If any path returns a different body, an older release or a conflict on the original HTML request, keep access restricted and restart the consecutive checks. Do not rely on a fixed delay or a successful home page.
+Compare response bytes against the intended edition directory. The inventory SHA-256 for versions 25 and 27 is `e6432f54592822a851135576cd80f1da8ee5581e3480d266d03303c440e760b3`. Version 29 uses `5051fc4508e96a7778b5c682da3c705e00854bf5bd115cdfa0324177fda6cbc4` for the reader inventory. Version 31 uses `d58a54e51d6cea510a48a0eb2eeeee4a9bf42b88c7549681b1c42c81d4469d5f`. Check the seven connected tools against this release after each switch. Agent calls can still reach a previous revision after HTTP checks succeed. If any path returns a different body, an older release or a conflict on the original HTML request, keep access restricted and restart the consecutive checks. Do not rely on a fixed delay or a successful home page.
 
 ## Decisions before opening
 

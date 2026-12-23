@@ -24,3 +24,19 @@ Start from the [tested Pages artifact](https://github.com/corbensorenson/asi-sta
 4. **Pages retirement, later.** Inventory remaining users of the old origin and monitor launch, day one, day seven and overlap close. Removing Pages removes its ability to serve even a redirect. Existing github.io addresses cannot be reclaimed by a different hostname. Prefer an overlap with visible notices and exact legacy machine responses. Require a separate decision accepting any residual broken URLs before disabling Pages. Preserve the repository, tests, reproducible artifacts and prior releases.
 
 See [private release procedure](PRIVATE-RELEASE.md) and [release status](STATUS.md). Neither the work order nor passing the private checks changes public access.
+
+## Private acceptance record · 23 December 2026
+
+All seven private deliveries were implemented and tested on [version 31](STATUS.md). Retain the local verification directory `build/supersession` outside both publications. Its `README.md` lists the receipts, limitations and recovery commands. The message to readers remains the existing public edition until a separate launch decision.
+
+| Delivery | Verified outcome | Limit |
+|---|---|---|
+| V1 | The tested book retains all 15,034 original and latest paths. All 74,788 page and anchor combinations on the 732 movable pages survived. Fourteen earlier readers supplied bookmarks for import. | Saved state belongs to its origin. Moving it requires export and import. |
+| V2 | The seven routes are visible in desktop navigation and the compact menu. The front page links straight to the five reference tools. Keyboard and no-script checks passed. | Complete the human checks on actual devices. |
+| V3 | All 15,263 catalog records resolve. Three browser engines exercised scoped matches, literal search, exact identifiers, missing and stale data and private query handling across the test suite. | Results are literal. The prior open-ended search trials and their thresholds stand. |
+| V4 | Verified 701 sources, 1,574 assignments and 3,756 passage and packet pairs. Of 80 replaced locations, 59 open hosted manuscripts and 21 lead to summaries. Thirty-four registered references now have on-site summaries. | Keep summaries distinct from originals. Reconcile the ten prior exclusions and review mixed material before public distribution. |
+| V5 | The portable reader replayed the case offline and checked all 32 case files. The 29 kits, seven connected tools and 71 advertised download checks passed. No active HTML destination required Pages. | Keep the original reader and citation fields for reproducibility. Rebuild discovery metadata for promotion. |
+| V6 | Two builds matched. All 26,472 local paths passed. Accessibility scans covered 168 page, width and theme combinations. Each of four hosted surveys checked 251 destinations. Rollback and restoration preserved the synthetic note. Temporary editions were removed. | Account overage enforcement, assistive technology, retention and independent access remain outside this test. No additional services were purchased. |
+| V7 | Rehearsed 732 automatic moves with duplicate query keys and fragments, 14,302 byte-preserving legacy responses, and private versus prospective crawler behavior. Verified recovery from the retained packs. | No public settings changed. The simulated moves require the old origin to stay available. Never assume an old URL will redirect after shutdown. |
+
+Keep a public fallback available during migration. An owner-only pack supports private recovery only. Before a separate retirement decision, update old client guidance, announce the replacement address, test downloads and tools with Pages blocked on the public host, review incoming links and make an explicit decision about citations that will break.
