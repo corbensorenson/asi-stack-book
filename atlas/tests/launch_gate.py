@@ -8,6 +8,9 @@ import sys
 
 PROJECT = 'appgprj_6b2918388834819183a9f3f984f1c851'
 URL = 'https://the-asi-stack.corben-workmail.chatgpt.site'
+INVENTORY = 'products/evidence-registry/artifacts/sources/source_inventory.json'
+READER_PRODUCTS = (INVENTORY, 'products/evidence-registry/manifest.json',
+                   'products/projection-install-manifest.json')
 
 
 def read(path):
@@ -123,15 +126,22 @@ def main(folder):
                    and n.endswith(('.py','.js','.cjs','.css'))}
         if not clients | {'explore/citation-index.json','explore/downloads.json'} <= required:
             raise ValueError('Missing clients')
+    if host['version'] >= 25:
+        # During the first switch /latest/ served the old inventory with HTTP 200.
+        for name in READER_PRODUCTS:
+            if not {name, 'latest/' + name} <= required:
+                raise ValueError('Missing reader product or latest alias: ' + name)
     lengths = {name: len(asset(store, edition, name)) for name in map(asset_name, required)}
     require_raw = host['version'] >= 21
     if len(required) < 104 or not {'','agent-index.json','explore/manifest.json','explore/release.json'} <= required:
         raise ValueError('Incomplete sampling plan')
-    previous = read(folder/'second-restore.json')
     rows = read(folder/'readback.json')
-    if previous == rows:
-        raise ValueError('Repeated receipt')
-    for sample in (previous,rows):
+    surveys = [read(folder/'second-restore.json'), rows]
+    if host['version'] >= 25:
+        surveys[:0] = [read(folder/'first-stable.json'), read(folder/'second-stable.json')]
+    for i, sample in enumerate(surveys):
+        if sample in surveys[:i]:
+            raise ValueError('Repeated receipt')
         check_samples(sample, edition, required, lengths, require_raw)
     bad = [read(folder/'early-readback.json'), rows[:-1], rows+[rows[0]],
            [dict(rows[0],release='0'*64),*rows[1:]], [dict(rows[0],status=503),*rows[1:]],
@@ -141,13 +151,17 @@ def main(folder):
         if not any('insertion' in item for item in rows):
             raise ValueError('Missing expected host markup checks')
         bad.append([dict(x, raw_digest='0'*64) if 'insertion' in x else x for x in rows])
+    if host['version'] >= 25:
+        # A stale JSON body must fail even under current release headers.
+        bad.append([dict(x, sha='0'*64, match=False) if x['path']=='latest/'+INVENTORY
+                    else x for x in rows])
     for altered in bad:
         try:
             check_samples(altered, edition, required, lengths, require_raw)
         except ValueError:
             continue
         raise ValueError('Accepted stale, incomplete or damaged samples')
-    print(f"Private v{host['version']} · {len(edition['blocks'])} objects · 2 × {len(required)} samples · 14 tool cases · {len(bad)} negative controls")
+    print(f"Private v{host['version']} · {len(edition['blocks'])} objects · {len(surveys)} × {len(required)} samples · 14 tool cases · {len(bad)} negative controls")
     print('Receipt checks only. No authorization for public access or canonical changes.')
 
 

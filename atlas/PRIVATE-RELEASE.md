@@ -23,7 +23,7 @@ Serve only the candidate's site directory on loopback. Set the browser executabl
 ```sh
 python3 -B atlas/candidate.py verify "$READING" --digest "$DESCRIPTOR_SHA256"
 node atlas/tests/reading_scope.cjs "$BASE" "$READING/site"
-node atlas/tests/backup.cjs "$BASE" "$RECOVERY" "$EVIDENCE" "$V9" "$V11" "$V13" "$V15" "$V17" "$V19" "$V21"
+node atlas/tests/backup.cjs "$BASE" "$RECOVERY" "$EVIDENCE" "$V9" "$V11" "$V13" "$V15" "$V17" "$V19" "$V21" "$V23"
 node atlas/tests/edition_switch.cjs "$PREVIOUS" "$READING"
 python3 -ISB atlas/tests/course_parity.py "$BUNDLE/site" "$READING/site"
 node atlas/tests/reading_keyboard.cjs "$BASE"
@@ -44,7 +44,7 @@ python3 -B atlas/tests/cutover.py "$BUNDLE" "$READING" "$EVIDENCE/migration"
 node atlas/tests/bridge.cjs "$EVIDENCE/migration/samples" "$READING/site"
 ```
 
-Use the exact adapter revision in [the release record](STATUS.md) for a rebuild. Later edits to the Python checks can change the generated frontend identity. Run the current verification scripts separately. For the edition switch test, PREVIOUS and READING each contain the relevant objects directory with its edition.json. Use the version 21 packs as PREVIOUS when checking version 23. Expect a readable chapter and unavailable citation actions for each mixed case. Recheck a coherent load. The course check compares native equations, guide access, search entries and internal destinations against a validated Pages bundle. The Site adds scrolling spans around native MathML, so run the original Quarto projection checks on Pages.
+Use the exact adapter revision in [the release record](STATUS.md) for a rebuild. Later edits to the Python checks can change the generated frontend identity. Run the current verification scripts separately. For the edition switch test, PREVIOUS and READING each contain the relevant objects directory with its edition.json. Use the version 23 packs as PREVIOUS when checking version 25. For a historical version 23 replay use version 21. Expect a readable chapter and unavailable citation actions for each mixed case. Recheck a coherent load. The course check compares native equations, guide access, search entries and internal destinations against a validated Pages bundle. The Site adds scrolling spans around native MathML, so run the original Quarto projection checks on Pages.
 
 Supply the reviewed Git path ledger as `RIGHTS_LEDGER`. The exclusions table joins delivery bytes against all three recorded revisions of previously excluded sources. Look for matches in aliases, remapped paths and compressed archives. A hit requires review. Absence of a match says nothing about transformed material. Check the separate delivery, review and privacy records too.
 
@@ -100,7 +100,19 @@ Check for the completion message before accepting a report. An interrupted run c
 2. Prepare only the enumerated object digests behind owner access. Keep serving the predecessor until every digest has been read back. Switch to the read-only Worker with an empty preparation map. Recheck denied calls and malformed requests.
 3. Treat a version switch as transitional until two successive sets of page, notebook, script, index, metadata and raw file probes agree. Reject a mixed response even when it returns 200. Preserve failures. Test a stale browser tab, saved work, a new session and a deliberately obsolete revision. Never save over existing notes as a recovery strategy.
 4. Use the actual connected app for all seven calls. Protected MCP can return 401 to the browser service credential. Verify explicit refusals through authenticated app calls. Check original bytes separately when the host inserts browser markup.
-5. Rehearse reverting to the prior version with its object set and returning to the candidate. Confirm the same storage, saved note and chapter identity. Review live samples with `python3 -B atlas/tests/launch_gate.py "$EVIDENCE"` for the retained version 11, 13, 15, 17, 19, 21 and 23 receipts. This is an offline consistency check. Keep operator records private.
+5. Rehearse reverting to the prior version with its object set and returning to the candidate. Confirm the same storage, saved note and chapter identity. Review live samples with `python3 -B atlas/tests/launch_gate.py "$EVIDENCE"` for the retained version 11, 13, 15, 17, 19, 21, 23 and 25 receipts. This is an offline consistency check. Keep operator records private.
+
+### Version 25 recovery boundary
+
+Keep the [recorded identities](STATUS.md) and both sets of objects. Version 24 prepared objects and is ineligible as a recovery target. Version 23 serves the older inventory with personal sharing links. Verify owner-only access before any rollback to 23 and keep it restricted throughout. Require a cleared fallback before opening. When preparing the next release, pin 25 as the predecessor and include its reader in the bookmark rehearsal.
+
+After the initial switch and again after recovery, require two distinct successful surveys of the full route plan (167 destinations for version 25). Check both the direct path and its `latest/` alias for each of these files.
+
+- `products/evidence-registry/artifacts/sources/source_inventory.json`
+- `products/evidence-registry/manifest.json`
+- `products/projection-install-manifest.json`
+
+Compare response bytes against the intended edition directory. The version 25 inventory SHA-256 is `e6432f54592822a851135576cd80f1da8ee5581e3480d266d03303c440e760b3`. If any path returns a different body, an older release or a conflict on the original HTML request, keep access restricted and restart the consecutive checks. Do not rely on a fixed delay or a successful home page.
 
 ## Decisions before opening
 
