@@ -4,6 +4,8 @@ import json
 import re
 import subprocess
 import shutil
+import tempfile
+from pathlib import Path
 
 EQUATION = re.compile(r'<span class="math (inline|display)">(.*?)</span>',re.S)
 
@@ -16,7 +18,16 @@ def equations(src):
             formulas[match[0]]=(match[1],html.unescape(match[2][2:-2]))
     if not formulas:return {}
     def pandoc(args,data):
-        return subprocess.run([*(['pandoc'] if shutil.which('pandoc') else ['quarto','pandoc']),*args],input=data,capture_output=True,check=True,timeout=80).stdout
+        # The Quarto launcher can drop chunks of large piped output even
+        # when the process exits successfully. Keep both streams on disk.
+        command = ['pandoc'] if shutil.which('pandoc') else ['quarto','pandoc']
+        with tempfile.TemporaryDirectory(prefix='asi-math-') as temp:
+            source = Path(temp)/'input'
+            target = Path(temp)/'output'
+            source.write_bytes(data)
+            subprocess.run([*command,*args,'--output',str(target),str(source)],
+                           check=True,timeout=80,stdout=subprocess.DEVNULL)
+            return target.read_bytes()
     doc=json.loads(pandoc(['-f','markdown','-t','json'],b''))
     def display(mode,text):
         # Two manuscripts double-escaped every command. Preserve the source in the annotation.
@@ -26,12 +37,16 @@ def equations(src):
     doc['blocks']=[dict(t='Para',c=[dict(t='Math',c=[dict(t=mode.title()+'Math'),display(mode,text)])]) for mode,text in formulas.values()]
     raw=pandoc(['-f','json','-t','html5','--mathml','--wrap=none'],json.dumps(doc).encode()).decode()
     rows=re.findall('<p>(.*?)</p>',raw,re.S)
-    if len(rows)!=len(formulas):raise ValueError('Review offline math conversion')
+    if len(rows)!=len(formulas):
+        raise ValueError(f'Expected {len(formulas)} formula rows, got {len(rows)}')
     result={}
     for key,row in zip(formulas,rows):
         if not row.startswith('<math ') or not row.endswith('</math>'):continue
         kind,text=formulas[key]
         if not text.strip():continue
+        annotation=re.search(r'<annotation [^>]+>(.*?)</annotation>',row,re.S)
+        if not annotation or html.unescape(annotation[1])!=display(kind,text):
+            raise ValueError(f'MathML source mismatch at equation {len(result)+1}')
         if display(kind,text)!=text:
             row=re.sub('(<annotation [^>]+>).*?(</annotation>)',lambda m:m[1]+html.escape(text)+m[2],row,flags=re.S)
         access=' tabindex="0" role="group" aria-label="Equation. Scroll for the full expression."' if kind=='display' else ''
