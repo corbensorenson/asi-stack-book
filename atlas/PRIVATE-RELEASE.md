@@ -119,17 +119,17 @@ Check for the completion message before accepting a report. An interrupted run c
 4. Use the actual connected app for all seven calls. Protected MCP can return 401 to the browser service credential. Verify explicit refusals through authenticated app calls. Check original bytes separately when the host inserts browser markup.
 5. Rehearse reverting to the prior version with its object set and returning to the candidate. Confirm the same storage, saved note and chapter identity. Review live samples with `python3 -B atlas/tests/launch_gate.py "$EVIDENCE"` for the retained version 11, 13, 15, 17, 19, 21, 23, 25 and 27 receipts. This is an offline consistency check. Keep operator records private.
 
-### Version 27 recovery boundary
+### Version 29 recovery boundary
 
-Keep the [recorded identities](STATUS.md) and both sets of objects. Versions 24 and 26 only prepared objects. Neither is a recovery target. Version 25 is the tested private fallback for 27. Version 23 serves the older inventory with personal sharing links. Verify owner-only access before any rollback to 23 and keep it restricted throughout. Require a cleared fallback before opening. The version 27 build pins version 25. The next build pins version 27 and includes it in the bookmark rehearsal.
+Keep the [recorded identities](STATUS.md) and both sets of objects. Versions 24, 26 and 28 only prepared objects. Use version 27 as the tested private fallback for 29. Version 25 is the tested private fallback for 27. Version 23 serves the older inventory with personal sharing links. Verify owner-only access before any rollback to 23 and keep it restricted throughout. Require a cleared fallback before opening. The version 27 build pins version 25. Version 29 pins version 27 and includes it in the bookmark rehearsal. Pin version 29 before building the next edition.
 
-After the initial switch and again after recovery, require two distinct successful surveys of the full route plan (195 destinations for version 27, including both routes to each illustrated paper and the source PDF, plus the book stylesheet). Check both the direct path and its `latest/` alias for each of these files.
+After the initial switch and again after recovery, require two distinct successful surveys of the full route plan (200 destinations for version 29, including both routes to each illustrated paper and the source PDF, plus the book stylesheet). Check both the direct path and its `latest/` alias for each of these files.
 
 - `products/evidence-registry/artifacts/sources/source_inventory.json`
 - `products/evidence-registry/manifest.json`
 - `products/projection-install-manifest.json`
 
-Compare response bytes against the intended edition directory. The inventory SHA-256 for versions 25 and 27 is `e6432f54592822a851135576cd80f1da8ee5581e3480d266d03303c440e760b3`. If any path returns a different body, an older release or a conflict on the original HTML request, keep access restricted and restart the consecutive checks. Do not rely on a fixed delay or a successful home page.
+Compare response bytes against the intended edition directory. The inventory SHA-256 for versions 25 and 27 is `e6432f54592822a851135576cd80f1da8ee5581e3480d266d03303c440e760b3`. Version 29 uses `5051fc4508e96a7778b5c682da3c705e00854bf5bd115cdfa0324177fda6cbc4` for the reader inventory. If any path returns a different body, an older release or a conflict on the original HTML request, keep access restricted and restart the consecutive checks. Do not rely on a fixed delay or a successful home page.
 
 ## Decisions before opening
 
