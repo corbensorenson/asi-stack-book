@@ -30,7 +30,7 @@ def note_url(identifier, book):
     path = f'sources/source_notes/{identifier}.md'
     if not (ROOT/path).is_file():
         raise ValueError('Missing source note for '+identifier)
-    return f'https://github.com/corbensorenson/asi-stack-book/blob/{book}/{path}'
+    return '/explore/notes/#'+identifier
 
 
 def source_note(identifier, book):

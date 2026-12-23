@@ -197,6 +197,13 @@ def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=
     import packets
     packets.install(out,save,BOOK,ui)
     front.about(out,BOOK,ui)
+    import destinations
+    destinations.install(out,BOOK,ui)
+    destinations.notes(out,BOOK,ui)
+    if reading:
+        import portable
+        portable.install(src,out,BOOK)
+    destinations.catalogue(src,out,save,BOOK)
     import evolution
     evolution.install(out,BOOK,ui)
     for file in out.rglob('*.html'):
@@ -246,6 +253,9 @@ def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=
 def enhance(p,doc,ui,src,nodes):
     from library import appendix_sources
     doc=appendix_sources(p,doc,BOOK)
+    if p=='products/evidence-registry/reader-skill.html':
+        import portable
+        doc=doc.replace('<p><a href="asi-stack-reader.zip"',portable.HELP+'<p><a href="asi-stack-reader.zip"')
     if p.startswith('papers/') and p!='papers/index.html':
         doc=doc.replace('</head>','<meta name="atlas-paper" content="'+p+'"></head>')
     doc=doc.replace('return filterRegex.test(href) || localhostRegex.test(href)','return new URL(href, location.href).origin === location.origin || filterRegex.test(href) || localhostRegex.test(href)')
@@ -346,13 +356,14 @@ def pages(src,out,nodes,ui,models,volumes):
 <p>Save <a href="/architecture/compare.py" download>compare.py</a>, <a href="/architecture/layers.json" download>layers.json</a> and <a href="/architecture/sources.json" download>sources.json</a> alongside the export. Run <code>python3 -ISB compare.py --verify comparison.json</code> to check the profile and exchange.</p><p><a href="/{investigation['reader']}">Return to the exact Reader passage</a> · <a href="/architecture/#branches">Read the derivation</a> · <a href="/explore/notebook/?id=gemma-budget">Save a prediction</a></p></div>''')
     text_pins=json.dumps({k:sha((src/(k+'search.json')).read_bytes()) for k in ('','reader/','papers/')})
     page('search/index.html','Search','''<div class="wrap page story"><h1>Search the book</h1>
-<p>Find exact wording in one volume or look up a record by ID. The text index loads when you submit. Private terms stay in this tab.</p>
+<p>Search titles, headings, definitions, studies, papers and graph records together. For exact wording inside a chapter or paper, choose one volume. The text index loads when you submit. Searches stay in this tab.</p>
 <script type="application/json" id="text-pins">'''+text_pins+'''</script>
 <form id="ask"><label for="question">Text or exact identifier</label><input type="search" maxlength="320" id="question" autocomplete="off" disabled class="field" required placeholder="Enter a phrase or passage ID"><fieldset id="find-mode"><legend>Look in</legend>
-<label><input type="radio" name="mode" value="text" checked> Book text</label>
+<label><input type="radio" name="mode" value="text" checked> Search by words</label>
 <label><input type="radio" name="mode" value="exact"> Find an exact ID</label>
 <label><input type="radio" name="mode" value="leads"> Suggested readings</label></fieldset>
-<div class="row"><select hidden name="collection" aria-label="Collection"><option value="">All collections</option>'''+''.join(f'<option>{c}</option>' for c in ['Model','Reader','Chapter','Passage','Paper','Proof','Case','Term','Claim','Study','Run','Source','Guide','Essay','Activity'])+'''</select><select name="volume" aria-label="Volume"><option value="">Technical book</option><option value="reader/">Human Reader</option><option value="papers/">Manuscripts</option></select>
+<div class="row"><select hidden name="collection" aria-label="Collection"><option value="">All collections</option>'''+''.join(f'<option>{c}</option>' for c in ['Model','Reader','Chapter','Passage','Paper','Proof','Case','Term','Claim','Study','Run','Source','Guide','Essay','Activity'])+'''</select><select name="volume" aria-label="Volume"><option value="all">All collections</option><option value="">Technical book</option><option value="reader/">Human Reader</option><option value="papers/">Manuscripts</option></select>
+<label id="within-label">Show <select name="within"><option value="">Every type</option>''' + ''.join(f'<option>{kind}</option>' for kind in ['Dictionary','Reader','Chapter','Appendix','Book','Training','Inference','Paper','Source','Study','Run','Graph','Download','Guide']) + '''</select></label>
 <button class="btn primary" disabled>Search</button><button type="reset" class="btn">Clear</button></div></form>
 <p id="lead-limit" hidden>Suggestions are leads. Their reliability on unfamiliar questions remains unqualified. Check the cited passage and its limits.</p>
 <p><a href="/#contents">Contents</a> · <a href="/explore/library/">Sources</a> · <a href="/explore/evidence/">Studies</a> · <a href="/explore/decisions/">Current claim decisions</a></p>

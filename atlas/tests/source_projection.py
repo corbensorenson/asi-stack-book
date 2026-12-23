@@ -30,7 +30,7 @@ def check_records(before, after, catalogue, commit, roles):
                 require(row['hosted'] == url, 'Hosted path mismatch')
                 expected[key] = 'hosted manuscript'
             else:
-                url = f'https://github.com/corbensorenson/asi-stack-book/blob/{commit}/sources/source_notes/{key}.md'
+                url = '/explore/notes/#'+key
                 expected[key] = 'source note'
             require(b == dict(a, url=url), 'Location or non-location field changed')
         else:

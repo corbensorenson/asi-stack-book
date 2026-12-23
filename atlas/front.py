@@ -5,11 +5,13 @@ import re
 
 WEB = Path(__file__).with_name("web")
 LINKS = (
-    ("Read", "/reader/", ("reader/", "chapters/", "appendices/", "preface.")),
-    ("Learn", "/explore/paths/", ("training/", "inference/", "explore/paths/", "reader/first-lesson", "explore/train/")),
-    ("Investigate", "/explore/", ("explore/", "papers/", "products/")),
-    ("Compare", "/architecture/", ("architecture/", "explore/gemma/", "explore/evolution/", "explore/forecasts/")),
-    ("For agents", "/explore/agents/", ("explore/agents/",)),
+    ("Read", "/explore/read/", ("explore/read/", "reader/", "chapters/", "appendices/", "preface.")),
+    ("Learn", "/explore/learn/", ("training/", "inference/", "explore/learn/", "explore/paths/", "reader/first-lesson", "explore/train/")),
+    ("Reference", "/explore/reference/", ("explore/reference/", "appendices/B_glossary", "terminology/", "products/evidence-registry/knowledge-graph/dictionary", "products/evidence-registry/knowledge-graph/works")),
+    ("Explore", "/explore/systems/", ("explore/", "architecture/", "products/evidence-registry/knowledge-graph/")),
+    ("Research", "/explore/research/", ("explore/research/", "explore/notes/", "papers/", "products/", "explore/library/", "explore/evidence/", "explore/frontier/", "explore/decisions/")),
+    ("Build", "/explore/build/", ("explore/build/", "explore/kits/", "products/architecture-reference/", "experiments/")),
+    ("Agents", "/explore/agents/", ("explore/agents/",)),
 )
 TRAIN = "/explore/train/"
 GIT = "/products/evidence-registry/study-scoped-git.html#run-git-retrospective"
@@ -43,6 +45,9 @@ def masthead(path, target="main"):
 <a href="/explore/notebook/" title="Saved items" aria-label="Saved items">{icon("saved")}</a></div>
 <details class="u-menu"><summary aria-label="Menu">{icon("menu")}</summary>
 <div class="u-drawer">{actions}<a href="/#contents">Book contents</a>
+<a href="/products/evidence-registry/knowledge-graph/dictionary.html">AI dictionary</a>
+<a href="/products/evidence-registry/knowledge-graph/">Knowledge graph</a>
+<a href="/appendices/B_glossary.html">Glossary</a><a href="/architecture/">Compare models</a>
 <a href="/explore/map/">Reading map</a><a href="/explore/library/">Sources</a><a href="/papers/">Papers</a>
 <a href="/explore/evidence/">Evidence</a><a href="/explore/kits/">Downloads</a><a href="/explore/about/">About and corrections</a></div></details>
 </div></header>'''
@@ -73,7 +78,7 @@ def contents(original):
     sidebar = re.sub(r' (?:class|data-bs-target|data-bs-toggle|aria-expanded|role)="[^"]*"', '', sidebar)
     toc = original.split('<nav id="TOC"', 1)[1].split('</nav>', 1)[0].split('>', 1)[1]
     return f'''<section id="contents" class="u-bound u-contents">
-<h2>Book contents</h2><p>Read the <a href="/reader/">26-unit Human Reader</a> for a continuous explanation, or use the technical chapters for mechanisms, experiments and sources.</p>
+<h2>Book contents</h2><p class="u-subtitle">A Governed Systems Architecture for Advanced AI, with ASI as the Stress Case</p><p>Read the <a href="/reader/">26-unit Human Reader</a> for a continuous explanation, or use the technical chapters for mechanisms, experiments and sources.</p>
 <details id="quarto-sidebar"><summary>Technical book · 89 chapters and appendices</summary>
 <nav aria-label="Technical chapters">{sidebar}</nav></details>
 <details id="quarto-content"><summary>Introduction, reading paths and evidence standards</summary>
@@ -92,10 +97,16 @@ def home(original, diagram, book, ui):
 <p class="u-lead">Build, study and test AI systems, from today’s models to hypothetical artificial superintelligence (ASI).</p>
 <div class="u-cta"><a class="u-primary" href="{TRAIN}">{icon("train")}Try the train puzzle</a>
 <a href="/reader/">{icon("book")}Read the book</a></div>
-<p class="u-start">New here? Start with the two-minute puzzle.</p>
+<p class="u-start">New here? Try the puzzle or <a href="#quarto-content">read the introduction</a>.</p>
 </div><figure class="u-stack">{diagram}<figcaption>Choose a layer to explore its role in the system.<span class="u-layer-links">{text}</span></figcaption></figure>
 </div></section>
 <div class="u-bound">
+<nav class="u-tools" aria-label="Reference shortcuts">
+<a href="/explore/reference/">Reference</a><a href="/appendices/B_glossary.html">Glossary</a>
+<a href="/products/evidence-registry/knowledge-graph/dictionary.html">AI dictionary</a>
+<a href="/products/evidence-registry/knowledge-graph/">Knowledge graph</a>
+<a href="/terminology/subject-index.html">Subject index</a>
+<a href="/terminology/concordance.html">Concordance</a></nav>
 <div class="u-resume" hidden><a>Continue reading</a><button type="button">Dismiss</button></div>
 <div class="u-result"><div><p class="u-kicker">A result worth questioning</p>
 <h2><a href="{GIT}">When plain Git tied our method</a></h2>

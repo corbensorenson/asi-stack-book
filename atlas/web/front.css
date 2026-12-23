@@ -118,3 +118,21 @@
 .u-layer-links a{padding:.25rem 0}
 .u-resume:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.5rem;background:var(--u-wash);padding:1rem}
 .u-resume button{font:inherit;border:1px solid var(--u-line);padding:.5rem;background:var(--u-page);color:inherit;cursor:pointer}
+
+/* Reference shortcuts and collection directories */
+.u-tools{display:flex;gap:.25rem 1.55rem;align-items:center;flex-wrap:wrap;padding:1rem 0;border-bottom:1px solid var(--u-line)}
+.u-tools a{display:inline-flex;align-items:center;min-height:44px;font-weight:540;text-decoration:none}
+.u-tools a:first-child{font-weight:760;color:var(--u-ink);margin-right:auto}
+.u-tools a:hover{text-decoration:underline}
+.u-cover .u-subtitle{font:italic 1.3rem/1.5 Georgia,serif;max-width:54ch;margin-block:1rem}
+.u-hub{max-width:64rem;padding-block:clamp(2.5rem,6vw,5rem)}
+.u-hub h1{font-size:clamp(2.35rem,5vw,4.15rem);overflow-wrap:anywhere}
+.u-hub h1+p{font-size:1.2rem;max-width:54ch;color:var(--u-muted);margin:1rem 0 2rem}
+.u-hub ul{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--u-line)}
+.u-hub li{display:grid;grid-template-columns:32% 1fr;gap:1.7rem;align-items:baseline;border-top:1px solid var(--u-line);padding:1.15rem 0;position:relative}
+.u-hub li a{font-size:1.22rem;line-height:1.35;font-weight:670;text-decoration:none;overflow-wrap:anywhere}
+.u-hub li a::after{content:"";position:absolute;inset:0}
+.u-hub li:hover a{text-decoration:underline}
+.u-hub .u-example{margin-top:2.5rem;padding:1.6rem;background:var(--u-wash);border-left:4px solid var(--u-link)}
+.u-hub .u-example h2{font-size:1.4rem;margin-bottom:.7rem}
+@media(max-width:46rem){.u-hub li{grid-template-columns:1fr;gap:.35rem}.u-tools{gap:.15rem 1rem}.u-tools a:first-child{flex-basis:100%}}

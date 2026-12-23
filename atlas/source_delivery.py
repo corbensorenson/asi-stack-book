@@ -78,7 +78,7 @@ def tree(rows):
 
 
 def outputs(src, root, book):
-    """Compute after presentation changes. Only the three listed JSON outputs may differ."""
+    """Compute after presentation changes. Include explicit transport metadata for the Site."""
     raw = (src/INVENTORY).read_bytes()
     data, roles = project(raw, json.loads((root/'explore/sources.json').read_bytes()), book)
     registry = json.loads((src/REGISTRY).read_bytes())
@@ -106,6 +106,8 @@ def outputs(src, root, book):
         row.update(size=len(payload), sha256=digest(payload))
     receipt['payload_tree_sha256'] = tree(receipt['files'])
     result[INSTALL] = encode(receipt)
+    import portable
+    result.update(portable.discovery(src))
     return result
 
 

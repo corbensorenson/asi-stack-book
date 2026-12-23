@@ -32,10 +32,34 @@
  const mode=form.elements.mode,volume=form.elements.volume;
  const pins=JSON.parse(document.getElementById('text-pins').textContent);
  function controls(){
+   document.getElementById('within-label').hidden=mode.value!=='text'||volume.value!=='all';
    kind.hidden=mode.value!=='leads';volume.hidden=mode.value!=='text';
    document.getElementById('lead-limit').hidden=mode.value!=='leads';
  }
  for(const r of mode)r.onchange=controls;
+ volume.onchange=controls;
+ const within=form.elements.within;
+ within.onchange=()=>{
+   if(q.value.trim()&&mode.value==='text'&&volume.value==='all')form.requestSubmit();
+ };
+ async function catalogue(text,type){
+   const data=await get('collections.json');
+   const phrase=text.toLowerCase().replace(/\s+/g,' ');
+   const groups=[[],[],[],[]],seen=new Set();
+   for(const row of data.rows){
+     const [id,title,url,group,note]=row;
+     if(type&&group!==type)continue;
+     const heading=title.toLowerCase(),identity=id.toLowerCase();
+     const tier=heading===phrase||identity===phrase?0:heading.startsWith(phrase)?1:
+       heading.includes(phrase)||identity.includes(phrase)?2:note.toLowerCase().includes(phrase)?3:-1;
+     if(tier>=0)groups[tier].push(row);
+   }
+   const rows=groups.flat().filter(row=>{
+     if(seen.has(row[2]))return false;
+     seen.add(row[2]);return true;
+   });
+   return {rows,why:'Literal match',gap:!rows.length&&type?'No matching '+type.toLowerCase()+' records. Try every type or choose a volume for full text.':''};
+ }
  // Filter the selected Quarto volume in its existing document order.
  async function literal(text,prefix){
    if(!Object.hasOwn(pins,prefix))throw Error('Unknown volume');
@@ -74,7 +98,8 @@
        if(exact){
          const rows=await addresses(query,get);
          reply={rows,why:'Exact address',gap:!rows.length?'Unknown identifier in this edition. Check spelling or browse the source and study indexes.':rows.length>1?'Ambiguous address. Check the identity before citing.':''};
-       }else reply=await literal(query,volume.value);
+       }else if(volume.value==='all')reply=await catalogue(query,within.value);
+       else reply=await literal(query,volume.value);
      }
      const {gap,rows:selected,why,change}=reply;
      if(seq!==run)return;
@@ -116,12 +141,13 @@
    const requested=saved?.mode||(preset?'leads':'text');
    mode.value=trustedEdition.reading&&requested==='leads'
      ? (/^(?:[a-z][a-z_-]*:|[a-z0-9_-]+#|ext_)/i.test(q.value)?'exact':'text') : requested;
-   volume.value=saved?.volume||'';controls();
+   volume.value=saved?.volume??(preset?'':'all');
+   within.value=saved?.within||'';controls();
    if(q.value)search();else{++run;results.replaceChildren();state.textContent=''}
  }
  form.onsubmit=e=>{
    e.preventDefault();
-   history.pushState({atlasSearch:{text:q.value,collection:kind.value,mode:mode.value,volume:volume.value}},'',location.pathname);
+   history.pushState({atlasSearch:{text:q.value,collection:kind.value,mode:mode.value,volume:volume.value,within:within.value}},'',location.pathname);
    search();
  };
  form.onreset=()=>{
