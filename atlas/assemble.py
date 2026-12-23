@@ -109,11 +109,15 @@ def guide(src, out, volumes, models):
     save(out/'guide.json',dict(index=index,units=units,map=mapping,models=models,technical=tech))
     return nodes
 
-def build(src, dest, manifest, history=None, baseline=None, preview=None):
+def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=None, reading=False):
     import origin,offline_math
     delivery=origin.policy()
     out=dest/'explore'
     shutil.copytree(HERE/'web',out,ignore=shutil.ignore_patterns('.DS_Store'))
+    init=(src/'site_libs/quarto-diagram/mermaid-init.js').read_text()
+    event='window.addEventListener(\n  "load",'
+    require(init.count(event)==1,'Review Quarto diagram initialization')
+    (out/'render-diagrams.js').write_text(init.replace(event,event.replace('"load"','"atlas-diagrams"')))
     table=offline_math.equations(src)
     styles=offline_math.styles(src,out)
     volumes=read(src/'agent/sections.json')['volumes']
@@ -123,7 +127,7 @@ def build(src, dest, manifest, history=None, baseline=None, preview=None):
     nodes=guide(src,out,volumes,models)
     allrows=discover.records(src,out,volumes,models,read,save,BOOK)
     save(out/'directory.json',dict(book=BOOK,rows=allrows))
-    ui=source_id()
+    ui=sha(encode([source_id(),'reading'])) if reading else source_id()
     routes={}; originals={}
     for row in manifest['site']['files']:
         p=row['path']
@@ -184,8 +188,23 @@ def build(src, dest, manifest, history=None, baseline=None, preview=None):
         install(src,out,history,save,BOOK)
         if baseline:install(src,out,baseline,save,BOOK,'history-v6')
         if preview:install(src,out,preview,save,BOOK,'history-preview')
+        if prior:install(src,out,prior,save,BOOK,'history-v9')
     save(out/'origin.json',dict(book=BOOK,**delivery))
-    addresses.bind(out,save,BOOK)
+    if reading:
+        # This profile is separate from the frozen discovery experiment.
+        # It never changes the grades or relies on them to infer intent.
+        path=out/'search/index.html'
+        content=path.read_text()
+        control='<label><input type="radio" name="mode" value="leads"> Suggested readings</label>'
+        require(content.count(control)==1,'Review search profile')
+        path.write_text(content.replace(control,'').replace(
+            'The text index loads','Suggestions for open-ended questions are unavailable. The text index loads'))
+        path=out/'agents/index.html'
+        content=path.read_text().replace('Why do two Gemma models need different caches?', 'asi-is-a-stack-not-a-model#core-claim')
+        path.write_text(content.replace('In the installed app,','Search here accepts an exact identifier or full title. For wording within a volume use <a href="/explore/search/">book text search</a>. In the installed app,').replace('lookup.py . "Shaw"', 'lookup.py . "asi-is-a-stack-not-a-model#core-claim"'))
+        release=read(out/'release.json')
+        save(out/'release.json',dict(release,search='literal-and-identifiers'))
+    addresses.bind(out,save,BOOK,reading=reading)
     rows={}
     for p,f in files(dest):
         key=p.removeprefix('latest/')

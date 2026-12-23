@@ -249,7 +249,7 @@ def pack_search(index):
             for k in rules:del index['intents'][k]
 
 
-def bind(out,save,book):
+def bind(out,save,book,reading=False):
     """Pin the small index in each client. Never trust the edition string alone."""
     from hashlib import sha256
     from base64 import b64encode
@@ -266,7 +266,7 @@ def bind(out,save,book):
     folders=['explore','explore/terms','explore/addresses','explore/landing','explore/senses',
              'explore/sources','explore/records','explore/guides','explore/citations']
     for path in ['senses/*.json','guides/*.json','terms/*.json','landing/*.json','topics.json','citations/*.json','citation-index.json','seek.json','addresses/*.json','records/*.json','frontier.json','claims.json','reviews.json','evidence-*.json',
-                 'sources.json','sources/*.json','calculator.json','downloads.json','paths.json','history.json','history-v6.json','history-preview.json','bookmark-map.json']:
+                 'sources.json','sources/*.json','calculator.json','downloads.json','paths.json','history.json','history-v6.json','history-preview.json','history-v9.json','directory.json','bookmark-map.json']:
         for f in out.glob(path):
             name=f.relative_to(out.parent).as_posix()
             directory,_,base=name.rpartition('/')
@@ -283,7 +283,7 @@ def bind(out,save,book):
         f=out/'integrity'/(k+'.json')
         save(f,dict(book=book,entries=row))
         pins[k]=sha256(f.read_bytes()).hexdigest()
-    binding=json.dumps(dict(book=book,pins=pins,folders=folders,searchDigest="base64",buckets=search_buckets,sectionBuckets=section_buckets,library=int((out/'sources.json').exists())),sort_keys=True,separators=(',',':'))
+    binding=json.dumps(dict(book=book,reading=reading,pins=pins,folders=folders,searchDigest="base64",buckets=search_buckets,sectionBuckets=section_buckets,library=int((out/'sources.json').exists())),sort_keys=True,separators=(',',':'))
     js='const trustedEdition='+binding+';\n'+(here/'web/resolve.js').read_text()
     (out/'resolve.js').write_text(js)
     (out/'citations.js').write_text('const citations=(()=>{\n'+js+(here/'web/citations.js').read_text()+'\nreturn citations;})();\n')

@@ -59,9 +59,11 @@ def build(a):
     preview=getattr(a,'preview',None)
     if preview:
         require(identity(preview/'explore/manifest.json')==read(HERE/'change.json')['preview'],'Unknown preview')
+    prior=getattr(a,'v9',None)
+    require(prior and identity(prior/'explore/manifest.json')==read(HERE/'change.json')['v9'],'Missing trusted v9')
     assemble.BOOK=a.book
     site=a.out/'site'
-    assemble.build(src,site,manifest,history=a.history,baseline=a.baseline,preview=preview)
+    assemble.build(src,site,manifest,history=a.history,baseline=a.baseline,preview=preview,prior=prior,reading=a.reading)
     store=a.out/'objects';store.mkdir()
     directory=edge.blocks(site,store)
     stage=a.out/'stage';(stage/'.openai').mkdir(parents=True)
@@ -91,6 +93,8 @@ if __name__=='__main__':
     sub=parser.add_subparsers(dest='mode',required=True)
     builder=sub.add_parser('build')
     builder.add_argument('--baseline',type=Path)
+    builder.add_argument('--v9',type=Path,help='Verified predecessor for passage recovery')
+    builder.add_argument('--reading',action='store_true',help='Limit search to literal text, titles and identifiers')
     builder.add_argument('--preview',type=Path,help='Pinned integrated edition for preview bookmark recovery')
     for x in ('bundle','out','history','book','adapter','pin'):
         builder.add_argument('--'+x,required=True,type=Path if x in ('bundle','out','history') else str)

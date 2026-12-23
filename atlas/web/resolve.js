@@ -34,6 +34,7 @@ async function addresses(query,get){
  if(chunk.schema!=='addresses/1')throw Error('Wrong index format');
  const k=foldId(query),items=Object.hasOwn(chunk.entries,k)?chunk.entries[k]:[];
  const exact=items.filter(r=>r[0]===query);
+ if(trustedEdition.reading&&!exact.length)return items.filter(r=>foldId(r[0])===k||foldId(r[1])===k);
  return exact.length?exact:items;
 }
 function simple(x){return x.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().match(/[\p{L}\p{N}]+/gu)?.join(' ')||''}

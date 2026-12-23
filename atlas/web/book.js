@@ -281,3 +281,16 @@ if(document.querySelector('.u-contents')){
  });
  for(const el of nodes)observer.observe(el);
 })();
+
+// Give keyboard users a stop only for equations that actually scroll.
+(() => {
+  const wrappers = document.querySelectorAll('.math.inline');
+  if (!wrappers.length) return;
+  function update(el) {
+    if (el.scrollWidth > el.clientWidth + 1) el.tabIndex = 0;
+    else el.removeAttribute('tabindex');
+  }
+  const resize = new ResizeObserver(rows => rows.forEach(row => update(row.target)));
+  for (const el of wrappers) resize.observe(el);
+  document.fonts.ready.then(() => wrappers.forEach(update));
+})();

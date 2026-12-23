@@ -41,7 +41,12 @@ def equations(src):
 
 def render(doc,table):
     doc=re.sub(r'<script [^>]*src="https://(?:cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js\?features=es6|cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js)"[^>]*></script>', '',doc)
-    # Both diagram scripts run in document order after the article can paint.
+    # Some Quarto inputs already contain native inline MathML without a
+    # scroll container. Wrap those before expanding any new equations.
+    doc=re.sub(r'(?<!class="math inline">)(<math display="inline".*?</math>)',
+               r'<span class="math inline">\1</span>',doc,flags=re.S)
+    pair=r'<script src="([^"]*quarto-diagram/mermaid.min.js)"></script>\s*<script src="[^"]*quarto-diagram/mermaid-init.js"></script>'
+    doc=re.sub(pair, r'<script defer src="/explore/diagrams.js" data-runtime="\1"></script>',doc)
     doc=re.sub(r'<script src="([^"]*quarto-diagram/mermaid[^"]*)"', r'<script defer fetchpriority="low" src="\1"', doc)
     return EQUATION.sub(lambda m:table.get(m[0],m[0]),doc)
 

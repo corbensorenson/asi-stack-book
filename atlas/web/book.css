@@ -84,3 +84,10 @@ body:has(.u-bar) .math.inline math[display=inline]{max-width:none;overflow:visib
 html:has(meta[name="atlas-path"][content="papers/index.html"]):not([data-theme=dark]) body:has(.u-bar) #quarto-document-content :is(h2,h3,h4) a {
   color: #1546b4;
 }
+
+/* Lay out the chapter at its default size while local preferences load. */
+body:not(.atlas-size) main.content:has(.atlas-reader){font-size:110%}
+@media screen and (max-width:36rem){
+  @media (scripting:enabled){.atlas-reader #reading-tools:empty{min-height:3.55rem}}
+}
+.math.inline:focus-visible{outline:2px solid currentColor;outline-offset:2px}

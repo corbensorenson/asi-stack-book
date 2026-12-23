@@ -66,11 +66,11 @@
    state.textContent='Looking in this edition…';
    try{
      let d={lessons:{}},reply;
-     if(mode.value==='leads'){
+     if(!trustedEdition.reading&&mode.value==='leads'){
        d=await get('seek.json');
        reply=await resolveQuery(query,d,get,kind.value);
      }else{
-       const exact=mode.value==='exact'||/^(?:[a-z][a-z_-]*:|[a-z0-9_-]+[#.])|^ext_/i.test(query);
+       const exact=mode.value==='exact'||!trustedEdition.reading&&(/^(?:[a-z][a-z_-]*:|[a-z0-9_-]+[#.])|^ext_/i.test(query));
        if(exact){
          const rows=await addresses(query,get);
          reply={rows,why:'Exact address',gap:!rows.length?'Unknown identifier in this edition. Check spelling or browse the source and study indexes.':rows.length>1?'Ambiguous address. Check the identity before citing.':''};
@@ -113,7 +113,9 @@
    const saved=!preset&&history.state?.atlasSearch;
    q.value=saved?.text||p.get('q')||'';
    kind.value=saved?.collection||p.get('kind')||'';
-   mode.value=saved?.mode||(preset?'leads':'text');
+   const requested=saved?.mode||(preset?'leads':'text');
+   mode.value=trustedEdition.reading&&requested==='leads'
+     ? (/^(?:[a-z][a-z_-]*:|[a-z0-9_-]+#|ext_)/i.test(q.value)?'exact':'text') : requested;
    volume.value=saved?.volume||'';controls();
    if(q.value)search();else{++run;results.replaceChildren();state.textContent=''}
  }

@@ -1,6 +1,6 @@
 // Shared read-only research operations. Only generator-owned IDs resolve to resources.
 const operations={
-  search:['Find a lesson or identify missing evidence',{query:'string'}],
+  search:[trustedEdition.reading?'Find an exact book identifier or full title. Use the book text search for phrases.':'Find a lesson or identify missing evidence',{query:'string'}],
   passage:['Read one public passage by volume and heading ID',{id:'string'}],
   inspect_claim:['Read the qualification and next test of a claim, study or forecast',{id:'string'}],
   trace_correction:['Trace a claim or decision by id. Omit id for the baseline correction.',{}],
@@ -49,8 +49,12 @@ async function research(name,args,book,read){
     evidence:'Discovery lead. Follow the record to check support.',scope:hint||'Bibliographic or reading lead only.',operation:op||'passage',
     follow:{name:op||'passage',arguments:{revision:book,id}}});
   if(name==='search'){
-    const d=await local('seek.json'),q=args.query.trim();
-    const {gap,rows,why}=await resolveQuery(q,d,local);
+    const q=args.query.trim();
+    if(!q)throw Error('Invalid arguments');
+    const d=trustedEdition.reading?{lessons:{}}:await local('seek.json');
+    const {gap,rows,why}=trustedEdition.reading
+      ? {rows:await addresses(q,local),why:'Exact address',gap:'Exact identifiers and full titles only. Use book text search for phrases.'}
+      : await resolveQuery(q,d,local);
     const start=args.offset??0;
     if(start<0||start&&start>=rows.length)throw Error('Invalid arguments');
     const matches=rows.slice(start,start+20).map(r=>({...metadata(r),signal:why,lesson:d.lessons[r[0]]}));

@@ -59,11 +59,11 @@ def install(src,out,old,save,book,edition='history',moves=None):
         target=out/'archive'/previous/path
         target.parent.mkdir(exist_ok=True,parents=True)
         sections=[]; entries={}
-        if edition=='history-preview':
+        if edition in ('history-preview','history-v9'):
             # Keep the original digest-verified records separate from today's citations.
             original=verified('explore/citations/'+v['id']+'.json')
             check(original['book']==previous,'preview citation revision')
-            save(out/'citations'/('preview-'+v['id']+'.json'),dict(book=book,records=original['records']))
+            save(out/'citations'/(edition.removeprefix('history-')+'-'+v['id']+'.json'),dict(book=book,records=original['records']))
         for section in v['sections']:
             item=verified(section['file'])
             anchor=section['anchor']
