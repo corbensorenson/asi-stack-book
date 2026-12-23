@@ -8,7 +8,7 @@ Use the successful main artifact, verify its ZIP against the artifact digest and
 
 ```sh
 python3 -B atlas/candidate.py build --bundle "$BUNDLE" --history "$V4" --baseline "$V6" \
-  --preview "$INTEGRATED" --v9 "$V9" --v11 "$V11" --v13 "$V13" --v15 "$V15" --v17 "$V17" --v19 "$V19" --v21 "$V21" --v23 "$V23" --v25 "$V25" --book "$BOOK" --adapter "$ADAPTER" \
+  --preview "$INTEGRATED" --v9 "$V9" --v11 "$V11" --v13 "$V13" --v15 "$V15" --v17 "$V17" --v19 "$V19" --v21 "$V21" --v23 "$V23" --v25 "$V25" --v27 "$V27" --book "$BOOK" --adapter "$ADAPTER" \
   --pin "$BUNDLE_MANIFEST_SHA256" --out "$READING" --reading
 ```
 
@@ -121,7 +121,7 @@ Check for the completion message before accepting a report. An interrupted run c
 
 ### Version 27 recovery boundary
 
-Keep the [recorded identities](STATUS.md) and both sets of objects. Versions 24 and 26 only prepared objects. Neither is a recovery target. Version 25 is the tested private fallback for 27. Version 23 serves the older inventory with personal sharing links. Verify owner-only access before any rollback to 23 and keep it restricted throughout. Require a cleared fallback before opening. The version 27 build pins version 25. When preparing a successor, pin 27 and add it to the bookmark rehearsal.
+Keep the [recorded identities](STATUS.md) and both sets of objects. Versions 24 and 26 only prepared objects. Neither is a recovery target. Version 25 is the tested private fallback for 27. Version 23 serves the older inventory with personal sharing links. Verify owner-only access before any rollback to 23 and keep it restricted throughout. Require a cleared fallback before opening. The version 27 build pins version 25. The next build pins version 27 and includes it in the bookmark rehearsal.
 
 After the initial switch and again after recovery, require two distinct successful surveys of the full route plan (195 destinations for version 27, including both routes to each illustrated paper and the source PDF, plus the book stylesheet). Check both the direct path and its `latest/` alias for each of these files.
 
