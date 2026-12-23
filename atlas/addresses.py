@@ -283,7 +283,7 @@ def bind(out,save,book,reading=False):
         f=out/'integrity'/(k+'.json')
         save(f,dict(book=book,entries=row))
         pins[k]=sha256(f.read_bytes()).hexdigest()
-    binding=json.dumps(dict(book=book,reading=reading,pins=pins,folders=folders,searchDigest="base64",buckets=search_buckets,sectionBuckets=section_buckets,library=int((out/'sources.json').exists())),sort_keys=True,separators=(',',':'))
+    binding=json.dumps(dict(book=book,reading=int(reading),pins=pins,folders=folders,searchDigest="base64",buckets=search_buckets,sectionBuckets=section_buckets,library=int((out/'sources.json').exists())),sort_keys=True,separators=(',',':'))
     js='const trustedEdition='+binding+';\n'+(here/'web/resolve.js').read_text()
     (out/'resolve.js').write_text(js)
     (out/'citations.js').write_text('const citations=(()=>{\n'+js+(here/'web/citations.js').read_text()+'\nreturn citations;})();\n')

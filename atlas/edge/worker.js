@@ -19,10 +19,24 @@ async function serve(request,bucket) {
   const url=new URL(request.url);
   let path;
   try { path=decodeURIComponent(url.pathname.slice(1)); } catch { return failure(400,"Invalid path"); }
-  if(path.startsWith('asi-stack-book/')) path=path.slice('asi-stack-book/'.length);
+  if(path==='asi-stack-book'){url.pathname+='/';return Response.redirect(url.href,308);}
+  const legacy=path.startsWith('asi-stack-book/');
+  if(legacy)path=path.slice('asi-stack-book/'.length);
+  // Operations are only available at their declared endpoints.
+  if(legacy&&request.method==='POST')return failure(405,'Read only');
   if (path==='mcp' && request.method==='POST'){
     if(+(request.headers.get('content-length')||0)>90000)return failure(413,'Too large');
-    const raw=await request.text();if(raw.length>90000)return failure(413,'Too large');
+    // Bound streamed requests even when a client omits Content-Length.
+    const decoder=new TextDecoder(), reader=request.body?.getReader();
+    let raw='', total=0;
+    while(reader){
+      const {done,value}=await reader.read();
+      if(done)break;
+      total+=value.byteLength;
+      if(total>90000){await reader.cancel();return failure(413,'Too large');}
+      raw+=decoder.decode(value,{stream:true});
+    }
+    raw+=decoder.decode();
     let data;try{data=JSON.parse(raw)}catch{return failure(400,'JSON required')}
     if(!data||data.jsonrpc!=='2.0')return failure(400,'Invalid RPC');
     if(data.method==='notifications/initialized')return new Response(null,{status:202});
@@ -41,7 +55,8 @@ async function serve(request,bucket) {
     if(!path.startsWith(prefix))return failure(409,'Edition mismatch');
     path=path.slice(prefix.length);
   }
-  if (path.startsWith('latest/')) path=path.slice(7);
+  const alias=path.startsWith('latest/');
+  if (alias) path=path.slice(7);
   if (/(?:^|\/)\.\.?($|\/)|[\\\x00-\x1f]/.test(path)) return failure(400,'Invalid route');
   if (!path || path.endsWith('/')) path+='index.html';
   const has = p=>Object.hasOwn(edition.files,p);
@@ -56,6 +71,11 @@ async function serve(request,bucket) {
   const headers={'Content-Type':type+(/^(text\/|application\/(json|javascript|xml))/.test(type)?'; charset=utf-8':''),
     'X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','X-Book-Revision':edition.book,'X-Atlas-Release':edition.id,
     'Cache-Control':missing?'no-store':'private, no-cache','ETag':'"'+hash+'"','Referrer-Policy':'same-origin'};
+  // Only a separately projected canonical directory can opt into indexing.
+  if(edition.index===true&&!missing&&!rawCopy&&!legacy&&!alias&&
+     !path.startsWith('explore/archive/')&&path!=='404.html'&&type==='text/html'){
+    delete headers['X-Robots-Tag'];
+  }
   if(!missing&&/\.(?:zip|py)$/.test(path))headers['Content-Disposition']='attachment; filename="'+path.split('/').pop()+'"';
   if (rawCopy && !missing){
     headers['Content-Type']='application/octet-stream';

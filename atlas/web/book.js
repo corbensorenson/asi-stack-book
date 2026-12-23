@@ -287,7 +287,7 @@ if(document.querySelector('.u-contents')){
   const wrappers = document.querySelectorAll('.math.inline');
   if (!wrappers.length) return;
   function update(el) {
-    if (el.scrollWidth > el.clientWidth + 1) el.tabIndex = 0;
+    if (el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight) el.tabIndex = 0;
     else el.removeAttribute('tabindex');
   }
   const resize = new ResizeObserver(rows => rows.forEach(row => update(row.target)));

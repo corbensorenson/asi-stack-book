@@ -91,3 +91,11 @@ body:not(.atlas-size) main.content:has(.atlas-reader){font-size:110%}
   @media (scripting:enabled){.atlas-reader #reading-tools:empty{min-height:3.55rem}}
 }
 .math.inline:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+/* The original edition switch replaces the fallback link after parsing. */
+@media (scripting:enabled) and (max-width:36rem){
+  body:has(.atlas-reader,.u-course) main:not(:has(.asi-reading-mode)) #title-block-header::after{
+    content:"";display:block;block-size:6.85rem
+  }
+  body:has(.atlas-reader) #edition-link{display:none}
+  .u-course .course-state{min-height:1lh}
+}
