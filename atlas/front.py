@@ -44,7 +44,7 @@ def masthead(path, target="main"):
 <details class="u-menu"><summary aria-label="Menu">{icon("menu")}</summary>
 <div class="u-drawer">{actions}<a href="/#contents">Book contents</a>
 <a href="/explore/map/">Reading map</a><a href="/explore/library/">Sources</a><a href="/papers/">Papers</a>
-<a href="/explore/evidence/">Evidence</a><a href="/explore/kits/">Downloads</a></div></details>
+<a href="/explore/evidence/">Evidence</a><a href="/explore/kits/">Downloads</a><a href="/explore/about/">About and corrections</a></div></details>
 </div></header>'''
 
 
@@ -58,7 +58,7 @@ def shell(title, path, body, book, ui):
 <body class="u-cover">{masthead(path)}<main id="main">{body}</main>
 <footer class="u-bound u-end"><span>The ASI Stack · Corben Sorenson</span>
 <a href="/#contents">Contents</a><a href="/explore/agents/">For agents</a>
-<a href="/explore/release.json">Book revision {book[:9]}</a></footer></body></html>'''
+<a href="/explore/about/">About and corrections</a><a href="/explore/release.json">Book revision {book[:9]}</a></footer></body></html>'''
 
 
 def contents(original):
@@ -125,3 +125,26 @@ def home(original, diagram, book, ui):
     if ids(original)-ids(doc):
         raise ValueError(ids(original)-ids(doc))
     return doc
+
+
+def about(out,book,ui):
+    repo='https://github.com/corbensorenson/asi-stack-book'
+    folder=out/'about'
+    folder.mkdir()
+    body=f'''<article class="trip u-verdict"><p class="u-kicker">About the book</p>
+<h1>How to check, reuse or correct a passage</h1>
+<p>Corben Sorenson writes The ASI Stack. The <a href="{repo}/tree/{book}">book source</a> and
+<a href="/explore/release.json">edition record</a> identify this reading copy. Book <code>{book}</code>.</p>
+<h2>Where does a result come from?</h2>
+<p>Start with the <a href="/explore/decisions/">current assessment</a>. Compare the original question, cases, alternatives and decision rule. A passing file check establishes only that the expected file arrived.</p>
+<p><a href="/appendices/B_glossary.html">Look up a term</a> · <a href="/appendices/J_release_editions.html">Understand editions</a> · <a href="/chapters/open-research-agenda-and-bibliography-plan.html">Find an open question</a> · <a href="/products/evidence-registry/">Inspect a case</a></p>
+<h2>Attribution and reuse</h2>
+<p>Credit the author, book, section and revision. Check the <a href="{repo}/blob/{book}/LICENSE.md">license for the exact release and file</a>. A grant for a tagged file does not automatically cover a revised text or download. Other authors retain their rights. Check the original licenses before redistributing papers, figures, model data or code.</p>
+<p>The <a href="/explore/library/">library</a> records each contribution and points to the original. The interface uses Inter by the Inter Project Authors and IBM Plex Mono by IBM. <a href="/explore/fonts/licenses.txt">Read the font notices and licenses</a>.</p>
+<h2>Accessibility</h2>
+<p>Use Skip to content, the heading links and the text choices below the diagram. Read the model table for exact values. Scroll wide tables using the arrow keys. On a small screen, some equations in the training guide may be hard to navigate with a keyboard. Original TeX is available in the MathML annotation. Assistive technology coverage remains under review.</p>
+<h2>What stays private?</h2>
+<p>Notes and bookmarks stay in this browser profile until you export them. A private backup can include predictions, answers and reading history. Keep it off public issue trackers and agent connections. The <a href="/explore/notebook/">notebook</a> shows what a public export contains. An authenticated tool sends its arguments to the service. Leave personal details out.</p>
+<h2 id="contact">Report a correction or access problem</h2>
+<p>Copy the section address, revision and a short description of the expected and observed behavior. Remove private material. <a href="{repo}/issues/new">Open a public issue on GitHub</a> only when the report is safe to publish. For sensitive reports, use the repository’s <a href="{repo}/security">security contact options</a>.</p></article>'''
+    (folder/'index.html').write_text(shell('About this edition · The ASI Stack','explore/about/',body,book,ui))

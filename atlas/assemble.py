@@ -168,6 +168,7 @@ def build(src, dest, manifest, history=None, baseline=None):
     decisions.install(out,BOOK,ui)
     import packets
     packets.install(out,save,BOOK,ui)
+    front.about(out,BOOK,ui)
     import evolution
     evolution.install(out,BOOK,ui)
     for file in out.rglob('*.html'):

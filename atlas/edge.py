@@ -2,6 +2,10 @@
 from assemble import *
 import gzip
 
+SUFFIXES={'.html','.css','.js','.cjs','.json','.jsonl','.xml','.csv','.pdf','.qmd','.md','.txt','.bib',
+          '.py','.lean','.sha256','.gz','.zip','.woff','.woff2','.png','.svg'}
+
+
 def blocks(root,store):
     index=root/'explore/manifest.json'
     manifest=read(index)
@@ -17,6 +21,9 @@ def blocks(root,store):
             edition['blocks'].append(h)
             block.clear()
     for p in sorted(paths):
+        parts=Path(p).parts
+        require(Path(p).suffix in SUFFIXES and all(not x.startswith('.') for x in parts)
+                and parts[0] not in ('_stage','mcp','_edition','asi-stack-book'),'Unexpected route '+p)
         data=(root/p).read_bytes()
         digest=sha(data)
         if p in entries:
