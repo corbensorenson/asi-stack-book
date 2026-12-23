@@ -266,6 +266,9 @@ def trace(folder, out):
     print('Inline uses', collections.Counter((x[3], x[5]) for x in inline))
     print('Exclusions', len(exclusions), 'matches against', len(set(x[2] for x in exclusions)), 'sources')
     print('Review identifiers', len(needles), 'matched in', len(set(x[1] for x in links)), 'deliveries')
+    installed = json.loads(fetch('products/projection-install-manifest.json'))
+    if 'delivery' in installed:
+        require(not links, 'Sharing identifier in projected delivery')
     print('Private review only. Byte matches do not assign authorship or authorize distribution.')
 
 

@@ -62,7 +62,7 @@ def check(release, archive):
             after = library.appendix_sources(path, before, book)
             require(re.findall(r'\bid="[^"]+"', after) == re.findall(r'\bid="[^"]+"', before),
                     'Lost appendix anchors')
-            for key in library.RESTRICTED | {library.MISSING}:
+            for key in library.FALLBACKS:
                 require(after.count(notes[key]) == 1, 'Missing fallback')
                 count += 1
             try:

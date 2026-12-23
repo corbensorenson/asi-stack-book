@@ -16,27 +16,38 @@ RESTRICTED = frozenset({
     'talos_md', 'coherence_exchange', 'vcm_editable',
 })
 MISSING = 'field_of_god_ai_constitution'
+# Link-shared documents and conversations can change audience or content.
+SHARED = frozenset({
+    'attd', 'temporal_coil_research', 'capability_ratchet_whitepaper',
+    'corben_chatgpt_kiss_irreducible_intelligence_2026', 'corben_chatgpt_onecell_theseus_2026',
+})
+FALLBACKS = RESTRICTED | SHARED | {MISSING}
 
 
-def source_note(identifier, book):
+def note_url(identifier, book):
     if not re.fullmatch(r'[a-zA-Z0-9_-]+', identifier) or not re.fullmatch('[0-9a-f]{40}', book):
         raise ValueError('Invalid source note destination')
     path = f'sources/source_notes/{identifier}.md'
     if not (ROOT/path).is_file():
         raise ValueError('Missing source note for '+identifier)
-    return link(f'https://github.com/corbensorenson/asi-stack-book/blob/{book}/{path}',
-                'Read the book’s source note')
+    return f'https://github.com/corbensorenson/asi-stack-book/blob/{book}/{path}'
+
+
+def source_note(identifier, book):
+    return link(note_url(identifier, book), 'Read the book’s source note')
 
 
 def appendix_sources(path, doc, book):
     if path not in ('appendices/A_source_matrix.html', 'appendices/G_corben_source_corpus.html'):
         return doc
     inventory = {r['id']: r for r in load(ROOT/'sources/source_inventory.json')}
-    for identifier in sorted(RESTRICTED | {MISSING}):
+    for identifier in sorted(FALLBACKS):
         original = link(inventory[identifier]['url'], 'source')
         if doc.count(original) != 1:
             raise ValueError('Recheck source access for '+identifier)
         label = 'Original link unavailable' if identifier == MISSING else 'Original has limited access'
+        if identifier in SHARED:
+            label = 'Shared document or conversation'
         doc = doc.replace(original, label+'. '+source_note(identifier, book))
     return doc
 

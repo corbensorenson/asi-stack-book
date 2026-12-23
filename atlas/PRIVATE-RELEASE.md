@@ -55,6 +55,8 @@ python3 -ISB atlas/tests/distribution_trace.py "$RELEASE" "$OUT/trace"
 python3 -ISB atlas/tests/source_access.py "$RELEASE" "$TESTED_ZIP"
 ```
 
+For the new reading profile also run `python3 -ISB atlas/tests/source_projection.py "$RELEASE"`. Keep the original inventory checksum in source, graph and status records. The reader inventory substitutes site paths or revision-pinned notes only in the URL field. The registry identifies the substitutions and the download checksum. The product receipt describes the delivered tree. Do not substitute either receipt for the canonical input. A change in the source inventory requires renewed review. Preserve older snapshots under their existing audience. A rollback to an unfiltered edition requires continued private access.
+
 Check each registered source against its pinned note. Recheck the original destinations before restoring a restricted or unavailable link in either appendix. Review the raw inventory separately. A citation, an accessible original, permission to comment and permission to redistribute have different meanings. Keep the access review private. The trace matches exact Git bytes and static data URIs. Inspect transformed assets, document internals and indirect dependencies separately.
 
 Use the project Playwright and axe-core installations for both theme runs. Inspect the uncertain entries manually, including gradients, occluded text and math. Automated scans alone cannot establish conformance.

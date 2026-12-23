@@ -227,6 +227,9 @@ def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=
         save(out/'release.json',dict(release,search='literal-and-identifiers'))
     addresses.bind(out,save,BOOK,reading=reading,frontend=ui)
     bind_browser_assets(dest,ui)
+    if reading:
+        import source_delivery
+        source_delivery.install(src,dest,BOOK)
     rows={}
     for p,f in files(dest):
         key=p.removeprefix('latest/')

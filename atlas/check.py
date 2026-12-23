@@ -28,6 +28,10 @@ def audit(root,src,auditdir,output):
         baseline.setdefault(name,{'owner':'M01','local_build_sha256':''})
     require(set(data)|{'explore/manifest.json'}=={p for p,_ in files(root)},'unlisted files')
     require(release['release']==read(root/'explore/release.json'),'wrong edition')
+    projected = {}
+    if release['release'].get('search') == 'literal-and-identifiers':
+        import source_delivery
+        projected = source_delivery.outputs(src, root, BOOK)
     def parse(doc):
         text=re.sub(r'<!--.*?-->|<(script|style)\b[^>]*>.*?</\1>', '',doc,flags=re.I|re.S)
         text=re.sub(r'<link rel="canonical" href="https://corbensorenson.github.io/asi-stack-book/[^"]*">','',text)
@@ -43,7 +47,8 @@ def audit(root,src,auditdir,output):
         if key in baseline:
             require(data['latest/'+key][0]==data[key][0],p)
             original=(src/aliases.get(key,key)).read_bytes()
-            if not key.endswith('.html'):require(b==origin.present(key,edition.compatibility_bytes(key,original,BOOK),origin.policy()),p)
+            if key in projected:require(b==projected[key],p)
+            elif not key.endswith('.html'):require(b==origin.present(key,edition.compatibility_bytes(key,original,BOOK),origin.policy()),p)
         if key==p and p.endswith('.html'):
             anchors[p],links=parse(b.decode())
             targets.extend((p,h) for h in links)
