@@ -64,10 +64,12 @@ def build(a):
     require(prior and identity(prior/'explore/manifest.json')==read(HERE/'change.json')['v9'],'Missing trusted v9')
     require(a.v13 and identity(a.v13/'explore/manifest.json')==read(HERE/'change.json')['v13'],'Missing trusted v13')
     import history
-    compatible=history.equivalent_frontend(last,a.v13)
+    compatible=[history.equivalent_frontend(last,a.v13)]
+    require(a.v15,'Missing trusted v15')
+    compatible.append(history.equivalent_frontend(last,a.v15,'v15',compatible))
     assemble.BOOK=a.book
     site=a.out/'site'
-    assemble.build(src,site,manifest,history=a.history,baseline=a.baseline,preview=preview,prior=prior,last=last,compatible=[compatible],reading=a.reading)
+    assemble.build(src,site,manifest,history=a.history,baseline=a.baseline,preview=preview,prior=prior,last=last,compatible=compatible,reading=a.reading)
     store=a.out/'objects';store.mkdir()
     directory=edge.blocks(site,store)
     stage=a.out/'stage';(stage/'.openai').mkdir(parents=True)
@@ -75,7 +77,7 @@ def build(a):
     edge.worker(store,stage,store,False)
     descriptor=dict(schema='atlas-local/1',book=a.book,adapter=a.adapter,book_pin=a.pin,source_tree=manifest['site']['tree_sha256'],
        baseline=identity(a.baseline/'explore/manifest.json'),previous=identity(a.history/'explore/manifest.json'),clean=True,counts=counts,frontend=read(site/'explore/release.json')['frontend'],
-       inputs=inputs,v13=identity(a.v13/'explore/manifest.json'),v9=identity(prior/'explore/manifest.json'),v11=identity(last/'explore/manifest.json'),preview=identity(preview/'explore/manifest.json') if preview else None,
+       inputs=inputs,v15=identity(a.v15/'explore/manifest.json'),v13=identity(a.v13/'explore/manifest.json'),v9=identity(prior/'explore/manifest.json'),v11=identity(last/'explore/manifest.json'),preview=identity(preview/'explore/manifest.json') if preview else None,
        environment=dict(python=platform.python_version(),node=subprocess.check_output(['node','-v'],text=True).strip(),system=platform.system()),
        worker=identity(stage/'dist/server/index.js'),directory=identity(store/'edition.json'),objects=directory['blocks'],
        manifest=directory['id'],audience='local',eligible_for_deployment=False,ci=None,provenance='Local render of verified merge. No hosted release.')
@@ -97,6 +99,7 @@ if __name__=='__main__':
     sub=parser.add_subparsers(dest='mode',required=True)
     builder=sub.add_parser('build')
     builder.add_argument('--baseline',type=Path)
+    builder.add_argument('--v15',type=Path,help='Pinned reading profile after desktop accessibility fixes')
     builder.add_argument('--v13',type=Path,help='Pinned reading profile with the same book as v11')
     builder.add_argument('--v11',type=Path,help='Verified private edition for passage recovery')
     builder.add_argument('--v9',type=Path,help='Verified predecessor for passage recovery')

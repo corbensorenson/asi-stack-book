@@ -28,7 +28,7 @@ def transition(path,anchor,new,moves):
     if not choices:return 'removed',[]
     return ('renamed' if choices[0].split('#')[0]==path else 'moved'),choices
 
-def equivalent_frontend(base,successor):
+def equivalent_frontend(base,successor,key="v13",previous=()):
     """Coalesce two pinned releases only if every passage agrees."""
     pins=read(Path(__file__).with_name('change.json'))
     def checked(root,key):
@@ -42,8 +42,10 @@ def equivalent_frontend(base,successor):
         check(index['book']==m['release']['source_commit'] and index['release']==m['release']['frontend'],key+' identity')
         return index,verified
     original,earlier=checked(base,'v11')
-    updated,later=checked(successor,'v13')
-    check(updated==dict(original,release=updated['release'],compatible=[original['release']]),'v13 passage index')
+    updated,later=checked(successor,key)
+    releases=[original['release'],*previous]
+    check(updated['release'] not in releases and
+          updated==dict(original,release=updated['release'],compatible=releases),key+' passage index')
     for volume in original['paths'].values():
         path='explore/citations/'+volume+'.json'
         data=earlier(path)

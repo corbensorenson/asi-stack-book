@@ -1,6 +1,6 @@
 // Only ephemeral synthetic browser profiles and loopback data are used.
 const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('node:assert/strict'),os=require('node:os'),path=require('node:path');
-const [base,recovery,out,v9,v11,v13]=process.argv.slice(2),cfg={executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE};
+const [base,recovery,out,v9,v11,v13,v15]=process.argv.slice(2),cfg={executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE};
 const errors=[];
 const page='chapters/asi-is-a-stack-not-a-model.html',profile=fs.mkdtempSync(path.join(os.tmpdir(),'reading-test-'));
 const file=d=>({name:'test.json',mimeType:'application/json',buffer:Buffer.from(typeof d==='string'?d:JSON.stringify(d))});
@@ -42,7 +42,7 @@ async function confirm(p){
  const b=await chromium.launch(cfg);
  try{
  const marks=[];
- const versions=['v4','v6','integrated/site',v9,v11,v13].filter(Boolean);
+ const versions=['v4','v6','integrated/site',v9,v11,v13,v15].filter(Boolean);
  for(const old of versions){
    const p=await open(b,page+'#core-claim',old);
    await p.locator('#core-claim .atlas-actions button').first().click();
@@ -63,7 +63,7 @@ async function confirm(p){
      await restore(p,{schema:'passages/3',marks:[{...mark,...patch}]},/1 rejected/);
    }
  }
- const duplicates=v11&&v13?1:0;
+ const duplicates=marks.length-new Set(marks.map(m=>[m.edition,m.page,m.heading].join('/'))).size;
  await restore(p,mixed,new RegExp((marks.length-duplicates)+' marks.*'+duplicates+' duplicates.*5 rejected'));
  assert.equal(JSON.parse(await grab(p,'#rejected-all')).length,5);
  assert.match(await p.innerText('#backup-summary'),/0 marks/);
