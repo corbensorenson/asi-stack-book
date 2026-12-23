@@ -84,6 +84,16 @@ For corrections, the evidence reviewer checks the original event, scope and disp
 
 The release operator owns broken links and the switch. Preserve the last sound version, classify the impacted destinations, compare manifest and response digests and suppress the affected action if the release cannot be established. Roll back the whole version and packs for inconsistent data. Retain the incident, check both browser and agent paths on the recovered version and require review before reapplying. Confirm people for each role and a correction channel before widening access.
 
+## Replay the download collection
+
+Use the reviewed ZIP contents and a verified, restored reading directory on macOS. The runner requires the system-wide Python.org 3.12 interpreter, Node 22 and Z3 4.15.4. Supply a local cache containing the 15 files named by the SyGuS kit’s `inputs.json`. Keep the cache and output CSV outside the web root. The agent example uses the local copy of the book. The test requires no model or account. It does not perform a fresh service or training run.
+
+```sh
+/Library/Frameworks/Python.framework/Versions/3.12/bin/python3 -ISB atlas/tests/kit_replays.py "$SITE" "$SYGUS_CACHE" "$OUT/replay.csv"
+```
+
+Check for the completion message before accepting a report. An interrupted run can leave partial rows. The runner denies networking, checks isolation, validates every listed checksum, compiles scripts, extracts archives in temporary directories and runs selected commands from reviewed kits. Eleven outputs must match saved files byte for byte. Interpret the remaining commands by their individual assertions and scope. Read new code before updating the catalogue pin.
+
 ## Private deployment and recovery
 
 1. Verify the native version and permissions and read back the current release, book, agent index and a current file. Retain both matching native versions and all storage packs. Stop on any mismatch.

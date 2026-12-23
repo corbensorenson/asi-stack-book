@@ -15,9 +15,11 @@ Two builds agreed. Ten older readers exported bookmarks for recovery. Local chec
 
 ## Local successor awaiting review
 
-The hosted adapter passed 155 local PR checks and 1,260 unit tests. The separately tested local adapter `974372534` produced identical builds with manifest `fedccfc5868a849c7fd721f0011beb68b97e17b4ba031dbab020e4d545274131`. It adds pinned source notes for 34 references. Two appendices now lead to these notes for eight restricted originals and one unavailable original. The catalogue, 1,574 assignments, 541 historical paths and download bytes were preserved. The local Worker passed 25,861 route checks. Bookmark recovery included all 11 earlier readers through version 23.
+The latest local reading build uses adapter `5f4b0de36f4f0f39f4988cac0b2f53d068663287` and manifest `bf5a21933c60286cb0faa59eb13f69a9cfcdcded7938fa84f8ea714dff3ffc92`. Two clean builds agreed. The adapter passed 155 local PR checks and 1,260 unit tests. All 25,861 Worker routes and 157,823 internal link checks passed locally. Eleven older readers exported bookmarks for recovery. All 71 download checks and 37 selected offline commands passed on the reviewed bytes.
 
-Review source access separately from citation availability. The unchanged evidence inventory and its alias retain 52 Drive and shared conversation identifiers, including ten Drive sources without an anyone permission at review time. One other original permitted comments by link. Confirm the intended audience and terms before opening. The local build has no hosted CI or connected app receipt. The current Site retains the earlier links.
+All 701 sources, 1,574 assignments, 541 historical paths and kit payloads remain. The download substitutes 59 hosted manuscript paths and 21 pinned source notes for personal sharing links, local references and a missing original. This includes three viewable-by-link documents with notes in place of the direct links. The reader download differs from the canonical input. Its registry and product receipts identify the new checksums. All 52 sharing identifiers were absent from the candidate scan. The unchanged hosted version and Pages still have the earlier copies.
+
+Ten historically excluded paths still match 20 uses. Review these and indirect rights before public distribution. The local build has no hosted CI, live deployment or connected app receipt. It has passed local tests only. Keep any rollback to earlier versions private.
 
 ## Switching editions
 
@@ -27,7 +29,7 @@ A native rollback to 21 and return to 23 preserved a disposable note across the 
 
 ## Before opening
 
-Use the [operating checklist](PRIVATE-RELEASE.md). Retain the full collection within its existing terms. The owner authorizes original portions and requires zero incremental spending. Review mixed works, model and task inputs, quotations and previously excluded sources including the two raw inventory copies. Confirm provider retention and overage prevention, incident coverage, accessibility and independent visitor access.
+Use the [operating checklist](PRIVATE-RELEASE.md). Retain the full collection within its existing terms. The owner authorizes original portions and requires zero incremental spending. Review mixed works, model and task inputs, quotations and previously excluded sources including the canonical inventory and its reader derivative. Confirm provider retention and overage prevention, incident coverage, accessibility and independent visitor access.
 
 Keep the version 23 manifest and release objects. The local builder pins version 23 and the recovery suite includes its reader. Public access, canonical promotion and retirement of Pages each need a separate decision.
 
