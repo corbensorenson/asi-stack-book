@@ -35,6 +35,7 @@ BUILD_REQUIRED = (
     "python3 -ISB atlas/tests/pages_budget.py build/pages-tested/site",
     "python3 -ISB atlas/tests/public_inventory.py _site build/pages-tested/site",
     "python3 -ISB atlas/tests/course_parity.py _site build/pages-tested/site",
+    "python3 -ISB atlas/tests/public_offline.py build/pages-tested/site",
     "node atlas/tests/pages.cjs build/pages-tested/site --sweep",
     'python3 scripts/validate_tested_site_bundle.py --bundle build/pages-tested --expected-commit "$GITHUB_SHA"',
     "name: pages-tested-${{ github.sha }}",

@@ -10,6 +10,7 @@ import sys
 from urllib.parse import urlsplit
 
 import assemble as book
+import offline_pages
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = urlsplit(book.PUBLIC).path
@@ -27,6 +28,15 @@ def prepare(src, root, revision):
     out = root/'explore'
     release = book.read(out/'release.json')
     book.save(out/'release.json', dict(release, access='public'))
+    offline_pages.landing(out,revision,release['frontend'])
+    for path in (root/'index.html', root/'latest/index.html', out/'about/index.html', out/'agents/index.html'):
+        doc = path.read_text()
+        link = '<p><a href="/explore/offline/">Download for offline reading</a></p>'
+        if path.parent.name in ('agents','about'):
+            doc = doc.replace('</h1>', '</h1>'+link, 1)
+        else:
+            doc = doc.replace('</footer>',link+'</footer>',1)
+        path.write_text(doc)
     # Bind the old reading record fingerprints to the same integrity tree as
     # current citations. No saved data or previous manuscripts are bundled.
     index = book.read(out/'citation-index.json')
@@ -106,6 +116,8 @@ def delivery(src, root, revision):
         command='node explore/research.cjs . < request.json',
         example=dict(jsonrpc='2.0',id=1,method='tools/call',params=dict(
             name='search',arguments=dict(query='asi-is-a-stack-not-a-model#core-claim')))))
+
+    offline_pages.build(root,revision)
 
 
 def main():
