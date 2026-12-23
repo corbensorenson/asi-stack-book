@@ -57,13 +57,14 @@ def build(a):
     require(not git('diff','--name-only',a.book,a.adapter,'--','assets/architecture','papers/paper_library.json','docs/builder_curriculum/chapters.csv','sources/source_inventory.json','book_structure.json'),'Editorial inputs must match the book')
     require(a.baseline and identity(a.baseline/'explore/manifest.json')==read(HERE/'change.json')['v6'],'Missing trusted v6')
     preview=getattr(a,'preview',None)
-    if preview:
-        require(identity(preview/'explore/manifest.json')==read(HERE/'change.json')['preview'],'Unknown preview')
+    require(preview and identity(preview/'explore/manifest.json')==read(HERE/'change.json')['preview'],'Missing trusted preview')
+    last=a.v11
+    require(last and identity(last/'explore/manifest.json')==read(HERE/'change.json')['v11'],'Missing trusted v11')
     prior=getattr(a,'v9',None)
     require(prior and identity(prior/'explore/manifest.json')==read(HERE/'change.json')['v9'],'Missing trusted v9')
     assemble.BOOK=a.book
     site=a.out/'site'
-    assemble.build(src,site,manifest,history=a.history,baseline=a.baseline,preview=preview,prior=prior,reading=a.reading)
+    assemble.build(src,site,manifest,history=a.history,baseline=a.baseline,preview=preview,prior=prior,last=last,reading=a.reading)
     store=a.out/'objects';store.mkdir()
     directory=edge.blocks(site,store)
     stage=a.out/'stage';(stage/'.openai').mkdir(parents=True)
@@ -71,7 +72,7 @@ def build(a):
     edge.worker(store,stage,store,False)
     descriptor=dict(schema='atlas-local/1',book=a.book,adapter=a.adapter,book_pin=a.pin,source_tree=manifest['site']['tree_sha256'],
        baseline=identity(a.baseline/'explore/manifest.json'),previous=identity(a.history/'explore/manifest.json'),clean=True,counts=counts,frontend=read(site/'explore/release.json')['frontend'],
-       inputs=inputs,preview=identity(preview/'explore/manifest.json') if preview else None,
+       inputs=inputs,v9=identity(prior/'explore/manifest.json'),v11=identity(last/'explore/manifest.json'),preview=identity(preview/'explore/manifest.json') if preview else None,
        environment=dict(python=platform.python_version(),node=subprocess.check_output(['node','-v'],text=True).strip(),system=platform.system()),
        worker=identity(stage/'dist/server/index.js'),directory=identity(store/'edition.json'),objects=directory['blocks'],
        manifest=directory['id'],audience='local',eligible_for_deployment=False,ci=None,provenance='Local render of verified merge. No hosted release.')
@@ -93,6 +94,7 @@ if __name__=='__main__':
     sub=parser.add_subparsers(dest='mode',required=True)
     builder=sub.add_parser('build')
     builder.add_argument('--baseline',type=Path)
+    builder.add_argument('--v11',type=Path,help='Verified private edition for passage recovery')
     builder.add_argument('--v9',type=Path,help='Verified predecessor for passage recovery')
     builder.add_argument('--reading',action='store_true',help='Limit search to literal text, titles and identifiers')
     builder.add_argument('--preview',type=Path,help='Pinned integrated edition for preview bookmark recovery')

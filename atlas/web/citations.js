@@ -56,7 +56,7 @@ const citations=(()=>{
    const [edition,release,id]=JSON.parse(decodeURIComponent(hash.slice(1)));
    const [volume,anchor]=id.split('#');
    const index=await load('citation-index');
-   if(edition!==rev||release!==index.release)throw Error('Changed edition');
+   if(edition!==rev||(release!==index.release&&!index.compatible?.includes(release)))throw Error('Changed edition');
    const r=await read(Object.keys(index.paths).find(k=>index.paths[k]===volume),anchor);
    if(r.id!==id)throw Error('Changed heading');
    return r;
@@ -70,6 +70,10 @@ const citations=(()=>{
    if(preview.previous===edition)return preview;
    const prior=await load('history-v9');
    if(prior.previous===edition)return prior;
+   if(!(await load('citation-index')).compatible){
+     const last=await load('history-v11');
+     if(last.previous===edition)return last;
+   }
    throw Error('Unknown archive edition');
  }
  async function numeric(position){
@@ -104,7 +108,8 @@ const citations=(()=>{
          throw Error('Unverified historical passage');
        const volume=entry.id.split('#')[0];
        const preview=h.previous===(await load('history-preview')).previous;
-       const r=(await load('citations/'+(preview?'preview-':'v9-')+volume)).records[c.heading];
+       const prefix=preview?'preview-':h.previous===(await load('history-v9')).previous?'v9-':'v11-';
+       const r=(await load('citations/'+prefix+volume)).records[c.heading];
        // The integrated and final preview used byte-identical citation fields
        // except for their frontend IDs. Never accept an arbitrary release.
        const lastPreview='ecf5e9f10637f06053c76100dc9c092426676c4e1437b0c0c2c1112997cbb0b1';
@@ -132,10 +137,8 @@ const citations=(()=>{
        source:p.old.source,unit:p.old.unit,section:entry.section,excerpt:'Archived text · open the preserved edition.',evidence:'Archived text only.',uses:[]};
    }
    const r=await read(c.page,c.heading);
-   // The integrated predecessor used this same book. Only the UI identifier
-   // can differ. Compare every passage field against the pinned edition.
-   const predecessor=rev==='0d5ca62bec048b79d4800ba13a3e81587720f512'&&
-     c.release==='5e14031d9efbc16996d308c9a58d04c544c03e1c289b4e62e045deca539c0c5f';
+   // The builder verifies every field before admitting an earlier frontend.
+   const predecessor=(await load('citation-index')).compatible?.includes(c.release);
    if(Object.keys(r).some(k=>!(k==='release'&&predecessor)&&JSON.stringify(r[k])!==JSON.stringify(c[k])))
      throw Error('Conflicting passage');
    return r;

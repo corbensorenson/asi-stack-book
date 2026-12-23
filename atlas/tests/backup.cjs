@@ -1,6 +1,6 @@
 // Only ephemeral synthetic browser profiles and loopback data are used.
 const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('node:assert/strict'),os=require('node:os'),path=require('node:path');
-const [base,recovery,out]=process.argv.slice(2),cfg={executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE};
+const [base,recovery,out,v9,v11]=process.argv.slice(2),cfg={executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE};
 const errors=[];
 const page='chapters/asi-is-a-stack-not-a-model.html',profile=fs.mkdtempSync(path.join(os.tmpdir(),'reading-test-'));
 const file=d=>({name:'test.json',mimeType:'application/json',buffer:Buffer.from(typeof d==='string'?d:JSON.stringify(d))});
@@ -16,7 +16,7 @@ async function open(ctx,url,old){
    if(!old)return r.continue();
    const name=decodeURIComponent(new URL(r.request().url()).pathname.slice(1));
    if(name.includes('..'))return r.abort();
-   const f=path.join(recovery,old,name);
+   const f=path.join(path.resolve(recovery,old),name);
    return fs.existsSync(f)&&fs.statSync(f).isFile()?r.fulfill({path:f}):r.abort();
  });
  await p.goto(base+url);
@@ -42,29 +42,34 @@ async function confirm(p){
  const b=await chromium.launch(cfg);
  try{
  const marks=[];
- for(const old of ['v4','v6','integrated/site']){
+ const versions=['v4','v6','integrated/site',v9,v11].filter(Boolean);
+ for(const old of versions){
    const p=await open(b,page+'#core-claim',old);
    await p.locator('#core-claim .atlas-actions button').first().click();
    await p.locator('#reading-tools [role=status]').filter({hasText:/Saved/}).waitFor();
    const packet=JSON.parse(await grab(p,'button:text("Export bookmarks")'));
    assert.equal(packet.marks.length,1);marks.push(packet.marks[0]);await p.close();
  }
- console.log('Captured v4, v6 and integrated predecessor with their original readers');
+ console.log('Captured',marks.length,'bookmarks with their original readers');
  const mixed={schema:'passages/3',marks:[...marks,...[{section:'f'.repeat(64)},{excerpt:'foreign'},{edition:'0'.repeat(40)},{unit:'unit-99'},{heading:'absent'}].map(x=>({...marks[1],...x}))]};
  c=await chromium.launchPersistentContext(profile,{...cfg,viewport:{width:390,height:844}});
  let p=await start(c);
- if(marks[2].edition!==await p.locator('meta[name=book-revision]').getAttribute('content')){
+ for(const mark of marks.slice(2)){
+   if(mark.edition===await p.locator('meta[name=book-revision]').getAttribute('content')){
+     const r=await p.evaluate(m=>citations.resolve('#'+encodeURIComponent(JSON.stringify([m.edition,m.release,m.id]))),mark);
+     assert.equal(r.excerpt,mark.excerpt);
+   }
    for(const patch of [{release:'0'.repeat(64)},{packet_sha256:'f'.repeat(64)},{excerpt:'tampered'}]){
-     await restore(p,{schema:'passages/3',marks:[{...marks[2],...patch}]},/1 rejected/);
+     await restore(p,{schema:'passages/3',marks:[{...mark,...patch}]},/1 rejected/);
    }
  }
- await restore(p,mixed,/3 marks.*5 rejected/);
+ await restore(p,mixed,new RegExp(marks.length+' marks.*5 rejected'));
  assert.equal(JSON.parse(await grab(p,'#rejected-all')).length,5);
  assert.match(await p.innerText('#backup-summary'),/0 marks/);
  await confirm(p);
  await p.locator('#saved-all a[data-archive]').first().waitFor();
  assert.match(await p.innerText('#saved-all'),/Original excerpt/);
- await restore(p,mixed,/3 duplicates.*5 rejected/);
+ await restore(p,mixed,new RegExp(marks.length+' duplicates.*5 rejected'));
  await p.click('#undo-all');
  await p.waitForFunction(()=>document.querySelector('#backup-summary').textContent.includes('0 marks'));
  await restore(p,{bookmarks:['1/0','1/0','99/9'],last:'1/0',mode:'dark',size:19,sans:true},/1 marks.*4 preferences.*1 duplicates.*1 rejected/);

@@ -8,13 +8,13 @@ Use the successful main artifact, verify its ZIP against the artifact digest and
 
 ```sh
 python3 -B atlas/candidate.py build --bundle "$BUNDLE" --history "$V4" --baseline "$V6" \
-  --preview "$INTEGRATED" --v9 "$V9" --book "$BOOK" --adapter "$ADAPTER" \
+  --preview "$INTEGRATED" --v9 "$V9" --v11 "$V11" --book "$BOOK" --adapter "$ADAPTER" \
   --pin "$BUNDLE_MANIFEST_SHA256" --out "$READING" --reading
 ```
 
 Omitting `--reading` preserves the full private research interface. The reading profile offers literal search in one volume and direct directory matches for agents. Do not present open-ended suggestions, unanswered questions or ambiguous terms as qualified discovery. Retain the [frozen thresholds](tests/SEARCH_PROTOCOL.md) and all unsuccessful trials. The profile changes which features are exposed. It cannot satisfy a discovery requirement. Confirm applicable scope before opening.
 
-Repeat from fresh outputs. Compare descriptor, file hashes, directory, code, frontend and objects. Check that a change to a frontend on the same book revision cannot invalidate existing bookmarks without an explicit verified migration. Before advancing the book again add a pinned predecessor mapping for v11 and repeat mixed-backup tests. Each new origin needs a reader-initiated export and verified import. Never transfer browser state implicitly.
+Repeat from fresh outputs. Compare descriptor, file hashes, directory, code, frontend and objects. Check that a change to a frontend on the same book revision cannot invalidate existing bookmarks without an explicit verified migration. Restore the private v11 archive using its descriptor digest. On the same book the builder compares all v11 passages before allowing the earlier frontend. On a different book it keeps the original records and passages in the historical archive. Repeat mixed-backup tests with both v9 and v11 directories. Each new origin needs a reader-initiated export and verified import. Never transfer browser state implicitly.
 
 ## Test without external traffic
 

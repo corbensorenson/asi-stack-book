@@ -109,7 +109,7 @@ def guide(src, out, volumes, models):
     save(out/'guide.json',dict(index=index,units=units,map=mapping,models=models,technical=tech))
     return nodes
 
-def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=None, reading=False):
+def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=None, reading=False, last=None):
     import origin,offline_math
     delivery=origin.policy()
     out=dest/'explore'
@@ -189,6 +189,7 @@ def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=
         if baseline:install(src,out,baseline,save,BOOK,'history-v6')
         if preview:install(src,out,preview,save,BOOK,'history-preview')
         if prior:install(src,out,prior,save,BOOK,'history-v9')
+        if last:install(src,out,last,save,BOOK,'history-v11')
     save(out/'origin.json',dict(book=BOOK,**delivery))
     if reading:
         # This profile is separate from the frozen discovery experiment.
@@ -234,6 +235,8 @@ def enhance(p,doc,ui,src,nodes):
         v1=(HERE/'v1/app.js').read_text()
         doc=doc.replace('</html>', '<script>'+v1[v1.index('function plain('):v1.index('const murl')]+'</script></html>')
         head+='<script defer src="/explore/citations.js"></script><script defer src="/explore/store.js"></script><script defer src="/explore/experiment.js"></script>'
+        # Earlier, immutable Quarto material predates the native group role.
+        doc=doc.replace('id="years" aria-label="Generation year"', 'id="years" role="group" aria-label="Generation year"')
         doc=doc.replace('<section class="compare" id="compare">','<section class="compare" id="compare"><div class="atlas-lab"><a href="/explore/evolution/">Family timelines</a> · <a href="/explore/forecasts/">Forecasts</a> · <a href="/explore/gemma/">Predict the 12B result</a> · <a href="#branches">Inspect global keys</a> · <a href="/reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#parameter-history-reader">Return to Unit 19</a><div id="geometry"></div><button type="button" id="save-pair">Save comparison</button> <a href="/explore/notebook/">Notebook</a><p id="pair-status" role="status"></p><details><summary>Restore a historical Atlas v1 file</summary><input type="file" id="historical" accept=".json" aria-label="Historical scenario"><p id="conversion" role="status"></p></details></div>')
     target=re.search(r'<main\b[^>]*\sid="([^"]+)"',doc)
     if not target:

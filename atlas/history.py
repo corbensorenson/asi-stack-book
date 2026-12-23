@@ -37,6 +37,24 @@ def install(src,out,old,save,book,edition='history',moves=None):
         check(sha(old/path)==manifest['files'][path][0],path)
         return read(old/path)
     previous=manifest['release']['source_commit']
+    if edition=='history-v11':
+        check(sha(old/'explore/manifest.json')==read(Path(__file__).with_name('change.json'))['v11'],'v11 baseline')
+        if previous==book:
+            # Allow the old UI only after checking every original passage.
+            before=verified('explore/citation-index.json')
+            index=read(out/'citation-index.json')
+            release=manifest['release']['frontend']
+            check(before==dict(index,release=release) and index['book']==book,'changed citation index')
+            for volume in before['paths'].values():
+                path='citations/'+volume+'.json'
+                original=verified('explore/'+path)
+                current=read(out/path)
+                for record in current['records'].values():
+                    check(record['release']==index['release'],'unexpected candidate frontend')
+                    record['release']=release
+                check(original==current,'changed citation fields '+volume)
+            save(out/'citation-index.json',dict(index,compatible=[release]))
+            return
     if edition=='history-preview':
         check(sha(old/'explore/manifest.json')==read(Path(__file__).with_name('change.json'))['preview'],'preview baseline')
     verified('reader/conclusion-claim-crosswalk.json')
@@ -59,7 +77,7 @@ def install(src,out,old,save,book,edition='history',moves=None):
         target=out/'archive'/previous/path
         target.parent.mkdir(exist_ok=True,parents=True)
         sections=[]; entries={}
-        if edition in ('history-preview','history-v9'):
+        if edition in ('history-preview','history-v9','history-v11'):
             # Keep the original digest-verified records separate from today's citations.
             original=verified('explore/citations/'+v['id']+'.json')
             check(original['book']==previous,'preview citation revision')
