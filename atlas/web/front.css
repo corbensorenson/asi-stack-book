@@ -144,3 +144,15 @@
 .u-notes section h2{font-size:1.7rem;line-height:1.25}
 .u-notes section p{margin-top:1rem;line-height:1.7}
 .u-notes section h2+p{font-size:.95rem;color:var(--u-muted)}
+.u-move{max-width:48rem;overflow-wrap:anywhere}
+.u-move label,.u-move input,.u-move textarea{display:block;font:inherit;font-size:1rem;max-width:100%}
+.u-move label{font-weight:650;margin-block:1.3rem .45rem}
+.u-move textarea{width:100%;border:1px solid var(--u-muted);border-radius:.45rem;background:var(--u-page);color:inherit;padding:.8rem;resize:vertical}
+.u-move button,.u-move input::file-selector-button{font:inherit;font-weight:600;background:var(--u-link);color:var(--u-page);border:0;border-radius:.45rem;min-height:44px;padding:.55rem 1rem;cursor:pointer;margin:1rem .5rem .5rem 0}
+.u-move button:disabled{cursor:wait}
+.u-move h2{margin-block:2rem .75rem}
+.u-move ol{padding:0}
+.u-move li{grid-template-columns:2fr 1fr}
+.u-move li a{font-size:1.02rem}
+.u-move #move-status{margin-top:1rem;font-weight:600}
+@media(max-width:40rem){.u-move li{grid-template-columns:1fr}}

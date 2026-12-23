@@ -255,7 +255,24 @@ def replay(site, cache, report):
     node = shutil.which("node")
     require(node and shutil.which("z3"), "Install Node and Z3 before the offline check")
     raw = (site / "explore/downloads.json").read_bytes()
-    require(digest(raw) in SNAPSHOTS, "Re-review changed download set")
+    index_hash = SNAPSHOTS.get(digest(raw))
+    if index_hash is None:
+        # A later CI-only stamp is accepted only if reverting those three
+        # identifiers reproduces both reviewed files byte for byte.
+        previous = b"a2bf992f9610d580439da106667181c9b23b30f9"
+        snapshot = b"f8418ee26129f99b6e48afc04ca36981338a2140421ba56df3c86965008be57e"
+        index = (site / "agent-index.json").read_bytes()
+        parsed = json.loads(index)
+        book = parsed["source_commit"].encode()
+        current = parsed["snapshot_id"].encode()
+        require(len(book)==40 and len(current)==64 and not set(book+current)-set(b"0123456789abcdef"),
+                "Invalid book or snapshot")
+        require(json.loads(raw)["book"].encode()==book and raw.count(book)==1
+                and index.count(book)==index.count(current)==1, "Inconsistent kit identity")
+        reviewed = digest(raw.replace(book,previous))
+        require(reviewed in SNAPSHOTS and digest(index.replace(book,previous).replace(current,snapshot))
+                == SNAPSHOTS[reviewed], "Re-review changed download set or index")
+        index_hash = digest(index)
     records = json.loads(raw)["records"]
     require(
         {r["path"] for r in records if r["path"].endswith(".zip")} == set(STEPS),
@@ -313,7 +330,7 @@ def replay(site, cache, report):
                 )
                 if rel not in STEPS:
                     continue
-                cwd = prepare(rel, lab, site, cache, SNAPSHOTS[digest(raw)])
+                cwd = prepare(rel, lab, site, cache, index_hash)
                 for step, expected in STEPS[rel]:
                     cmd = shlex.split(step)
                     exe = node if cmd[0].endswith(".cjs") else python

@@ -49,7 +49,7 @@ def masthead(path, target="main"):
 <a href="/products/evidence-registry/knowledge-graph/">Knowledge graph</a>
 <a href="/appendices/B_glossary.html">Glossary</a><a href="/architecture/">Compare models</a>
 <a href="/explore/map/">Reading map</a><a href="/explore/library/">Sources</a><a href="/papers/">Papers</a>
-<a href="/explore/evidence/">Evidence</a><a href="/explore/kits/">Downloads</a><a href="/explore/about/">About and corrections</a></div></details>
+<a href="/explore/evidence/">Evidence</a><a href="/explore/kits/">Downloads</a><a href="/explore/move/">Move old links</a><a href="/explore/about/">About and corrections</a></div></details>
 </div></header>'''
 
 

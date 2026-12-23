@@ -266,7 +266,7 @@ def bind(out,save,book,reading=False,frontend=None):
     folders=['explore','explore/terms','explore/addresses','explore/landing','explore/senses',
              'explore/sources','explore/records','explore/guides','explore/citations']
     for path in ['senses/*.json','guides/*.json','terms/*.json','landing/*.json','topics.json','citations/*.json','citation-index.json','seek.json','addresses/*.json','records/*.json','frontier.json','claims.json','reviews.json','evidence-*.json',
-                 'sources.json','sources/*.json','calculator.json','downloads.json','paths.json','history.json','history-v6.json','history-preview.json','history-v9.json','history-v11.json','history-v29.json','directory.json','bookmark-map.json','collections.json']:
+                 'sources.json','sources/*.json','calculator.json','downloads.json','paths.json','history.json','history-v6.json','history-preview.json','history-v9.json','history-v11.json','history-v29.json','history-v31.json','directory.json','bookmark-map.json','collections.json']:
         for f in out.glob(path):
             name=f.relative_to(out.parent).as_posix()
             directory,_,base=name.rpartition('/')

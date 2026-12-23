@@ -64,8 +64,9 @@ def install(src,out,old,save,book,edition='history',moves=None,compatible=None):
         check(sha(old/path)==manifest['files'][path][0],path)
         return read(old/path)
     previous=manifest['release']['source_commit']
-    if edition=='history-v29':
-        check(sha(old/'explore/manifest.json')==read(Path(__file__).with_name('change.json'))['v29'],'v29 baseline')
+    if edition in ('history-v29','history-v31'):
+        key=edition.removeprefix('history-')
+        check(sha(old/'explore/manifest.json')==read(Path(__file__).with_name('change.json'))[key],key+' baseline')
         check(previous!=book,'Coalesce same-book revisions only after comparing citations')
     if edition=='history-v11':
         check(sha(old/'explore/manifest.json')==read(Path(__file__).with_name('change.json'))['v11'],'v11 baseline')
@@ -107,7 +108,7 @@ def install(src,out,old,save,book,edition='history',moves=None,compatible=None):
         target=out/'archive'/previous/path
         target.parent.mkdir(exist_ok=True,parents=True)
         sections=[]; entries={}
-        if edition in ('history-preview','history-v9','history-v11','history-v29'):
+        if edition in ('history-preview','history-v9','history-v11','history-v29','history-v31'):
             # Keep the original digest-verified records separate from today's citations.
             original=verified('explore/citations/'+v['id']+'.json')
             check(original['book']==previous,'preview citation revision')

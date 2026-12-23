@@ -41,9 +41,15 @@ def unpack(store, target, approved=EXPECTED):
         require(not Path(path).is_absolute() and '..' not in Path(path).parts and str(Path(path))==path,path)
         require(files[key][:3]==row[:3] and index['files'][key][3:]==[row[2],row[0]],path)
     positions=[0]*len(blobs)
-    for name,(n,start,size,*_) in sorted(index['files'].items()):
+    seen = {}
+    for name,(n,start,size,_,digest) in sorted(index['files'].items(), key=lambda item:item[1][:3]):
+        region = (n,start,size)
+        if region in seen:
+            require(seen[region]==digest, 'inconsistent shared bytes '+name)
+            continue
         require(0<=n<len(blobs) and positions[n]==start and size>0,name)
         positions[n]+=size
+        seen[region]=digest
     require(positions==list(map(len,blobs)),'block coverage')
     target.mkdir()
     for path, (digest, size, *_) in files.items():

@@ -76,6 +76,8 @@ const citations=(()=>{
    }
    const recent=await load('history-v29');
    if(recent.previous===edition)return recent;
+   const previous=await load('history-v31');
+   if(previous.previous===edition)return previous;
    throw Error('Unknown archive edition');
  }
  async function numeric(position){
@@ -111,7 +113,8 @@ const citations=(()=>{
        const volume=entry.id.split('#')[0];
        const preview=h.previous===(await load('history-preview')).previous;
        const prefix=preview?'preview-':h.previous===(await load('history-v9')).previous? 'v9-':
-          h.previous===(await load('history-v29')).previous?'v29-':'v11-';
+          h.previous===(await load('history-v29')).previous?'v29-':
+          h.previous===(await load('history-v31')).previous?'v31-':'v11-';
        const r=(await load('citations/'+prefix+volume)).records[c.heading];
        // The integrated and final preview used byte-identical citation fields
        // except for their frontend IDs. Never accept an arbitrary release.

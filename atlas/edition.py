@@ -58,7 +58,13 @@ def compatibility_bytes(key,content,book):
 
 def inventory(src,old,book):
     policy=read(HERE/'change.json')
-    check(book==policy['commit'],'review change set for book')
+    # A release can change its own adapter without changing a book input.
+    # Keep the exact CI bundle pin and reject any other Git tree difference.
+    if book != policy['commit']:
+        import subprocess
+        check(re.fullmatch('[0-9a-f]{40}',book),'invalid book revision')
+        subprocess.run(['git','merge-base','--is-ancestor',policy['commit'],book],cwd=ROOT,check=True)
+        subprocess.run(['git','diff','--quiet',policy['commit'],book,'--','.',':(exclude)atlas/'],cwd=ROOT,check=True)
     oldmeta=read(old/'explore/manifest.json')
     check(sha(old/'explore/manifest.json')==policy['previous'],'unverified previous build')
     for name in ['agent/sections.json','architecture/layers.json','explore/data/legacy.json','products/evidence-registry/knowledge-graph/graph.json.gz']:

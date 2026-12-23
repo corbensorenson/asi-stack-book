@@ -65,9 +65,13 @@ def bind_browser_assets(dest,ui):
     assets={f.name:'sha256-'+b64encode(sha256(f.read_bytes()).digest()).decode()
             for f in (dest/'explore').iterdir() if f.suffix in ('.js','.css') and f.is_file()}
     tag=re.compile(r'''<(?:script|link)\b[^>]*?\s(?:src|href)=["'](?:\.\./)*?/?explore/([\w.-]+\.(?:js|css))["'][^>]*>''')
+    pins = {name:sha((dest/'explore'/name).read_bytes()) for name in assets}
     def pin(match):
         require(match[1] in assets and 'integrity=' not in match[0],match[0])
-        return match[0][:-1]+' integrity="'+assets[match[1]]+'">'
+        # Only versioned static code and styles can be reused without revalidation.
+        asset = match[1]
+        tag = match[0].replace('explore/'+asset, 'explore/'+asset+'?asset='+pins[asset], 1)
+        return tag[:-1]+' integrity="'+assets[asset]+'">'
     for path in dest.rglob('*.html'):
         page=path.read_text()
         if '<meta name="atlas-build" content="'+ui+'">' not in page:
@@ -129,7 +133,7 @@ def guide(src, out, volumes, models):
     save(out/'guide.json',dict(index=index,units=units,map=mapping,models=models,technical=tech))
     return nodes
 
-def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=None, reading=False, last=None, compatible=None, v29=None):
+def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=None, reading=False, last=None, compatible=None, v29=None, v31=None):
     import origin,offline_math
     delivery=origin.policy()
     out=dest/'explore'
@@ -203,6 +207,8 @@ def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=
     if reading:
         import portable
         portable.install(src,out,BOOK)
+    import island
+    island.install(out, originals, BOOK, ui)
     destinations.catalogue(src,out,save,BOOK)
     import evolution
     evolution.install(out,BOOK,ui)
@@ -222,6 +228,7 @@ def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=
         if prior:install(src,out,prior,save,BOOK,'history-v9')
         if last:install(src,out,last,save,BOOK,'history-v11',compatible=compatible)
         if v29:install(src,out,v29,save,BOOK,'history-v29')
+        if v31:install(src,out,v31,save,BOOK,'history-v31')
     save(out/'origin.json',dict(book=BOOK,**delivery))
     if reading:
         # This profile is separate from the frozen discovery experiment.
@@ -238,6 +245,7 @@ def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=
         release=read(out/'release.json')
         save(out/'release.json',dict(release,search='literal-and-identifiers'))
     addresses.bind(out,save,BOOK,reading=reading,frontend=ui)
+    island.isolate(dest)
     bind_browser_assets(dest,ui)
     if reading:
         import source_delivery

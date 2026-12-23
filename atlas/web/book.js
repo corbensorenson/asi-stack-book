@@ -294,3 +294,59 @@ if(document.querySelector('.u-contents')){
   for (const el of wrappers) resize.observe(el);
   document.fonts.ready.then(() => wrappers.forEach(update));
 })();
+
+// Reference addresses are text. Reading a source record must not contact a publisher.
+(() => {
+  const mark=a=>{
+    if(a.hasAttribute('href')){
+      let url;
+      try{url=new URL(a.getAttribute('href'),location.href)}catch{return}
+      if(url.origin===location.origin||['blob:','data:'].includes(url.protocol))return;
+      a.dataset.reference=a.getAttribute('href');
+      a.removeAttribute('href');
+    }
+    if(!a.hasAttribute('data-reference'))return;
+    a.removeAttribute('target');
+    a.setAttribute('role','button');
+    a.setAttribute('aria-haspopup','dialog');
+    a.tabIndex=0;
+    a.title='Show source address';
+  };
+  const scan=el=>{
+    if(el.matches('a,area'))mark(el);
+    for(const child of el.querySelectorAll('a[href],a[data-reference],area[href]'))mark(child);
+  };
+  scan(document.documentElement);
+  new MutationObserver(records=>{
+    for(const r of records){
+      if(r.type==='attributes'&&r.target.matches('a[href],area[href]'))mark(r.target);
+      for(const child of r.addedNodes)if(child.nodeType===1)scan(child);
+    }
+  }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['href']});
+  function activate(e){
+    const a=e.target.closest?.('a,area');
+    if(!a)return;
+    if(a.hasAttribute('href'))mark(a);
+    if(!a.hasAttribute('data-reference'))return;
+    e.preventDefault();e.stopImmediatePropagation();
+    const dialog=document.createElement('dialog');
+    dialog.className='source-address';
+    dialog.setAttribute('aria-labelledby','source-heading');
+    dialog.innerHTML='<h2 id="source-heading">Source address</h2><p>This reference stays in the book. Copy the address to consult the original separately.</p><label>Address<textarea rows="4" readonly></textarea></label><button type="button">Copy address</button> <button type="button">Close</button><p role="status"></p>';
+    const field=dialog.querySelector('textarea'),[copy,close]=dialog.querySelectorAll('button');
+    field.value=a.dataset.reference;
+    copy.onclick=async()=>{
+      const feedback=dialog.querySelector('[role=status]');
+      try{await navigator.clipboard.writeText(field.value);feedback.textContent='Copied.'}
+      catch{field.focus();field.select();feedback.textContent='Address selected. Use your device’s copy command.'}
+    };
+    close.onclick=()=>dialog.close();
+    dialog.onclose=()=>{dialog.remove();a.focus({preventScroll:true})};
+    document.body.append(dialog);dialog.showModal();
+  }
+  addEventListener('click',activate,true);
+  addEventListener('auxclick',activate,true);
+  addEventListener('keydown',e=>{
+    if((e.key===' '||e.key==='Enter')&&e.target.matches('a[data-reference]'))activate(e);
+  },true);
+})();

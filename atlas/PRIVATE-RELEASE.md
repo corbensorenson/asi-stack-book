@@ -8,13 +8,13 @@ Use the successful main artifact, verify its ZIP against the artifact digest and
 
 ```sh
 python3 -B atlas/candidate.py build --bundle "$BUNDLE" --history "$V4" --baseline "$V6" \
-  --preview "$INTEGRATED" --v9 "$V9" --v11 "$V11" --v13 "$V13" --v15 "$V15" --v17 "$V17" --v19 "$V19" --v21 "$V21" --v23 "$V23" --v25 "$V25" --v27 "$V27" --v29 "$V29" --book "$BOOK" --adapter "$ADAPTER" \
+  --preview "$INTEGRATED" --v9 "$V9" --v11 "$V11" --v13 "$V13" --v15 "$V15" --v17 "$V17" --v19 "$V19" --v21 "$V21" --v23 "$V23" --v25 "$V25" --v27 "$V27" --v29 "$V29" --v31 "$V31" --book "$BOOK" --adapter "$ADAPTER" \
   --pin "$BUNDLE_MANIFEST_SHA256" --out "$READING" --reading
 ```
 
 Omitting `--reading` preserves the full private research interface. The reading profile offers literal matches across collections, full text within a volume and direct directory matches for agents. Do not present open-ended suggestions, unanswered questions or ambiguous terms as qualified discovery. Retain the [frozen thresholds](tests/SEARCH_PROTOCOL.md) and all unsuccessful trials. The profile changes which features are exposed. It cannot satisfy a discovery requirement. Confirm applicable scope before opening.
 
-Repeat from fresh outputs. Compare descriptor, file hashes, directory, code, frontend and objects. Check that a change to a frontend on the same book revision cannot invalidate existing bookmarks without an explicit verified migration. Restore the private v11, v13, v15, v17, v19, v21, v23, v25, v27 and v29 archives using their separate descriptor digests. Require complete agreement of their citation fields except frontend identity before sharing a passage archive. On the same book the builder compares all v11 passages before allowing the earlier frontend. On a different book it keeps the original records and passages in the historical archive. Repeat mixed-backup tests with the v9, v11, v13, v15, v17, v19, v21, v23, v25, v27 and v29 directories. Each new origin needs a reader-initiated export and verified import. Never transfer browser state implicitly.
+Repeat from fresh outputs. Compare descriptor, file hashes, directory, code, frontend and objects. Check that a change to a frontend on the same book revision cannot invalidate existing bookmarks without an explicit verified migration. Restore the private v11, v13, v15, v17, v19, v21, v23, v25, v27, v29 and v31 archives using their separate descriptor digests. Require complete agreement of their citation fields except frontend identity before sharing a passage archive. On the same book the builder compares all v11 passages before allowing the earlier frontend. On a different book it keeps the original records and passages in the historical archive. Repeat mixed-backup tests with the v9, v11, v13, v15, v17, v19, v21, v23, v25, v27, v29 and v31 directories. Each new origin needs a reader-initiated export and verified import. Never transfer browser state implicitly.
 
 ## Build without a Pages server
 
@@ -34,7 +34,7 @@ for browser in chromium firefox webkit; do
   node atlas/tests/destinations.cjs "$BASE" "$EVIDENCE" "$browser" || exit 1
 done
 node atlas/tests/reading_scope.cjs "$BASE" "$READING/site"
-node atlas/tests/backup.cjs "$BASE" "$RECOVERY" "$EVIDENCE" "$V9" "$V11" "$V13" "$V15" "$V17" "$V19" "$V21" "$V23" "$V25" "$V27" "$V29"
+node atlas/tests/backup.cjs "$BASE" "$RECOVERY" "$EVIDENCE" "$V9" "$V11" "$V13" "$V15" "$V17" "$V19" "$V21" "$V23" "$V25" "$V27" "$V29" "$V31"
 node atlas/tests/edition_switch.cjs "$PREVIOUS" "$READING"
 python3 -ISB atlas/tests/course_parity.py "$BUNDLE/site" "$READING/site"
 node atlas/tests/reading_keyboard.cjs "$BASE"
@@ -148,3 +148,27 @@ Compare response bytes against the intended edition directory. The inventory SHA
 - **Accessibility.** Review contrast and diagrams, physical phones, zoom, keyboard-only operation and two real assistive technology pairings. Exercise finding evidence, saving and restoring, download interruption and reporting a correction.
 - **Operations.** Require zero additional spending. Verify the account allowance, other Sites' consumption, storage, overage protection and provider retention. [OpenAI's published estimates](https://learn.chatgpt.com/docs/sites/usage-and-cost) are planning inputs. Do not authorize a paid upgrade. When a hard limit cannot be assured, hold public access. Name the incident and correction owners. Use aggregate counts only. Never retain raw queries, full URLs, identities, credentials, notes or exports in application telemetry.
 - **Approval.** Keep the private audience until approved. After opening verify anonymous browsing on a clean network, account-only actions, callbacks, external app access, downloads, errors, bookmarks and costs. Promote canonical signals only after a separate approval. Preserve GitHub Pages through an agreed overlap, then require a separate disposition and acceptance of any lost links. Keep repository history and recovery artifacts. Record checks at launch, 24 hours, seven days and the end of the overlap. These are post-launch observations.
+
+## Reading without external services
+
+Keep GitHub Pages up until a separate decision. Instructions here apply only to the Site build and the offline reader. The bookmark tool at `/explore/move/` resolves old addresses from a verified local index. Test the full path, query, duplicate parameters and fragment. Browser exports produce a separate folder of book links. Preserve old citations and any unmatched links. A third party holding an old address must still update it if the original host stops serving requests.
+
+The reader exposes external addresses for copying, with network loads confined to the current origin. Canonical metadata, original packets and third-party references retain provenance. Platform sign-in and infrastructure are operated by the provider. Separately executing an original downloaded program is outside the browser policy. Use the portable reader with a local root for offline case verification.
+
+The change ledger accepts a descendant of the reviewed input only when the entire Git tree outside `atlas/` agrees. The bundle still has to pass the exact revision and digest checks.
+
+~~~sh
+python3 -ISB atlas/tests/island.py "$READING"
+node atlas/tests/island.cjs "$READING"
+python3 -ISB atlas/local_reader.py --pack "$RELEASE" "$DESCRIPTOR_SHA256" "$OUT/ASI-Stack.zip"
+~~~
+
+Keep this archive private. Extract it into a new folder and run `python3 -ISB read.py --check` inside `ASI-Stack` before running `python3 -ISB read.py`. The standard-library server binds only to 127.0.0.1. Preserve the same port to reuse browser storage. No provider, account, database, remote endpoint or package installation is required to read the local copy.
+
+## Zero additional hosting spend
+
+**Public release remains on hold.** A browser cache or an application-side request counter cannot enforce billing. Requests arrive at the provider before the application can reject them. Storage may count even while a Site is private. Treat a missing provider-enforced zero-overage cutoff as a blocking condition. Do not enable top-ups, a paid domain, automation or additional storage services.
+
+The [provider's published rates](https://learn.chatgpt.com/docs/sites/usage-and-cost) were checked on 23 December 2026. The advertised free period ends 31 January 2027. The preparation code refuses native staging from 30 January UTC pending a fresh review. This stop applies to local release operations only. It cannot turn off a running Site or change billing. Before the waiver expires, verify the account-wide limit and all retained storage. If no hard stop exists, keep the offline copy and obtain an explicit owner decision to end hosted service and storage before charges could accrue. Removing access alone does not establish zero usage.
+
+Use `python3 -ISB atlas/hosting.py --requests 100000 "$RELEASE/objects"` with all retained object directories to estimate usage. The calculation counts unique verified blocks. It has no access to the actual bill, deleted versions, residual storage or other Sites. A low estimate never authorizes opening.

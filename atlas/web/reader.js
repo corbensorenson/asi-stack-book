@@ -127,7 +127,7 @@
       const hint=document.createElement('p');
       hint.textContent='Copy this draft into a repository issue. Leave out any private information. Nothing is sent automatically.';
       box.append(hint,report);
-      citations.link(hint,'https://github.com/corbensorenson/asi-stack-book/issues/new','Open a blank issue');
+      citations.link(hint,'https://github.com/corbensorenson/asi-stack-book/issues/new','Issue tracker address');
       report.focus();
     });
   }

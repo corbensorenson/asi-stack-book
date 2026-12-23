@@ -31,6 +31,7 @@ HUBS = {
         ('Subject index', SUBJECTS, 'Search the 4,258 headings across 142 volumes.'),
         ('Concordance', CONCORDANCE, 'Compare 442 uses of terminology in context.'),
         ('Knowledge graph', GRAPH, 'Follow relationships between concepts, chapters, claims and sources.'),
+        ('Move old links', '/explore/move/', 'Find a saved citation or convert bookmarks from the former book address.'),
         ('Works index', GRAPH+'works.html', 'Look up the source records behind the book.'),
     ]),
     'systems': ('Explore the systems', 'Choose a question about ideas, models or computation.', [

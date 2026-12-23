@@ -80,3 +80,13 @@ body:has(.u-bar) .math.inline{overflow-wrap:anywhere}
 body:has(.u-bar) math[display=inline]{max-width:100%;overflow-x:auto}
 
 #atlas-bar .u-bound,#atlas-bar .u-actions{flex-wrap:wrap}
+a[data-reference]{cursor:pointer;color:var(--u-link);text-decoration:underline dotted;text-underline-offset:.18em}
+a[data-reference]:not([role=button])::after{content:" (" attr(data-reference) ")";overflow-wrap:anywhere}
+a[data-reference]:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+dialog.source-address{font:1rem/1.5 StackText,system-ui,sans-serif;max-width:min(30rem,90vw);border:1px solid var(--u-line);padding:1.5rem;border-radius:.7rem;background:var(--u-page);color:var(--u-ink)}
+dialog.source-address::backdrop{background:#08153199}
+dialog.source-address h2{margin:0;font-size:1.6rem}
+dialog.source-address p{margin:.8rem 0}
+dialog.source-address label{display:block;font-weight:bold}
+dialog.source-address textarea{display:block;width:100%;box-sizing:border-box;margin:.45rem 0 .8rem;resize:vertical;font:1rem/1.5 monospace;background:var(--u-page);color:var(--u-ink);border:1px solid var(--u-muted);padding:.5rem}
+dialog.source-address button{background:var(--u-link);color:var(--u-page);padding:.45rem .9rem;margin:.3rem .3rem .3rem 0;min-height:44px;border:0;border-radius:.4rem;cursor:pointer;font:inherit}

@@ -14,7 +14,8 @@ async function verify(name){
      await page.route('**/*',async route=>{
        const r=route.request(),u=new URL(r.url());
        const fields=[r.url(),JSON.stringify(await r.allHeaders()),r.postData()||''];
-       if(!r.url().startsWith(base)||r.method()!=='GET'||u.search||fields.some(s=>s.includes(token))){
+       const asset=/^\/explore\/[\w.-]+\.(?:js|css)$/.test(u.pathname)&&/^\?asset=[0-9a-f]{64}$/.test(u.search);
+       if(!r.url().startsWith(base)||r.method()!=='GET'||(u.search&&!asset)||fields.some(s=>s.includes(token))){
          issues.push(r.resourceType());return route.abort();
        }
        attempts.push(u.pathname);return route.continue();

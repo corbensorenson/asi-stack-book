@@ -81,6 +81,16 @@ async function serve(request,bucket) {
     headers['Content-Type']='application/octet-stream';
     headers['Content-Disposition']='attachment; filename="artifact"; filename*=UTF-8\'\''+encodeURIComponent(path.split('/').pop());
   }
+  // Never cache a page, query, receipt, tool result or user data as immutable.
+  // Only scripts and styles bound to the exact verified digest get a private TTL.
+  if(!missing&&!rawCopy&&!legacy&&!alias&&/^explore\/[\w.-]+\.(?:css|js)$/.test(path)
+     &&url.search==='?asset='+hash){
+    headers['Cache-Control']='private, max-age=2592000, immutable';
+  }
+  if(type==='text/html'){
+    headers['Content-Security-Policy']='__ISLAND_POLICY__';
+    headers['X-DNS-Prefetch-Control']='off';
+  }
   if (!missing && request.headers.get('If-None-Match')===headers.ETag) return new Response(null,{status:304,headers});
   const packed=await bucket.get(key(edition.blocks[i]),{range:{offset,length}});
   if (!packed) return failure(503,'Edition object unavailable. Retry shortly.');

@@ -1,6 +1,7 @@
 """Encode a complete installation into immutable, individually addressable records."""
 from assemble import *
 import gzip
+from island import POLICY
 
 SUFFIXES={'.html','.css','.js','.cjs','.json','.jsonl','.xml','.csv','.pdf','.qmd','.md','.txt','.bib',
           '.py','.lean','.sha256','.gz','.zip','.woff','.woff2','.png','.svg'}
@@ -20,7 +21,15 @@ def blocks(root,store):
             (store/h).write_bytes(block)
             edition['blocks'].append(h)
             block.clear()
-    for p in sorted(paths):
+    # Keep infrequently changed assets together, independent of the page builds.
+    # Preserve lexical order inside each block for the recovery verifier.
+    static = {'.zip','.woff','.woff2','.pdf','.png','.svg','.lean'}
+    locations = {}
+    phase = False
+    for p in sorted(paths,key=lambda p:(Path(p).suffix in static,p)):
+        if not phase and Path(p).suffix in static:
+            flush()
+            phase = True
         parts=Path(p).parts
         require(Path(p).suffix in SUFFIXES and all(not x.startswith('.') for x in parts)
                 and parts[0] not in ('_stage','mcp','_edition','asi-stack-book'),'Unexpected route '+p)
@@ -35,9 +44,13 @@ def blocks(root,store):
             require('latest/'+p in paths,p)
         if p=='404.html' or p.startswith('explore/'):
             require(b'/Users/' not in data and b'file:///' not in data,p)
+        if digest in locations:
+            edition['files'][p]=[*locations[digest],media(p),digest]
+            continue
         compressed=gzip.compress(data,compresslevel=6,mtime=0)
         if len(block)+len(compressed)>3_500_000:flush()
-        edition['files'][p]=[len(edition['blocks']),len(block),len(compressed),media(p),digest]
+        locations[digest]=[len(edition['blocks']),len(block),len(compressed)]
+        edition['files'][p]=[*locations[digest],media(p),digest]
         block.extend(compressed)
     flush()
     save(store/'edition.json',edition)
@@ -54,12 +67,16 @@ def worker(store,stage,current,prepare):
     conf['r2']='BUCKET'
     enable=(current/'tools.js').exists()
     if enable:conf['capabilities']=['mcp']
+    # Packaging a local recovery stays available after the hosting review date.
+    if prepare or conf.get('project_id'):
+        import hosting as limits
+        limits.check_staging(conf)
     save(hosting,conf)
     server=stage/'dist/server'
     server.mkdir(parents=True,exist_ok=True)
     save(stage/'dist/.openai/hosting.json',conf)
     (stage/'.gitignore').write_text('.DS_Store\n')
-    (server/'index.js').write_bytes(b'const edition='+encode(edition)+b';\nconst pending='+encode(pending)+b';\n'+(b'const callTool=(()=>{'+(current/'tools.js').read_bytes()+b'\nreturn rpc;})();\n' if enable else b'')+(HERE/'edge/worker.js').read_bytes().replace(b'await rpc(data,',b'await callTool(data,'))
+    (server/'index.js').write_bytes(b'const edition='+encode(edition)+b';\nconst pending='+encode(pending)+b';\n'+(b'const callTool=(()=>{'+(current/'tools.js').read_bytes()+b'\nreturn rpc;})();\n' if enable else b'')+(HERE/'edge/worker.js').read_bytes().replace(b"'__ISLAND_POLICY__'",encode(POLICY)).replace(b'await rpc(data,',b'await callTool(data,'))
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
