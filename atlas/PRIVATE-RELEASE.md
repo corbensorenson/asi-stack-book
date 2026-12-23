@@ -24,10 +24,12 @@ Serve only the candidate's site directory on loopback. Set the browser executabl
 python3 -B atlas/candidate.py verify "$READING" --digest "$DESCRIPTOR_SHA256"
 node atlas/tests/reading_scope.cjs "$BASE" "$READING/site"
 node atlas/tests/backup.cjs "$BASE" "$RECOVERY" "$EVIDENCE" "$V9" "$V11" "$V13" "$V15" "$V17"
+node atlas/tests/reading_keyboard.cjs "$BASE"
 node atlas/tests/reading_stress.cjs "$BASE" "$READING/site" "$EVIDENCE/enlargement.json"
 node atlas/tests/evidence.cjs "$READING/site"
 python3 -ISB atlas/tests/kit_routes.py "$READING/site"
 python3 -ISB atlas/tests/component_notices.py "$READING/site"
+python3 -ISB atlas/tests/release_inventory.py "$READING/site" "$RIGHTS_LEDGER" "$EVIDENCE/rights"
 node atlas/tests/search_privacy.cjs "$BASE" chromium
 node atlas/tests/traffic.mjs "$READING"
 node atlas/tests/worker_parity.mjs "$READING" "$EVIDENCE"
@@ -35,7 +37,9 @@ python3 -B atlas/tests/cutover.py "$BUNDLE" "$READING" "$EVIDENCE/migration"
 node atlas/tests/bridge.cjs "$EVIDENCE/migration/samples" "$READING/site"
 ```
 
-The text stress test doubles computed text sizes in Chromium across seven widths. It checks for horizontal page overflow and a contents panel covering the text, with forced colors and reduced motion. It also interrupts a loopback ZIP download and verifies the retry in a separate context. Record real zoom, reading order, assistive technology and physical device findings separately.
+Supply the reviewed Git path ledger as `RIGHTS_LEDGER`. The exclusions table joins delivery bytes against all three recorded revisions of previously excluded sources. Look for matches in aliases, remapped paths and compressed archives. A hit requires review. Absence of a match says nothing about transformed material. Check the separate delivery, review and privacy records too.
+
+The keyboard test uses Tab, the chapter skip link and keyboard actions at mobile and desktop widths. It checks focus and escape from the navigation menu and saved passages dialog. The text stress test doubles computed text sizes in Chromium across seven widths. It checks for horizontal page overflow and a contents panel covering the text, with forced colors and reduced motion. It also interrupts a loopback ZIP download and verifies the retry in a separate context. Record real zoom, reading order, assistive technology and physical device findings separately.
 
 The migration test generates a plan and five sample handoffs in an isolated directory. Machine clients need original bytes at their old addresses. A redirect page cannot replace a JSON, script, archive or checksum. Keep the full Pages service operating until the compatibility plan has been approved. Preserve archived dates, original citations and immutable downloads. Rebuild active URLs at their sources, including CLI roots, agent continuations, allowlists, structured metadata, crawler directives, sitemap and feed. Recompute all dependent hashes and recheck links with Pages unavailable. The rehearsal does not enable indexing.
 
@@ -45,7 +49,7 @@ The migration test generates a plan and five sample handoffs in an isolated dire
 2. Prepare only the enumerated object digests behind owner access. Keep serving the predecessor until every digest has been read back. Switch to the read-only Worker with an empty preparation map. Recheck denied calls and malformed requests.
 3. Treat a version switch as transitional until two successive sets of page, notebook, script, index, metadata and raw file probes agree. Reject a mixed response even when it returns 200. Preserve failures. Test a stale browser tab, saved work, a new session and a deliberately obsolete revision. Never save over existing notes as a recovery strategy.
 4. Use the actual connected app for all seven calls. Protected MCP can return 401 to the browser service credential. Verify explicit refusals through authenticated app calls. Check original bytes separately when the host inserts browser markup.
-5. Rehearse reverting to the prior version with its object set and returning to the candidate. Confirm the same storage, saved note and chapter identity. Review live samples with `python3 -B atlas/tests/launch_gate.py "$EVIDENCE"` for the retained version 11, 13, 15 and 17 receipts. This is an offline consistency check. Keep operator records private.
+5. Rehearse reverting to the prior version with its object set and returning to the candidate. Confirm the same storage, saved note and chapter identity. Review live samples with `python3 -B atlas/tests/launch_gate.py "$EVIDENCE"` for the retained version 11, 13, 15, 17 and 19 receipts. This is an offline consistency check. Keep operator records private.
 
 ## Decisions before opening
 

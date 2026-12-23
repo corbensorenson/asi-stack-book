@@ -1,23 +1,25 @@
-# Release status · private version 15
+# Release status · private version 19
 
-The retained [Site](https://the-asi-stack.corben-workmail.chatgpt.site/) uses owner-only access. [GitHub Pages](https://corbensorenson.github.io/asi-stack-book/) remains public and canonical. Do not infer access approval from a successful build or a connection to the app.
+The [Site](https://the-asi-stack.corben-workmail.chatgpt.site/) remains owner-only. [GitHub Pages](https://corbensorenson.github.io/asi-stack-book/) is still public and canonical.
 
 | Item | Verified identity |
 |---|---|
-| Book and current Pages artifact | `de1a358337ed5a1d206d3b6e47c2c0433f0b26e5` from [run 51230562681](https://github.com/corbensorenson/asi-stack-book/actions/runs/51230562681) |
-| Private application adapter | `97bc06e487cccfe254882c684ae062de9d380a78` |
-| Private application manifest | `d77f84cdbc158451c184a87b2167262581121b5dc5ed355e8b509e03055db50a` |
-| Recovery target | Version 13, manifest `7240942f48735ab4981203e74a605d94680527141b188fb99047ad28961d20c5` |
+| Book and Pages artifact | `de1a358337ed5a1d206d3b6e47c2c0433f0b26e5` from [run 51230562681](https://github.com/corbensorenson/asi-stack-book/actions/runs/51230562681) |
+| Private application adapter | `7578d9e0fdeb792091d9a776641a93c2c921db54` |
+| Private application manifest | `b2ec7bec3e5b9523239630f90235a6a0edd143208d0ebf47e77a22617c581660` |
+| Recovery target | Version 17, manifest `b5b4ccdc3c5439b541d054af4d95c752adb554b0cb92eb558c6175f50c7ae13d` |
 
-The private reading profile has literal search within a volume and exact directory lookup, including complete kit filenames. The connected app matched 14 responses across seven tools. The full discovery experiment remains unqualified. Preserve its records and confirm the applicable scope before opening.
+The reading profile offers literal search within one volume and exact directory lookup, including kit filenames. The connected app matched all 14 cases across seven tools. The broader discovery experiment remains unqualified. Preserve its results and confirm the scope before opening.
 
-A native rollback to version 13 and reapplication of version 15 preserved a synthetic note in the same browser. Three transitional probes on the return failed the consistency check. Two subsequent sets of 104 hosted samples passed. Use repeated release and byte checks before accepting a switch. Preserve both object sets. A successful deployment status alone is insufficient.
+Two builds agreed. The release preserves bookmarks from eight predecessor readers and includes component notices, figure credits and enlarged-text layout fixes. Keyboard tests used the skip link, search, lesson, save, comparison and saved passages dialog. Real-device and assistive technology reviews remain outstanding.
+
+During the first switch, two sample sets failed on 14 and three paths respectively, including responses with status 200. A note entry attempt timed out during that period. The stable browser tests then passed. A native rollback to version 17 and return to 19 preserved a disposable note across the switch and reload. Two subsequent 105-path samples passed. Keep both versions and object sets. Require repeated byte and revision checks before accepting any switch.
 
 ## Before opening
 
-Use the [operating checklist](PRIVATE-RELEASE.md). The owner requests retention of all original and sourced material under existing terms. Third-party notices, embedded material, privacy and provider retention, account overages, real-device accessibility and independent visitor testing remain open. The incremental spending limit is zero. No participant study or broader search qualification follows from private testing.
+Use the [operating checklist](PRIVATE-RELEASE.md). Retain the full collection within its existing terms. The owner authorizes original portions and requires zero incremental spending. Inspect mixed materials, model and task inputs, distribution rights and prior exclusions including the two raw inventory copies. Confirm provider retention and overage prevention, incident coverage, accessibility and independent visitor access.
 
-Keep the private version 15 manifest and release objects for the next source change. Include its bookmarks when testing predecessor mappings. Public access, canonical promotion and retiring the full Pages edition each require a separate decision.
+Keep the version 19 manifest and release objects. Before building a successor, pin this version and add its reader to bookmark recovery tests. Public access, canonical promotion and retirement of Pages each need a separate decision.
 
 ## Superseded U planning record
 

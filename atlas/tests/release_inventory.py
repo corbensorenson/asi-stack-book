@@ -6,6 +6,17 @@ out.mkdir(exist_ok=True)
 manifest=json.loads((site/'explore/manifest.json').read_bytes())
 rights=list(csv.DictReader(ledger.open()))
 historic={r['path']:r for r in rights}
+# Alias paths, generated mirrors and archive members can carry identical bytes.
+# A later revision of an excluded source needs its own review. Preserve both
+# the original route and the exact revision that matched.
+excluded=collections.defaultdict(set)
+for record in rights:
+    if record['tag_route']!='excluded-no-grant':
+        continue
+    for revision in ('tag_git','book_git','integrated_git'):
+        parts=record[revision].split()
+        if len(parts)==3 and parts[1]=='blob':
+            excluded[parts[2]].add((record['path'],revision))
 uses=collections.Counter()
 flags=[]
 changed=[r for r in rights if r['since_initial_main']=='True']
@@ -29,7 +40,10 @@ def inspect(path,b,origin,depth=0):
     digest=hashlib.sha256(b).hexdigest()
     uses[digest]+=1
     entry=historic.get(str(name),{})
-    exact=entry.get('tag_git','').endswith(' '+hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest())
+    blob=hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+    exact=entry.get('tag_git','').endswith(' '+blob)
+    for source,revision in sorted(excluded.get(blob,())):
+        hits.writerow([path,digest,source,revision,blob,'review before public distribution'])
     category='embedded' if depth else 'archive' if path.startswith('explore/archive/') else 'alias' if path.startswith('latest/') else 'interface' if path.startswith('explore/') else 'book'
     if name.suffix in ('.woff','.woff2'):category='font'
     if name.suffix in ('.svg','.png','.pdf'):category='image or document'
@@ -50,7 +64,9 @@ def inspect(path,b,origin,depth=0):
                 if not info.is_dir():inspect(path+'!'+info.filename,z.read(info),digest,depth+1)
     elif name.suffix=='.gz':
         inspect(path+'!'+name.stem,gzip.decompress(b),digest,depth+1)
-with (out/'delivery.csv').open('w') as stream:
+with (out/'delivery.csv').open('w') as stream, (out/'exclusions.csv').open('w') as exceptions:
+    hits=csv.writer(exceptions)
+    hits.writerow(['delivery','sha256','excluded_source','matched_revision','git_blob','decision'])
     rows=csv.writer(stream)
     rows.writerow(['path','digest','size','category','derivation','historical_route','audience'])
     for key,(_,_,_,origin) in manifest['files'].items():inspect(key,(site/key).read_bytes(),origin)
