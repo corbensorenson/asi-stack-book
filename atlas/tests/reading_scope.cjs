@@ -2,16 +2,18 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
 const [base,site]=process.argv.slice(2);
 assert.equal(new URL(base).hostname,'127.0.0.1');
 const rev=JSON.parse(fs.readFileSync(site+'/explore/release.json')).source_commit;
-const ids=['asi-is-a-stack-not-a-model#core-claim','claim:governed-usefulness.held-out-local-policy-effect','asi-is-a-stack-not-a-model#missing', 'I cannot find this nonce record 8277'];
+const ids=['asi-is-a-stack-not-a-model#core-claim','claim:governed-usefulness.held-out-local-policy-effect','asi-is-a-stack-not-a-model#missing', 'I cannot find this nonce record 8277',
+ 'governed-usefulness.held-out-local-policy-effect','replay.zip','replay.zi','train.py'];
+const expected=[1,1,0,0,1,2,0,1];
 const python=JSON.parse(execFileSync('python3',['-ISB',site+'/explore/lookup.py',site,...ids])).queries;
 for(const [i,query] of ids.entries()){
  const result=JSON.parse(execFileSync('node',[site+'/explore/research.cjs',site],{input:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'search',arguments:{query}}})})).result;
  const reply=JSON.parse(result.content[0].text);
- assert.equal(reply.revision,rev);assert.equal(reply.total,i<2?1:0);
+ assert.equal(reply.revision,rev);assert.equal(reply.total,expected[i],query);
  assert.deepEqual(reply.record.map(x=>x.id),python[i].matches.map(x=>x.id));
  if(i<2)assert.equal(reply.record[0].id,query)
 }
-console.log('Exact Python and JSON-RPC agreement, two known IDs and two misses.');
+console.log('Exact Python and JSON-RPC agreement, claim keys, shared and unique filenames, IDs and misses.');
 (async()=>{const b=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE});
 try{
  const p=await b.newPage({viewport:{width:390,height:844}});p.setDefaultTimeout(8000);

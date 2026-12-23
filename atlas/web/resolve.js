@@ -34,7 +34,12 @@ async function addresses(query,get){
  if(chunk.schema!=='addresses/1')throw Error('Wrong index format');
  const k=foldId(query),items=Object.hasOwn(chunk.entries,k)?chunk.entries[k]:[];
  const exact=items.filter(r=>r[0]===query);
- if(trustedEdition.reading&&!exact.length)return items.filter(r=>foldId(r[0])===k||foldId(r[1])===k);
+ // The directory prefixes claim keys and appends a purpose to download names.
+ // Accept the original exact keys as well. Keep all files sharing one name.
+ if(trustedEdition.reading&&!exact.length)return items.filter(([id,title,,kind])=>
+   foldId(id)===k||foldId(title)===k||
+   (kind==='Claim'&&foldId(id)==='claim:'+k)||
+   (kind==='Kit'&&foldId(title.split(' · ',1)[0])===k));
  return exact.length?exact:items;
 }
 function simple(x){return x.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().match(/[\p{L}\p{N}]+/gu)?.join(' ')||''}

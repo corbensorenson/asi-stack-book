@@ -1725,7 +1725,10 @@ class Reader:
             return [r for r in items if r[0]==name] or items
         if PIN.get('reading'):
             rows=address(q)
-            matches=[row for row in rows if fold(q) in (fold(row[0]),fold(row[1]))]
+            key=fold(q)
+            matches=[row for row in rows if key in (fold(row[0]),fold(row[1]))
+                     or row[3]=='Claim' and fold(row[0])=='claim:'+key
+                     or row[3]=='Kit' and fold(row[1].partition(' · ')[0])==key]
             return matches,'Exact identifiers and full titles only. Use book text search for phrases.'
         m=re.fullmatch(r'(?:arxiv:\s*|https?://(?:www\.)?arxiv\.org/(?:abs|pdf)/)?(\d{4}\.\d{4,5})(v\d+)?(?:\.pdf)?(?:[#?].*)?',q,re.I)
         work,version=m.groups() if m else (re.sub(r'^(https?://(dx\.)?doi\.org/|doi:\s*)','',q,flags=re.I),None)
