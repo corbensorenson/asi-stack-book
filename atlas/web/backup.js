@@ -57,7 +57,14 @@
       await citations.validate(m);
       const prior=known.get(key(m));
       if(prior){
-        check(encode(prior)===encode(m),'Conflicting saved position or record');same++;return;
+        // A new frontend may preserve the same passage. Verify both and
+        // leave the first saved copy intact, including its original release.
+        if(encode(prior)!==encode(m)){
+          await citations.validate(prior);
+          check(m.schema==='passage/1'&&encode({...prior,release:m.release})===encode(m),
+            'Conflicting saved position or record');
+        }
+        same++;return;
       }
       known.set(key(m),m);added.marks.push(m);next.reading.marks.push(m);
     });

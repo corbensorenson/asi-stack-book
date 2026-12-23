@@ -114,7 +114,7 @@ const citations=(()=>{
        // except for their frontend IDs. Never accept an arbitrary release.
        const lastPreview='ecf5e9f10637f06053c76100dc9c092426676c4e1437b0c0c2c1112997cbb0b1';
        if(!r||r.edition!==h.previous||r.release!==h.release||
-          !(c.release===r.release||(preview&&c.release===lastPreview))||
+          !(c.release===r.release||h.compatible?.includes(c.release)||(preview&&c.release===lastPreview))||
           Object.keys(r).some(k=>k!=='release'&&JSON.stringify(r[k])!==JSON.stringify(c[k])))
          throw Error('Conflicting historical passage');
        return {...r,release:c.release};

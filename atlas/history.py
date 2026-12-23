@@ -28,7 +28,32 @@ def transition(path,anchor,new,moves):
     if not choices:return 'removed',[]
     return ('renamed' if choices[0].split('#')[0]==path else 'moved'),choices
 
-def install(src,out,old,save,book,edition='history',moves=None):
+def equivalent_frontend(base,successor):
+    """Coalesce two pinned releases only if every passage agrees."""
+    pins=read(Path(__file__).with_name('change.json'))
+    def checked(root,key):
+        manifest=root/'explore/manifest.json'
+        check(sha(manifest)==pins[key],key+' baseline')
+        m=read(manifest)
+        def verified(name):
+            check(sha(root/name)==m['files'][name][0],name)
+            return read(root/name)
+        index=verified('explore/citation-index.json')
+        check(index['book']==m['release']['source_commit'] and index['release']==m['release']['frontend'],key+' identity')
+        return index,verified
+    original,earlier=checked(base,'v11')
+    updated,later=checked(successor,'v13')
+    check(updated==dict(original,release=updated['release'],compatible=[original['release']]),'v13 passage index')
+    for volume in original['paths'].values():
+        path='explore/citations/'+volume+'.json'
+        data=earlier(path)
+        for record in data['records'].values():
+            check(record['release']==original['release'],'wrong original reader')
+            record['release']=updated['release']
+        check(data==later(path),'changed passage '+volume)
+    return updated['release']
+
+def install(src,out,old,save,book,edition='history',moves=None,compatible=None):
     from citation import canonical
     if moves is None:moves=read(Path(__file__).with_name('change.json'))['moves']
 
@@ -53,7 +78,7 @@ def install(src,out,old,save,book,edition='history',moves=None):
                     check(record['release']==index['release'],'unexpected candidate frontend')
                     record['release']=release
                 check(original==current,'changed citation fields '+volume)
-            save(out/'citation-index.json',dict(index,compatible=[release]))
+            save(out/'citation-index.json',dict(index,compatible=[release,*(compatible or [])]))
             return
     if edition=='history-preview':
         check(sha(old/'explore/manifest.json')==read(Path(__file__).with_name('change.json'))['preview'],'preview baseline')
@@ -105,7 +130,7 @@ def install(src,out,old,save,book,edition='history',moves=None):
         heading=escape(v['title'])
         target.write_text(f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{heading} · archive</title><style>body{{max-width:68ch;margin:3em auto;padding:1rem;font:18px/1.6 system-ui;overflow-wrap:anywhere}}pre{{white-space:pre-wrap}}section{{border-top:1px solid #ccc}}</style><main><p>Archived passage text and tables · {previous}</p><h1>{heading}</h1><a href="/{path}">Current chapter</a> <a href="/explore/notebook/">Notebook</a><h2>New in the next edition</h2><ul>{additions}</ul>'+''.join(sections)+'</main></html>')
         changes[path]=dict(old=owner,current=newPages.get(path),added=extra,entries=entries)
-    save(out/(edition+'.json'),dict(manifest=sha(old/'explore/manifest.json'),release=manifest['release']['frontend'],book=book,previous=previous,pages=changes,
+    save(out/(edition+'.json'),dict(manifest=sha(old/'explore/manifest.json'),release=manifest['release']['frontend'],book=book,previous=previous,pages=changes,compatible=compatible or [],
         calculatorChanged=sha(old/'explore/calculator.js')!=sha(out/'calculator.js'),
         profilesChanged=sha(old/'architecture/layers.json')!=sha(src/'architecture/layers.json'),
         presentationChanged=manifest['release']['frontend']!=read(out/'release.json')['frontend']))

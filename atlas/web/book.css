@@ -68,6 +68,8 @@ body .atlas-actions details[open]{background:var(--u-wash);padding:1rem;min-widt
 #compare-rows :is(thead,.u-different){background:var(--u-wash)}
 #inspect-field a,#kv-fit{display:block;overflow-wrap:anywhere;margin:.45em 0;color:var(--u-link)}
 #quarto-sidebar .sidebar-item-container :is(a,button){display:flex;align-items:center;min-height:28px;min-width:26px}
+#quarto-sidebar .asi-branch>summary{color:var(--u-muted)}
+.quarto-title-breadcrumbs .breadcrumb-item>a{display:inline-block;min-height:24px;line-height:1.6}
 #years button{min-height:32px}
 #compare .atlas-lab{color:#fff;background:#0b3236;padding:1rem;border-radius:.5rem}
 #compare .atlas-lab a{color:#abf5f0;text-underline-offset:.18em}

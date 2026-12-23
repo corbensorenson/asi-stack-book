@@ -109,7 +109,7 @@ def guide(src, out, volumes, models):
     save(out/'guide.json',dict(index=index,units=units,map=mapping,models=models,technical=tech))
     return nodes
 
-def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=None, reading=False, last=None):
+def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=None, reading=False, last=None, compatible=None):
     import origin,offline_math
     delivery=origin.policy()
     out=dest/'explore'
@@ -189,7 +189,7 @@ def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=
         if baseline:install(src,out,baseline,save,BOOK,'history-v6')
         if preview:install(src,out,preview,save,BOOK,'history-preview')
         if prior:install(src,out,prior,save,BOOK,'history-v9')
-        if last:install(src,out,last,save,BOOK,'history-v11')
+        if last:install(src,out,last,save,BOOK,'history-v11',compatible=compatible)
     save(out/'origin.json',dict(book=BOOK,**delivery))
     if reading:
         # This profile is separate from the frozen discovery experiment.
