@@ -119,6 +119,23 @@ class PublicationObservation(unittest.TestCase):
         self.assertIn("inconsistent bytes", log)
         self.assertNotIn("matched", log)
 
+    def test_compact_landing_checks_the_chapter_nav_before_and_after_upload(self):
+        link = f'<a href="./{self.chapter}"><span>1</span>&nbsp; <span>Example</span></a>'
+        nav = '<nav aria-label="Technical chapters">' + link + '</nav>'
+        # Neither a featured chapter nor a second menu may supply a missing entry.
+        outside = f'<a class="sidebar-item-text" href="{self.chapter}">1 Example</a>'
+        page = outside + nav + '<nav aria-label="Other">' + link + '</nav>'
+        (self.site / "index.html").write_text(page)
+        self.manifest = bundles.build_manifest(self.site, allow_local=False)
+        (self.bundle / bundles.MANIFEST_NAME).write_text(json.dumps(self.manifest))
+        self.prepare()
+        self.assertFalse(self.check()[0])
+        for substitute in ("", link + link, link.replace("Example", "Different"),
+                           link.replace("./", "/"), link.replace("./", "https://other.invalid/book/")):
+            with self.subTest(substitute=substitute):
+                bad = page.replace(nav, nav.replace(link, substitute))
+                self.assertTrue(remote.landing_navigation_errors(bad, self.base, self.status))
+
     def test_superseded_and_modified_download(self):
         self.assertIn("does not match requested", self.verify("b" * 40, success=False))
         (self.site / self.chapter).write_text("changed")

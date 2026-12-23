@@ -38,6 +38,8 @@ class PageParser(HTMLParser):
         self.h1_text: list[str] = []
         self.h1_values: list[str] = []
         self.sidebar_links: list[tuple[str, str]] = []
+        self.technical_links: list[tuple[str, str]] | None = None
+        self._technical_depth = 0
         self._anchor_href = ""
         self._anchor_text: list[str] = []
 
@@ -46,18 +48,27 @@ class PageParser(HTMLParser):
         if tag == "h1":
             self.h1_depth += 1
             self.h1_text = []
-        if tag == "a" and "sidebar-item-text" in attr.get("class", "").split():
+        # The compact reader keeps the labelled chapter nav but strips Quarto classes.
+        if tag == "nav" and (self._technical_depth or attr.get("aria-label") == "Technical chapters"):
+            self._technical_depth += 1
+            if self.technical_links is None:
+                self.technical_links = []
+        if tag == "a" and (self._technical_depth or "sidebar-item-text" in attr.get("class", "").split()):
             self.anchor_depth += 1
             self._anchor_href = attr.get("href", "")
             self._anchor_text = []
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "nav" and self._technical_depth:
+            self._technical_depth -= 1
         if tag == "h1" and self.h1_depth:
             self.h1_depth -= 1
             self.h1_values.append(" ".join("".join(self.h1_text).split()))
         if tag == "a" and self.anchor_depth:
             self.anchor_depth -= 1
-            self.sidebar_links.append((" ".join("".join(self._anchor_text).split()), self._anchor_href))
+            links = self.technical_links if self._technical_depth else self.sidebar_links
+            assert links is not None
+            links.append((" ".join("".join(self._anchor_text).split()), self._anchor_href))
 
     def handle_data(self, data: str) -> None:
         if self.h1_depth:
@@ -293,18 +304,40 @@ def fetch_page(url: str, path: str, pages: dict[str, str] | None) -> tuple[str, 
 def remote_chapter_links(html: str, base_url: str) -> list[tuple[str, str]]:
     parser = PageParser()
     parser.feed(html)
-    base_path = urlparse(base_url).path.rstrip("/") + "/"
+    base = urlparse(base_url)
+    base_path = base.path.rstrip("/") + "/"
     rows: list[tuple[str, str]] = []
-    for title, href in parser.sidebar_links:
-        absolute = urljoin(base_url, href)
-        path = urlparse(absolute).path
-        if path.startswith(base_path):
-            path = path[len(base_path):]
-        else:
-            path = path.lstrip("/")
+    links = parser.technical_links if parser.technical_links is not None else parser.sidebar_links
+    for title, href in links:
+        absolute = urlparse(urljoin(base_url, href))
+        if (absolute.scheme, absolute.netloc) != (base.scheme, base.netloc) or not absolute.path.startswith(base_path):
+            continue
+        path = absolute.path[len(base_path):]
         if path.startswith("chapters/"):
             rows.append((title, path))
     return rows
+
+
+def landing_navigation_errors(landing: str, base: str, status: dict[str, Any]) -> list[str]:
+    """Compare the actual landing page before upload and again after publication."""
+    errors: list[str] = []
+    expected_paths = [row["public_path"] for row in status["chapter_order"]]
+    links = remote_chapter_links(landing, base)
+    actual_paths = [path for _, path in links]
+    if actual_paths != expected_paths:
+        errors.append(
+            "deployed sidebar chapter order differs from canonical manifest order: "
+            f"expected {len(expected_paths)} paths, observed {len(actual_paths)}"
+        )
+    titles = [re.sub(r"^\d+\s+", "", title) for title, _ in links]
+    expected_titles = [row["title"] for row in status["chapter_order"]]
+    if titles != expected_titles:
+        errors.append("deployed sidebar chapter titles differ from canonical manifest titles")
+    if len(set(actual_paths)) != len(actual_paths):
+        errors.append("deployed sidebar contains duplicate chapter URLs")
+    if len(set(titles)) != len(titles):
+        errors.append("deployed sidebar contains duplicate chapter titles")
+    return errors
 
 
 def remote_status_errors(base_url: str, status: dict[str, Any], *, require_clean: bool,
@@ -358,21 +391,7 @@ def validate_remote_site(base_url: str, status: dict[str, Any], *, require_clean
         return [f"inconsistent landing page at {base}, {exc}"]
     except (OSError, IncompleteRead) as exc:
         return [f"unavailable landing page at {base}, {exc}"]
-    links = remote_chapter_links(landing, base)
-    actual_paths = [path for _, path in links]
-    if actual_paths != expected_paths:
-        errors.append(
-            "deployed sidebar chapter order differs from canonical manifest order: "
-            f"expected {len(expected_paths)} paths, observed {len(actual_paths)}"
-        )
-    titles = [re.sub(r"^\d+\s+", "", title) for title, _ in links]
-    expected_titles = [row["title"] for row in status["chapter_order"]]
-    if titles != expected_titles:
-        errors.append("deployed sidebar chapter titles differ from canonical manifest titles")
-    if len(set(actual_paths)) != len(actual_paths):
-        errors.append("deployed sidebar contains duplicate chapter URLs")
-    if len(set(titles)) != len(titles):
-        errors.append("deployed sidebar contains duplicate chapter titles")
+    errors.extend(landing_navigation_errors(landing, base, status))
     for path in expected_paths:
         url = urljoin(base, path)
         try:

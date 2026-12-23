@@ -572,6 +572,15 @@ def stage_bundle(site: Path, output: Path, *, allow_local: bool, with_reader: bo
             manifest = build_manifest(stage / "site", allow_local=allow_local)
             if manifest["canonical_status"] != expected["canonical_status"]:
                 raise ValueError("reader assembly changed the canonical book identity")
+            # The reader replaces Quarto's index after the rendered-site checks.
+            from validate_public_status_consistency import landing_navigation_errors
+            issues = landing_navigation_errors(
+                (stage / "site/index.html").read_text(encoding="utf-8"),
+                "https://corbensorenson.github.io/asi-stack-book/",
+                load_json(verified / STATUS_PATH),
+            )
+            if issues:
+                raise ValueError("reader navigation failed before upload: " + "; ".join(issues))
             if manifest["site"]["total_bytes"] >= 900_000_000:
                 raise ValueError("reader exceeds the 900 MB safety budget")
             shutil.rmtree(verified)
