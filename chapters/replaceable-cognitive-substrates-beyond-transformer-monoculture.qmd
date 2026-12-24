@@ -1075,6 +1075,64 @@ run times vary. It establishes neither biological plausibility nor a
 general architectural winner. See the [state budget](../inference/attention-and-state.qmd#fixed-state-check)
 and the [complete comparison, records and replay](https://github.com/corbensorenson/asi-stack-book/tree/main/experiments/geometric_memory).
 
+## Does the second memory earn its place? {#write-admission}
+
+Register 6 holds 3. A proposal would change it to 9. The two approval
+bits are 11 in one history and 10 in its twin. Only matching bits
+authorize a change. Later proposals for this register all lack approval.
+
+**Try it.** Which two answers should a reader return? How often can
+a reader that ignores the bits get *both* right?
+
+The answers are 9 and 3. Hide the bits and the reader sees identical
+histories. A deterministic reader must give the same answer twice.
+On 512 pairs of 96-event histories, taking the last proposal for the
+right key got 282 individual answers right out of 1,024 and **zero**
+pairs. That zero follows from the design. It makes a weak opponent
+for any model that can see the bits.
+
+A stronger opponent is a table. Give each of the 16 registers one byte
+and replace its value on approval. This solved all 512 pairs. Why
+spend 512 bytes on an eight-by-sixteen float matrix whose keys
+interfere? Here we do it to study what a learned system can recover
+when different addresses share storage. For the stated job, use the table.
+
+### Train together, then disconnect one branch
+
+In a second local study, a gate learned how strongly to write from
+answer feedback. At width 96 it gave matching bits about 0.54 weight
+and mismatches about 0.13. Even a rejected proposal left a trace.
+An optional second branch attended to the last eight events. A mixer
+could choose how much to trust it at each address.
+
+| How the answer was built | Width 96 | Width 384 |
+|---|---:|---:|
+| Last eight events alone | 146 | 144 |
+| Matrix alone | 841 | 818 |
+| Equal blend | 318 | 295 |
+| Learned blend | 857 | 851 |
+| Same learned blend with local branch silenced at test | 859 | 853 |
+
+Each column counts correct pairs across five training seeds on the same
+512 pairs, giving 2,560 opportunities. The first four rows were trained
+separately with matched training operations within a column. The learned
+blend beat the matrix by 0.63 and 1.29 percentage points. Both fell
+short of the five points specified in advance. At width 96 the blend
+solved 743 of 1,280 recent pairs and only 114 of 1,280 older ones.
+
+The last row changes the engineering decision. With weights frozen,
+forcing the mixer to use the matrix alone gained two pairs and lost
+none at each width. Forcing equal weights at width 96 recovered 26
+pairs but lost 664. The mixer learned to give the local branch very
+little weight. A gain from training two branches together gives you
+a reason to try removing one before paying to serve it.
+
+The same study asks whether [more refinement rescues a shaky answer](../inference/adaptive-inference.qmd#motion-test)
+and whether [smaller weights run faster](../inference/precision-and-quantization.qmd#packed-head).
+These are synthetic register problems with a supplied parser. The
+[protocol, results and replay](https://github.com/corbensorenson/asi-stack-book/tree/main/experiments/memory_transfer)
+leave performance on text and replacement of a language model’s KV cache open.
+
 ## Which layers earn a second pass? {#shared-depth-choices}
 
 A device can hold three learned blocks and afford six block applications before it emits a token. Consecutive reuse runs A A B B C C. Cyclic reuse runs A B C A B C. Reversing the second traversal gives A B C C B A. The same matrices see different intermediate states in each design. A fourth choice gives the input and output distinct layers and repeats only the middle. [Takase and Kiyono’s translation comparison](https://aclanthology.org/2023.sustainlp-1.5/) isolates traversal order. [Huginn](https://arxiv.org/abs/2502.05171) uses the middle-core design for language modeling.

@@ -109,6 +109,45 @@ outcome in the intended population. A model can know that a reply
 looks syntactically plausible while being wrong about the route.
 Recalibrate when weights, quantization or task mix change.
 
+## Does motion predict a useful extra step? {#motion-test}
+
+Imagine two arrows of unit length. They can point in opposite directions.
+Keeping each arrow on a sphere says little about whether two nearby
+solutions converge. In the [register experiment](../chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd#write-admission),
+we tried a Landau–Lifshitz–Gilbert (LLG) update. Each triple of numbers
+rotates and damps toward a field that the network recalculates from
+the evidence and its current state. We trained for three steps.
+At width 384, LLG solved 859 of 2,560 direct lookup pairs. Dropping
+the rotation and retaining damping solved 858. Ordinary vector
+relaxation solved 851. How much stability does the full update buy?
+
+At width 384, a small displacement of the initial state grew to about
+1.48 times its starting size after three steps, against 0.45 for ordinary
+vector relaxation (medians across five seed medians). This probes one
+perturbation over three steps. It cannot establish long-run stability.
+
+**Would you buy three more steps for the answers still moving fastest?**
+We set a threshold on separate examples, then actually ran the extra
+steps only on selected rows. Each policy faced the same 10,240 LLG
+decisions, counting both direct and chained lookups across five seeds.
+
+| Continue after step three | Continued | Repaired | Spoiled | Head time (ms) |
+|---|---:|---:|---:|---:|
+| None | 0 | 0 | 0 | 38.4 |
+| Random sample | 2,535 | 70 | 134 | 52.3 |
+| Largest movements | 2,406 | 104 | 157 | 49.5 |
+| Highest entropy | 2,392 | 133 | 186 | 51.4 |
+| Smallest margins | 2,375 | 175 | 255 | 64.1 |
+| All | 10,240 | 302 | 490 | 77.4 |
+
+**Check your decision.** Starting with 4,684 correct, the movement
+rule leaves $4,684+104-157=4,631$. Even the rule that found the most
+repairs among the selective policies did worse. Times are medians per
+2,048 decisions on one M1 CPU, including routing and excluding memory
+construction. Keep three steps here. For a new workload, measure how
+often extra work *changes* the grade in each direction before choosing
+a signal. [Inspect all depths and controls](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/memory_transfer/results.md).
+
 ## The oracle trap {#oracle-trap}
 
 On the transfer examples, imagine an evaluator inspects the answer

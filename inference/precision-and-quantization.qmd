@@ -120,6 +120,34 @@ Measure the actual peak and request latency.
 
 </details>
 
+## Which version would you ship? {#packed-head}
+
+Take the width-384 vector head from the [paired register task](../chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd#write-admission).
+The input evidence is already in memory. Run three refinement steps
+on each of 2,048 inputs, one at a time. Here is a local Apple M1 CPU
+measurement with one trained seed and ten timed sweeps per format.
+
+| Projection format | Head bytes | Median µs per decision | Changed choices vs float | Correct |
+|---|---:|---:|---:|---:|
+| Float32 | 666,688 | 90.18 | 0 | 933 |
+| 8-bit weights and inputs | 173,696 | 19.81 | 7 | 933 |
+| Packed 4-bit weights, 8-bit inputs | 90,752 | 23.39 | 42 | 929 |
+
+**You have 100,000 bytes for the head. What if you have 200,000?**
+Only the four-bit version fits the first budget. With the larger
+budget the eight-bit version was faster and got four more right.
+The four-bit path had to unpack weights for integer dot products.
+Timing the two implementations leaves the cost of unpacking alone
+unresolved. Both keep the nonlinear steps in floating point.
+
+Equal totals can hide regressions. Of seven changes at eight bits,
+two repaired mistakes, two spoiled correct answers and three swapped
+one wrong answer for another. Check which cases changed before accepting
+the trade. The bytes include scales and biases. The eight-bit process
+itself occupied about 1.41 MB at the measurement points. Pricing the
+whole service would also require memory construction and delivery.
+[Inspect the kernels and measurement boundaries](https://github.com/corbensorenson/asi-stack-book/tree/main/experiments/memory_transfer).
+
 ## Which ten predictions deserve a second look? {#rounding-study}
 
 You can recompute one in ten next-character predictions using the
