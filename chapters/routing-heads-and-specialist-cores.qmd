@@ -4,7 +4,7 @@ chapter_id: "routing-heads-and-specialist-cores"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 claim-proof program"
-last_updated: "2026-12-20"
+last_updated: "2026-12-24"
 primary_sources:
   - "learning_compute_topology"
   - "octopus_router"
@@ -87,6 +87,29 @@ A cascade can spend selectively. On the cases it escalates let $p$ be the probab
 <details><summary>Escalate five cases for three each, fix two and spoil one?</summary>
 
 The gross gain is ten. The bill is fifteen. Keep the fixed policy. If none are spoiled the same bill buys twenty. Estimate those conditional rates on new cases selected by the actual router. The hindsight ceiling cannot tell a router where to spend.
+
+</details>
+
+## When does a second model pay? {#price-a-review}
+
+A reviewer approves thirteen small edits. Exhaustive checks later classify nine as wrong and four as good. Suppose delivery stops on a rejection or an invalid review. An explicit catch tells us what to fix. An invalid review can save a release without diagnosing anything.
+
+In the book’s E1 pilot a fresh reviewer from the same family caught two wrong edits, failed to return a valid review on two more and blocked one good edit. Changing family caught the same two, returned one invalid review on a wrong edit and blocked one good edit. Those paths released five and six wrong edits respectively. Each delivered three good ones. Diversity of model names bought no additional explicit catch here.
+
+Let $b$ be the avoided harm per blocked bad release, $g$ the cost of holding a good one, and $c$ the extra cost of one review. Relative to releasing the thirteen, the repeat earns $4b-g-13c$. The cross-family check earns $3b-g-13c$. For these tiny finite functions enumerating the input domain separated all thirteen perfectly. Price that ordinary check first. Selection into the thirteen, nine actual defects and one task generator limit any extrapolation.
+
+Extend the [saved menu exercise](#selector-menu) by recording which disagreements are observable before testing. An oracle allowed to inspect failures is a ceiling.
+
+![Wrong releases among thirteen approvals. No second check 9, Same family 5, Other family 6, Enumeration 0.](../research/figures/price-a-review.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/README.md#e1-result--check-the-function-directly).
+
+**Try it.** A bad release costs 10, holding a good edit costs 4, and each extra review costs 2. Which second review pays? What if an exhaustive check costs 20 total?
+
+<details>
+<summary>Worked answer</summary>
+
+The repeat saves 40 − 4 − 26 = 10. Changing family breaks even at 30 − 4 − 26 = 0. Exhaustive checking saves 90 − 20 = 70. The prices are hypothetical. The paired dispositions come from the pilot.
 
 </details>
 

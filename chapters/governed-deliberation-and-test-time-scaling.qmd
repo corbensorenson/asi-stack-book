@@ -4,7 +4,7 @@ chapter_id: "governed-deliberation-and-test-time-scaling"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 claim-proof program"
-last_updated: "2026-12-19"
+last_updated: "2026-12-24"
 primary_sources:
   - "verification_bandwidth"
   - "ext_tree_of_thoughts_2023"
@@ -49,6 +49,29 @@ Prompts count. Generating all 32 digits took 11.14 seconds inside the worker. Tw
 <details><summary>Why spend anything on a stronger verifier here?</summary>
 
 Compute the answer directly for this task. With an exact check that can already calculate the digit, even generating the first candidate is waste. A new test could allow scratch space or a different prompt distribution. These eight exposed examples say little about general arithmetic ability.
+
+</details>
+
+## A token curve with an expensive hidden input {#cost-a-second-look}
+
+Can we spend less by reading twice only when the first answer looks uncertain? Take 25 Qwen3 4B logs, four questions each. Start with the four lexical matches. Count the generated tokens of every answer, including discarded work. If we switch, replace all four answers together. With $w$ repairs and $l$ regressions,
+
+$$A_{new}=A_{first}+(w-l)/100.$$
+
+Start with 63 correct at 657 output tokens. Replaying the old letter-entropy trigger replaced eleven responses. Fourteen fixes and eight losses yielded 69 at 966 tokens. Replacing all 25 yielded 73 at 1,345. The slope fell from six extra correct slots per 309 extra tokens to four per 379. This curve uses actual generated lengths, with an important catch. The middle point borrows uncertainty from an earlier *letter* run. A deployed value-only reader would have to buy or replace that signal.
+
+Try the obvious competitor. Skip the first call entirely. Reading the full history once got the same 73 at 688 generated tokens. The input lengths, prompt construction and treatment of invalid fields also matter. On this task just executing the approval rule solved every item. Output counts alone support no latency claim. To test a budget policy prospectively, fix a value-based trigger before opening fresh grades and charge for every input and discarded call.
+
+![Correct slots by generated token budget. 657 lexical 63, 966 selected 69, 1,345 all 73, 688 full only 73.](../research/figures/cost-a-second-look.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/recount.py).
+
+**Try it.** Treat every extra correct slot as worth 60 generated tokens. Does the selective step pay relative to lexical alone? Does it beat going directly to the full log?
+
+<details>
+<summary>Worked answer</summary>
+
+Its marginal value is 6 × 60 − 309 = 51 tokens before paying for the trigger. Full history alone gives 10 × 60 − 31 = 569 relative to lexical alone. It dominates the selective step on these two axes. Input costs could change the ranking.
 
 </details>
 

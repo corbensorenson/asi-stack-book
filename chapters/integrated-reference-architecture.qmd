@@ -4,7 +4,7 @@ chapter_id: "integrated-reference-architecture"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-12-20"
+last_updated: "2026-12-24"
 primary_sources:
   - "viea"
   - "scf"
@@ -286,6 +286,33 @@ the final draw on the same simulated histories after the results were
 known. The lottery still restored service more often. Cite the draw rule
 alongside the count. Replaying a different rule supplies no independent
 confirmation.
+
+## Remove one protection at a time {#one-transaction}
+
+A room assignment lives in a two-file repository. One worker reads a schedule and proposes Pine. A receiver checks its authority, the revision and the evidence before recording delivery under a stable job key. An independent observer counts the entries. Run the [three-turn chooser](ai-work-surfaces-agent-harnesses-and-organizational-absorption.qmd#three-turn-agent) or use its known-good proposal. The latter isolates the receiver from a lucky generation.
+
+```python
+from systems import effects
+for drop in ("none", "scope", "revision", "verify", "once"):
+    print(drop, effects(drop))
+```
+
+From the study directory this prints deliveries for five cases in order. An ordinary job, revoked authority, changed revision, a draft substituted for evidence and a lost acknowledgement give $[1,0,0,0,1]$ with all checks. Define the discrepancy as the sum of absolute differences from this target. Removing each check separately added one discrepancy. Changing only the environment of a successful call gives a weak test unless the omitted check actually faces its failure.
+
+A database transaction with a unique job key handles the retry at the same boundary. It still needs rules for which revision and grant may commit. If the effect happens elsewhere, a local uniqueness constraint alone cannot establish how many deliveries the receiver made. This list simulation models an atomic receiver, with no real network or persistence.
+
+![Absolute discrepancy across five cases. All checks 0, No scope 1, No revision 1, No evidence 1, No job key 1.](../research/figures/one-transaction.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/systems.py).
+
+**Try it.** A receiver records one effect on the revoked job and none on the lost-acknowledgement job. All other counts match. Can checking only the total expose the fault?
+
+<details>
+<summary>Worked answer</summary>
+
+No. One extra and one missing effect cancel. The total is still two. The sum of absolute discrepancies is two. Reconcile by job identity before aggregating.
+
+</details>
 
 ## Chapter status
 

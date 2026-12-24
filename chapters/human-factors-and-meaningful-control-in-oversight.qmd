@@ -4,7 +4,7 @@ chapter_id: "human-factors-and-meaningful-control-in-oversight"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.3 terminal structural draft"
-last_updated: "2026-12-12"
+last_updated: "2026-12-24"
 primary_sources:
   - "viea"
   - "talos"
@@ -45,6 +45,29 @@ Under the equal-variance normal signal model, convert rates to normal quantiles.
 <details><summary>A timer and an automatic suggestion were both added. Which caused the change?</summary>
 
 Cross short and long deadlines with suggestions visible and hidden on matched orders. Count late interventions separately. Test reliance on automation by comparing misses when a suggestion was wrong to misses on that same item unaided. A late correct objection may have zero practical value.
+
+</details>
+
+## What would you pay for another alarm? {#bias-cost}
+
+In signal detection theory there are two knobs. Improving the evidence moves the faulty and sound distributions farther apart. Lowering the decision threshold makes it easier to flag *both*. Try a third condition on the same number of orders. Keep the hit rate at approximately 84% and return false alarms to about 16%. The normal quantiles are +1 and −1, so sensitivity rises to two and the response bias returns to zero. The script uses unrounded probabilities before taking quantiles.
+
+Price the original two rules for a different population. If a fraction $p$ of orders is faulty, the expected cost is
+
+$$p(1-H)C_{miss}+(1-p)F C_{alarm}.$$
+
+At one percent faults, a missed fault costing ten false alarms and the rounded rates above, the careful rule costs 208.4 alarm units per thousand. Flagging on doubt costs 511. Even never flagging costs just 100. A selective review policy needs to earn its place against that uncomfortable benchmark. Test the prices against the harm of the worst missed order before using this average.
+
+![Sensitivity in the normal model. Careful 1, On doubt 1, New evidence 2.](../research/figures/bias-cost.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/systems.py).
+
+**Try it.** Keep the one percent base rate. At what relative cost of a miss do the two original rules tie?
+
+<details>
+<summary>Worked answer</summary>
+
+The extra alarms cost 0.99 × 0.34 per order. The avoided misses are 0.01 × 0.34. Their ratio is 99. Above this price, flagging on doubt beats the careful rule under these assumptions.
 
 </details>
 

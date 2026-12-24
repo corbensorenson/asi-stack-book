@@ -4,7 +4,7 @@ chapter_id: "data-engines-continual-learning-and-unlearning"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-12-12"
+last_updated: "2026-12-24"
 primary_sources:
   - "learning_compute_topology"
   - "ext_bourtoule_machine_unlearning_2021"
@@ -65,6 +65,27 @@ Omit the probe at five and all four methods agree on what remains. Test disagree
 </details>
 
 [Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 82`.
+
+## Does an old row still look familiar? {#residual-membership}
+
+Delete 128 examples from a training file. If the coefficients remain unchanged, the predictions on those examples stay exactly as they were. To measure what this leaves behind, fit a ridge regressor with 160 independent Gaussian features and random labels of −1 or +1. The labels remove useful population signal. Give an auditor the true label and flag a possible member when absolute prediction error is below 0.5.
+
+A useful summary is the difference in flag rates between deleted rows and fresh controls. Before refitting, 64 of 128 deleted rows and 30 of 128 fresh rows passed. The gap was $(64-30)/128$, or 26.6 points. After a clean fit on the retained half, 29 and 19 passed. A gap of 7.8 points remains even though the reference fit never saw the deleted rows. It also fit all 128 retained rows within the tolerance, up from 66. Refitting changed the ratio of examples to features.
+
+Use fresh retraining as the deletion baseline. Compare distributions over new splits and withhold the audit threshold from the deletion method. This is a single simulated membership test. A small gap gives no guarantee against other tests, copies, optimizer state or logs.
+
+![Rows within tolerance per group of 128. Old, deleted 64, Old, fresh 30, Refit, deleted 29, Refit, fresh 19.](../research/figures/residual-membership.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/learning.py).
+
+**Try it.** If the auditor flagged everyone, what fraction of deleted records would be found? What would happen to the membership gap?
+
+<details>
+<summary>Worked answer</summary>
+
+Recall would reach 100%. So would the false positive rate. Their difference is zero. High recall alone says nothing about whether the model retained the particular records.
+
+</details>
 
 ## Chapter status
 
