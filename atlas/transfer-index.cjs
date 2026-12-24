@@ -13,4 +13,9 @@ for(const [page,volume] of Object.entries(index.paths)){
     rows[c.id]=crypto.createHash('sha256').update(JSON.stringify(c)).digest('hex');
   }
 }
-console.log(JSON.stringify({book:index.book,release:index.release,rows},null,1));
+if(process.argv[3]==='--retain'){
+  if(!/^[a-f0-9]{40}$/.test(index.book)||!Object.keys(rows).length)throw Error('Invalid edition');
+  const output=path.join(__dirname,'transfers',index.book+'.json');
+  const data={book:index.book,format:'passage',releases:[index.release],hashes:Object.values(rows).sort()};
+  fs.writeFileSync(output,JSON.stringify(data,null,1)+'\n',{flag:'wx'});
+}else console.log(JSON.stringify({book:index.book,release:index.release,rows},null,1));

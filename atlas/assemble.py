@@ -85,7 +85,7 @@ def source_id():
     # A change to a task, alias or ranking table changes what the reader
     # sees even when neither the executable nor the book has changed.
     return sha(encode({p:sha(f.read_bytes()) for p,f in files(HERE)
-                       if p.split('/')[0] in {'web','v1','edge','approved.sha256'}
+                       if p.split('/')[0] in {'web','v1','edge','transfers','approved.sha256'}
                        or p.endswith('.py') or '/' not in p and p.endswith(('.json','.psv','.html'))}))
 
 
@@ -211,7 +211,8 @@ def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=
         import portable
         portable.install(src,out,BOOK)
     import island
-    island.install(out, originals, BOOK, ui)
+    if not pages_site:
+        island.install(out, originals, BOOK, ui)
     destinations.catalogue(src,out,save,BOOK)
     import evolution
     evolution.install(out,BOOK,ui)
@@ -248,7 +249,7 @@ def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=
         release=read(out/'release.json')
         save(out/'release.json',dict(release,search='literal-and-identifiers'))
     if pages_site:
-        public_pages.prepare(src, dest, BOOK)
+        public_pages.prepare(src, dest, BOOK, originals)
     addresses.bind(out,save,BOOK,reading=reading,frontend=ui)
     island.isolate(dest)
     bind_browser_assets(dest,ui)

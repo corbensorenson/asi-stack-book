@@ -74,8 +74,9 @@ const citations=(()=>{
  async function archive(edition){
    if(asiMount){
      const index=await load('citation-index');
-     if(index.transfer!==edition)throw Error('Unknown edition. Keep the original backup.');
-     const {previous}=await load('citations/transfer');
+     const suffix=index.transfer===edition?'':index.transfers?.includes(edition)?'-'+edition:null;
+     if(suffix===null)throw Error('Unknown edition. Keep the original backup.');
+     const {previous}=await load('citations/transfer'+suffix);
      if(previous.book!==edition)throw Error('Transfer edition mismatch');
      return previous;
    }
@@ -121,17 +122,37 @@ const citations=(()=>{
      if(now.unit!==c.unit)throw Error('Moved unit');
      return null;
    }
-   if(asiMount&&c.edition===(await load('citation-index')).transfer){
+   if(asiMount&&(c.edition!==rev||c.release!==(await load('citation-index')).release)){
      const previous=await archive(c.edition);
+     if(previous.format){
+       let key;
+       if(previous.format==='passage'){
+         if(c.schema!=='passage/1'||!previous.releases.includes(c.release))throw Error('Unverified release');
+         const {position,...record}=c;
+         // Compatible frontends differ only in this one field.
+         record.release=previous.releases[0];
+         key=record;
+       }else{
+         if(c.schema!==undefined||c.release!==undefined)throw Error('Unexpected historical format');
+         key=[c.page,c.heading,c.unit,c.source,c.title];
+         if(previous.format==='display'){
+           const url='https://corbensorenson.github.io/asi-stack-book/'+c.page+'#'+encodeURIComponent(c.heading);
+           if(c.canonical!==url)throw Error('Changed passage address');
+           key.push(c.section,await digest(c.excerpt));
+         }else if(c.excerpt!==undefined||c.section!==undefined)throw Error('Unexpected historical quote');
+       }
+       if(!previous.hashes.includes(await digest(JSON.stringify(key))))throw Error('Changed historical passage');
+       return c;
+     }
      if(c.release===previous.release){
        const {position,...record}=c;
        if(c.schema!=='passage/1'||!Object.hasOwn(previous.rows,c.id)||
           previous.rows[c.id]!==await digest(JSON.stringify(record)))throw Error('Changed saved passage');
        return record;
      }
+     throw Error('Unverified release');
    }
    if(c.edition!==rev){
-     if(asiMount)throw Error('Unverified edition or release');
      const h=await archive(c.edition),p=h.pages[c.page];
      if(c.schema==='passage/1'){
        const entry=p?.entries?.[c.heading];

@@ -84,6 +84,24 @@ try{
  }
  await p.fill('#old-links','https://corbensorenson.github.io/asi-stack-book/appendices/B_glossary.html#abc');
  await p.click('#convert');assert.equal(await p.locator('#moved a').first().getAttribute('href'),base+'appendices/B_glossary.html#abc');
+ const old='https://the-asi-stack.corben-workmail.chatgpt.site';
+ const route='explore/agents/?utm=1&utm=2#try-tools';
+ const addresses=[old+'/'+route,old+'/explore/agents?utm=1&utm=2#try-tools',
+   old+'/chapters/asi-is-a-stack-not-a-model.html#core-claim',
+   old+'.invalid/'+route,old+'/missing.html',old+'//outside.invalid',old+'/latest/'+route,
+   'https://other.chatgpt.site/'+route,old.replace('https://','https://name@')+'/'+route];
+ await p.fill('#old-links',addresses.join('\n'));
+ await p.click('#convert');
+ await p.locator('#move-status').filter({hasText:'2 recognized'}).waitFor();
+ assert.deepEqual(await p.locator('#moved a').evaluateAll(as=>as.map(a=>a.href)),
+   [base+route,base+'chapters/asi-is-a-stack-not-a-model.html#core-claim']);
+ const [exported]=await Promise.all([p.waitForEvent('download'),p.click('#export-links')]);
+ const html=fs.readFileSync(await exported.path(),'utf8');
+ assert(!html.includes(old) && html.includes(base+'explore/agents/?utm=1&amp;utm=2#try-tools'));
+ // A local test server is not a trusted source. Exercise the actual public prefix.
+ const publicExport=html.replaceAll(base,'https://corbensorenson.github.io/asi-stack-book/');
+ await p.setInputFiles('#old-file',{name:'bookmarks.html',mimeType:'text/html',buffer:Buffer.from(publicExport)});
+ await p.locator('#move-status').filter({hasText:'2 recognized · 0 fragments to check · 0 skipped'}).waitFor();
  await visit('explore/agents/');
  await require('./public_tools.cjs')(p,root);
  await visit('explore/search/');await p.selectOption('[name=within]','Graph');
@@ -106,6 +124,12 @@ try{
    await q.waitForFunction(()=>!!document.querySelector('#pending-summary').textContent);
    const msg=await q.innerText('#pending-summary');console.log(msg);assert.match(msg,expect);
  }
+ // An early bookmark identified the heading only. It cannot certify a quotation.
+ const locationOnly={edition:'9dc787ac7689b98563782e649a5ab4a42f7c58e8',unit:'unit-21',
+   page:'chapters/learning-theory-generalization-and-scaling-science.html',
+   heading:'changing-the-learner-changes-the-claim',title:'59.7.9 Changing the learner changes the claim',
+   source:'56492c57512b9397fa43afe1a31918502db21efa4cf47d783c9cb728fac3cadd'};
+ await preview([locationOnly,{...locationOnly,excerpt:'Invented'}],/1 marks .* 1 rejected/);
  const changed=structuredClone(packet.data.marks);changed[0].excerpt+=' wrong';
  await preview(changed,/1 rejected/);assert(await q.isHidden('#confirm-all'));
  await preview(packet,/0 rejected/);

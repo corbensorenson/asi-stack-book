@@ -24,7 +24,7 @@ def policy():
                 robots='Sitemap: '+book.PUBLIC+'sitemap.xml\n')
 
 
-def prepare(src, root, revision):
+def prepare(src, root, revision, originals):
     out = root/'explore'
     release = book.read(out/'release.json')
     book.save(out/'release.json', dict(release, access='public'))
@@ -42,8 +42,22 @@ def prepare(src, root, revision):
     index = book.read(out/'citation-index.json')
     old = book.read(book.HERE/'transfer-v33.json')
     book.require(len(old['rows']) == 4258, 'Incomplete transfer fingerprints')
-    book.save(out/'citations/transfer.json', dict(book=revision, previous=old))
     index['transfer'] = old['book']
+    index['transfers'] = []
+    # Load fingerprints on demand, one source edition at a time. Keep them
+    # inside the citation integrity tree, separate from contemporary evidence.
+    for path in sorted((book.HERE/'transfers').glob('*.json')):
+        edition = book.read(path)
+        book.require(set(edition)=={'book','format','releases','hashes'} and
+                     re.fullmatch('[a-f0-9]{40}',path.stem) and edition['book']==path.stem and
+                     edition['format'] in ('location','display','passage') and
+                     edition['hashes']==sorted(set(edition['hashes'])) and
+                     edition['releases'] and edition['hashes'] and
+                     all(re.fullmatch('[a-f0-9]{64}',s) for s in edition['releases']+edition['hashes']),
+                     'Invalid transfer table '+path.name)
+        index['transfers'].append(path.stem)
+        book.save(out/('citations/transfer-'+path.name),dict(book=revision, previous=edition))
+    book.save(out/'citations/transfer.json', dict(book=revision, previous=old))
     book.save(out/'citation-index.json', index)
     page = out/'backup/index.html'
     doc = page.read_text()
@@ -51,7 +65,10 @@ def prepare(src, root, revision):
              '<p>In the previous reader, open Backup and export your private file. '
              'Choose it below and review the counts before merging. The file stays in your browser. '
              'Check the imported notes and passages before removing the original. '
-             'Keep a copy outside this browser. Clearing site data erases local work.</p></section>')
+             'Keep a copy outside this browser. Clearing site data erases local work.</p>'
+             '<p>For a browser bookmarks file, use <a href="/explore/move/">Move old links</a>. '
+             'Older backups may identify only a heading. Check the original before quoting it. '
+             'Save any rejected items for manual review.</p></section>')
     page.write_text(doc.replace('<h2>',intro+'<h2>',1))
     page = out/'agents/index.html'
     doc = page.read_text().replace('In the installed app,', 'With the local client,')
@@ -82,6 +99,9 @@ def prepare(src, root, revision):
     book.require(doc.count(heading)==1,'Check public agent entry')
     panel=(book.HERE/'operations.html').read_text()
     page.write_text(doc.replace(heading,heading+panel,1).replace('complete local Site tree','local book directory'))
+    # Index the final HTML, including the agent forms and offline download.
+    import island
+    island.install(out, originals, revision, release['frontend'], public=True)
     # The original front page is retained inside the reader. Restore public
     # discovery on the landing page and keep one canonical address per page.
     for path in [root/'index.html',root/'latest/index.html',*out.rglob('*/index.html'),out/'index.html']:

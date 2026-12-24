@@ -27,13 +27,19 @@ def isolate(root):
         path.write_text(doc[:offset]+META+doc[offset:])
 
 
-def install(out, originals, book, ui):
+def install(out, originals, book, ui, *, public=False):
     # Load one edition map before accepting input. Looking up a bookmark never
     # transmits its path, parameters or fragment to any server.
     files = {}
-    for name in sorted(originals):
+    paths=set(originals)
+    if public:
+        paths.update(f.relative_to(out.parent).as_posix() for f in out.rglob('*.html'))
+        paths.add('explore/move/index.html')
+    for name in sorted(paths):
         anchors = []
-        if name.endswith('.html'):
+        if name=='explore/move/index.html':
+            anchors=['old-links','convert','old-file','move-status','move-actions','export-links','export-list','moved']
+        elif name.endswith('.html'):
             doc = (out.parent/name).read_text()
             anchors = sorted({unescape(x[1]) for x in re.findall(
                 r"""\s(?:id|name)=(["'])(.*?)\1""", doc, re.I)})
@@ -64,5 +70,8 @@ It contains only recognized book addresses in one folder. Other sites, folder na
 Keep the original citation and its revision. For saved notes or numbered reading links, use
 <a href="/explore/backup/">backup and recovery</a>.</p>
 </article><script defer src="/explore/move.js"></script>"""
+    if public:
+        page = page.replace('Paste GitHub Pages addresses', 'Paste book addresses from GitHub Pages or the former ChatGPT reader')
+        page = page.replace('replace the old host\nwith this one', 'replace the old reader origin and its trailing slash with https://corbensorenson.github.io/asi-stack-book/')
     (out/'move').mkdir()
     (out/'move/index.html').write_text(front.shell('Move old links','explore/move/index.html',page,book,ui))

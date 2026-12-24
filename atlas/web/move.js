@@ -1,19 +1,41 @@
 // Never parse an exported document as live HTML. In particular, do not fetch icons.
-function migrateLink(text, files, here) {
+// Match only the three previous reader origins. Keep account-specific hostnames
+// out of the public directory and never visit a submitted URL.
+const formerOrigins = new Set([
+  '40a0a2e073d73a612e84fed9f0ee95b0f34d84de1b19800b03b6ed053ec01333',
+  'cf8e81003c7f771a7e7a49f04621fbfe8741df14e23a9262973ec18c41bf720f',
+  '913331abe8802b65523ae496320792f28bc618df289644cd8ad50860fb2d1102'
+]);
+async function formerReader(text, cache) {
+  let url;
+  try {url=new URL(text)} catch {return null}
+  if(url.protocol!=='https:'||!url.hostname.endsWith('.chatgpt.site'))return null;
+  if(!cache.has(url.origin)){
+    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(url.origin));
+    const pin=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+    cache.set(url.origin,formerOrigins.has(pin));
+  }
+  return cache.get(url.origin)?url.origin:null;
+}
+
+function migrateLink(text, files, here, former=null) {
   const old = 'https://corbensorenson.github.io';
   const raw = text.trim();
   if (!raw || raw.length > 8192 || /[\u0000-\u001f\\]/.test(raw)) return null;
   try {
     const u = new URL(raw);
-    if (u.origin !== old || u.username || u.password ||
-        !/^\/asi-stack-book(?:\/|$)/.test(u.pathname)) return null;
-    const path = u.pathname.slice('/asi-stack-book'.length) || '/';
+    if (u.username || u.password) return null;
+    const github=u.origin===old && /^\/asi-stack-book(?:\/|$)/.test(u.pathname);
+    if (!github && u.origin!==former) return null;
+    let path = github ? u.pathname.slice('/asi-stack-book'.length) || '/' : u.pathname;
     if (path.startsWith('//') || /%(?:2f|5c|00)/i.test(path)) return null;
-    let name = decodeURIComponent(path.slice(1)).replace(/^latest\//,'');
+    const decoded=decodeURIComponent(path.slice(1));
+    if(decoded.startsWith('latest/explore/'))return null;
+    let name = decoded.replace(/^latest\//,'');
     if (!name || name.endsWith('/')) name += 'index.html';
     if (!Object.hasOwn(files,name)) {
-      if (Object.hasOwn(files,name+'/index.html')) name+='/index.html';
-      else if (Object.hasOwn(files,name+'.html')) name+='.html';
+      if (Object.hasOwn(files,name+'/index.html')) {name+='/index.html';path+='/'}
+      else if (Object.hasOwn(files,name+'.html')) {name+='.html';path+='.html'}
       else return null;
     }
     const address = new URL(path+u.search+u.hash, here);
@@ -42,7 +64,7 @@ function exportHTML(rows) {
     rows.map(r=>'<DT><A HREF="'+escape(r.url)+'">'+escape(r.title)+'</A>').join('\n')+'\n</DL><p>\n</DL><p>\n';
 }
 
-if (typeof module !== 'undefined') module.exports={migrateLink,readExport,exportHTML};
+if (typeof module !== 'undefined') module.exports={migrateLink,formerReader,readExport,exportHTML};
 else (async()=>{
   const get=id=>document.getElementById(id);
   const status=get('move-status'),list=get('moved'),input=get('old-file'),button=get('convert');
@@ -50,13 +72,15 @@ else (async()=>{
   function reset(){
     list.replaceChildren();get('move-actions').hidden=true;rows=[];return ++generation;
   }
-  function convert(values) {
-    reset();
+  async function convert(values) {
+    const seq=reset(),hosts=new Map();
     const seen=new Set();
     let review=0;
     for(const value of values){
       if(!value.trim())continue;
-      const item=migrateLink(value,files,location.origin);
+      const former=asiMount?await formerReader(value,hosts):null;
+      if(seq!==generation)return;
+      const item=migrateLink(value,files,location.origin,former);
       if(!item)continue;
       if(asiMount)item.url=location.origin+asiMount+item.url.slice(location.origin.length);
       if(seen.has(item.url))continue;
@@ -99,7 +123,7 @@ else (async()=>{
   input.onchange=async()=>{
     const seq=reset(),file=input.files[0];
     if(!file||file.size>10000000){status.textContent='Choose an HTML export up to 10 MB.';return}
-    try{const text=await file.text();if(seq===generation)convert(readExport(text))}
+    try{const text=await file.text();if(seq===generation)await convert(readExport(text))}
     catch{if(seq===generation)status.textContent='Could not read that file.'}
   };
   get('export-links').onclick=()=>download(exportHTML(rows),'asi-bookmarks.html','text/html;charset=utf-8');
