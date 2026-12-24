@@ -33,7 +33,9 @@ def equations(src):
         # Two manuscripts double-escaped every command. Preserve the source in the annotation.
         if mode=='inline' and text.startswith('\\\\') and '\\' not in text.replace('\\\\',''):
             return text.replace('\\\\','\\')
-        return text
+        # Pandoc rejects the old declaration form. Keep the author's exact
+        # input in the TeX annotation when using the equivalent math alphabet.
+        return text.replace(r"{\rm twin}",r"{\mathrm{twin}}")
     doc['blocks']=[dict(t='Para',c=[dict(t='Math',c=[dict(t=mode.title()+'Math'),display(mode,text)])]) for mode,text in formulas.values()]
     raw=pandoc(['-f','json','-t','html5','--mathml','--wrap=none'],json.dumps(doc).encode()).decode()
     rows=re.findall('<p>(.*?)</p>',raw,re.S)

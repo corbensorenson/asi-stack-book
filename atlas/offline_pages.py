@@ -8,7 +8,8 @@ import re
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 HERE = Path(__file__).resolve().parent
-NOTICES = ('LICENSE.md', 'NOTICE.md', 'licenses/CC-BY-4.0.txt', 'licenses/Apache-2.0.txt')
+NOTICES = ('LICENSE.md', 'NOTICE.md', 'licenses/CC-BY-4.0.txt', 'licenses/Apache-2.0.txt',
+           'licensing/research-2026-12.csv')
 # Public book projections, never a recursive archive of a checkout or deployment.
 DATA = ('words-*.json', 'operations.json', 'lookup.py', 'research.cjs', 'calculator.json', 'downloads.json',
         'claims.json', 'frontier.json', 'reviews.json', 'evidence-*.json',
@@ -38,8 +39,8 @@ revision. Inspect the cited section before relying on a discovery result.
 
 This is a reading copy of the author's current work with reference metadata.
 Existing rights remain with their respective owners. LICENSE.md and NOTICE.md
-describe the historical and December grants. Check the source paths for
-individual portions. No blanket rights in this container are granted. See the included license texts for terms.
+describe the historical and December grants. Check licensing/research-2026-12.csv
+for source paths and individual portions. No blanket rights in this container are granted. See the included license texts for terms.
 Compare the download SHA-256 with the public download page before opening.
 SHA256SUMS covers every other file. From this folder on macOS run
     shasum -a 256 -c SHA256SUMS
