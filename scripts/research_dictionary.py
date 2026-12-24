@@ -69,6 +69,8 @@ def shell(title, intro, body, *, rendered_index=False, facets=""):
     return ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{title} · The ASI Stack</title><style>body{{font:1.05rem/1.55 system-ui,sans-serif;max-width:65rem;margin:auto;padding:1.5rem}}'
             'a{color:#165687} input{font:inherit;padding:.45rem;width:min(96%,28rem)} nav a{margin-right:.65rem} article{border-top:1px solid #aaa;padding:.4rem 0}'
+            'nav[aria-label="Alphabet"]{display:flex;flex-wrap:wrap;gap:.4rem}'
+            'nav[aria-label="Alphabet"] a{margin:0;min-width:2rem;line-height:2.2rem;text-align:center}'
             'h3{margin-bottom:.3rem} p{margin:.3rem 0 .8rem} :target{scroll-margin:1.5rem} [hidden]{display:none}'+extra_style+'</style>'
             f'<main><nav><a href="{book}index.html">Book</a><a href="{graph}index.html">Knowledge graph</a><a href="{graph}dictionary.html">Dictionary</a>'
             f'<a href="{indexes}subject-index.html">Subject index</a><a href="{indexes}concordance.html">Term occurrences</a><a href="{graph}works.html">Sources</a></nav><h1>{title}</h1><p>{intro}</p><div id="entry-controls" hidden><label for="filter">Filter entries</label><br>'

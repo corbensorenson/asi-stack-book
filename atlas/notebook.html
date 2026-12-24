@@ -27,8 +27,8 @@
 <h2>Move or revisit your work</h2>
 <button class="btn" id="backup">Export private backup</button>
 <p>Check individual notes above to export only those rows. With none checked, export all saved notes. A backup holds up to 300 notes and 5 MB.</p>
-<details><summary>Recover a version 4 notebook</summary>
-<p>Keep the original browser profile. Close other editing tabs. If a save looks empty, stop writing and keep an unchanged copy before importing. On the old origin, export your private backup and check its count. If that count is wrong, use the browser storage inspector to save the complete local value of <code>atlas.notebook.v1</code> as a private JSON file. Do not send it to anyone. Import on the new origin, check the count and export recovered rows in small groups. Preserve the original until a second profile can read your backup. Missing rows overwritten before backup cannot be reconstructed from an empty export.</p></details>
+<details><summary>Restore an earlier notebook</summary>
+<p>Keep your original export. For a complete backup with bookmarks and settings, use <a href="/explore/backup/">Back up or restore</a>. For a notes-only JSON file, use the field below. Close other editing tabs first. Compare the restored count with the original and check a few notes before making a fresh export. An empty file cannot recover missing entries.</p></details>
 <label>Restore or merge <input type="file" id="restore" accept=".json"></label>
 <h2>Hand to an agent</h2>
 <label><input type="checkbox" id="include"> Include the selected comparison</label>

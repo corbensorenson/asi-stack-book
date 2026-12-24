@@ -75,8 +75,11 @@
    for(const item of docs){
      const pos=(item.text||'').toLowerCase().indexOf(phrase);
      if(pos===-1&&!(item.title||'').toLowerCase().includes(phrase))continue;
+     // Quarto indexes also contain shared product records and links into
+     // sibling volumes. A volume filter must apply to the destination.
      const url=new URL(item.href,location.origin+'/'+prefix);
-     if(url.origin!==location.origin)continue;
+     if(url.origin!==location.origin||!url.pathname.startsWith('/'+prefix))continue;
+     if(!prefix&&/^\/(?:products|reader|papers)\//.test(url.pathname))continue;
      const start=Math.max(0,pos-64);
      found.push([item.objectID,item.section||item.title,url.pathname+url.hash,'Text',(item.text||'').slice(start,start+250)]);
    }

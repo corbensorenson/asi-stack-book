@@ -49,7 +49,7 @@ def masthead(path, target="main"):
 <a href="/products/evidence-registry/knowledge-graph/">Knowledge graph</a>
 <a href="/appendices/B_glossary.html">Glossary</a><a href="/architecture/">Compare models</a>
 <a href="/explore/map/">Reading map</a><a href="/explore/library/">Sources</a><a href="/papers/">Papers</a>
-<a href="/explore/evidence/">Evidence</a><a href="/explore/kits/">Downloads</a><a href="/explore/move/">Move old links</a><a href="/explore/about/">About and corrections</a></div></details>
+<a href="/explore/evidence/">Evidence</a><a href="/explore/kits/">Downloads</a><a href="/explore/backup/">Back up or restore</a><a href="/explore/about/">About and corrections</a></div></details>
 </div></header>'''
 
 
@@ -171,8 +171,8 @@ def about(out,book,ui):
 <h2>Accessibility</h2>
 <p>Use Skip to content, the heading links and the text choices below the diagram. Read the model table for exact values. Scroll wide tables using the arrow keys. On a small screen, some equations in the training guide may be hard to navigate with a keyboard. Original TeX is available in the MathML annotation. Assistive technology coverage remains under review.</p>
 <h2>What stays private?</h2>
-<p>ChatGPT Sites records visits and page views automatically. The <a href="https://learn.chatgpt.com/docs/sites/managing-a-site">hosting guide</a> explains which traffic counts site owners can see. The book’s search runs in your browser. Loading a chapter or an index still makes requests to the host. Avoid putting personal information in searches or shared URLs.</p>
-<p>Notes and bookmarks stay in this browser profile until you export them. A private backup can include predictions, answers and reading history. Keep it off public issue trackers and agent connections. The <a href="/explore/notebook/">notebook</a> shows what a public export contains. An authenticated tool sends its arguments to the service. Leave personal details out.</p>
+<p>Search and the <a href="/explore/agents/#try-tools">seven research tools</a> run in your browser. Opening a page, looking up a passage or downloading a file requests resources from GitHub Pages. Avoid putting personal details in URLs or public reports.</p>
+<p>Your notes, bookmarks and settings stay in this browser profile. <a href="/explore/backup/">Download a backup</a> before clearing site data or changing devices. Keep it private. To share a result, review the selected fields in the <a href="/explore/notebook/">notebook</a> before exporting them.</p>
 <h2 id="contact">Report a correction or access problem</h2>
 <p>Copy the section address, revision and a short description of the expected and observed behavior. Remove private material. <a href="{repo}/issues/new">Open a public issue on GitHub</a> only when the report is safe to publish. For sensitive reports, use the repository’s <a href="{repo}/security">security contact options</a>.</p></article>'''
     (folder/'index.html').write_text(shell('About this edition · The ASI Stack','explore/about/',body,book,ui))

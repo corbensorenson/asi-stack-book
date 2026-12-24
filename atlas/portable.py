@@ -6,10 +6,11 @@ SOURCE = 'products/evidence-registry/read_book.py'
 PIN = '148b5d47a0fa83986140360e34c6cbf422cc50af592b50b0c0ecc15267c8cdae'
 CLIENT = 'explore/read_book.py'
 
-HELP = """<p><a href="/explore/read_book.py" download>Download the Site reader</a> (Python 3.11+).
+HELP = """<p><a href="/explore/read_book.py" download>Download the publication reader</a> (Python 3.11+).
 It reads a local copy by default. To use a server, pass its accessible root URL to <code>--base</code>.
-From the directory containing <code>agent-index.json</code>, try
-<code>python3 -ISB read_book.py --scifact-example</code>.
+From the root of a full publication build, try
+<code>python3 -ISB explore/read_book.py --scifact-example</code>.
+The <a href="/explore/agents/">browser tools</a> work without a local build.
 Use <code>delivery_links</code> to open a citation on the selected copy.
 The original skill below retains its historical addresses.</p>"""
 

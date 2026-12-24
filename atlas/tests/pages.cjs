@@ -104,6 +104,19 @@ try{
  await p.locator('#move-status').filter({hasText:'2 recognized · 0 fragments to check · 0 skipped'}).waitFor();
  await visit('explore/agents/');
  await require('./public_tools.cjs')(p,root);
+ for(const volume of ['reader/','papers/','']){
+   await visit('explore/search/');
+   await p.selectOption('[name=volume]',volume);
+   await p.fill('#question','learning');await p.press('#question','Enter');
+   const links=p.locator('#hits h2 a');
+   await links.first().waitFor();
+   const urls=await links.evaluateAll(as=>as.map(a=>a.href));
+   assert(urls.length>1);
+   for(const url of urls){
+     assert(url.startsWith(base+volume),url);
+     if(!volume)assert(!/^(reader|papers|products)\//.test(url.slice(base.length)),url);
+   }
+ }
  await visit('explore/search/');await p.selectOption('[name=within]','Graph');
  await p.fill('#question','concept:attention-head');await p.press('#question','Enter');
  await p.locator('#hits h2 a').first().click();await p.waitForURL(base+'products/evidence-registry/knowledge-graph/?node=concept%3Aattention-head');
@@ -117,6 +130,11 @@ try{
  await p.close();
  if(!packet){const a=await make(base,1280);packet=await backup(a,base);await a.close()}
  const q=await make(base,390);
+ await q.goto(base+'products/evidence-registry/knowledge-graph/dictionary.html');
+ const alphabet=q.getByRole('navigation',{name:'Alphabet'});
+ await alphabet.getByText('Z',{exact:true}).click();
+ assert.equal(new URL(q.url()).hash,'#letter-Z');
+ assert(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Dictionary overflows on mobile');
  await q.goto(base+'explore/backup/');await q.locator('#backup-summary').filter({hasText:/marks/}).waitFor();
  async function preview(obj,expect){
    await q.evaluate(()=>document.querySelector('#pending-summary').textContent='');

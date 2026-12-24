@@ -1,4 +1,4 @@
-"""Project an approved, fully tested book onto the private Sites installation."""
+"""Assemble the reader from a tested book for Pages or historical replay."""
 import argparse, hashlib, html, json, mimetypes, os, re, shutil, subprocess, sys
 from pathlib import Path
 import front, decisions, courses

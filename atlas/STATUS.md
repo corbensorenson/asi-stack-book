@@ -1,8 +1,8 @@
-# Release status · private version 31 · 23 December 2026
+# Historical release · private version 31 · 23 December 2026
 
-> **Current decision.** [GitHub Pages is the permanent public home](../docs/free-pages-work-order.md). Keep the Site owner-only. The earlier migration and opening instructions below are historical.
+> **Current decision.** [GitHub Pages is the permanent public home](../docs/free-pages-work-order.md). The private reader and its redirect were deleted on 24 December 2026. The records below describe the retired deployment. Do not use them to publish the book.
 
-The [Site](https://the-asi-stack.corben-workmail.chatgpt.site/) remains owner-only. [GitHub Pages](https://corbensorenson.github.io/asi-stack-book/) remains public and canonical. **Hold public access.**
+At this checkpoint, only the owner could access the preview. GitHub Pages remained public and canonical.
 
 | Item | Verified identity |
 |---|---|

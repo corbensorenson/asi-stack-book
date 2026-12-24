@@ -1,8 +1,8 @@
 # A permanent, free public home for The ASI Stack
 
-**Active work order • 23 December 2026** · [Public book](https://corbensorenson.github.io/asi-stack-book/) · [Source](https://github.com/corbensorenson/asi-stack-book)
+**Completed • 24 December 2026** · [Public book](https://corbensorenson.github.io/asi-stack-book/) · [Source](https://github.com/corbensorenson/asi-stack-book)
 
-Make the book useful to a reader with a browser and an agent with a local checkout, without a subscription, sign-in, paid API, paid runner, custom domain or added hosting spend. Keep the existing GitHub Pages address and public repository. This decision supersedes the proposal to open ChatGPT Sites and retire Pages in [the previous transfer plan](../atlas/SUPERSESSION.md). The private Site remains owner-only through acceptance. Never route public readers through it.
+Make the book useful to a reader with a browser and an agent with a local checkout, without a subscription, sign-in, paid API, paid runner, custom domain or added hosting spend. Keep the existing GitHub Pages address and public repository. This decision supersedes the proposal to open ChatGPT Sites and retire Pages in [the previous transfer plan](../atlas/SUPERSESSION.md). GitHub Pages is the only live edition. No running local reader is required.
 
 [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) currently allow 1 GB published with a soft 100 GB monthly bandwidth limit. Limits can affect availability. No provider promises free service forever. If terms change, retain the last free build, review alternatives and stop before incurring charges. [Sites pricing](https://learn.chatgpt.com/docs/sites/usage-and-cost) includes traffic and storage. Privacy and a local build cutoff alone cannot cap charges.
 
@@ -50,13 +50,17 @@ Build and compare publication outputs, run book, browser, URL, accessibility, se
 - M6 offline package passed clean extraction, full file verification, seven local tools, five mobile reading sections with scripts and network disabled, and tamper rejection by both the checksum list and passage client. In the first build it added 30,271,193 bytes. It carries the 142 compact book volumes, author code, attribution, bibliographic and tool records. The tag-specific grants in LICENSE.md stay unchanged. There is no new license grant. The allowlist in `atlas/offline_pages.py` excludes raw evidence, paper files, full experiment downloads, fonts, private archives and notes. Figures, full equations and interactive labs remain online. No deployment includes a ChatGPT access token or hosted MCP server.
 - M7 public transfer passed. [Build 51436480777](https://github.com/corbensorenson/asi-stack-book/actions/runs/51436480777) and [publication 51443245878](https://github.com/corbensorenson/asi-stack-book/actions/runs/51443245878) verified revision `6c699f907`. The public archive contained 25,085 files and 748,722,549 bytes. All 15,034 previous paths and 37,405 anchor names survived. The deployed landing page, status record and 89 chapters matched on the first observation. Independent public reads matched 21 responses, including the offline ZIP. The seven operations and synthetic saved-work migration passed. The comparison with version 33 found all 862 non-archive HTML paths and 4,258 matching passage IDs and excerpts.
 
+### M7 retirement completed
+
+[Build 51523734174](https://github.com/corbensorenson/asi-stack-book/actions/runs/51523734174) and [publication 51528350488](https://github.com/corbensorenson/asi-stack-book/actions/runs/51528350488) passed for `520956b3f`. The reader and its redirect were retired after the content comparison and recovery checks. All former addresses returned 404. The public homepage, reader, agent guide and bookmark converter matched the tested build after retirement. Private recovery files and the owner record stay outside Git.
+
 ### M7 retirement checks
 
 - [Move old links](https://corbensorenson.github.io/asi-stack-book/explore/move/) accepts the former reader origins and the GitHub project path. Check directory links, queries, fragments, duplicate links and a browser export round trip. An old address cannot redirect once its host is gone. Archived editions remain in the private recovery copy.
 - [Saved work](https://corbensorenson.github.io/asi-stack-book/explore/backup/) checks historical records against per-edition fingerprints on demand. A location-only bookmark establishes no quotation. Preserve rejected records and compare changed passages before citing them. Use `node atlas/transfer-history.cjs VERIFIED_READER PRIVATE_OUTPUT` to regenerate historical fingerprints in a separate, empty directory from a verified version 33 restore. Review only the fingerprints for inclusion in `atlas/transfers/`. Exclude private packs and personal data.
 - Keep the final attested revision, owner-data decision, rollback and resource retirement receipts separately. Check both the main installation and the old link project. Verify hosted state and remaining storage and charges with the account owner. These checks require live provider evidence. A release record alone cannot establish retirement.
 
-### Local release rehearsal and remaining gates
+### Local release rehearsal and checks for future releases
 
 A projection from the previous attested input opened all 497 distinct HTML routes with external access blocked. It retained the public paths and aliases, with no failed requests or unresolved in-book links. A clean extraction of the rollback package at `beadd0809` passed its original bundle validator. Run that check at the original revision because the manifest binds the builder's digest. A newer builder correctly rejects a mismatched assembly. The compact edition now includes the exact-address Python client. The full publication reader and packet checker require an entire build.
 

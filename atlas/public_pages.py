@@ -61,15 +61,12 @@ def prepare(src, root, revision, originals):
     book.save(out/'citation-index.json', index)
     page = out/'backup/index.html'
     doc = page.read_text()
-    intro = ('<section><h2>Bring your reading here</h2>'
-             '<p>In the previous reader, open Backup and export your private file. '
-             'Choose it below and review the counts before merging. The file stays in your browser. '
-             'Check the imported notes and passages before removing the original. '
-             'Keep a copy outside this browser. Clearing site data erases local work.</p>'
-             '<p>For a browser bookmarks file, use <a href="/explore/move/">Move old links</a>. '
-             'Older backups may identify only a heading. Check the original before quoting it. '
-             'Save any rejected items for manual review.</p></section>')
-    page.write_text(doc.replace('<h2>',intro+'<h2>',1))
+    intro = ('<p>Choose a saved JSON file from this or an earlier edition. '
+             'The browser checks it locally. Keep the original and review any rejected items. '
+             'An older bookmark may identify only a heading. Verify the passage before quoting it.</p>')
+    heading = '<h2>Restore from a file</h2>'
+    book.require(doc.count(heading)==1, 'Check backup instructions')
+    page.write_text(doc.replace(heading, heading+intro))
     page = out/'agents/index.html'
     doc = page.read_text().replace('In the installed app,', 'With the local client,')
     doc = doc.replace('If sign-in expires use the normal reconnect action or the offline client. ', '')
@@ -104,7 +101,7 @@ def prepare(src, root, revision, originals):
     island.install(out, originals, revision, release['frontend'], public=True)
     # The original front page is retained inside the reader. Restore public
     # discovery on the landing page and keep one canonical address per page.
-    for path in [root/'index.html',root/'latest/index.html',*out.rglob('*/index.html'),out/'index.html']:
+    for path in [root/'index.html',root/'latest/index.html',*out.rglob('*.html')]:
         name = path.relative_to(root).as_posix().removeprefix('latest/')
         doc = path.read_text()
         if name not in ('explore/notebook/index.html','explore/backup/index.html','explore/move/index.html'):
@@ -113,6 +110,34 @@ def prepare(src, root, revision, originals):
             url = book.PUBLIC+name.removesuffix('index.html')
             doc = doc.replace('</head>', f'<link rel="canonical" href="{url}"></head>',1)
         path.write_text(doc)
+    complete_sitemap(root)
+
+
+def complete_sitemap(root):
+    """Expose the final reader and product pages alongside the Quarto books."""
+    from xml.etree import ElementTree as ET
+    from html import escape
+
+    path = root/'sitemap.xml'
+    listed = {loc.text for loc in ET.parse(path).iterfind('.//{*}loc')}
+    urls = set()
+    for page in root.rglob('*.html'):
+        if page.relative_to(root).parts[0]=='latest':
+            continue
+        head = page.read_text().split('</head>',1)[0]
+        if 'noindex' in head or 'http-equiv="refresh"' in head:
+            continue
+        link = re.search(r'<link rel="canonical" href="([^"]+)"', head)
+        if link and link[1].startswith(book.PUBLIC):
+            urls.add(link[1])
+    # Keep Quarto's timestamps and separate volume feeds. The front page
+    # advertises the directory URL, so avoid adding a second home entry.
+    urls.discard(book.PUBLIC)
+    extra = ''.join(f'  <url><loc>{escape(url)}</loc></url>\n' for url in sorted(urls-listed))
+    original = path.read_text()
+    book.require(original.count('</urlset>')==1, 'Review sitemap format')
+    for prefix in (root,root/'latest'):
+        (prefix/'sitemap.xml').write_text(original.replace('</urlset>', extra+'</urlset>'))
 
 
 # Rebase navigation attributes only. Leave examples, frozen citations and
@@ -139,8 +164,17 @@ def delivery(src, root, revision):
             transport='local-stdin', path_base=book.PUBLIC)
         book.save(index,info)
         llms = root/prefix/'llms.txt'
-        llms.write_text(llms.read_text().replace('[Site reader]', '[full publication reader]').replace('# The ASI Stack\n', '# The ASI Stack\n\n[Seven local research operations]('+BASE+'explore/operations.json) · [Interactive examples]('+BASE+'explore/agents/#try-tools)\n',1).replace('](/explore/read_book.py)',']('+BASE+'explore/read_book.py)')
-                        .replace('](/agent-index.json)',']('+BASE+'agent-index.json)'))
+        # Keep the original book guidance and use the public project prefix
+        # for both the root and the latest/ alias.
+        original = (src/'llms.txt').read_text()
+        header = '# The ASI Stack\n'
+        book.require(original.startswith(header), 'Check the public agent introduction')
+        intro = (f'\n[Seven local research operations]({BASE}explore/operations.json) · '
+                 f'[Interactive examples]({BASE}explore/agents/#try-tools)\n\n'
+                 f'Use the [publication reader]({BASE}explore/read_book.py) with '
+                 f'`--base {book.PUBLIC}` or run it from the root of a full publication build. '
+                 f'Check the [delivery fields]({BASE}agent-index.json) and preserve the cited revision.\n')
+        llms.write_text(header+intro+original[len(header):])
 
     import subprocess, json
     client=root/'explore/research.cjs'

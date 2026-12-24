@@ -1,6 +1,6 @@
 # Private release and migration checks
 
-> **Current decision.** [GitHub Pages is the permanent public home](../docs/free-pages-work-order.md). Keep the Site owner-only. The earlier migration and opening instructions below are historical.
+> **Current decision.** [GitHub Pages is the permanent public home](../docs/free-pages-work-order.md). The private reader and its redirect were deleted on 24 December 2026. The records below describe the retired deployment. Do not use them to publish the book.
 
 The source of the book remains in Git. Never upload an operator directory, browser profile, backup, access credential, unreviewed original or search panel to the Site. Use the native owner-private deployment operation on the retained project. Stop if its identity, audience, served manifest or source commit has changed.
 

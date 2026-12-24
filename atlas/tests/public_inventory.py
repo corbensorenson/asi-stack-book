@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from xml.etree import ElementTree as ET
 from urllib.parse import unquote, urljoin, urlsplit
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -15,7 +16,40 @@ from source_delivery import INVENTORY, REGISTRY, INSTALL, tree
 
 BASE='/asi-stack-book/'
 HOST='https://book.invalid'
-CHANGED={'agent-index.json','llms.txt',INVENTORY,REGISTRY,INSTALL}
+CHANGED={'agent-index.json','llms.txt','sitemap.xml',INVENTORY,REGISTRY,INSTALL}
+
+
+def check_discovery(src, root, files):
+    def locations(folder):
+        return [loc.text for loc in ET.parse(folder/'sitemap.xml').iterfind('.//{*}loc')]
+
+    entries = locations(root)
+    assert len(set(entries)) == len(entries)
+    assert set(locations(src)) <= set(entries)
+    prefix = 'https://corbensorenson.github.io'+BASE
+    for url in entries:
+        assert url.startswith(prefix),url
+        name = url[len(prefix):]
+        assert name and not name.startswith('latest/'),name
+        if name.endswith('/'):
+            name += 'index.html'
+        assert name in files,name
+    for name in files:
+        if not name.startswith('explore/') or not name.endswith('.html'):
+            continue
+        page = (root/name).read_text()
+        expected = prefix+name.removesuffix('index.html')
+        assert re.findall(r'<link rel="canonical" href="([^"]+)"',page)==[expected],name
+        private = name in ('explore/notebook/index.html','explore/backup/index.html','explore/move/index.html')
+        assert ('noindex' in page.split('</head>',1)[0]) == private,name
+        assert (expected in entries) != private,name
+    for name in ('explore/about/index.html','explore/backup/index.html','explore/notebook/index.html',
+                 'explore/agents/index.html','products/evidence-registry/reader-skill.html','llms.txt'):
+        text = (root/name).read_text().lower()
+        for obsolete in ('chatgpt sites','chatgpt.com/docs/sites','chatgpt.site','an authenticated tool',
+                         'on the old origin','in the previous reader','download the site reader',
+                         'the installed app','a connected site','authorized offline copy'):
+            assert obsolete not in text,(name,obsolete)
 
 
 class Document(HTMLParser):
@@ -88,6 +122,7 @@ def audit(src,root):
     assert release['source_commit']==load('agent-index.json')['source_commit']==load('status/canonical-public-status.json')['source_commit']
     assert load('explore/origin.json')['base']==BASE
     assert 'Disallow: /' not in (root/'robots.txt').read_text()
+    check_discovery(src,root,files)
     assert {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}==set(files)|{'explore/manifest.json'}
     receipt=load(INSTALL)
     assert tree(receipt['files'])==receipt['payload_tree_sha256']

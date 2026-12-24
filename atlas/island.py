@@ -71,7 +71,7 @@ Keep the original citation and its revision. For saved notes or numbered reading
 <a href="/explore/backup/">backup and recovery</a>.</p>
 </article><script defer src="/explore/move.js"></script>"""
     if public:
-        page = page.replace('Paste GitHub Pages addresses', 'Paste book addresses from GitHub Pages or the former ChatGPT reader')
+        page = page.replace('Paste GitHub Pages addresses', 'Paste current or former book addresses')
         page = page.replace('replace the old host\nwith this one', 'replace the old reader origin and its trailing slash with https://corbensorenson.github.io/asi-stack-book/')
     (out/'move').mkdir()
     (out/'move/index.html').write_text(front.shell('Move old links','explore/move/index.html',page,book,ui))

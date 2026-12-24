@@ -175,7 +175,7 @@
   button(options,'Larger',()=>{size=zoom(Math.min(180,size+10));keep('atlas.size',size)});
   button(options,'Reset size',()=>{size=zoom(110);keep('atlas.size',size)});
   button(box,'Saved passages',library);
-  citations.link(box,'/explore/backup/','Move saved work');
+  citations.link(box,'/explore/backup/','Back up or restore saved work');
   modal.setAttribute('aria-label','Saved passages');
   panel.querySelectorAll('a[data-hop]').forEach(a=>a.addEventListener('click',()=>{
     const s=sections.find(s=>s.id===location.hash.slice(1))||current();if(s)choose(s)
