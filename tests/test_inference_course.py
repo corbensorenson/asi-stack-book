@@ -271,7 +271,9 @@ class InferenceLessons(unittest.TestCase):
 
     def test_selector(self):
         text = (ROOT / "inference/adaptive-inference.qmd").read_text()
-        rows = re.findall(r"^\| [a-zA-Z]+ \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|", text,re.M)
+        # Only the introductory example starts with a count of correct answers.
+        example = text.split("{#repair-versus-harm}", 1)[1].split("\n## ", 1)[0]
+        rows = re.findall(r"^\| [a-zA-Z]+ \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|", example,re.M)
         self.assertEqual(len(rows),3)
         net = []
         for row in rows:

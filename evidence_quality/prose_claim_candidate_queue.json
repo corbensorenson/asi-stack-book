@@ -3,13 +3,13 @@
   "scanner": "modal and outcome-bearing sentence cue scan; candidates require semantic adjudication",
   "summary": {
     "chapter_count": 64,
-    "candidate_count": 4371,
+    "candidate_count": 4379,
     "review_state_counts": {
       "duplicate_of_atom": 1866,
-      "editorial_or_question": 203,
-      "historical_or_source_report": 412,
+      "editorial_or_question": 205,
+      "historical_or_source_report": 414,
       "material_atom": 3,
-      "nonmaterial_explanation": 1887
+      "nonmaterial_explanation": 1891
     }
   },
   "candidates": [
@@ -30085,9 +30085,123 @@
       "target_atom_id": null
     },
     {
+      "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.2b3a55c733e6",
+      "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:407",
+      "sentence": "with `python3 -BS play.py show practice`.",
+      "cues": [
+        "show"
+      ],
+      "review_state": "editorial_or_question",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Command for opening the released practice log and its worked answer.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.e825ef0b8183",
+      "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:432",
+      "sentence": "alone cannot restore a value already in view.",
+      "cues": [
+        "cannot"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "The approved-record prompt already contains the 88 requested values. The sentence distinguishes supplying a record from using it, without ruling out better formatting.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.4b80477072eb",
+      "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:438",
+      "sentence": "Exactly one answer must change per pair.",
+      "cues": [
+        "must"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "The accept variant changes the last status on one key. The forward and reverse interpreters agree on the single changed slot in all 25 pairs.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.02fad11ecb4c",
+      "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:440",
+      "sentence": "field order alone, which should change no answers, changed 38 of 100.",
+      "cues": [
+        "should"
+      ],
+      "review_state": "historical_or_source_report",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "A local diagnostic from memory_fieldwork, E5. Reversing fields changed eight focal and thirty other choices under constrained decoding. This counts changed answers irrespective of correctness.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.18ee98b69b40",
+      "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:444",
+      "sentence": "against the approved-record prompt, a three-point gain where we required",
+      "cues": [
+        "required"
+      ],
+      "review_state": "historical_or_source_report",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "The frozen hybrid screen in memory_fieldwork required five points. On the Qwen reference logs it gained sixteen and lost thirteen of one hundred decisions, missing that threshold.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.fbb2354a9f30",
+      "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:449",
+      "sentence": "figures cannot assign the losses to either change alone.",
+      "cues": [
+        "cannot"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "The hybrid comparison changes the number of retained approvals as well as recent raw context. That contrast cannot isolate either contribution.",
+      "target_atom_id": null
+    },
+    {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.bdba74d06507",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:413",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:478",
       "sentence": "**Non-claim.** Preserving disagreement does not decide which assertion is true, guarantee calibrated belief revision, or make a contradiction resolvable with available evidence.",
       "cues": [
         "guarantee"
@@ -30106,7 +30220,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.1d6e5539fe84",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:419",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:484",
       "sentence": "QCSA prevents durable memory from collapsing four different objects into one",
       "cues": [
         "prevents"
@@ -30125,7 +30239,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.b6875ba39341",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:425",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:490",
       "sentence": "bank yesterday” require different identities and lifecycle rules.",
       "cues": [
         "require"
@@ -30144,7 +30258,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.f35d7418dd3f",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:433",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:498",
       "sentence": "several candidate paths until a consumer-specific threshold requires",
       "cues": [
         "requires"
@@ -30163,7 +30277,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.f9b0ca36675a",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:486",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:551",
       "sentence": "route-specific error; it cannot authorize persistence or harden an edge.",
       "cues": [
         "cannot"
@@ -30182,7 +30296,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.521a3f97a74a",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:549",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:614",
       "sentence": "That packet must bind the exact DKL snapshot, codec, neighbor-selection policy,",
       "cues": [
         "must"
@@ -30201,7 +30315,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.941f9e311e4b",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:553",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:618",
       "sentence": "A lock can make mutation race-safe, but it cannot make state",
       "cues": [
         "cannot"
@@ -30220,7 +30334,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.a44fe207eba1",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:562",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:627",
       "sentence": "**Non-claim.** Retrieval recall, answer accuracy, graph connectivity, or context length does not prove durable memory truth, causal use, safe authority, or general task adequacy.",
       "cues": [
         "prove"
@@ -30239,7 +30353,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.420d242f2b0a",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:678",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:743",
       "sentence": "Evaluation must replay the decision from the",
       "cues": [
         "must"
@@ -30258,7 +30372,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.175b8b7a6377",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:682",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:747",
       "sentence": "retrieval frequency alone cannot authorize permanent deletion.",
       "cues": [
         "cannot"
@@ -30277,7 +30391,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.8f3c804aa9dd",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:691",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:756",
       "sentence": "**Non-claim.** Retrieval suppression does not prove storage deletion, model unlearning, privacy repair, causal influence removal, or irrecoverability from every descendant.",
       "cues": [
         "prove"
@@ -30296,7 +30410,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.73eeff473c86",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:699",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:764",
       "sentence": "**Non-claim.** Passing a finite poisoning suite does not prove adversarial robustness, source honesty, or safe operation against novel attacks.",
       "cues": [
         "prove"
@@ -30315,7 +30429,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.5e1685825290",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:705",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:770",
       "sentence": "Restart replay must either reproduce the governed view or enumerate every nondeterministic and lossy difference.",
       "cues": [
         "must"
@@ -30334,7 +30448,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.1cb49f6548b2",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:709",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:774",
       "sentence": "**Non-claim.** Byte-equivalent restart does not establish semantic truth, and administrative rollback does not reverse external effects or prove every descendant repaired.",
       "cues": [
         "prove"
@@ -30353,7 +30467,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.c6f9a7a8d586",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:719",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:784",
       "sentence": "cannot promote a proposition, waive a right, or decide that a procedure is",
       "cues": [
         "cannot"
@@ -30372,7 +30486,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.f26607f6a594",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:740",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:805",
       "sentence": "Applying the shared lifecycle method, every stored relation retains provenance, support, time, rights, and revision lineage; contradiction stays representable; compaction and forgetting cannot silently rewrite a consumer's past basis.",
       "cues": [
         "cannot"
@@ -30391,7 +30505,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.39c905fcb572",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:757",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:822",
       "sentence": "Induction over arbitrary finite parent sets proves that collected",
       "cues": [
         "proves"
@@ -30410,7 +30524,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.8793411a0378",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:759",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:824",
       "sentence": "parents cannot exceed any one parent's purpose scope.",
       "cues": [
         "cannot"
@@ -30429,7 +30543,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.4152ecbc87e2",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:765",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:830",
       "sentence": "Two collision pairs show that identical summary signals can",
       "cues": [
         "show"
@@ -30448,7 +30562,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.9bfa15bf23df",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:770",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:835",
       "sentence": "theorem establishes semantic truth, useful retrieval, complete memory,",
       "cues": [
         "establishes"
@@ -30467,7 +30581,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.71e86c288fa7",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:773",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:838",
       "sentence": "The model does not prove that any stored object is true or that any retrieval,",
       "cues": [
         "prove"
@@ -30486,7 +30600,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.b0aa24da8be8",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:782",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:847",
       "sentence": "Recovery and consumer-bound admission tests must detect both.",
       "cues": [
         "must"
@@ -30505,7 +30619,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.30b167cf71fa",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:786",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:851",
       "sentence": "Evaluation must distinguish retrieval failure from absent storage, identity collision, stale ontology, unsupported merge, rights denial, and reconstruction error.",
       "cues": [
         "must"
@@ -30524,7 +30638,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.e183ffff7d45",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:786",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:851",
       "sentence": "Positive controls seed contradictions, superseded facts, expired relations, and restart faults so a smooth answer cannot hide semantic corruption.",
       "cues": [
         "cannot"
@@ -30543,7 +30657,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.f8078079d9f4",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:791",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:856",
       "sentence": "store, the same admitted event stream should rebuild the same governed current",
       "cues": [
         "should"
@@ -30562,7 +30676,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.fea6ec05ba16",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:797",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:862",
       "sentence": "Measure task utility together with provenance survival, contradiction calibration, rights closure, latency, and residuals.",
       "cues": [
         "measure"
@@ -30581,7 +30695,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.c30bd3db9633",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:803",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:868",
       "sentence": "Argument exit requires held-out retrieval and update campaigns spanning contradiction, temporal change, ontology migration, restart, compaction, rights, and deletion.",
       "cues": [
         "requires"
@@ -30600,7 +30714,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.40f10968d604",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:815",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:880",
       "sentence": "It measures correction propagation, temporal reasoning,",
       "cues": [
         "measures"
@@ -30619,7 +30733,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.d5a2067e56f4",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:829",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:894",
       "sentence": "Memory-lattice support remains at argument until longitudinal replay demonstrates identity continuity, contradiction handling, provenance-complete revision, descendant invalidation, and bounded retrieval across model replacement.",
       "cues": [
         "demonstrates"
@@ -30638,7 +30752,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.646e1bafbb91",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:840",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:905",
       "sentence": "Planned formalization route: `lean:durable-semantic-memory-and-knowledge-lattices.admission_boundary` covers only the finite admission record for durable semantic memory and knowledge lattices; it cannot establish whether durable semantic memory and knowledge lattices works safely or transfers.",
       "cues": [
         "cannot",
@@ -30658,7 +30772,7 @@
     {
       "candidate_id": "durable-semantic-memory-and-knowledge-lattices.prose.964f608b2444",
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
-      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:892",
+      "source": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd:957",
       "sentence": "It cannot recover information the conversion discarded.",
       "cues": [
         "cannot"
@@ -41214,9 +41328,47 @@
       "target_atom_id": null
     },
     {
+      "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.3c2fd41ce069",
+      "chapter_id": "procedural-memory-and-cognitive-loop-closure",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:320",
+      "sentence": "examples show which entries it kept.",
+      "cues": [
+        "show"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "The five per-setting codebooks in the restart exercise each receive twelve examples with explicit keep or skip feedback. This states the supplied supervision.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.6694ff03245a",
+      "chapter_id": "procedural-memory-and-cognitive-loop-closure",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:323",
+      "sentence": "What must be part of the key?",
+      "cues": [
+        "must"
+      ],
+      "review_state": "editorial_or_question",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "A prompt to identify the team as part of the lookup key because the same code can have different meanings across settings.",
+      "target_atom_id": null
+    },
+    {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.52cc29e6a9d4",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:384",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:422",
       "sentence": "to a verified solution, and contribute without being necessary.",
       "cues": [
         "necessary"
@@ -41235,7 +41387,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.f0fb0b7fa2de",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:385",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:423",
       "sentence": "operationally necessary abstraction can fail to improve the outcome once its",
       "cues": [
         "improve",
@@ -41255,7 +41407,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.a1563c03d56a",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:394",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:432",
       "sentence": "candidate for testing; it cannot skip the ladder.",
       "cues": [
         "cannot"
@@ -41274,7 +41426,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.80c0c130661e",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:407",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:445",
       "sentence": "A separate prespecified test required three losses",
       "cues": [
         "required"
@@ -41293,7 +41445,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.87e699f9d43d",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:409",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:447",
       "sentence": "The exploratory recoveries cannot change that verdict.",
       "cues": [
         "cannot"
@@ -41312,7 +41464,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.d47a93f91d25",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:424",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:462",
       "sentence": "evidence that any current procedure transfers.",
       "cues": [
         "transfers"
@@ -41331,7 +41483,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.f1d87337fb64",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:454",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:492",
       "sentence": "transfer tests with every attempt retained.",
       "cues": [
         "transfer"
@@ -41350,7 +41502,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c355fe2434e6",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:455",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:493",
       "sentence": "Measure useful success, wrong or unsafe reuse, false refusal, latency,",
       "cues": [
         "measure"
@@ -41369,7 +41521,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.a70bb414fe85",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:486",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:524",
       "sentence": "Comparable traces justify detection; detection leads to invariant abstraction, parameter discovery, preconditions, postconditions, and then candidate synthesis.",
       "cues": [
         "leads to"
@@ -41388,7 +41540,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.57c5078c368c",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:501",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:539",
       "sentence": "It cannot tell whether the third case falls inside the tested limits.",
       "cues": [
         "cannot"
@@ -41407,7 +41559,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c9e231067cf9",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:503",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:541",
       "sentence": "A tool card should name source traces, invariant structure, parameters, preconditions, postconditions, verification result, risk tier, runtime tier, monitoring plan, residuals, regressions, lifecycle state, and retirement criteria.",
       "cues": [
         "should"
@@ -41426,7 +41578,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.7e3b741c2a97",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:505",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:543",
       "sentence": "A loop detector that only sees successes will overgeneralize; a tool card without failed cases cannot say where the procedure stops.",
       "cues": [
         "cannot"
@@ -41445,7 +41597,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c89d60d8df8e",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:522",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:560",
       "sentence": "a named human or supervisory question when a dependency cannot be inferred",
       "cues": [
         "cannot"
@@ -41464,7 +41616,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.3068b0120b49",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:529",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:567",
       "sentence": "A suspected dependency that cannot be represented safely becomes a",
       "cues": [
         "cannot"
@@ -41483,7 +41635,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.d4c1e04cf502",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:535",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:573",
       "sentence": "disclose sensitive state; a physical perturbation can cause an irreversible",
       "cues": [
         "cause"
@@ -41502,7 +41654,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.dadd5363f487",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:544",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:582",
       "sentence": "ran; a trace can show an observed route and effect, but it does not become a",
       "cues": [
         "show"
@@ -41521,7 +41673,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.20dafbd310bd",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:547",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:585",
       "sentence": "and requires a passing regression suite plus a rehearsed rollback route.",
       "cues": [
         "requires"
@@ -41540,7 +41692,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.d0f896b28ac7",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:573",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:611",
       "sentence": "Eligibility requires complete comparable traces rather than repeated fluent",
       "cues": [
         "requires"
@@ -41559,7 +41711,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c5d8da090913",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:577",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:615",
       "sentence": "the candidate must not run, including ambiguity, stale evidence, OOD inputs,",
       "cues": [
         "must"
@@ -41578,7 +41730,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.cc90b5678bdc",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:592",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:630",
       "sentence": "A reflex that cannot expire, quarantine, roll back,",
       "cues": [
         "cannot"
@@ -41597,7 +41749,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c3ea324e73cd",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:601",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:639",
       "sentence": "The compiler consumes admitted Boundary Evidence Bundles rather than outcome labels: preserved prefixes and protected positives define what must survive, repair counterexamples define negative space, causal uncertainty limits generalization, and recurrence plus transfer justify amortizing a test, guard, procedure, tool, or recovery routine.",
       "cues": [
         "must",
@@ -41617,7 +41769,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.9790555d72b4",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:620",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:658",
       "sentence": "card must retain the relation schema and role semantics, branch and time",
       "cues": [
         "must"
@@ -41636,7 +41788,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c3db73f0af1b",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:628",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:666",
       "sentence": "must also invalidate its cached relations, macro-objects, downstream routes,",
       "cues": [
         "must"
@@ -41655,7 +41807,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.81a6a34571a2",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:631",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:669",
       "sentence": "that cannot reopen its source structure or route disputed cases through the",
       "cues": [
         "cannot"
@@ -41674,7 +41826,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.fd18599c0f4c",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:636",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:674",
       "sentence": "At equal quality, extra work must average less than 6 ms to save time.",
       "cues": [
         "must"
@@ -41693,7 +41845,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.8d94e2bd4671",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:648",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:686",
       "sentence": "The candidate must still name the expanded sequence, typed",
       "cues": [
         "must"
@@ -41712,7 +41864,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.5ffaf673f000",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:654",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:692",
       "sentence": "Promotion to a shared registry requires representative",
       "cues": [
         "requires"
@@ -41731,7 +41883,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.0afab59bb8a2",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:659",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:697",
       "sentence": "identity, or authority, or when a plain expanded Kernel sequence transfers",
       "cues": [
         "transfers"
@@ -41750,7 +41902,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.e681b0e5fbed",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:674",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:712",
       "sentence": "instruction-set optimization loop; it provides no trained macro, transfer",
       "cues": [
         "transfer"
@@ -41769,7 +41921,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.2fa09e6ea249",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:709",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:747",
       "sentence": "memory, open-ended procedure discovery, or transfer.",
       "cues": [
         "transfer"
@@ -41788,7 +41940,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.04893476b5a5",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:724",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:762",
       "sentence": "cannot distinguish stale text from the correction or show an advantage",
       "cues": [
         "cannot",
@@ -41808,7 +41960,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.a40b81ca2fb7",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:741",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:779",
       "sentence": "The desk key stays the same, but Tuesday’s answer must change",
       "cues": [
         "must"
@@ -41827,7 +41979,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.8f98842f944f",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:754",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:792",
       "sentence": "outperforms its scaffold, a disagreement tribunal first classifies the event as",
       "cues": [
         "outperforms"
@@ -41846,7 +41998,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.407811c889c5",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:761",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:799",
       "sentence": "Reification prevents procedural memory from becoming unreviewable behavioral",
       "cues": [
         "prevents"
@@ -41865,7 +42017,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.d4cc28e9a4a7",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:765",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:803",
       "sentence": "class failure mode and must preserve the original disagreement, evaluator,",
       "cues": [
         "must"
@@ -41884,7 +42036,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.b1fd4980d43b",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:774",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:812",
       "sentence": "A high-confidence cluster should preserve a",
       "cues": [
         "should"
@@ -41903,7 +42055,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.a7020f3e200e",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:777",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:815",
       "sentence": "If that pair cannot be supported, the episode remains",
       "cues": [
         "cannot"
@@ -41922,7 +42074,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.f80f4264223b",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:781",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:819",
       "sentence": "recurrence multiplied by preventable burden, uncovered mitigation, and transfer",
       "cues": [
         "transfer"
@@ -41941,7 +42093,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.0fd3acb215a2",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:783",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:821",
       "sentence": "artifact that can prevent recurrence: test, monitor, checklist, guard, route,",
       "cues": [
         "prevent"
@@ -41960,7 +42112,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.3560579d7611",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:788",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:826",
       "sentence": "cases so the system cannot improve its failure ledger by forgetting what worked.",
       "cues": [
         "cannot",
@@ -41980,7 +42132,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.de348c24fd5d",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:791",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:829",
       "sentence": "causal clustering, transfer, or recurrence reduction.",
       "cues": [
         "transfer"
@@ -41999,7 +42151,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.13330473db08",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:836",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:874",
       "sentence": "VIEA prevents the jump from “this pattern recurred” to “the system may execute",
       "cues": [
         "prevents"
@@ -42018,7 +42170,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.b3064bc92fbe",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:849",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:887",
       "sentence": "Robotics, fabrication, deployment, finance, and security procedures require",
       "cues": [
         "require"
@@ -42037,7 +42189,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.1f678e601af6",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:887",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:925",
       "sentence": "A successful procedure cannot become a true fact by reuse.",
       "cues": [
         "cannot"
@@ -42056,7 +42208,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.082b3645161e",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:893",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:931",
       "sentence": "procedural memory cannot grant itself permission.",
       "cues": [
         "cannot"
@@ -42075,7 +42227,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.6d9850bfffa2",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:911",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:949",
       "sentence": "**Why generalize this edit?** Show the candidate traces alongside rejected repairs and near misses.",
       "cues": [
         "show"
@@ -42094,7 +42246,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.8f38bc9438dd",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:912",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:950",
       "sentence": "**What must survive?** Name the Stable Capability Field (SCF) and benchmark floor.",
       "cues": [
         "must"
@@ -42113,7 +42265,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.51dd1115bb30",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:912",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:950",
       "sentence": "Show evidence for the input conditions and the promised output, including the unchanged quotation and code example.",
       "cues": [
         "show"
@@ -42132,7 +42284,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.809b1d45aede",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:913",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:951",
       "sentence": "**When should we stop using it?** State the risk tier, required permission and limits of the claim.",
       "cues": [
         "required",
@@ -42152,7 +42304,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.93eade8758d0",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:936",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:974",
       "sentence": "**Which effects require monitoring or a fallback?** `authority_and_permissions`,",
       "cues": [
         "require"
@@ -42171,7 +42323,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.dbfa7798030f",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:944",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:982",
       "sentence": "**When should the maintainer withdraw the tool?** `lifecycle_state`,",
       "cues": [
         "should"
@@ -42190,7 +42342,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.2d405d6cfedd",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:969",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1007",
       "sentence": "Synthesis is reproducible from bound traces and cannot silently widen task,",
       "cues": [
         "cannot"
@@ -42209,7 +42361,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.f70f74c53a3f",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:977",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1015",
       "sentence": "Routable state requires current regressions, hidden holdouts, negative",
       "cues": [
         "requires"
@@ -42228,7 +42380,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.2cc4694a7ae3",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:992",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1030",
       "sentence": "The generated tool may be narrower than the traces that inspired it, but it should not be broader unless new evidence justifies the expansion.",
       "cues": [
         "should"
@@ -42247,7 +42399,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.b334640742bd",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:992",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1030",
       "sentence": "Tool cards should prefer small verified envelopes over broad automation that is hard to falsify.",
       "cues": [
         "should"
@@ -42266,7 +42418,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.63be367a7eb8",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1017",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1055",
       "sentence": "failing hidden natural work, transfer, or delayed outcomes.",
       "cues": [
         "transfer"
@@ -42285,7 +42437,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.2b789a9b3c5f",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1057",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1095",
       "sentence": "Its exact twenty-one-theorem surface proves, for every finite event list, preservation of procedure, version, source-set, trace-cluster, abstraction, regression-suite, SCF, policy, and consumer identity plus zero support/effect authority.",
       "cues": [
         "proves"
@@ -42304,7 +42456,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.53b8040df89f",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1059",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1097",
       "sentence": "It shows how the book expects a procedure candidate to cite source traces, preserve failures, narrow scope, and deny routable promotion when regressions or retirement triggers fire.",
       "cues": [
         "shows"
@@ -42323,7 +42475,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.7546f801f077",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1082",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1120",
       "sentence": "refusal, generalization, transfer, route drift, authority, privacy, latency,",
       "cues": [
         "transfer"
@@ -42342,7 +42494,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.20c8028b43cc",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1089",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1127",
       "sentence": "should widen reuse into known failures.",
       "cues": [
         "should"
@@ -42361,7 +42513,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.75d561ad2551",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1092",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1130",
       "sentence": "Removing scoped routing should increase authority and",
       "cues": [
         "increase",
@@ -42381,7 +42533,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.016d5b6724c3",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1093",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1131",
       "sentence": "Removing retirement should increase stale reuse.",
       "cues": [
         "increase",
@@ -42401,7 +42553,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.939b7f3d4c34",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1096",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1134",
       "sentence": "A separately implemented evaluator must reproduce the conclusions across",
       "cues": [
         "must"
@@ -42420,7 +42572,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.5506a486a039",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1125",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1163",
       "sentence": "The companion synthetic harness makes loop-qualification record discipline executable, but neither Lean nor the harness proves deployed loop detection, invariant abstraction quality, parameter-discovery quality, synthesized tool correctness, monitoring quality, regression quality, or retirement automation.",
       "cues": [
         "proves"
@@ -42439,7 +42591,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.8be780e08814",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1130",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1168",
       "sentence": "establishes trace comparability, causal abstraction, parameter quality,",
       "cues": [
         "establishes"
@@ -42458,7 +42610,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.56b29efcc0c9",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1182",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1220",
       "sentence": "No mapping establishes a working loop-closure pipeline.",
       "cues": [
         "establishes"
@@ -42477,7 +42629,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c8690a372e93",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1213",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1251",
       "sentence": "If the procedure cannot distinguish them, send that page back for individual review.",
       "cues": [
         "cannot"
@@ -42496,7 +42648,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.02854d1e808b",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1256",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1294",
       "sentence": "Can you tell which pages require the slower one before paying for both?",
       "cues": [
         "require"
