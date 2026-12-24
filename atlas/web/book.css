@@ -191,3 +191,8 @@ article#main,article#main :is(h1,h2,h3,code,.cap){overflow-wrap:anywhere}
   }
   body.atlas-night .panel :is(label,.cap) { color:#ffbb98; }
 }
+.chapter-parts{display:flex;flex-wrap:wrap;gap:.8em 1.3em;padding:.8em 0;border-block:1px solid #8592a766}
+.chapter-parts [aria-current]{color:inherit;font-weight:700;text-decoration:none}
+#core-claim details{margin-block:1em;overflow-wrap:anywhere}
+#core-claim details th{text-align:left;padding-inline-end:1em}
+@media print{.chapter-parts{display:none}main section[hidden]{display:block!important}}

@@ -156,3 +156,7 @@
 .u-move li a{font-size:1.02rem}
 .u-move #move-status{margin-top:1rem;font-weight:600}
 @media(max-width:40rem){.u-move li{grid-template-columns:1fr}}
+.u-research details{border-top:1px solid #8295ad66;padding-block:.75em;overflow-wrap:anywhere}
+.u-research summary{cursor:pointer;font-weight:600;line-height:1.5}
+.u-research li span{display:block;margin:.25em 0 1em}
+.u-research details:target{border-inline-start:3px solid currentColor;padding-inline-start:1em}

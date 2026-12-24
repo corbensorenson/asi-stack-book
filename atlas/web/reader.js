@@ -14,11 +14,64 @@
     const retry=document.createElement('button');retry.textContent='Reload citations';
     retry.onclick=()=>location.reload();box.append(retry);return;
   }
+  // Keep every heading and citation address in the document, including in print.
+  if(page.startsWith('chapters/')){
+    const main=document.querySelector('main');
+    for(const id of ['chapter-status','drafting-guardrail']){
+      const section=main.querySelector('section#'+id);
+      if(section)main.append(section);
+    }
+    const paragraphs=[...main.querySelectorAll('#core-claim > p')];
+    const plain=paragraphs.find(p=>p.textContent.includes('Reader claim.'));
+    const formal=paragraphs.find(p=>/^\[[^\]]+\.core, label:/.test(p.textContent.trim()));
+    const fields=formal?.textContent.trim().match(/^\[([^,]+), label: ([^,]+), support: ([^\]]+)\]/);
+    if(plain&&fields){
+      const detail=document.createElement('details'), summary=document.createElement('summary');
+      summary.textContent='Full claim and evidence status';
+      const table=document.createElement('table');
+      ['Claim','Kind','Support'].forEach((name,i)=>{
+        const row=table.insertRow(), th=document.createElement('th');
+        th.scope='row';th.textContent=name;row.append(th);
+        row.insertCell().textContent=fields[i+1];
+      });
+      plain.after(detail);detail.append(summary,table,formal);
+    }
+    if(/\/(integrated-reference-architecture|resource-economics-and-token-budgets)\.html$/.test(page)){
+      const parts=[...main.querySelectorAll(':scope > section.level2')];
+      const group=id=>/^(chapter-status|drafting-guardrail|interfaces|invariants|source-crosswalk|handoff|the-adaptive|predictive-state)/.test(id)?'reference':
+        /^(price-|missing-reply|after-repair|one-transaction|what-scales-first|post-|qcsa-|p4|how-much|evidence-|codex-test|mature-research|failure-modes)/.test(id)?'evidence':'argument';
+      const nav=document.createElement('nav');
+      nav.className='chapter-parts';nav.setAttribute('aria-label','Chapter views');
+      const view=new URLSearchParams(location.search).get('view');
+      for(const [id,title] of [['all','Full chapter'],['argument','Argument'],['evidence','Evidence and tests'],['reference','Reference']]){
+        const a=document.createElement('a');a.textContent=title;
+        a.href=location.pathname+(id==='all'?'':'?view='+id);
+        if((view||'all')===id)a.setAttribute('aria-current','page');
+        nav.append(a);
+      }
+      if(new Set(parts.map(s=>group(s.id))).size===3){
+        parts[0].before(nav);
+        if(['argument','evidence','reference'].includes(view)){
+          for(const part of parts)part.hidden=group(part.id)!==view;
+        }
+      }
+    }
+    function reveal(){
+      const target=document.getElementById(location.hash.slice(1));
+      if(!target)return;
+      const hidden=target.closest('section[hidden]');
+      if(hidden)hidden.hidden=false;
+      const detail=target.closest('details');
+      if(detail)detail.open=true;
+      if(hidden||detail)target.scrollIntoView();
+    }
+    addEventListener('hashchange',reveal);reveal();
+  }
   const sections=[...document.querySelectorAll('main section[id]')].filter(s=>Object.hasOwn(pages,s.id));
   let chosen=null, memory=[], timer;
   const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
   const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return localStorage.getItem(k)===JSON.stringify(v)}catch{return false}};
-  const current=()=>sections.findLast(s=>s.getBoundingClientRect().top<=150)||sections[0];
+  const current=()=>sections.findLast(s=>!s.closest('section[hidden]')&&s.getBoundingClientRect().top<=150)||sections.find(s=>!s.closest('section[hidden]'));
   const text=(s)=>s?.querySelector('h2,h3,h4,h5')?.textContent.trim()||document.title;
   const active=()=>chosen||current();
   const book=()=>({page,heading:active().id});
@@ -220,6 +273,6 @@
   });
   addEventListener('scroll',scroll,{passive:true});
   const saved=read(progress,null);
-  if(!location.hash&&saved&&Array.isArray(saved))addEventListener('load',()=>{const s=sections.find(x=>x.id===saved[0]);if(s&&scrollY<10)scrollBy(0,s.getBoundingClientRect().top-saved[1])},{once:true});
+  if(!location.search&&!location.hash&&saved&&Array.isArray(saved))addEventListener('load',()=>{const s=sections.find(x=>x.id===saved[0]);if(s&&scrollY<10)scrollBy(0,s.getBoundingClientRect().top-saved[1])},{once:true});
   scroll();
 })();
