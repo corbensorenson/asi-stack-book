@@ -184,6 +184,27 @@ The deployment decision still needs a runtime trace and a test of what
 the replacement remembers. Return to the [kernel boundary](#the-cognitive-kernel-abi)
 with one resource limit and the first answer that would disqualify the candidate.
 
+## Does remembering the turn undo a collision? {#alias-or-erase}
+
+A circular store indexes tick $t$ at $t$ modulo eight. Tagging the entry with its winding number, the integer part of $t/8$, tells us which turn wrote it. Give three stores the same logical payload of eight slots with a one-byte value and one byte for a tag or padding. A simple recent-item buffer writes to the next free slot and checks the saved tick at lookup.
+
+Writing ticks zero through seven recovers everything. Write eight ticks spaced four apart instead. Only two residues occur, since $8/\gcd(8,4)=2$. Residue lookup gives two right and six wrong. The tag changes six errors into misses. The recent-item buffer retains all eight and scans up to eight slots. That scan is the price of its different allocation policy. This test concerns logical state bytes. A real implementation would also price the insertion pointer and indexing work.
+
+A recurrent state-space layer can update a fixed state $s_t=A s_{t-1}+Bx_t$ at every step. A convolution of width $k$ prices the last $k$ inputs instead. Dense causal attention can inspect every preceding token and carries a growing cache. An iterative denoiser revisits a proposed sequence. Compare the information each can revisit before attributing a missed update to the decoder.
+
+![Correct lookups at stride four, out of eight. Residue 2, With winding 2, Recent buffer 8.](../research/figures/alias-or-erase.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/scenarios.py).
+
+**Try it.** What happens at stride two? Assume no tag overflow and distinct values.
+
+<details>
+<summary>Worked answer</summary>
+
+Four residues survive. Residue alone gets four correct and four wrong. The tagged store gets four correct and declines four. The recent buffer still has all eight.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |
@@ -1132,6 +1153,10 @@ and whether [smaller weights run faster](../inference/precision-and-quantization
 These are synthetic register problems with a supplied parser. The
 [protocol, results and replay](https://github.com/corbensorenson/asi-stack-book/tree/main/experiments/memory_transfer)
 leave performance on text and replacement of a language model’s KV cache open.
+
+**Correction, 24 December 2026.** Full-strength approval was a weak control. The original binary rule wrote at strength one and solved 840 and 846 pairs. Keep exact rejection and learn one write strength. The same five fits per width now solved 1,232 and 1,251. Fixing the strength at 0.4 gave 1,221 and 1,248. On a fresh set the fitted control still beat full strength at both widths. The strength also enters the local branch. [Corrective writes](https://arxiv.org/abs/2102.11174) have a history. What should a store do when it cannot trust its own read?
+
+Remove training and read the top two coordinates. When their gap reaches 0.1, subtract the decoded old value along a dual address direction and insert the new one. Otherwise make a partial correction. The first sixteen distinct keys are known initializations. At 96 events this rule averaged 365.8 pairs against 249 for a tuned constant. At 384, always subtracting fell to 130.4, the tuned constant reached 188.8 and the confidence rule reached 217.2. A new [readout comparison](https://github.com/corbensorenson/asi-stack-book/tree/main/experiments/december_review#overwrite) found no qualifying gain from trained refinement. The ordinary table still solves every pair.
 
 ## Which layers earn a second pass? {#shared-depth-choices}
 

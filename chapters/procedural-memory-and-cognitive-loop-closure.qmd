@@ -344,6 +344,8 @@ If a wrong value costs twice as much as an unnecessary unknown, the
 loss goes from $2(51)+22=124$ to $2(57)+14=128$. Under that price,
 even the two extra correct answers leave the reader worse off.
 
+**By value.** With the same rule vocabulary and a keyed reply, no examples gave 49 correct of 100, the recovered instruction 51, the transcript 57 and the shuffled instruction 32. Eight slots without examples were unreadable and stayed in the denominator. The two-answer difference recurred. The earlier error bill applies only to forced letters. [Execute the mapping](https://github.com/corbensorenson/asi-stack-book/tree/main/experiments/december_review#values) when a typed lookup suffices.
+
 Reversing the field layout with the recovered rule gave 31 right and
 62 wrong assertions. This exercise tests an external mapping learned
 from consistent examples with a fixed vocabulary. The model weights

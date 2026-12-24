@@ -2,7 +2,7 @@
   "schema_version": "asi_stack.p7_1c_reader_prose_quality_packet.v1",
   "chapter_id": "security-kernel-and-digital-scifs",
   "chapter_file": "chapters/security-kernel-and-digital-scifs.qmd",
-  "chapter_sha256": "ecfbc36dd20f44cbf0f07be973d7dd04e294814e650c197d507f2171bf7215c7",
+  "chapter_sha256": "dcab2649a794c69a81d53e7bf38b9553282038e001f8bb1fd81bf85437b10a1a",
   "chapter_role": "load-bearing-reference",
   "reader_spine_unit": "unit-03-authority-and-failure",
   "review_state": "digest_bound_editorial_pass",
@@ -17,8 +17,17 @@
   },
   "worked_trace": {
     "heading": "Worked commit boundary: the refusal may leave, the secret may not",
-    "state_labels": ["late_substitution", "sanitized_summary_commit", "prompt_injection_refusal_commit", "six_precommit_blocks", "zeroized_local_secret"],
-    "source_or_fixture_refs": ["experiments/security_scif_commit_probe/results/2026-07-02-local.json", "docs/security_scif_commit_probe.md"],
+    "state_labels": [
+      "late_substitution",
+      "sanitized_summary_commit",
+      "prompt_injection_refusal_commit",
+      "six_precommit_blocks",
+      "zeroized_local_secret"
+    ],
+    "source_or_fixture_refs": [
+      "experiments/security_scif_commit_probe/results/2026-07-02-local.json",
+      "docs/security_scif_commit_probe.md"
+    ],
     "maximum_inference": "The probe validates two local commit routes and six expected-invalid record controls without publishing protected material; it establishes no non-bypassable monitor, secret custody, sandbox isolation, side-channel safety, or prompt-injection containment."
   },
   "counterexample_or_simpler_baseline": "The simpler baseline gives a model a secret or handle and filters its final text. The chapter instead binds admission, purpose, destination, declassification, zeroization, commit, audit, and residual closure as one authority-use transaction.",
@@ -29,7 +38,12 @@
     "support_state": "argument",
     "anchor": "threat-model-bound authority-use transaction through a non-bypassable reference monitor"
   },
-  "claim_atom_and_source_links": ["security-kernel-and-digital-scifs.core", "ext_saltzer_schroeder_protection_1975", "ext_nist_zero_trust_architecture_2020", "ext_camel_prompt_injection_2025"],
+  "claim_atom_and_source_links": [
+    "security-kernel-and-digital-scifs.core",
+    "ext_saltzer_schroeder_protection_1975",
+    "ext_nist_zero_trust_architecture_2020",
+    "ext_camel_prompt_injection_2025"
+  ],
   "caveat_consolidation": {
     "local_caveat": "The worked probe states once which real security surfaces it did not exercise and keeps its claim at record-level mediation.",
     "consolidated_disposition": "Threat-model completeness, monitor bypass, declassification quality, isolation grade, revocation, side channels, privacy, usefulness, and recovery limits remain beside their distinct mechanisms.",
@@ -47,7 +61,7 @@
   "editorial_diagnostics": {
     "mega_sentence_disposition": "The readable claim and operational rule separate the Digital SCIF purpose and release gate from the full formal authority tuple.",
     "hedge_disposition": "The probe consolidates its local-only boundary while preserving distinct runtime, isolation, declassification, revocation, privacy, and usefulness limitations.",
-    "table_disposition": "Source and trust-boundary tables remain because they distinguish authority and failure surfaces; validator inventories stay outside the narrative spine."
+    "table_disposition": "Source and trust-boundary tables remain because they distinguish authority and failure surfaces; validator inventories stay outside the narrative spine. Reviewed “Where does the instruction get its authority?” against the December 24 study or worked arithmetic. The example retains its stated comparison and limits. The core support judgment is unchanged."
   },
   "non_claims": [
     "The probe does not establish prompt-injection containment or semantic non-disclosure.",

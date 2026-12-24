@@ -4,7 +4,7 @@ chapter_id: "planning-as-a-control-layer"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.2 manuscript draft"
-last_updated: "2026-12-19"
+last_updated: "2026-12-24"
 primary_sources:
   - "planforge"
   - "platonic_world_model"
@@ -54,6 +54,25 @@ Add that edge. The repair expands to all five steps for nine calls overall. Chec
 </details>
 
 [Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 32`.
+
+## How far back should the planner go? {#repair-frontier}
+
+Let the target be publication. It depends on the test and the licence. The test depends on compilation, which depends on source. Walk backward from publication. Stop at any result whose inputs and authority are still current. Visit each job once. In the five-node run a cold rebuild visited all five, keeping the licence visited four, and keeping the licence and compiled result visited two.
+
+For each cached branch compare validation cost $v$ with the avoided work $w$. Reuse saves $w-v$ only on a valid hit. A branch that fails validation still costs $v$ before recomputation. If checking every input means rerunning the entire build, plain rebuilding is a formidable rival. If two branches share a dependency, count its price only once.
+
+![Jobs visited after a failed test. Cold start 5, Licence valid 4, Both valid 2.](../research/figures/repair-frontier.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/scenarios.py).
+
+**Try it.** Suppose the compile branch saves two jobs on a hit. Checking costs one job every time. What hit frequency makes validation worth doing?
+
+<details>
+<summary>Worked answer</summary>
+
+The expected saving is twice the hit probability minus one. More than half the checks need to succeed. At one half the two plans tie before any extra bookkeeping.
+
+</details>
 
 ## Chapter status
 

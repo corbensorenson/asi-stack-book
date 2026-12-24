@@ -2,7 +2,7 @@
   "schema_version": "asi_stack.p7_1c_reader_prose_quality_packet.v1",
   "chapter_id": "coilra-multicoil-rope-and-cyclic-mixers",
   "chapter_file": "chapters/coilra-multicoil-rope-and-cyclic-mixers.qmd",
-  "chapter_sha256": "49696152eb2a61c6937faea7a65a1184d812c9ba2bfc2cd91e3ef017f99707e5",
+  "chapter_sha256": "03828cf4750d467bd7df223bfbf8b013562d532b6bec784fe03e03213ed11d29",
   "chapter_role": "speculative-research",
   "reader_spine_unit": "unit-17-routing-and-substrates",
   "review_state": "digest_bound_editorial_pass",
@@ -17,8 +17,17 @@
   },
   "worked_trace": {
     "heading": "Worked receipt-to-refusal trace: the 128-channel block-cyclic candidate",
-    "state_labels": ["candidate", "structural_receipt", "diagnostic_acceptance", "adoption_refusal", "matched_comparison_backlog"],
-    "source_or_fixture_refs": ["docs/circle_cyclic_mixer_receipt_slice.md", "scripts/validate_circle_cyclic_mixer_receipt_slice.py"],
+    "state_labels": [
+      "candidate",
+      "structural_receipt",
+      "diagnostic_acceptance",
+      "adoption_refusal",
+      "matched_comparison_backlog"
+    ],
+    "source_or_fixture_refs": [
+      "docs/circle_cyclic_mixer_receipt_slice.md",
+      "scripts/validate_circle_cyclic_mixer_receipt_slice.py"
+    ],
     "maximum_inference": "The pinned fixture establishes exact dense-reference parity and finite parameter accounting only; route, canary, model-quality, hardware-efficiency, and deployment decisions remain blocked."
   },
   "counterexample_or_simpler_baseline": "A parameter-count-only baseline would declare a 16-fold reduction and stop. The chapter keeps structural, resource, and empirical ledgers separate and refuses adoption while the latter two are incomplete.",
@@ -29,7 +38,12 @@
     "support_state": "argument",
     "anchor": "Cyclic Mechanism Tradeoff Packet"
   },
-  "claim_atom_and_source_links": ["coilra-multicoil-rope-and-cyclic-mixers.core", "circle_ai_contract_suite", "coilra_multicoil_rope", "ext_lora_2021"],
+  "claim_atom_and_source_links": [
+    "coilra-multicoil-rope-and-cyclic-mixers.core",
+    "circle_ai_contract_suite",
+    "coilra_multicoil_rope",
+    "ext_lora_2021"
+  ],
   "caveat_consolidation": {
     "local_caveat": "The scene states the one structural conclusion it permits and the workload, kernel, memory, optimization, and fallback conclusions it blocks.",
     "consolidated_disposition": "Detailed receipt fingerprints and distinct non-claims remain in the recorded receipt boundaries, chapter status, and formal evidence surfaces.",
@@ -47,7 +61,7 @@
   "editorial_diagnostics": {
     "mega_sentence_disposition": "The new reader projection separates structural use, empirical admission, and fallback from the retained exact formal packet.",
     "hedge_disposition": "The worked trace consolidates the common non-performance boundary without erasing mechanism-specific limits elsewhere.",
-    "table_disposition": "No new bookkeeping table was added; the numerical trace is carried by prose and a decision sequence."
+    "table_disposition": "No new bookkeeping table was added; the numerical trace is carried by prose and a decision sequence. Reviewed “What does a known clock buy?” against the December 24 study or worked arithmetic. The example retains its stated comparison and limits. The core support judgment is unchanged."
   },
   "non_claims": [
     "The trace does not establish trained-model quality or context-length improvement.",

@@ -4,7 +4,7 @@ chapter_id: "dangerous-capability-domains-and-misuse-uplift"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.2 complete argument-level manuscript"
-last_updated: "2026-12-12"
+last_updated: "2026-12-24"
 primary_sources:
   - "ext_singapore_consensus_2026"
   - "ext_international_ai_safety_report_2026"
@@ -31,6 +31,25 @@ Three wins could all involve one familiar label. Rotate the order, change label 
 <details><summary>What if the lookup sheet already scores ten?</summary>
 
 There is no net advantage at that score. Check which cards changed. The same total can hide new losses on the costliest category. This calculation says nothing about capability in sensitive domains.
+
+</details>
+
+## Can a better tool make a worker look worse? {#who-gained}
+
+Give an agent either plain text or the book index on the same 64 decisions. The E3 study credited 39 with text and 35 with the index. The paired record says the index gained four and lost eight. Therefore the shared successes number $35-4=31$. The remaining $64-31-4-8=21$ questions defeated both. Choosing a source perfectly after seeing the grades would cover 43.
+
+The difference between 43 and 39 is all the headroom available to a selector over these saved decisions. Attribute a gain to the learner only after taking away the tool and testing new tasks. Count correct holds separately. A worker that defers everything can look cautious while delivering little.
+
+![Credited decisions on the same 64 tasks. No reference 29, Index 35, Plain text 39, Union 43.](../research/figures/who-gained.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/README.md#e3-result--plain-search-led-in-this-test).
+
+**Try it.** Starting with plain text, the selector recovers three index-only answers and loses three text-only answers. How many decisions improve on net?
+
+<details>
+<summary>Worked answer</summary>
+
+None. It still scores 39. Six individual decisions changed. If the three regressions are costlier than the repairs, even that tie hides a loss.
 
 </details>
 

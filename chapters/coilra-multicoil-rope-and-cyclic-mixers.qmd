@@ -4,7 +4,7 @@ chapter_id: "coilra-multicoil-rope-and-cyclic-mixers"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-12-12"
+last_updated: "2026-12-24"
 primary_sources:
   - "coilra_multicoil_rope"
   - "rope_position_certifier"
@@ -41,6 +41,14 @@ Take $q=k=(1,0)$ with a quarter turn per position. Adjacent positions score zero
 A one-step gap may become two, turning zero into −1. The derivation holds for fixed input vectors and frequencies. It cannot promise invariance when the prefix, attention mask or frequency rule also changes. [Test the shifted cache](../inference/attention-and-state.qmd#cache-equivalence).
 
 </details>
+
+## What does a known clock buy? {#known-clock}
+
+Try to predict a damaged repeating sequence. At each of eight phases, draw a clean symbol. Replace 45% of observations with random symbols, allowing accidental matches. Train on 32 observations and test at 64 and 128. For this small [MultiCoil pilot](https://github.com/corbensorenson/asi-stack-book/tree/main/experiments/december_review#clock) the eight rotary planes turn through one to eight whole cycles every eight positions. Moving back eight steps restores every phase. Which plain algorithm also knows the period?
+
+Vote among observations at the requested phase. Across five seeds that vote averaged 972 and 1,018.4 correct of 1,024. The matched rotary block averaged 955.4 and 1,007.8, standard RoPE 286 and 286.4, and randomly chosen wrong periods 702.4 and 713.4. On independent symbols with a last-item target, the matched clock got only 354.8 at 128. Copying the latest symbol solved all 1,024.
+
+Use the known clock when the process warrants it. Start with counting. This new one-head experiment isolates a frequency choice. The earlier structural receipts below still concern bookkeeping. Neither result decides language-model extrapolation, the value of winding features or the performance of the full proposed architecture.
 
 ## Chapter status
 

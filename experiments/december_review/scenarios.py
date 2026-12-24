@@ -61,7 +61,7 @@ def run():
         )
     # Dependency excerpt from installed metadata. Hypothetical yanked resolution.
     parents = {
-        "requests": ["requests-toolbelt", "twine", "requests-oauthlib"],
+        "requests": ["requests-toolbelt", "twine", "requests-oauthlib","tweepy"],
         "requests-toolbelt": ["twine"],
         "requests-oauthlib": ["tweepy"],
     }

@@ -4,7 +4,7 @@ chapter_id: "ai-supply-chain-integrity-and-lifecycle-provenance"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.3 semantically reviewed proof-contract draft"
-last_updated: "2026-12-19"
+last_updated: "2026-12-24"
 primary_sources:
   - "ext_nist_cscrm_2022"
   - "deterministic_capability_compilation"
@@ -53,6 +53,25 @@ A dependency walk from the current editor finds one library. Following the build
 <details><summary>The new build is clean. Sign off?</summary>
 
 Only on that build. If the schedule is disabled and old processes drained, retain that observation with its time and scope. If the generator alone remains, replace it for future builds without misreporting a live dependency. One request cannot clear the other workers.
+
+</details>
+
+## Which copies would you recall? {#loaded-copy}
+
+[PyPI marked Requests 2.32.0 as yanked](https://pypi.org/project/requests/2.32.0/). Make a paper exercise from a small excerpt of installed package metadata. Twine 6.1.0 uses Requests and requests-toolbelt. The latter also uses Requests. Tweepy 4.15.0 uses Requests and requests-oauthlib, which also uses Requests. Assume for this exercise that the resolver selected the yanked version. Nothing here reports an actual installation of that version.
+
+Follow the reverse edges. Four distinct consuming packages occur in this subgraph. Count each reached name once, even when there are two paths. Now supply an invented run log that loads only Tweepy and requests-oauthlib among those four. The inventory names four candidates for inspection and the load trace confirms two. A quiet log cannot clear the other two. Test a delayed worker with the old environment after the main service restarts.
+
+![Consumers in the selected dependency excerpt. Reachable 4, Observed in toy log 2.](../research/figures/loaded-copy.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/scenarios.py).
+
+**Try it.** Replace Twine alone and keep both helper packages and Tweepy. How many original consumers still need a version check?
+
+<details>
+<summary>Worked answer</summary>
+
+Three original consumers remain. Check their resolved versions and loaded copies. A package name or an allowed range is insufficient to identify the bytes a worker used.
 
 </details>
 

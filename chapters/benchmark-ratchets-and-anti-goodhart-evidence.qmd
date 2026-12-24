@@ -4,7 +4,7 @@ chapter_id: "benchmark-ratchets-and-anti-goodhart-evidence"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-12-19"
+last_updated: "2026-12-24"
 source_reviewed_on: "2026-12-12"
 source_review_scope: "Survey exclusions, multilingual coverage and the MLPerf training comparison rules."
 primary_sources:
@@ -1443,6 +1443,25 @@ cost. Measures should include held-out task quality, placement regret,
 recovery, useful throughput, latency, compute, human burden, and lifecycle
 carrying cost. LocusBench is presently a benchmark proposal, not a reported
 result or support transition.
+
+## Why count disagreements separately? {#two-sided-wins}
+
+The E3 index and the unaided agent agreed on 56 decisions, getting 28 right and 28 wrong together. That leaves eight discordant decisions among 64. Seven favor the index. One favors the unaided agent. The difference is $(7-1)/64$, or 9.375 percentage points. Under an independent fair coin model for the signs of those eight differences, the chance of a result at least as lopsided in either direction is $2(1+8)/256$, about 0.0703.
+
+The study set a twenty-point target. Even winning every disagreement would give only 12.5 points on these saved answers. Plain search also outscored the index, 39 to 35. The coin model is a reference calculation. Related questions or repeated templates can make nominally separate signs move together. Keep families together in a new split and record exposed questions before tuning search.
+
+![Decisions by paired outcome, out of 64. Both right 28, Index only 7, Unaided only 1, Both wrong 28.](../research/figures/two-sided-wins.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/README.md#e3-result--plain-search-led-in-this-test).
+
+**Try it.** At least how many discordant cases would you need for a twenty-point gain on 64 decisions, if every one favored the new method?
+
+<details>
+<summary>Worked answer</summary>
+
+Thirteen. Twelve divided by 64 is 18.75%. Thirteen is about 20.31%. Select the panel for relevance before observing disagreements.
+
+</details>
 
 ## Chapter status
 

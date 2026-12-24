@@ -4,7 +4,7 @@ chapter_id: "governed-operations-incident-command-and-graceful-degradation"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.4 integrated reader chapter"
-last_updated: "2026-12-12"
+last_updated: "2026-12-24"
 primary_sources:
   - "scf"
   - "deterministic_capability_compilation"
@@ -43,6 +43,25 @@ In [54 simulated cells](../products/evidence-registry/study-consumer-readback.ht
 <details><summary>When does incident timing end?</summary>
 
 [GitHub's October 2018 account](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) describes 43 seconds of interrupted connectivity and 24 hours 11 minutes of service degradation. Time the initiating event, recovery and customer repair separately. That incident illustrates why durations differ. It supplies no field estimate for the simulation.
+
+</details>
+
+## How much error budget did the outage consume? {#count-the-outage}
+
+[Cloudflare’s July 2020 report](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/) describes a 27-minute interruption following a configuration change. Try pricing that duration against an invented service objective of 99.9% time availability in a 30-day month. The allowance is $30 \times 24 \times 60 \times 0.001=43.2$ minutes. An entirely unavailable service for 27 minutes would consume 62.5% of that allowance.
+
+Compare a different operational question. In the book’s 54-delivery fixture, eighteen stale completions escaped log-only checking. With receiver readback none did, yet only twelve completions were verified. A green service clock and a stale answer can coexist. Instrument the useful outcome as well as the service heartbeat. The fixture and the public incident concern different systems. Neither supplies Cloudflare’s fraction of affected user requests.
+
+![Illustrative monthly availability budget, minutes. Allowance 43.2, Interruption 27, Left 16.2.](../research/figures/count-the-outage.svg)
+
+[Inspect the run and change an assumption](../products/evidence-registry/study-consumer-readback.html).
+
+**Try it.** With uniform traffic, half the requests fail during the same 27 minutes. How much of a 99.9% request-based budget is consumed?
+
+<details>
+<summary>Worked answer</summary>
+
+The equivalent loss is 13.5 full-traffic minutes. Divide by 43.2 to get 31.25%. A peak-traffic incident would need request counts in each interval.
 
 </details>
 

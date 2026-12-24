@@ -4,7 +4,7 @@ chapter_id: "inner-alignment-mesa-optimization-and-learned-objective-integrity"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-12-19"
+last_updated: "2026-12-24"
 primary_sources:
   - "ext_learned_optimization_risks_2019"
   - "ext_goal_misgeneralization_2022"
@@ -46,6 +46,25 @@ It distinguishes three specified behaviors. Another rule could match the first o
 </details>
 
 [Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 13`.
+
+## Design a test that can distinguish two goals {#break-a-proxy}
+
+Give the policy a target bit $x$ and a route marker $m$. Training shows only (0,0) and (1,1). The target rule outputs $x$. The shortcut outputs $m$. Under the training distribution the probability of disagreement is zero. Repeating those two examples a million times adds no identifying evidence.
+
+Run the four possible inputs once each. The marker succeeds twice and direct lookup succeeds four times. Restrict the intervention to the two crossed cases and the marker fails both. A real navigation task needs a second check that the agent can still reach the moved target. Otherwise motor failure and pursuit of the wrong goal look the same. Prefer the crossed panel for diagnosis, then weight cells by actual use for a deployment estimate.
+
+![Marker accuracy in the two-bit experiment, percent. Aligned 100, Balanced 50, Reversed 0.](../research/figures/break-a-proxy.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/scenarios.py).
+
+**Try it.** The marker disagrees with the target once per twenty jobs. What is its ordinary accuracy? Does a perfect result on aligned jobs separate the rules?
+
+<details>
+<summary>Worked answer</summary>
+
+Nineteen of twenty, or 95%. Both rules are perfect on aligned jobs. The disagreement cell is necessary to distinguish them.
+
+</details>
 
 ## Chapter status
 

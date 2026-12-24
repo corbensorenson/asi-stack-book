@@ -4,7 +4,7 @@ chapter_id: "asi-is-a-stack-not-a-model"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.2 manuscript draft"
-last_updated: "2026-12-20"
+last_updated: "2026-12-24"
 primary_sources:
   - "viea"
   - "beastbrain"
@@ -62,6 +62,25 @@ Writing down each obligation individually changed neither the backlog nor which
 jobs earned acceptance. A task cursor sufficed while one owner checked an ordered
 list. Losing the cursor or dividing responsibility among independent owners would
 change the question. [See the competing queues and their measured limits](verification-bandwidth-and-context-adequacy.qmd#verification-arrival-study).
+
+## How many recoveries would justify the stack? {#stack-break-even}
+
+Make the architecture predict a difference. A strong worker with scoped Git, tests and a revert is the rival. The extra mechanism earns a place if independent owners can recover a change more often at the same authority and lower total expected cost. Hold worker quality fixed. Test a missing acknowledgment and a stale approval separately. More generated text cannot settle either case.
+
+Use the four matched paths above as a calibration run. Extra receipts cost $14c$ if one costs $c$ to check. If each uniquely recovered effect is worth $v$, the observed net value is $0v-14c$. That zero is about these paths. It tells us nothing about an interruption after a real receiver commits. Count recoveries at the receiver, including the ordinary log, before crediting the extra layer.
+
+![Extra receipt files across four paths. Scoped Git 0, Governed route 14.](../research/figures/stack-break-even.svg)
+
+[Inspect the run and change an assumption](../products/evidence-registry/study-scoped-git.html).
+
+**Try it.** Assume two minutes per receipt and twenty minutes saved per additional recovery. How many extra recoveries would put the route ahead?
+
+<details>
+<summary>Worked answer</summary>
+
+Two. One saves twenty minutes against twenty-eight spent. Two save forty. If the repair has only one possible recovery, that price makes the proposal uneconomic on this workload.
+
+</details>
 
 ## Chapter status
 

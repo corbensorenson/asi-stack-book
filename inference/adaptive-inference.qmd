@@ -170,6 +170,8 @@ both counts. Random and always replay the measured calls. The entropy
 rule made its decisions during the run. These are single-machine totals,
 including the first pass even when its answers were discarded.
 
+**Interface check, 24 December.** Asking for values changed the lexical and full results to 63 and 73. Replaying the eleven *old* triggers fixed fourteen and spoiled eight, reaching 69. The sign reversed. Drop the online recommendation until the new output has its own calibrated signal. [Price the two calls](../chapters/governed-deliberation-and-test-time-scaling.qmd#cost-a-second-look), including the work behind the trigger.
+
 **What if the signal worked perfectly on its five picks?** We asked
 the focal question alone on each log. Reading the full history got
 8 of 25 right. We measured how far the last token’s normalized vector

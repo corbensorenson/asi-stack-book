@@ -4,7 +4,7 @@ chapter_id: "multi-agent-dynamics-collective-intelligence-and-systemic-risk"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-12-12"
+last_updated: "2026-12-24"
 primary_sources:
   - "learning_compute_topology"
   - "ext_multi_agent_risks_2025"
@@ -45,6 +45,25 @@ Two contracts may still depend on one provider upstream. Check that dependency s
 </details>
 
 [Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 52`.
+
+## Why does a private improvement raise the total cost? {#congestion-toll}
+
+Write total latency as $C(a)=a^2+4(4-a)$ for four users with $a$ taking A. The extra cost of moving the next user from B to A is $C(a+1)-C(a)=2a-3$. The moving user compares only $a+1$ with four. The omitted cost is one extra tick for each of the $a$ incumbents.
+
+Enumerating all five allocations puts the minimum at two users on A. A third user would save a tick personally, while raising total delay from twelve to thirteen. A toll of two at that move prices the delay to incumbents. Compare the toll with an ordinary capacity reservation for two users. Neither mechanism resolves which users get the faster route or whether side payments are acceptable.
+
+![Total latency by number choosing A. 0 16, 1 13, 2 12, 3 13, 4 16.](../research/figures/congestion-toll.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/scenarios.py).
+
+**Try it.** Ignoring tolls, at three users on A, what happens to total latency if one voluntarily moves to B? Would that user prefer the move?
+
+<details>
+<summary>Worked answer</summary>
+
+Total latency falls from thirteen to twelve. The moving user pays four instead of three and would decline without compensation.
+
+</details>
 
 ## Chapter status
 

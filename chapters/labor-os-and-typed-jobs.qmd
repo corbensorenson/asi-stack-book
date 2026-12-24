@@ -4,7 +4,7 @@ chapter_id: "labor-os-and-typed-jobs"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-12-12"
+last_updated: "2026-12-24"
 primary_sources:
   - "talos"
   - "viea"
@@ -45,6 +45,25 @@ We [tested the next choice](https://github.com/corbensorenson/asi-stack-book/tre
 <details><summary>Both formats describe R. Can the worker pick the target itself?</summary>
 
 Keep target selection and current permission in a deterministic check. The layout comparison missed the practical threshold and harm guard. It tested reading and selection on generated cases, with no live service.
+
+</details>
+
+## What if a durable job log lies by omission? {#consumer-truth}
+
+A workflow can preserve every attempt and still lack the receiving system’s final version. In the consumer-readback comparison, closing from the log alone marked eighteen stale deliveries complete. Both methods that checked the recipient verified twelve of 54 deliveries with zero wrong closures. Adding an explicit obligation to the handoff cost another 12,714 bytes.
+
+Compare *coverage* and *incorrect closure* separately. The observed coverage of each serious method was $12/54$, about 22%. Zero wrong closures could also describe a worker that never closes anything. Keep ordinary durable execution with readback as the rival. Interrupt after the receiver writes but before it replies. Check whether a new worker can identify that exact write before repeating it.
+
+![Stale deliveries incorrectly closed. Log alone 18, Direct readback 0, With obligation 0.](../research/figures/consumer-truth.svg)
+
+[Inspect the run and change an assumption](../products/evidence-registry/study-consumer-readback.html).
+
+**Try it.** How many verified deliveries per 54 would the new method need for an improvement of at least ten percentage points over twelve, with no additional errors?
+
+<details>
+<summary>Worked answer</summary>
+
+At least eighteen. Five extra deliveries give 9.26 points. Six give 11.11. Retain all unverified cases in the denominator.
 
 </details>
 

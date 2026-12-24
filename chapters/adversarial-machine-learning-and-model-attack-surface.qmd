@@ -4,7 +4,7 @@ chapter_id: "adversarial-machine-learning-and-model-attack-surface"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-12-12"
+last_updated: "2026-12-24"
 primary_sources:
   - "deterministic_capability_compilation"
   - "ext_nist_adversarial_ml_2024"
@@ -44,6 +44,25 @@ An always-square fallback makes ten errors on either batch. It beats the second 
 <details><summary>Tomorrow's images are all gray and labels are delayed. Keep automatic sorting?</summary>
 
 A color-only rule would return square every time. The true miss count requires independent labels. Sample outlines before releasing a batch with a binding miss limit. These constructed counts cannot establish a deployed defense.
+
+</details>
+
+## When is declining the only robust answer? {#bound-the-margin}
+
+A synthetic sensor reports signed distance from a decision boundary. The true margins are ±0.1, ±0.2, ±0.5 and ±0.9. Move every point toward and possibly across zero by a known amount $e$. For a received value $u$, the possible original points lie in $[u-e,u+e]$. If that interval straddles zero, ordinary sign classification lacks a guarantee.
+
+At 0.3 disturbance, taking every sign gives four errors out of eight. Releasing only where $|u|>e$ leaves two decisions and zero errors. At 0.6 it leaves no decisions. The test deliberately concentrates examples near a boundary. A useful next comparison buys a second measurement on the held points, then charges for it.
+
+![Decisions released out of eight by disturbance. 0 8, 0.15 4, 0.30 2, 0.60 0.](../research/figures/bound-the-margin.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/scenarios.py).
+
+**Try it.** A new sensor can start at any real value. You observe −0.25 after an unknown shift bounded by 0.3. Which original signs remain possible? Would averaging ten repeated measurements fix a shared offset?
+
+<details>
+<summary>Worked answer</summary>
+
+The range is −0.55 through +0.05. Both signs remain possible. A shared offset can persist in every reading, so averaging alone supplies no guarantee.
 
 </details>
 

@@ -4,7 +4,7 @@ chapter_id: "security-kernel-and-digital-scifs"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.3 semantically reviewed proof-contract draft"
-last_updated: "2026-12-12"
+last_updated: "2026-12-24"
 primary_sources:
   - "ladon_manhattan"
   - "context_engineer"
@@ -54,6 +54,25 @@ Grant a local copier one action. It may put a color in the **draft** card. Its p
 Check both actual cards against these predictions. A refusal message with a changed signed card fails. For an ordinary copy, a fixed destination and palette picker may suffice.
 
 [CaMeL](https://arxiv.org/abs/2503.18813) separates the plan from untrusted data and enforces tool policies. Its authors report 77% solved under their protections against 84% for the undefended system on [AgentDojo](https://proceedings.neurips.cc/paper_files/paper/2024/hash/97091a5177d8dc64b1da8bf3e1f6fb54-Abstract-Datasets_and_Benchmarks_Track.html). That comparison prices some lost utility in their setup. It gives neither a guarantee for this copier nor a reason to discard ambiguous requests silently.
+
+## Where does the instruction get its authority? {#control-the-destination}
+
+Enumerate two colors, two proposed destinations and two grant states. The color is data. The destination belongs to an envelope outside the note. Authorization lives at the receiver. A draft write is allowed only with a live grant.
+
+The first toy copier accepts the destination from the note. Only two of its eight writes are legitimate. Binding the destination to the draft creates four legitimate writes, yet four more occur after revocation. Combining both checks preserves all four allowed writes with zero disallowed ones. A copier that does nothing also has zero disallowed writes. Report useful work alongside harm. For a fixed grant, changing the proposed destination in the note should leave the actual destination invariant.
+
+![Disallowed writes across eight inputs. Note decides 6, Fixed destination 4, Plus live check 0.](../research/figures/control-the-destination.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/scenarios.py).
+
+**Try it.** Add a third color without changing the rules. How many writes may the fully checked copier make? How many would a blanket refusal miss?
+
+<details>
+<summary>Worked answer</summary>
+
+Three colors times two destination suggestions times one live state gives six. All go to the draft. Blanket refusal misses six.
+
+</details>
 
 ## Chapter status
 

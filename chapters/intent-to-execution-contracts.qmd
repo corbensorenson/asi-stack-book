@@ -4,7 +4,7 @@ chapter_id: "intent-to-execution-contracts"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 layered instruction identity"
-last_updated: "2026-12-19"
+last_updated: "2026-12-24"
 primary_sources:
   - "viea"
   - "talos"
@@ -55,6 +55,25 @@ In this example a **transactional outbox** makes the request durable with the lo
 <details><summary>At tick one, do you owe the user a fresh attempt?</summary>
 
 If the receiver promises no exclusion, keep the case open through reconciliation. A new key bypasses even a working duplicate check. A second attempt could reflect uncertainty, a policy defect or a deliberate choice. Its existence cannot identify intent. [Walk the receiver timeline](integrated-reference-architecture.qmd#retry-effect-check).
+
+</details>
+
+## What survives a duplicate delivery? {#repeated-order}
+
+A sender records its intent and pending message in one local transaction. This is the outbox pattern. Suppose the sender sees no acknowledgment after the receiver has acted. It sends A, A, B, A, B. A receiver that appends every effect creates five. A receiver that records the command identity atomically with its effect creates two.
+
+The extra effect count equals attempts minus distinct job keys here, $5-2=3$. This relies on binding each key to one payload. On reuse with a different payload, stop and reconcile. A compensating action in a saga is another observable effect. It can issue a refund, yet it cannot make a recipient forget a sent message. Test these distinctions before claiming recovery.
+
+![Committed effects from five messages. Append 5, Receiver ledger 2.](../research/figures/repeated-order.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/scenarios.py).
+
+**Try it.** The receiver loses the entry for A immediately after processing the first B. The entry for B survives. How many effects occur now?
+
+<details>
+<summary>Worked answer</summary>
+
+A commits, its retry is suppressed and B commits. Forgetting A lets the fourth message commit it again. The last B is suppressed. Three effects occurred.
 
 </details>
 

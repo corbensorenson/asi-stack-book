@@ -4,7 +4,7 @@ chapter_id: "reflexive-model-world-systems"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "integrated_argument_chapter"
-last_updated: "2026-12-20"
+last_updated: "2026-12-24"
 primary_sources:
   - "reflexive_model_world_systems"
 evidence_level: "argument"
@@ -38,6 +38,27 @@ Now audit each of the two hidden jobs with probability one half, independent of 
 <details><summary>Why not audit only complaints?</summary>
 
 A group with no way to complain stays invisible. Sample from the job list. With no audit you can still bound failures between two and four out of ten if the eight measured outcomes are trustworthy. Recovering the current rate would still leave the untreated rate open.
+
+</details>
+
+## Buy twenty audits or two hundred more logs? {#audit-or-log}
+
+A service uses yesterday’s outcomes to decide whether to switch policy for an overlooked group. In half our simulated worlds the true success chance in that group is 0.35, in half 0.65. Switch above one half. A tie or no observations keeps the incumbent. Begin with 200 logged cases. Compare adding 200 more with sampling twenty people independently from a population split evenly between the two groups.
+
+If the overlooked group has logged share $s$, extra passive logs give $200s$ informative cases on average. The audits give ten. At $s=0.01$, five seeds of 2,000 decisions yielded 28.30% errors for more logs against 14.55% for the audit. At five percent the figures were 8.42% and 8.85%. Equal expected observations do not imply identical error probabilities. At ten percent, logs won clearly.
+
+This one-step model assumes unbiased observation *within* groups. Weighting by inverse observation probability can correct some sampling differences where support is positive. It cannot invent outcomes at zero support. If audits also miss people who object, even a random invitation may leave the problem intact.
+
+![Wrong policy decisions per 100 simulated worlds. 1% · more logs 28.3, 1% · audit 14.55, 5% · more logs 8.42, 5% · audit 8.85, 10% · more logs 2.97, 10% · audit 4.74.](../research/figures/audit-or-log.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/audits.py).
+
+**Try it.** An audit costs four logs. With the same twenty-audit budget, where do expected informative counts cross?
+
+<details>
+<summary>Worked answer</summary>
+
+Eighty passive logs collect 80s observations. Twenty audits collect ten on average. Set 80s = 10 to get 12.5%. This is a count crossover. Simulate decision errors before treating it as the policy threshold.
 
 </details>
 

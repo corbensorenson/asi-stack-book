@@ -27,6 +27,8 @@ open_evidence_gaps:
   - "Source-reported results are not local reproductions and do not establish transfer, readiness, release, or SOTA."
 ---
 
+Ask five questions before you tell someone that an assistant remembered. What did the **source** say? What survived in **storage**? What entered this answer’s **context**? Which claim did the assistant carry forward as a **belief**? What **authority** did it have to act? An assistant can quote an old address perfectly and still send a package to the wrong house.
+
 **Can you reuse a search result after moving the records it came from?** The result used two records. The first moved exactly. The second lost information. A search still returns both.
 
 In the [migration example](#worked-revision-a-lossy-ontology-migration-reaches-its-consumers), set aside results that depend on the loss until you can check what they used. Being able to find a record again says little about what the move preserved.
@@ -50,6 +52,25 @@ Validation can miss a changed dependency just like the clock. [HTTP caching, sec
 </details>
 
 [Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 38`.
+
+## Put a price on stale advice {#cache-price}
+
+Try twelve reads, with the source moving through AAABBBBBCCCC. A lifetime of four allows reads at ticks 0, 4 and 8 to refresh the cache. Tick 3 returns a stale A. Refreshing every second tick costs six reads and still misses that change. Aligning the refresh with the revision matters as much as the average cadence here.
+
+Let a fetch cost one and stale advice cost $h$. The four-tick plan costs $3+h$, the eight-tick plan $2+5h$, and fresh retrieval every time costs 12. A cheap version check on every access is another option. At cost $v$ per check with three actual fetches it costs $12v+3$ if the check and fetch agree atomically. Concurrent replacement can violate that assumption.
+
+![Stale answers across twelve reads. Lifetime 1 0, Lifetime 2 1, Lifetime 4 1, Lifetime 8 5.](../research/figures/cache-price.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/scenarios.py).
+
+**Try it.** At two units per stale answer, how much could a version check cost before the four-tick plan wins?
+
+<details>
+<summary>Worked answer</summary>
+
+The four-tick bill is five. Checks plus refreshes cost 12v + 3. They tie at one sixth per check. Above that, the four-tick plan costs less on this trace.
+
+</details>
 
 ## Chapter status
 
@@ -447,6 +468,10 @@ took Qwen from 36 to 40, but Gemma 4 E2B from 34 to 23, E4B from 48 to
 30 and 12B from 46 to 43. The panel reuses ten reference logs. The
 hybrid changes both the state budget and the recent context. These
 figures cannot assign the losses to either change alone.
+
+**Correction, 24 December 2026.** Ask for the value beside the name. In an exploratory review of those 25 Qwen logs, approved records went from 44 to 96, the hybrid from 47 to 80 and full history from 45 to 73. Our own keyed, case-insensitive run gave 100, 80 and 73. The approved-record reader returned all 88 known values and twelve unknowns. With full histories the paired test rose from zero to nine of 25. A model can succeed at reading visible state and still mishandle a change among competing entries.
+
+Try changing only the interface in your own system. Preserve the original reply, each name and its grade. Count unreadable slots as failures and list them separately. Our intervention changed both the instruction and decoder. Gemma 4 E2B even wrote explicit field labels that the frozen parser rejected. The [four-model comparison](https://github.com/corbensorenson/asi-stack-book/tree/main/experiments/december_review#values) keeps those failures visible. The original ranking is specific to its answer channel.
 
 Finally, check a real edit. In nine chapter merges we gave the models
 a file list and patch and asked which paths existed before and after.

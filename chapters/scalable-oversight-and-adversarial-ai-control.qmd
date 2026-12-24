@@ -4,7 +4,7 @@ chapter_id: "scalable-oversight-and-adversarial-ai-control"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.2 depth-leveled chapter"
-last_updated: "2026-12-12"
+last_updated: "2026-12-24"
 primary_sources:
   - "ext_weak_to_strong_generalization_2023"
   - "ext_scalable_oversight_weak_llms_2024"
@@ -50,6 +50,25 @@ The first check revisits $6+7=12$, already flagged. The second changes a decisio
 * **Monitoring** checks a proposed answer. **Deferral** sends the task to someone else to solve. [Learning when to defer](https://proceedings.mlr.press/v119/mozannar20b.html) makes the substitute's errors part of the choice. The table uses checks at decision time. No one learned a new skill.
 
 [Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 8`.
+
+## Can unanimous agreement be too expensive? {#veto-price}
+
+In 299 citation cases, pooling returned 37 justified answers. Requiring agreement returned 22. The stricter rule also suppressed twenty unsupported releases. A bare precision figure hides the fifteen justified answers withheld.
+
+Take a justified delivery to be worth one and an unsupported release to cost $h$. With equal computation the advantage of agreement is $20h-15$. The crossover is 0.75. If reviewers see the same mistaken source, agreement can leave a shared error intact. Check source independence before buying another vote. Run a third arm that spends the same budget retrieving a different primary document.
+
+![Justified answers delivered in 299 cases. Pool 37, Agreement 22.](../research/figures/veto-price.svg)
+
+[Inspect the run and change an assumption](../products/evidence-registry/study-scientific-citation.html).
+
+**Try it.** At harm one, at what extra total cost do the rules break even?
+
+<details>
+<summary>Worked answer</summary>
+
+It avoids twenty units and gives up fifteen. Extra cost must stay below five. Five gives a tie. These prices come from the decision maker. They are not estimated by the citation study.
+
+</details>
 
 ## Chapter status
 

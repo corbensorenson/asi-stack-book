@@ -4,7 +4,7 @@ chapter_id: "runtime-adapters-tool-permissions-and-human-approval"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 claim-proof program"
-last_updated: "2026-12-12"
+last_updated: "2026-12-24"
 primary_sources:
   - "talos"
   - "deterministic_capability_compilation"
@@ -73,6 +73,25 @@ Interrupting the writer between two local operations exposes a gap that checking
 <details><summary>What if the approved price itself was wrong?</summary>
 
 A current grant can authorize a bad price. Compare the requested outcome separately. The [recorded P4 result](evidence-states-and-claim-discipline.qmd#withdraw-inference) cannot endorse this policy. The table concerns these local files alone.
+
+</details>
+
+## Which boundary caught the problem? {#authority-vs-observation}
+
+A receiver may know two things independently. The worker still has authority, and the file has the revision the worker saw. There are $2^2=4$ combinations. Only the joint pass permits the write. If the service tests only ordinary success and rejection where *both* facts fail, either single check can appear adequate.
+
+Replay the synthetic room assignment with one guard removed at a time. In the revoked-only case, dropping scope allowed one delivery. Dropping the revision check left it blocked. In the stale-only case these roles reversed. A single database transaction comparing the expected revision and an up-to-date grant is the ordinary alternative within one authority boundary. Recheck at the receiver when authority can change in flight.
+
+![Forbidden deliveries in the two single-fault cases. Both guards 0, Scope removed 1, Revision removed 1.](../research/figures/authority-vs-observation.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/systems.py).
+
+**Try it.** A test suite has only the two diagonal cases. Which two inputs would you add, and what outcome should each have?
+
+<details>
+<summary>Worked answer</summary>
+
+Use a live grant with the wrong revision, then a revoked grant with the right revision. Each must block. Check the receiver state as well as the returned error.
 
 </details>
 

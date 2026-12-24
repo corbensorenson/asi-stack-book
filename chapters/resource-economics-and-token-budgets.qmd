@@ -4,7 +4,7 @@ chapter_id: "resource-economics-and-token-budgets"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.4 temporal-access integration"
-last_updated: "2026-12-19"
+last_updated: "2026-12-24"
 source_reviewed_on: "2026-12-12"
 source_review_scope: "KV allocation, selective fetching, speculative decoding, shared caches, llama.cpp b13171 and five cache service and engine guides. MLPerf timing and aggregation."
 primary_sources:
@@ -108,6 +108,25 @@ At 70 for seven it is a price tie again. Compare unresolved obligations, wrong c
 </details>
 
 {{< include ../editions/reader_manuscript/current/_price.qmd >}}
+
+## Which price would change your routing policy? {#price-the-retry}
+
+In the Qwen value follow-up, lexical retrieval delivered 63 correct slots at 657 output tokens. Reading the full history directly delivered 73 at 688. Replacing every lexical answer with a full read delivered exactly the same 73 at 1,345. Include both calls in the bill. The output-only costs are 10.43, 9.42 and 18.42 tokens per correct slot.
+
+Normalize one output token to one cost unit. Suppose a full read has an additional total input charge $c$, and ignore common input costs for this illustration. It stays cheaper than lexical retrieval per correct slot when $(688+c)/73 < 657/63$. Substitute the actual input prices before using this comparison. In particular, do not silently divide by the number the service *accepted* when some accepted answers are wrong.
+
+![Output tokens per correct slot, including retries. Lexical 10.43, Full 9.42, Both 18.42.](../research/figures/price-the-retry.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/recount.py).
+
+**Try it.** How large can the surcharge be before full history loses its advantage? What if the surcharge is 100?
+
+<details>
+<summary>Worked answer</summary>
+
+The crossover is 73 × 657 / 63 − 688, about 73.29 units. At 100 the full reader costs 788 / 73, about 10.79, and lexical is cheaper.
+
+</details>
 
 ## Chapter status
 

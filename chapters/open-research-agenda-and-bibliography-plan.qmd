@@ -4,7 +4,7 @@ chapter_id: "open-research-agenda-and-bibliography-plan"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.3 semantically audited manuscript"
-last_updated: "2026-12-20"
+last_updated: "2026-12-24"
 primary_sources:
   - "verification_bandwidth"
   - "benchmaxxing"
@@ -70,6 +70,29 @@ Start with a failure you can see. Save [starter.py](https://github.com/corbensor
 | 10. Three restart pairs | Two fields compared. One mismatch caught, one apparent match diverges on step two | One field misses both divergences | Add the pending value and charge storage. Require both future actions to agree |
 
 **Try rank three first if you have five minutes.** Compare wanted and actual identities as well as bytes. A refusal leaves someone responsible. Count that cost too. Replay the broken choice to check your scorer still notices it. These are exercises. A fresh research comparison needs unseen inputs, a frozen budget and a rival that can win. See [the research questions](#problem) before generalizing.
+
+## Pick a problem by what could change your mind {#pick-a-failure}
+
+Start with a working baseline, a failure and a decision. Rank these by how cheaply a clean result can change a design.
+
+1. **Protect an update.** Run `python3 writers.py` in the December study. The tuned constant solved 188.8 of 512 pairs on average after 384 events. Confidence-based subtraction solved 217.2. Remove the known initialization block. Check for a five-point gain with new seeds before retaining the rule.
+2. **Resolve stale history.** Run `python3 replay.py` on the 100 public path questions. Plain keyword matching scored 85, exact replay 100. Change the question to a version or numerical correction with independent tree truth. If path replay alone still solves everything, stop adding learners.
+3. **Audit what disappears.** Run `python3 audits.py`. At one percent logged coverage twenty random audits made fewer switch errors than 200 extra logs. Introduce nonresponse tied to the outcome. Measure the price where follow-up is preferable to passive collection.
+
+The common quantity is the improvement still possible. With baseline $b$ on $n$ binary trials the largest gain is $(n-b)/n$. Use this ceiling to discard proposals that could never clear the decision threshold.
+
+![Correct path decisions in the history panel. Always present 50, Keyword 85, Exact replay 100.](../research/figures/pick-a-failure.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/README.md).
+
+**Try it.** Which of the two stronger path methods leaves room for an absolute twenty-point gain on this panel?
+
+<details>
+<summary>Worked answer</summary>
+
+Neither. Keyword matching leaves fifteen points and exact replay zero. Changing the question is more informative than training another model on the same target.
+
+</details>
 
 ## Chapter status
 

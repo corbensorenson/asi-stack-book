@@ -203,6 +203,8 @@ and values, and two bytes per number. That costs
 $36 \times 8 \times 128 \times 2 \times 2$ bytes per token, or 144 KiB.
 At 1,024 tokens the prefix occupies **144 MiB**.
 
+Keep the [answer format](../chapters/durable-semantic-memory-and-knowledge-lattices.qmd#field-memory) beside the byte count. The table below uses forced letters. Its accuracy ordering does not carry over by assumption. The [keyed-value test](https://github.com/corbensorenson/asi-stack-book/tree/main/experiments/december_review#values) keeps storage, unreadable slots and correctness separate.
+
 **Predict the packed size.** Each group
 of 64 numbers needs a two-byte scale and a two-byte bias. Four-bit
 codes therefore use $32+4=36$ bytes for every 128. The prediction

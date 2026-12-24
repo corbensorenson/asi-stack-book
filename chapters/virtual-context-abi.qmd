@@ -4,7 +4,7 @@ chapter_id: "virtual-context-abi"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 proof-program manuscript"
-last_updated: "2026-12-19"
+last_updated: "2026-12-24"
 source_reviewed_on: "2026-12-11"
 source_review_scope: "PagedAttention Figure 6 on token allocation, AirLLM 3.0.0 and Accelerate 1.10.1 on model storage."
 primary_sources:
@@ -92,6 +92,25 @@ Switch sentences, or keep both if a second lookup costs more than the saving. If
 </details>
 
 [Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 37`.
+
+## Did the summary remove the deciding fact? {#which-loss}
+
+In a local compression test, Qwen 4B answered 58 of 100 cases with the summary alone, 73 with linked evidence and 68 with the full packet. Treat the full packet as a serious competitor. Linked evidence gained five net answers over it. With only totals, let $x$ be the number solved by both. Counting the union gives $73+68-x$ at most 100, so $41$ through $68$ are possible.
+
+Those margins allow anything from zero to 27 lost successes. The next time someone offers a shorter context, request the individual losses and the source span that would have prevented each. On a separate 40-question BoolQ comparison per model, none of four checkpoints cleared the declared transfer criterion. Choose packet size on the workload where you will actually read it.
+
+![Local correct answers in 100 compression cases. Summary 58, Full packet 68, Linked 73.](../research/figures/which-loss.svg)
+
+[Inspect the run and change an assumption](../products/evidence-registry/study-compression.html).
+
+**Try it.** If 60 cases succeeded under both linked and full packets, how many were gained, lost and missed under both?
+
+<details>
+<summary>Worked answer</summary>
+
+Thirteen linked-only answers, eight full-only and nineteen missed by both. The five-answer net gain conceals eight regressions.
+
+</details>
 
 ## Chapter status
 

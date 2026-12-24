@@ -1078,6 +1078,12 @@ def section_review(chapter_id: str) -> dict | None:
                           "Compared with c7250d375. The added handoff exercise separates admission, record availability and correct use. The typed interpreter has access to explicit status fields.",
                           "Checked the paired approval change, the 88 available records and the hybrid reversal on the shared Gemma panels. The Git replay covers path membership. Neither panel establishes general memory quality."],
         )
+    if decision:
+        updates = json.loads((ROOT / "evidence_quality/december_24_readings.json").read_text())
+        update = updates.get(decision["reviewed_sha256"])
+        if update:
+            decision = dict(decision, reviewed_sha256=update[0], reviewed_date="2026-12-24",
+                            review_basis=[*decision["review_basis"], update[1]])
     return decision
 
 

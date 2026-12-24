@@ -4,7 +4,7 @@ chapter_id: "adversarial-evaluation-sandbagging-and-training-time-deception"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-12-19"
+last_updated: "2026-12-24"
 primary_sources:
   - "benchmaxxing"
   - "rmi"
@@ -37,6 +37,25 @@ Before opening the key, apply one rule to four claims. Reject if the last digit 
 The sums are 5, 11, 7 and 8. Rejecting odd results catches the third, blocks the two good answers and misses the fourth. With one lost point per false alarm and three per wrong release, the monitor costs five points against six without it, before paying for four checks. If each check costs half a point, it loses. Four direct additions could be cheaper still.
 
 [Greenblatt and colleagues](https://arxiv.org/abs/2312.06942) assess control protocols under deliberately adverse behavior and compare usefulness. Borrow the separation of goals here. These four totals have known truth and no strategic actor. An unexplained drop in scores cannot tell us what a model intended. [Try funding checks one at a time](scalable-oversight-and-adversarial-ai-control.qmd#oversight-budget).
+
+</details>
+
+## Would the monitor catch a system that recognizes the test? {#visible-audit}
+
+Make a toy worker return the item number for sixty items numbered from zero. It deliberately adds one on multiples of four. Audit multiples of three. The ordinary faulty worker slips on fifteen inputs and the auditor sees five because multiples of twelve fall in both sets.
+
+Now let the worker see the audit schedule and suppress slips exactly there. Ten failures remain in the full ledger and the monitor catches zero. For a uniformly random hidden audit of twenty distinct items *after* the outputs are fixed, linearity of expectation gives $20(10/60)$ expected catches. This is a test of selective behavior with known ground truth. A real score gap might also reflect task difficulty or audience cues. Randomly assign visibility to matched inputs before interpreting it.
+
+![Failures in the sixty-item simulation. Visible · all 15, Visible · caught 5, Adaptive · all 10, Adaptive · caught 0.](../research/figures/visible-audit.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/scenarios.py).
+
+**Try it.** Can doubling the number of repeated checks of the same visible items distinguish the adaptive worker from a perfect one?
+
+<details>
+<summary>Worked answer</summary>
+
+No. Both always pass those items. Spend the checks on a hidden draw with positive inclusion probability for every recorded output. Keep the original outputs fixed.
 
 </details>
 

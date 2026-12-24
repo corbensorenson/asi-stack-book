@@ -4,7 +4,7 @@ chapter_id: "governed-world-models-and-reality-grounding"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.4 integrated reader chapter"
-last_updated: "2026-12-19"
+last_updated: "2026-12-24"
 primary_sources:
   - "platonic_world_model"
   - "deterministic_capability_compilation"
@@ -65,6 +65,25 @@ Within each wait group randomly offer reminders to some readers and omit them fo
 </details>
 
 [Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 33`.
+
+## Can a useful predictor reverse the sign of an effect? {#a-negative-effect}
+
+In a second synthetic population let $X$ mark a high starting score. Giving help costs the recipient one unit of time. Set potential outcomes to $Y(0)=2X$ and $Y(1)=2X-1$. Each individual effect is −1. Assign help only where $X=1$. A least-squares line fitted to the two group means predicts a gain of one. Its slope equals the observed difference between treated and untreated groups.
+
+Cross both treatments with both starting scores. The fitted slope becomes −1 because the groups now have the same average starting score. With deterministic assignment the missing cells cannot be filled by collecting more rows under that same policy. Randomize within an eligible overlap population or justify the extra modeling assumptions that identify those cells. Report who was excluded.
+
+![Mean output in two observed assignment cells. Low, untreated 0, High, treated 1.](../research/figures/a-negative-effect.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/scenarios.py).
+
+**Try it.** If the treated group is 75% high and the untreated group 25% high, what difference will the unadjusted predictor learn?
+
+<details>
+<summary>Worked answer</summary>
+
+The treated mean is 2 × 0.75 − 1 = 0.5. The untreated mean is 2 × 0.25 = 0.5. The predicted difference vanishes even though the individual effect remains −1.
+
+</details>
 
 ## Chapter status
 
