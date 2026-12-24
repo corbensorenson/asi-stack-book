@@ -29,16 +29,29 @@ def routes(folder, parser):
         prior = max(ARMS, key=history[domain].__getitem__)
         truth = grade(case)
         hits = {
-            a: sum(t == v for t, v in zip(truth, parser(case, saved[*key, a]), strict=True))
+            a: sum(
+                t == v for t, v in zip(truth, parser(case, saved[*key, a]), strict=True)
+            )
             for a in ARMS
         }
-        yield [domain, family, *hits.values(), status, hits[status], prior, hits[prior], max(hits.values())]
+        yield [
+            domain,
+            family,
+            *hits.values(),
+            status,
+            hits[status],
+            prior,
+            hits[prior],
+            max(hits.values()),
+        ]
         history[domain].update(hits)
 
 
 if __name__ == "__main__":
     writer = csv.writer(sys.stdout, lineterminator="\n")
-    writer.writerow("parser domain family full structured hybrid conflict score prior score_prior oracle".split())
+    writer.writerow(
+        "parser domain family full structured hybrid conflict score prior score_prior oracle".split()
+    )
     for parser in (grade_values, labelled):
         for row in routes(Path(sys.argv[1]) if len(sys.argv) > 1 else HERE, parser):
             writer.writerow([parser.__name__, *row])
