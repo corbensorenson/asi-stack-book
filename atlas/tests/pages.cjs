@@ -106,6 +106,51 @@ try{
  await p.locator('#move-status').filter({hasText:'2 recognized · 0 fragments to check · 0 skipped'}).waitFor();
  await visit('explore/agents/');
  await require('./public_tools.cjs')(p,root);
+ // Search the live index, follow the passage and check both reading widths.
+ await visit('explore/search/');
+ await p.fill('#question','How can I tell whether a memory update survived a restart?');
+ await p.press('#question','Enter');
+ const match=p.locator('#hits h2 a').first();
+ await match.waitFor();
+ const dest=await match.evaluate(a=>a.href);
+ assert(dest.startsWith(base)&&dest.includes('#'),dest);
+ await match.click();await p.waitForURL(dest);
+ assert(await p.evaluate(()=>!!document.getElementById(location.hash.slice(1))));
+ await visit('explore/search/');
+ await p.selectOption('[name=within]','Research');
+ await p.fill('#question','overwrite');await p.press('#question','Enter');
+ await p.locator('#hits li small').first().filter({hasText:'Study'}).waitFor();
+ for(const width of [390,1366]){
+   await p.setViewportSize({width,height:850});
+   for(const theme of ['light','dark']){
+     await p.emulateMedia({colorScheme:theme==='light'?'dark':'light'});
+     await p.evaluate(t=>localStorage.setItem('atlas.theme',t),theme);
+     await visit('products/evidence-registry/study-cache-placement.html');
+     assert.equal(await p.evaluate(()=>document.documentElement.dataset.theme),theme);
+     assert.equal(await p.evaluate(()=>getComputedStyle(document.body).backgroundColor),
+       theme==='light'?'rgb(255, 255, 255)':'rgb(16, 23, 39)');
+   }
+   await visit('chapters/coil-attention-cyclic-memory-and-recurrence-contracts.html');
+   await p.locator('#core-claim > details > table').first().waitFor({state:'attached'});
+   assert(await p.evaluate(()=>!!(document.querySelector('#problem').compareDocumentPosition(document.querySelector('#chapter-status'))&4)));
+   assert(!await p.getByText('Export bookmarks',{exact:true}).isVisible());
+   await p.locator('#reading-tools summary').filter({hasText:'Bookmarks'}).click();
+   assert(await p.getByText('Export bookmarks',{exact:true}).isVisible());
+ }
+ for(const chapter of ['integrated-reference-architecture','resource-economics-and-token-budgets']){
+   await visit('chapters/'+chapter+'.html?view=argument');
+   await p.locator('.chapter-parts').waitFor();
+   assert(await p.locator('#problem').isVisible());
+   assert(!await p.locator('#source-crosswalk').isVisible());
+   await p.locator('.chapter-parts a').filter({hasText:'Reference'}).click();
+   await p.locator('.chapter-parts').waitFor();
+   assert(await p.locator('#source-crosswalk').isVisible());
+   await p.evaluate(()=>location.hash='core-claim');
+   await p.locator('#core-claim').waitFor({state:'visible'});
+ }
+ await p.evaluate(()=>localStorage.removeItem('atlas.theme'));
+ await p.emulateMedia({colorScheme:'light'});
+ console.log('Ranked question, research filter, theme overrides, claim detail, bookmarks and linked chapter views passed.');
  for(const volume of ['reader/','papers/','']){
    await visit('explore/search/');
    await p.selectOption('[name=volume]',volume);
