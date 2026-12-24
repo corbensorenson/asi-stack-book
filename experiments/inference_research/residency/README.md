@@ -59,5 +59,3 @@ simulator, rule and trace pair. The interval describes a change of
 period weights. It cannot justify a claim about other streams. An
 informative next experiment would delay placement and charge for the
 directory to see how much of its benefit survives.
-
-Reuse of listed author originals follows [LICENSE.md](../../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.
