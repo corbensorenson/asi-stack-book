@@ -120,6 +120,16 @@ def without_navigation(text: str) -> str:
     label = "[Run the example]"
     target = "(https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py)"
     text = text.replace(label + target, label)
+    # These recurring navigation links have the same role as Run the example.
+    # Keep all displayed prose including the label. Do not count the URL
+    # tokens of the known December lab and study targets as narrative.
+    text = re.sub(
+        r"(\[Inspect the run and change an assumption\])\("
+        r"(?:https://github\.com/corbensorenson/asi-stack-book/blob/main/experiments/"
+        r"(?:december_review/[a-z]+\.py|decision_studies/README\.md#[a-z0-9-]+)"
+        r"|\.\./products/evidence-registry/study-[a-z-]+\.html)\)",
+        r"\1", text,
+    )
     return LAB_INSTRUCTIONS.sub("", text).replace(LIFECYCLE_LINK, "")
 
 
