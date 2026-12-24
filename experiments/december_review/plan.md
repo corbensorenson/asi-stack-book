@@ -47,3 +47,5 @@ Development criteria for these pilots, before the reported panels
 5. Include exact counting, passive samples at multiple volumes and direct path replay.
 6. Grade class indices, signed decisions or exact paths programmatically. No generated prose or answer menu is involved.
 7. Exact programs suffice on the structured tasks. The point is to locate the value of clock information, observation support and applied changes. Stop short of general model recommendations.
+
+**Git sampling amendment before scoring.** Only 20 nonmerge first-parent commits contain a deletion. The first selection of 50 deletions stopped before producing a panel. Use 15 deletions, 35 additions, 15 modifications and 35 still-absent paths taken from later additions. Check both trees for every query. This also makes inverting the previous state an inadequate shortcut.

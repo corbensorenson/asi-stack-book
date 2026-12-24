@@ -6,28 +6,21 @@ title: "Architecture Experiment Templates"
 
 ### Can this comparison lose?
 
-1. **Hide the score.** Name the observations each policy can read at
-   decision time. A signed public grant is legitimate. A bit saying the
-   candidate is correct is a leak. The P4 selector consumed the grader’s
-   verdict, and the tax renewal even copied the expected action. Save
-   choices before the independent evaluator opens the labels. Swap labels
-   and verify that choices stay fixed while scores change. Then revoke a
-   real grant and check that an affected action changes.
-2. **Remove one thing and run what remains.** Save the altered input or
-   code and its trace. KERC returned an empty list. Three QCSA comparisons
-   assigned permission, a candidate position or a constant migration answer.
-   None measures a working alternative. Try a second input where the
-   remaining method should succeed. Count any rescue by clarification.
-3. **Give a plain rival every permitted fact.** Try a flat word lookup,
-   a scope check or FIFO with the same fields, time and calls. Always hold
-   can have zero unsafe releases. Always release can finish more tasks.
-   Score both constants, missed work, harmful effects and cost. If a cheap
-   rival ties, say when a reader should use it.
+Try these questions on development cases. Stop and change the setup when the answer would make the comparison uninformative.
 
-Separate public inputs from hidden outcomes in the worker process. Record
-a digest of the committed decisions, then open the effects through a
-separate reader. A repeat on the same fixture can diagnose the scorer.
-Use unseen task families to test a repaired proposal.
+1. **Room.** Can a plain method solve about a quarter to three quarters? Near a floor or ceiling, show how many outcomes could change.
+2. **Ceiling.** Give an oracle all permitted candidates. Compare always hold and always release, including missed work and harmful effects.
+3. **Hide the score.** Freeze decisions before a separate grader opens outcomes. Swapping keys should change grades alone. Revoking a real grant should change choices. The P4 selector saw the verdict. A tax renewal carried the expected action. **Remove one thing and run what remains.** Keep the trace and a positive control. KERC returned an empty list and three QCSA comparisons assigned the outcome. Count any rescue by clarification.
+4. **Noise.** Do repeats differ by less than the gain that matters? Increase independent trials or stabilize training.
+5. **Give a plain rival every permitted fact.** Compare a flat lookup, a scope check or FIFO with the same budget. Try at least three development values for the rival’s main setting. Lock it before testing.
+6. **Interface.** Read twenty wrong development replies, or all if fewer. Does asking for a value instead of its menu position reverse the ranking? Keep invalid replies in the denominator.
+7. **Purpose.** If ten lines of code solve it, explain what the model experiment can still teach.
+
+From the repository root, run `python3 scripts/study_start.py` to print the questions. Try a two-item control with
+
+```bash
+python3 scripts/study_start.py my_update --question "Which update survives?" --rival "last observation"
+```
 
 Record the intended decision, target workload and competing implementations.
 Specify the train, calibration and test families. Freeze the decision metric,

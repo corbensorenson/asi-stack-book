@@ -32,6 +32,14 @@ def main():
     arms = [(w, a, group(w, a)) for w in widths for a in ARMS if f"{w}-{a}-19" in rows]
     print("""# Which writes survive?
 
+**Correction · 24 December 2026.** The original binary control wrote with
+strength 1. On the same 96-event panel exact rejection with one learned
+strength solved 1,232 and 1,251 pairs at widths 96 and 384. Full strength
+solved 840 and 846, learned admission 857 and 851. On a new panel the
+matched controls solved 1,229 and 1,208 against 763 and 752 at full strength.
+Each total counts five fits on the same 512 pairs. The head comparison
+depended on what survived the store. [New controls and limits](../december_review/README.md#overwrite).
+
 [Study guide and limits](README.md) · [Design fixed in advance](protocol.md)
 
 Generated from the archived decisions by `python3 -BS tables.py`.

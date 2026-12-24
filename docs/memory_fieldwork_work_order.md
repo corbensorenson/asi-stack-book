@@ -1,5 +1,7 @@
 # Memory III · Which change took effect?
 
+**24 December correction.** E1–E8 below refer to the original forced choices. Asking for values reversed the exploratory Qwen ranking, from 47 hybrid versus 44 approved to 80 versus 96. See the [four-model check and decisions](../experiments/december_review/README.md#values) before using any conclusion.
+
 Opened 24 December 2026 from `a68eaa929`. The goal is to finish eight
 linked investigations on the existing M1 and teach the decisions in
 existing chapters. Keep [study I](geometric_memory_work_order.md),

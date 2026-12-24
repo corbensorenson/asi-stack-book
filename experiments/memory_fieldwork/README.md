@@ -1,5 +1,11 @@
 # Which change took effect?
 
+**Correction · 24 December 2026.** The original table measures menu choices.
+On the same 25 Qwen logs an exploratory direct-value test gave approved
+records 96 instead of 44, hybrid 80 instead of 47 and full history 73
+instead of 45 per 100. The ordering reversed. The prompt and decoder both
+changed. [Follow-up and limits](../december_review/README.md#values).
+
 The last line proposes a change. Should the answer change with it?
 Start by checking that both versions of the question are answered
 correctly. Then decide where the answer should come from.

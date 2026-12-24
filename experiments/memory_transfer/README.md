@@ -1,5 +1,13 @@
 # When should a write survive?
 
+**Correction · 24 December 2026.** The original binary control wrote with
+strength 1. On the same 96-event panel exact rejection with one learned
+strength solved 1,232 and 1,251 pairs at widths 96 and 384. Full strength
+solved 840 and 846, learned admission 857 and 851. On a new panel the
+matched controls solved 1,229 and 1,208 against 763 and 752 at full strength.
+Each total counts five fits on the same 512 pairs. The head comparison
+depended on what survived the store. [New controls and limits](../december_review/README.md#overwrite).
+
 **Use a table for this job.** Sixteen one-byte slots and the supplied
 approval rule solve every case. The best reason to study a lossy matrix
 here is that we can point to exactly which information it lost.
@@ -32,8 +40,8 @@ replacement, consciousness or biological plausibility.
    only the answer objective and state residual for feedback. That beats
    a gate blind to the distinguishing bit by more than 33 points at both
    widths. A deterministic bit-blind model must score zero on paired answers.
-   That makes this a low bar. The harder comparison uses
-   a binary approval gate on the same lossy memory. It solved 840 and
+   That makes this a low bar. The original comparison used
+   a full-strength binary approval gate on the same lossy memory. It solved 840 and
    846 pairs against 857 and 851 for learned admission. The learned gate
    let rejected writes influence memory. Never use it to enforce access.
 3. **Pay for more reasoning?** Full LLG gained one direct pair over
