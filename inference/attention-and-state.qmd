@@ -197,16 +197,13 @@ parallel computation.
 ## How much memory did four bits save? {#cache-fieldwork}
 
 Suppose the weights are already four-bit. Are the keys and values also
-four-bit? Check what the runtime allocated. In our Qwen3 4B run, a
-single 1,024-token prefix occupied
+four-bit? Check what the runtime allocated. In our Qwen3 4B run each
+token needed 36 layers, eight KV heads, 128 numbers per head, keys
+and values, and two bytes per number. That costs
+$36 \times 8 \times 128 \times 2 \times 2$ bytes per token, or 144 KiB.
+At 1,024 tokens the prefix occupies **144 MiB**.
 
-$$
-36 \times 8 \times 128 \times 2 \times 2 \times 1{,}024
-= 150{,}994{,}944\ \text{bytes}.
-$$
-
-That is 36 layers, eight KV heads, 128 numbers per head, keys and
-values, two bytes per number. **Predict the packed size.** Each group
+**Predict the packed size.** Each group
 of 64 numbers needs a two-byte scale and a two-byte bias. Four-bit
 codes therefore use $32+4=36$ bytes for every 128. The prediction
 is $144 \times 36/128=40.5$ MiB.
