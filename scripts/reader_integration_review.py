@@ -1,5 +1,10 @@
 """December 19 review. Preserve the original reader integration packets.
 
+December 24. Reviewed the successors to a7cfb5d6f. Selection bias,
+alarm costs and outage budgets are worked examples. The trained probe
+and feature patch are local toy results. None changes the earlier packets,
+their formal scopes or support grades.
+
 December 22. Rechecked the four chapter successors from 9f8d339b7.
 The new exercises concern confounding, alarm thresholds, trace coverage
 and redundant predictors. Their illustrative numbers change no measured result.
@@ -20,15 +25,15 @@ from __future__ import annotations
 SUCCESSORS = {
     "chapters/governed-world-models-and-reality-grounding.qmd": [
         "8c3089bdd05fbbb584c06ba1f74a2187c54fc6ffe836491645a2ec205ab22565",
-        "f720e26ccefcc19c91b19be4398100553ac6ccc7c31cb68233516c8b1f6f0d53"
+        "922ab5f592fce7c5636ff6b379d19ecec8080a525ecb7d3986615fa1c7719bcb"
     ],
     "chapters/human-factors-and-meaningful-control-in-oversight.qmd": [
         "56faca92fd7591844209f7096df261f5b092da25cd6252586e5f658a74833c27",
-        "a5b1f1338a106428a79af79acdaab9239ec25e1ed600472a5a877882550960dd"
+        "5c7ed8124ce74448d76eeac4c129ccae7dbac33b2907bd9197c7d180921375d8"
     ],
     "chapters/governed-operations-incident-command-and-graceful-degradation.qmd": [
         "3cb68633ddf32ea5693bce7db585bfe887755b428d9813593b7c0ade8e9b90df",
-        "b5137beb7d101d5e0813f2f381b567c6fdd60a36ed6e7291ade5e8d2def27bd0"
+        "be399208096623719f2d05b7bb83c6f60e940d588482c1721a59c0e291028eef"
     ],
     "scripts/validate_information_lifecycle_transaction.py": [
         "9148631b1f260530d6645afff7982859c8f73c0ab222a6000fdf4e91a7edbec3",
@@ -44,7 +49,7 @@ SUCCESSORS = {
     ],
     "chapters/white-box-evidence-interpretability-and-activation-governance.qmd": [
         "7b17b3d83b4317fecc7e4fed6503d2374f1394c9483e98b87b2e38000e7ffccc",
-        "29f6e44dba433118ad4f7437fa4f852a021608e6d9096fcf4a284f90beaf9a31"
+        "c36b5798ce99a1672307b4f981f18298304287e95802b0fcc3d38cc424356dea"
     ]
 }
 
