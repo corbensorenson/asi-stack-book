@@ -27,3 +27,23 @@ For confirmation change names, rotate the value vocabulary assignment and permut
 ## Other investigations
 
 Post separate design notes and development checks before scoring new tasks. Compare on held-out inputs at equal information or make the extra information explicit. No architecture, biological, novelty or commercial performance claim follows from a positive result.
+
+## Triggered readout comparison and December pilots
+
+Confidence gating cleared the writer threshold at width eight. In a separate exploratory comparison give vector, damping and LLG the same memory-only evidence, using the winning development margin 0.1. Use five seeds, width 96, the original 600 training batches and three ticks. Test direct pairs on new histories 241237 at all lengths. Compare with reading the largest coordinate. Retain the simplest procedure unless a five-point improvement holds at two lengths without a five-point loss at another. No timing inference.
+
+For the rotary pilot use a one-block causal transformer with a query at the final position. Read a noisy periodic sequence with four symbols, period eight, 32 observations in training. Predict the next clean symbol. Also test a nonperiodic stream where the target is the most recent symbol. Use standard rotary frequencies, period eight with harmonics, and an independently drawn wrong period. Five seeds, three learning rates per arm picked at 32 only. At 64 and 128 require five percentage points above both rotary rivals, no five-point loss on the recent task, and parity with an ordinary known-period vote or last symbol to justify further work. These are a deliberately favorable clock and a mismatched clock. They do not reconstruct an external implementation.
+
+For the audit pilot let a model steer which of two populations returns labels. Estimate whether to switch actions on the neglected group using more selective observations or a probability sample. Vary the residual chance of observing it. Compare matched numbers of observations, including a cheaper passive alternative. Count switch errors, including unnecessary ones.
+
+For the historical task freeze the parent tree, change list and child revision separately. Select 100 distinct first-parent changes before this work order. Use exact file presence, not a model judge. Compare stale state, lexical retrieval, replay and a deliberately broken deletion handler. Report trivial constant policies.
+
+Development criteria for these pilots, before the reported panels
+
+1. Room comes from a one-in-four random symbol guess, a balanced switch problem and balanced file states. Easy lookups are ceilings. Report any saturation.
+2. An informed clock, access to both response probabilities, or the actual child tree provides a reference.
+3. Change clock phase, conceal an entire stratum, or delete a file. Check that these changes can affect a decision.
+4. Use shared draws, count independent seeds separately and retain results by length. Treat effects on these designed populations as descriptive.
+5. Include exact counting, passive samples at multiple volumes and direct path replay.
+6. Grade class indices, signed decisions or exact paths programmatically. No generated prose or answer menu is involved.
+7. Exact programs suffice on the structured tasks. The point is to locate the value of clock information, observation support and applied changes. Stop short of general model recommendations.
