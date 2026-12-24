@@ -4,7 +4,7 @@ chapter_id: "replaceable-cognitive-substrates-beyond-transformer-monoculture"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.2 manuscript draft"
-last_updated: "2026-12-21"
+last_updated: "2026-12-24"
 source_reviewed_on: "2026-12-11"
 source_review_scope: "Selected runtime comparisons in LLM in a flash v3, PowerInfer v2 and ATSInfer v2."
 primary_sources:
@@ -989,6 +989,91 @@ Suppose the recurrent version of a language model performs poorly after direct t
 Keep the recurrent candidate for another comparison. The choice of training schedule changed the verdict on the same target. The guide still has the lowest perplexity. The authors report five seeds after tuning and describe the optimization budgets as matched. WikiText-103 used 128-token sequences. A service that needs exact recall across long documents still needs a length sweep, memory measurements and decode timing on its own hardware. A cheaper training control also deserves a turn: the linear hidden-state adapter wins the paper’s separate language comparison. [Tables 1–2](https://arxiv.org/html/2512.04198v2#S5.T1) · [Adapter comparison](compact-generative-systems-and-residual-honesty.qmd#theseus-distillation)
 
 A randomly initialized guide can help distinguish the contribution of learned teacher behavior from the contribution of the architecture and training procedure. On ImageNet, the MLP trained directly reached 40.01% top-1. Progressive CKA alignment reached 60.85% with a random ResNet-18 guide and 62.12% with a trained guide. All targets still received task training. Run that control before attributing the whole gain to transferred knowledge. [Table 3](https://arxiv.org/html/2512.04198v2#S5.T3) · [Reader exercise](https://corbensorenson.github.io/asi-stack-book/reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#theseus-image-service)
+
+## Did the memory keep the right correction? {#paired-memory}
+
+A dispatcher changes the departure platform for train A. Much later you
+ask about A. The system gives the new platform. Now replay the sequence
+with one token changed. The dispatcher moved **B** instead. Can the system
+give A’s original platform? A policy of copying the latest announcement
+can score perfectly on the first question and fail every pair.
+
+**Local experiment.** We trained twelve small models on the same draws
+within each of three seeds. Each saw byte prediction, key lookup and
+prefix arithmetic for 480 updates. In the long lookup test four distinct
+keys receive four different values. A fifth value replaces one of them.
+After 116 filler tokens, a marker and the query key complete the 128-token
+input. We graded both versions of 512 pairs per seed, with five possible
+answers. Here are counts of pairs solved in full. Each column reuses the
+same test panel with separately trained weights.
+
+| Model | Seed 17 | Seed 41 | Seed 73 |
+|---|---:|---:|---:|
+| Eight-position window | 0 | 0 | 0 |
+| Full attention | 56 | 62 | 37 |
+| Shared attention block twice | 157 | 106 | 140 |
+| Spherical attention | 75 | 48 | 23 |
+| Additive memory with decay | 362 | 0 | 507 |
+| Gated delta memory | 512 | 3 | 512 |
+| Delta plus ordinary vector relaxation | 512 | 512 | 512 |
+| Delta plus unit-quaternion relaxation | 511 | 511 | 512 |
+| Same with precession | 303 | 512 | 512 |
+| Precession with selective writes | 512 | 512 | 512 |
+| Precession with local attention | 6 | 1 | 0 |
+| Precession, selective writes and local attention | 38 | 512 | 512 |
+
+**Make the decision before changing the score.** The original criterion
+was the first question alone. The combined model needed to beat plain
+delta in every seed by a positive amount and average at least five
+percentage points more. It lost 316 answers, gained 165 and tied, a mean
+of **−9.83 points**. Two perfect baseline runs left no room for improvement.
+The stricter paired score above is a follow-up diagnostic. It exposes the
+fragility of that baseline. Repeating seed 41 reproduced its weights and
+scores, including just three successful pairs.
+
+**Does the vector loop have to run?** The vector control starts at $z$
+and takes three steps toward a fixed affine field $h=Wz+b$. Each step
+keeps 55% of the current state and takes 45% of the field. Unrolling gives
+
+$$
+q_3=0.55^3 z + (1-0.55^3)(Wz+b).
+$$
+
+This is another affine map. Compose it with the linear output layer.
+In a follow-up on seed 17 the folded readout changed zero of 2,048
+long lookup decisions. The training parameterization may still matter.
+The three steps need no separate inference budget in this control.
+
+**Try changing the format.** On ordinary long lookup the vector model
+got 1,536 of 1,536 answers across the three runs. Reversing each key
+and value in the records, while keeping the query and correct answer
+fixed, left **36 of 1,536**. A new serialization would need its own
+qualification. The model had learned a useful operation in one layout.
+On seven to ten nested arithmetic operations, all twelve models landed
+between 19% and 22% correct with five choices. This screen gives us
+little evidence of transfer to deeper arithmetic.
+
+**Would you buy two more steps?** On short recall the combined model
+got 1,239 of 1,536 decisions right at step three. Continuing the half
+whose states had moved most regained nine answers and lost seven.
+Continuing a random half regained eighteen and lost twenty-two.
+These are simulated choices from saved predictions. The movement rule
+barely improved the total and still broke correct answers. Before
+deploying it, price the routing decision and test it on fresh workloads.
+
+The quaternion head also capped the peak-to-RMS ratio of the final
+representation near two. Simulating eight-bit inputs and four-bit
+weights for linear layers changed the combined model’s total to 1,238.
+The vector control kept all 1,536 with a ratio near five. Inspect the
+actual errors before treating a smaller activation range as a win.
+
+The [gated delta rule](../appendices/H_external_sources.qmd#ext_gated_deltanet_2024)
+updates the association addressed by a key. These local variants use
+two causal blocks and, where specified, a bounded rotation inspired by
+damped dynamics. The study matches training exposures. Parameters and
+run times vary. It establishes neither biological plausibility nor a
+general architectural winner. See the [state budget](../inference/attention-and-state.qmd#fixed-state-check)
+and the [complete comparison, records and replay](https://github.com/corbensorenson/asi-stack-book/tree/main/experiments/geometric_memory).
 
 ## Which layers earn a second pass? {#shared-depth-choices}
 

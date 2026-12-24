@@ -471,6 +471,21 @@ Shared Transformer tooling makes migration, evaluation and security work cheaper
 Shared kernels and serving assumptions can also fail together. Keep an exit path,
 then price the extra integration work before adopting a second substrate.
 
+### Whose platform changed? {#whose-platform-changed}
+
+Train A leaves from platform 2, B from 4. An announcement moves **A**
+to platform 5. Much later you ask where to board A. The system says 5.
+Did it remember?
+
+Change one letter. **B** moves to platform 5. Now A still leaves from 2.
+Copying the latest announcement passes the first test. Ignoring updates
+passes the second. Count pairs where both answers are right.
+
+In a [small comparison](https://corbensorenson.github.io/asi-stack-book/chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#paired-memory),
+a short attention window kept byte prediction loss steady as input
+length quadrupled. It solved zero long pairs across three runs.
+The single changed token lay beyond its reach.
+
 ## Prediction Targets and Learned Granularity
 
 JEPA and H-Net challenge different fixed choices. A Joint-Embedding Predictive

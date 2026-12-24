@@ -152,6 +152,35 @@ position-dependent rotations. Trace which transformations can be folded
 into weights and which state remains. Check workspace for materialized
 keys. The paper's whole-model comparison also changes other components.
 
+### Can stable loss hide a missing memory? {#fixed-state-check}
+
+**Predict.** A two-layer decoder sees the last eight positions in each
+layer. Its input also includes the preceding token. If we keep the last
+32 bytes unchanged and prepend 96 different bytes, should its last four
+predictions move? Would you trust it to recall a booking correction near
+the beginning of the longer input?
+
+**Answer.** The two layers can reach back seven positions each and the
+input adds one more. Even the earliest of those four predictions has
+everything it can use in the short suffix. With relative positions, stable
+predictions follow from the wiring. In our three small runs this model
+averaged 3.122 bits per byte at both lengths on the same targets. It
+also missed every [paired correction](../chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd#paired-memory).
+Plain gated delta memory averaged 3.117 at both lengths yet solved
+512, 3 and 512 of 512 pairs. Loss alone cannot tell you which earlier
+fact survived.
+
+**Price the alternative.** Four heads each retain a $16 \times 16$
+matrix per layer. At four bytes per number, two layers take
+$2 \times 4 \times 16^2 \times 4 = 8{,}192$ bytes per stream.
+A full eight-position window of 16-wide keys and values costs exactly
+as much. Keeping both doubles that subtotal. Add the shared previous
+embedding (256 bytes), positions and runtime workspace. The comparison
+uses a parallel triangular solve with quadratic workspace for the delta
+path. Check its [streaming equivalent](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/geometric_memory/models.py)
+before budgeting a deployment. The measured batch times include the
+parallel computation.
+
 ## Catch a cache that lies {#cache-equivalence}
 
 Take a deterministic model in evaluation mode. Turn off random sampling.
