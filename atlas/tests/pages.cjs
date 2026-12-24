@@ -119,7 +119,10 @@ try{
      if(!volume)assert(!/^(reader|papers|products)\//.test(url.slice(base.length)),url);
    }
  }
- await visit('explore/search/');await p.selectOption('[name=within]','Graph');
+ // Search remembers the last volume in this tab. Only All collections
+ // exposes the filter for graph records.
+ await p.selectOption('[name=volume]','all');
+ await p.selectOption('[name=within]','Graph');
  await p.fill('#question','concept:attention-head');await p.press('#question','Enter');
  await p.locator('#hits h2 a').first().click();await p.waitForURL(base+'products/evidence-registry/knowledge-graph/?node=concept%3Aattention-head');
  await visit('explore/train/');await p.check('input[value=different]');await p.fill('#label','8');
