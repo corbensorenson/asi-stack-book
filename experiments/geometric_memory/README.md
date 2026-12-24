@@ -36,6 +36,12 @@ additional edit positions would make stronger fresh tests.
   Vector accuracy fell from 1,536 to 36 correct, selective from 1,536
   to 48. The test supplies no format instruction. It probes immediate
   transfer, leaving performance after adaptation open.
+  [Where did the wrong answers come from?](neighbor.py) In 388 cases
+  a different value immediately follows the queried key. Across seeds
+  the vector control chose it 1,163/1,164 times, the selective head
+  1,164/1,164. All correct choices came from the other 124 cases per
+  seed. This post hoc count fits a positional shortcut. It cannot
+  identify an internal circuit.
 * **A loop can disappear.** The vector control uses the same affine
   field throughout. Three steps reduce to one affine operator composed
   with the readout. In [a post hoc check](folded.json) we retrained seed
@@ -137,6 +143,7 @@ From this folder, inspect scores offline using Python 3.12 alone.
 
 ```sh
 python3 -ISB audit.py
+python3 -BS neighbor.py
 python3 -B tables.py
 python3 -B -m unittest test_audit
 ```

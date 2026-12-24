@@ -56,6 +56,15 @@ class Archive(unittest.TestCase):
             (r["overwrite128"], r["preserve128"], r["both128"]), (512, 0, 0)
         )
 
+    def test_neighbor(self):
+        from neighbor import counts
+
+        rows = list(counts(self.data, "vector"))
+        self.assertEqual([r["eligible"] for r in rows], [388] * 3)
+        self.assertEqual([r["neighbor"] for r in rows], [387, 388, 388])
+        self.assertEqual(sum(r["correct_with_neighbor"] for r in rows), 0)
+        self.assertEqual(sum(r["correct_without_neighbor"] for r in rows), 36)
+
     def test_outcomes(self):
         rows = audit(self.data)
         self.assertEqual(

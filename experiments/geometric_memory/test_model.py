@@ -55,6 +55,15 @@ class Controls(unittest.TestCase):
             torch.testing.assert_close(rotor(q, -q, flag), q)
         self.assertFalse(torch.allclose(rotor(q, h, True), rotor(q, h, False)))
 
+    def test_neighbor_decoder(self):
+        from neighbor import records
+
+        xs, ys, _ = dict(panels())["reverse128"]
+        for (target, neighbor), x, y in zip(records(), xs, ys, strict=True):
+            i = x[:8].index(x[-1])
+            self.assertEqual(int(target) + VALUE, y)
+            self.assertEqual(neighbor, str(x[i + 1] - VALUE) if i < 7 else None)
+
     def test_panels(self):
         p = dict(panels())
         for length in (32, 128):

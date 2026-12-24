@@ -170,6 +170,19 @@ Plain gated delta memory averaged 3.117 at both lengths yet solved
 512, 3 and 512 of 512 pairs. Loss alone cannot tell you which earlier
 fact survived.
 
+**Which wrong answer?** A model trained on `A 2 B 4` now receives
+`2 A 4 B`. Ask for A. A system reading the value after the key will
+give 4. The intended value is 2. Try this before looking at accuracy.
+
+In a [follow-up count](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/geometric_memory/neighbor.py)
+we examined the vector control on reversed records. In 388 of 512
+long questions, another record followed the queried key. Across three
+seeds, the model chose that neighbor’s value **1,163 times out of
+1,164**. The other 124 questions per seed had no following record.
+All 36 correct answers came from that last group. The errors fit a
+specific reading rule. To challenge it, insert a separator or move the
+neighbor while holding the requested fact fixed.
+
 **Price the alternative.** Four heads each retain a $16 \times 16$
 matrix per layer. At four bytes per number, two layers take
 $2 \times 4 \times 16^2 \times 4 = 8{,}192$ bytes per stream.
