@@ -135,3 +135,5 @@ board with a new board per passenger. Re-plan the input and score checks
 first. Predict how much of a system prompt is still shared. A result on a
 stable shared table offers no direct estimate for this workload. Keep all
 variants separate from the original protocol and observations.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

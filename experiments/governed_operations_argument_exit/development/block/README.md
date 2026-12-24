@@ -188,3 +188,5 @@ were shared. The [recorded model rehearsals](../README.md) took 81.75
 seconds plus the separate five-minute observation. Exact per-method
 engineering hours were not metered. These figures cannot establish
 a total development cost or an efficiency ranking.
+
+Reuse of listed author originals follows [LICENSE.md](../../../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

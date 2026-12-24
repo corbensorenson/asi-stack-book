@@ -55,3 +55,5 @@ deployed proof-contract transport, and does not prove model quality, context
 length, runtime speed, memory scaling, deployment safety, transfer, safety, or
 ASI. The accepted no-promotion decision is
 `evidence_transitions/v1_x_measured/circle_contract_pack_archive_no_change.json`.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

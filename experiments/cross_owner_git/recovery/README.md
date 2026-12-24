@@ -40,3 +40,5 @@ offline on fresh disposable repositories.
 python3 experiments/cross_owner_git/recovery/recovery.py experiments/cross_owner_git/recovery/retained > /tmp/asi-git-recovery-scores.json
 cmp /tmp/asi-git-recovery-scores.json experiments/cross_owner_git/recovery/scores.json
 ```
+
+Reuse of listed author originals follows [LICENSE.md](../../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

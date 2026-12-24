@@ -54,3 +54,5 @@ Boundary:
 - no retrieval-quality, long-context, model-quality, speed, memory-savings,
   deployed attention, transfer, deployment-safety, or ASI claim is promoted
 - no chapter core claim or support state moves
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

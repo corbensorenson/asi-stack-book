@@ -85,3 +85,5 @@ PY
 The trace observes Python events. Consult the source and saved command
 list for what was run. A missing event by itself cannot establish
 complete process monitoring.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

@@ -257,7 +257,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the internal change gate and [the rep
 
 At exact tag `v2.3.0`, rights are routed per file: cleared author-owned prose
 and figures are CC BY 4.0, cleared software-like artifacts are Apache 2.0, and
-excluded paths receive no grant. Later drafting states remain all-rights-reserved
-unless another exact release ledger says otherwise. The manuscript is not an
+excluded paths receive no grant. From [research-2026-12](licensing/research-2026-12.csv) onward on main,
+a separate grant covers the author's listed original text and figures
+(CC BY 4.0) and code, data and results (Apache 2.0). Outside and private
+material stays excluded. [Cite a result](research/README.md). The manuscript is not an
 invitation for unsolicited contributions. See [LICENSE.md](LICENSE.md),
 [NOTICE.md](NOTICE.md), and [CONTRIBUTING.md](CONTRIBUTING.md).

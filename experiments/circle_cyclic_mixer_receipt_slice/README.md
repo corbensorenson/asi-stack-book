@@ -42,3 +42,5 @@ Boundary:
 - does not prove runtime speed, memory scaling, hardware efficiency, training
   stability, deployment readiness, transfer, benchmark performance, or ASI
 - no chapter core claim or support state moves
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

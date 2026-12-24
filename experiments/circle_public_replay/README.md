@@ -13,3 +13,5 @@ The lane verifies a pinned Circle receipt boundary and rejects malformed or
 overclaimed downstream use. It does not vendor Circle Calculus, rerun Circle
 Lean in this repository, promote a chapter core claim, prove model quality, or
 prove deployed proof-contract transport.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

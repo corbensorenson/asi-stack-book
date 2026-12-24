@@ -83,3 +83,5 @@ digest, plus the earlier revision for two records. packets.json fixes
 ordering, pack.py reconstructs it using the cached Qwen tokenizer.
 Work with a copy when changing inputs. The same-host repeat and second
 scoring implementation do not constitute independent lab replication.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

@@ -146,3 +146,5 @@ the optimization problem and leaves several possible mechanisms open.
 Five runs reuse the same 252 images. They cannot establish a general
 distillation effect, a result on unseen writers, or an independent
 confirmation. A new question needs its own untouched evaluation.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

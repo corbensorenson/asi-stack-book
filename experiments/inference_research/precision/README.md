@@ -56,3 +56,5 @@ numerical accuracy at a matched switch count does not imply a faster
 program. See `protocol.md` for the timing counterexample. The next
 experiment should match total measured time with an optimized kernel
 and choose thresholds without looking at the rest of the batch.
+
+Reuse of listed author originals follows [LICENSE.md](../../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

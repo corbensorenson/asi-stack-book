@@ -142,3 +142,5 @@ the wrong request. A retry at 1.5 can arrive before the first attempt at
 the example bounds commitment and visibility. Extend the lag to eight
 ticks and waiting to 5 can duplicate the effect. A failed read is unknown.
 An expired grant blocks a new write even if replay would be safe.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

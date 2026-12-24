@@ -237,3 +237,5 @@ Timing, numerical ties and low-precision decisions may vary across runs.
 Each warmup follows weight verification. Data generation, model swapping,
 disk reads outside the stated boundaries and test instrumentation are
 outside the simulated service bill. Model timings are single passes.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

@@ -10,3 +10,5 @@ captions, responsive image classes, and visible non-claim boundary paragraphs.
 
 It is not a release approval, not final figure-artifact review, not a visual
 design review, and not evidence for any chapter core claim.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

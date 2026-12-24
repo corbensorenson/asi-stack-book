@@ -49,3 +49,5 @@ python3 scripts/validate_support_state_transitions.py
 - It does not promote any live chapter claim above `argument`.
 - It does not prove semantic source adequacy, proof adequacy, runtime behavior,
   benchmark performance, or any AI safety property.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

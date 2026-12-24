@@ -20,3 +20,5 @@ Boundary: this import supports only the bounded non-core claim
 prove simulator adequacy, physical feasibility, benchmark transfer, native KV
 parity, deployment readiness, live Project Theseus replay, model quality,
 economic outcome, learned generation, safety, ASI, or any chapter core claim.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

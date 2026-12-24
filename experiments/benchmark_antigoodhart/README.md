@@ -24,3 +24,5 @@ It tests only deterministic fixture semantics:
 
 It does not run a benchmark, train a policy, execute a steward agent, publish a
 release, or promote a support state.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

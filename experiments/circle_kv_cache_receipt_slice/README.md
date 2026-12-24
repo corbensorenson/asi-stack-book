@@ -8,3 +8,5 @@ theorem IDs, receipt fingerprints, command-output digests, and non-claims.
 It does not vendor Circle, rerun Circle from CI, prove deployed KV-cache
 behavior, prove serving throughput, prove memory savings, prove retrieval
 quality, or create a support-state transition.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

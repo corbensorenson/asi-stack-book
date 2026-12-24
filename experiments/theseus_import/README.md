@@ -12,3 +12,5 @@ by `scripts/validate_theseus_report.py`.
 The lane verifies a pinned report digest and schema contract. It does not vendor
 Project Theseus, rerun its local commands, promote a chapter core claim, or copy
 private training data, checkpoints, traces, prompts, or benchmark payloads.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

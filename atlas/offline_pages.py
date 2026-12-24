@@ -33,13 +33,13 @@ and run
     node explore/research.cjs . < request.json
 See explore/operations.json for inputs. In PowerShell use
     Get-Content -Raw request.json | node explore/research.cjs .
-Search accepts exact identifiers and full titles. The output includes the book
+Search accepts questions, quoted phrases, exact identifiers and full titles. The output includes the book
 revision. Inspect the cited section before relying on a discovery result.
 
 This is a reading copy of the author's current work with reference metadata.
 Existing rights remain with their respective owners. LICENSE.md and NOTICE.md
-describe the exact tagged grants. They do not extend those grants to this
-archive or to later revisions. See the included license texts for terms.
+describe the historical and December grants. Check the source paths for
+individual portions. No blanket rights in this container are granted. See the included license texts for terms.
 Compare the download SHA-256 with the public download page before opening.
 SHA256SUMS covers every other file. From this folder on macOS run
     shasum -a 256 -c SHA256SUMS

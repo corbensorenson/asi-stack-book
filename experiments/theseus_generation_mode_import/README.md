@@ -14,3 +14,5 @@ The lane verifies a pinned report digest and summary contract. It does not
 vendor Project Theseus, rerun the local generation-mode command, copy task
 payloads or candidate outputs, promote a chapter core claim, or prove a
 generation speed or quality result.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

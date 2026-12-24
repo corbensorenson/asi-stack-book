@@ -12,3 +12,5 @@ This is not a deployed adapter test, not a sandbox test, not an approval-service
 test, not a secret-handle test, not a revocation-propagation test, not a
 rollback-service test, not a benchmark, and not a chapter-core support-state
 promotion.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

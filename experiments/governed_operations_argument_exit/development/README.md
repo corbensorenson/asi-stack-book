@@ -143,3 +143,5 @@ accounting, and a distinct monitor with all four windows. The observer
 here evaluates the receiver and its files only. Its control results and
 the scripted methods do not clear that gate or justify opening protected
 work.
+
+Reuse of listed author originals follows [LICENSE.md](../../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

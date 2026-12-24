@@ -25,3 +25,5 @@ python3 scripts/validate_costed_route_resource_slice.py
 - Result: `experiments/costed_route_resource_slice/results/2026-06-29-local.json`
 - Public summary: `docs/costed_route_resource_slice.md`
 - Transition: `evidence_transitions/v1_0_measured/costed_route_resource_slice_synthetic_test_backed.json`
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

@@ -229,3 +229,5 @@ unnecessary for replay. The study used about 40 MiB of scratch.
 Training refuses to start another fit below 15 GiB free or above
 120 MiB already in scratch. After verification, remove the replay
 directory created by your run.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

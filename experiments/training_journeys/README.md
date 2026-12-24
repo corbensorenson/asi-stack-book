@@ -165,3 +165,5 @@ model remain on CPU. For a larger experiment, first choose what must
 remain fixed, such as scored tokens, wall time or memory. Changing
 hardware, context length or architecture creates a new comparison.
 Keep its protocol, costs and results separate from the saved lab.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

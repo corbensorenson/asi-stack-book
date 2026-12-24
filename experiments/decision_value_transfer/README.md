@@ -29,3 +29,5 @@ python3.12 summarize.py
 ```
 
 The [initial protocol](protocol.md), [consumer requirements](briefs.json) and [primary scorer](check.py) were frozen before collection. The [supplemental protocol](observers/protocol.md) and [observer scorer](observers/trial.py) were then frozen before the six supplemental participants started. The [book slice](book-slice.zip) holds both arms' common evidence at revision 6863bdea and its route hashes. Results describe CPython gzip and SQLite integrations studied by the book author. [CPython gzip reference](https://docs.python.org/3/library/gzip.html) · [SQLite isolation reference](https://sqlite.org/isolation.html)
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

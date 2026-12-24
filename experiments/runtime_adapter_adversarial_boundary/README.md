@@ -18,3 +18,5 @@ deployed adapter, prove sandbox isolation, prove approval-service behavior,
 prove secret-handle safety, prove policy-enforcement correctness, prove
 rollback-service behavior, prove revocation propagation, perform security
 review, or promote the Runtime Adapters chapter core claim.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

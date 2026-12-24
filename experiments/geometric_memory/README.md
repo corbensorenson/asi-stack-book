@@ -180,3 +180,5 @@ root. Existing completed files are reused with matching source digests.
 Use an empty output directory for genuine retraining. The comparison
 checks non-timing fields exactly. Do not export over the reference when
 checking a replay. Numerical and grading controls use no online services.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

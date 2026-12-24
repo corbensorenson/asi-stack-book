@@ -110,3 +110,5 @@ inputs across faults makes a population confidence interval misleading.
 The day-long scheduling rehearsal in the project checkout is separate. Its five
 receivers are fixtures. Do not infer readiness for natural maintenance
 from the shorter comparisons.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

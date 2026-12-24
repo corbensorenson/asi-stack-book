@@ -27,3 +27,5 @@ substitution, acceptance forgery, effects on rejected traces, authority excess,
 support-promotion laundering, and duplicate receipts. Its tracked result under
 `results/` is local finite consumer evidence only, not a deployed effect path or
 chapter-core promotion.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

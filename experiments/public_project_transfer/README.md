@@ -81,3 +81,5 @@ manifest identifies both the full published source and the delivered excerpt
 by SHA-256. The live verification receipt identifies the tested Pages build.
 The original participants used Codex CLI 0.171.0-alpha.13, two model
 configurations, high reasoning effort and fresh local workspaces.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

@@ -32,3 +32,5 @@ support-state transition, and does not prove search quality, retrieval quality,
 routing quality, sparse-attention quality, model quality, context length,
 throughput, latency, runtime speed, memory scaling, deployment readiness,
 transfer, benchmark performance, safety, or ASI.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

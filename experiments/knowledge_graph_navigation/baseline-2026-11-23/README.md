@@ -27,3 +27,5 @@ ordinary search on a common corpus requires a separate evaluation.
 - [Scored browser captures](scored.json)
 - [Published index census](census.json)
 - [Additional known-answer and timing controls](controls.json)
+
+Reuse of listed author originals follows [LICENSE.md](../../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

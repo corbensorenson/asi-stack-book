@@ -58,3 +58,5 @@ python3.12 experiments/knowledge_graph_navigation/agent-regression/regression.py
 ## Interpretation
 
 The benchmark tests evidence retrieval from the living book. It measures document bytes in the reading harness, not HTTP compression, wall-clock latency or model billing. The score reflects the fixed rubric and named sources. A result on this suite can catch regressions in these workflows. Findings on a substantially different workload require a fresh suite. The grade is supplied by a reviewer and the replay process checks its integrity and aggregation.
+
+Reuse of listed author originals follows [LICENSE.md](../../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

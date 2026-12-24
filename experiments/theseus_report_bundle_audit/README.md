@@ -9,3 +9,5 @@ treats it as implementation-reference evidence.
 The audit is intentionally narrow. It does not import private Project Theseus
 payloads, replay Project Theseus, reproduce benchmarks, inspect a live
 dashboard, approve public task bundles, or promote any chapter support state.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

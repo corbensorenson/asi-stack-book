@@ -52,3 +52,5 @@ curl -fsSL https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd4
 python3 check.py /tmp/asi-boolean-source.json > /tmp/asi-disagreement-scores.json
 cmp /tmp/asi-disagreement-scores.json scores.json
 ```
+
+Reuse of listed author originals follows [LICENSE.md](../../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

@@ -15,3 +15,5 @@ measurement to the raw result at the tested site revision. Run
 `python3 experiments/publication_history/test_dory_measurements.py`
 to change a lookup acceptance count in memory and confirm that both versions
 reject the altered measurement independently of the route digest.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

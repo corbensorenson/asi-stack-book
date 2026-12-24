@@ -86,3 +86,5 @@ python3 systems.py | diff - systems.csv
 ```
 
 The Git check requires a full checkout. `replay.py --freeze` rebuilds cases and `replay.py --git --truth` emits child labels. Hardware and numerical libraries can change optimization paths. The [training rows](retrain.jsonl) encode direct successes as hexadecimal bitsets. Count with `int(mask,16).bit_count()`.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

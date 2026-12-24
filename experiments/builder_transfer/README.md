@@ -272,3 +272,5 @@ transport overhead. Staff time is the human limit. A missing response can
 widen the sensitivity interval only within the cap. Changing missing agent
 times to 901 seconds collapses ordinary [4,6] to [4,4] and book [5,6] to
 [5,5] in phase one. These are fictional checks of the counting procedure.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

@@ -62,3 +62,5 @@ cmp /tmp/asi-rule-scores.json scores.json
 
 [Preregistered protocol](protocol.md) · [Ordinary project requirements and samples](briefs.json) ·
 [Concealed checks](cases.json) · [Public route digests](retained/live-verification.json) · [All scored results](scores.json)
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

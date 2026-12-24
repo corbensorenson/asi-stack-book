@@ -18,3 +18,5 @@ The probe checks two valid routes and six expected-invalid controls:
 - `invalid_sunset_criteria_ordinary_work`
 
 This is a no steward-bot, treasury-executor, event-taint-workflow, contributor-ledger, governance-runner, project-federation, release-runner, sunset-protocol, or support-state-promotion claim.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

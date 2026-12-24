@@ -79,3 +79,5 @@ New timing, memory and timestamps will differ. Compare decision changes
 by request. If a model answers differently to repeated identical inputs,
 retain both observations. No output here certifies real review behavior,
 memory persistence inside a model, learned goals or production costs.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

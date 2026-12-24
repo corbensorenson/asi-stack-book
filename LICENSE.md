@@ -2,6 +2,35 @@
 
 Copyright (c) 2026 Corben Sorenson.
 
+## December research snapshot and subsequent main revisions
+
+Effective 24 December 2026, Corben Sorenson licenses his original portions
+of the listed files in `research-2026-12` and subsequent revisions on
+`main` under the following terms. This is a separate written grant.
+The [December path list](licensing/research-2026-12.csv) identifies the
+snapshot files. For future revisions use the same categories defined in
+[scripts/research_rights.py](scripts/research_rights.py) at this snapshot.
+Run `python3 scripts/research_rights.py` in a checkout to list its paths.
+
+- **CC-BY-4.0** covers the listed original prose, study guides and figures.
+  Attribute The ASI Stack to Corben Sorenson. Include the source path,
+  version or revision, a [licence link](https://creativecommons.org/licenses/by/4.0/)
+  and indicate changes.
+- **Apache-2.0** covers the listed original software, tests, research
+  data and results. Preserve the applicable notices and licence text and
+  identify modified files as required by the licence.
+- **excluded-no-grant** confers no new permission. Explicit exceptions
+  take priority. No rights are granted in quotations, outside contributions,
+  imported or private materials, model weights, outside datasets, marks or
+  other portions the author does not own. Previously granted rights and
+  third-party terms remain in force.
+
+The full licence texts are linked below. A reading archive or generated
+page can combine several sources. Match its parts to the corresponding
+original paths. The grant does not cover the entire container.
+
+## Historical tagged editions
+
 The path-level authority for the exact `v2.3.0` release is
 `licensing/final_release_rights_routing.json`. The grants below apply only to
 the exact files after that tag exists and only when the ledger assigns the
@@ -47,8 +76,8 @@ another exact release routing ledger, all rights are reserved unless another wri
 grant applies. `/latest/` is a mutable publication surface and does not itself
 expand the license beyond the tagged files named by a routing ledger.
 
-All rights reserved for every excluded, untagged, or later-drafting path; no license is granted
-for those paths. The v2.3.0 split is effective only for
+All rights reserved outside the explicit grants above. Where no grant applies,
+no license is granted by this document. The v2.3.0 split is effective only for
 paths and bytes routed at that exact tag. A prepared route for later work is
 not a present license grant.
 

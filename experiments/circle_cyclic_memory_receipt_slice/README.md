@@ -7,3 +7,5 @@ digests, and non-claims.
 
 It does not vendor Circle, rerun Circle from CI, prove learned memory behavior,
 or create a support-state transition.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.

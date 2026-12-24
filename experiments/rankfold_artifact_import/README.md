@@ -12,3 +12,5 @@ record math and non-claim boundaries only.
 This is not a fresh benchmark run, not a deployed compressor result, not a
 codec-correctness proof, not a downstream utility test, and not a chapter-core
 support-state promotion.
+
+Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.
