@@ -62,6 +62,37 @@ HUBS = {
 }
 
 
+def research_home(out):
+    import json
+    root = '/products/evidence-registry/'
+    entries = json.loads((out.parent / root.strip('/') / 'research-studies.json').read_bytes())['comparisons']
+    top = ['Overwrite', 'Values', 'Clock', 'Audit', 'History', 'Discovery', 'E2', 'E3']
+    sections = []
+    for key in top:
+        found = [r for r in entries if r['study']==key]
+        if not found: continue
+        r = found[1] if key=='Overwrite' else found[0]
+        sections.append(f"""<li><a href="#result-{entries.index(r)}">{escape(r['question'])}</a>
+<span>{escape(r["decision"])} Next experiment — {escape(r["next_test"])}</span></li>""")
+    records = []
+    for i,r in enumerate(entries):
+        row = {k:escape(v) for k,v in r.items()}
+        records.append(f"""<details id="result-{i}"><summary>{row['study']} · {row['question']}</summary>
+<p>{row['baseline']} {row['baseline_score']} versus {row['alternative']} {row['new_score']} ({row['unit']}, n = {row['sample_size']}). {row['decision']}</p>
+<p>{row['limits']}</p><p>Try next — {row['next_test']}</p>
+<p>Cite this result · Corben Sorenson, The ASI Stack, {row['study']}, {row['date']}. <a href="{row['link']}">Source record</a></p>
+<p>Commit <code>{row['commit']}</code><br>File SHA-256 <code>{row['file_sha256']}</code></p></details>""")
+    return f"""<section class="u-research"><h2>What changed this week?</h2>
+<p>Week of 21 December 2026. A matched write control won. Asking Qwen for values reversed the order of two prompts. A period-aware vote beat a learned clock. <a href="#questions">Choose a next experiment</a>.</p>
+<p><a href="{root}results.csv" download>Comparison CSV</a> · <a href="{root}research-studies.json">Agent records</a> · <a href="/explore/search/">Search studies, notes and papers</a></p>
+<h2 id="questions">Open problems you can try</h2><ul>{''.join(sections)}</ul>
+<h2>Results that changed our minds</h2><p><a href="/explore/decisions/">Withdrawn comparisons and repairs</a> · <a href="/chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#write-admission">Match write strength</a> · <a href="/chapters/durable-semantic-memory-and-knowledge-lattices.html#field-memory">Change the output format</a></p>
+<h2>What failed?</h2><p>Always subtracting collapsed on long histories. Another reviewer family caught the same two defects. A menu of saved answers left an accuracy ceiling. <a href="/chapters/open-research-agenda-and-bibliography-plan.html#pick-a-failure">Try three scored problems</a>.</p>
+<p>Reading this week · <a href="https://arxiv.org/abs/2102.11174">corrective writes</a> and <a href="https://arxiv.org/abs/2408.02442">format restrictions</a>.</p>
+<h2>Comparisons and citations</h2><p>Check whether lower or higher is preferable. Repeated tests on one panel are dependent. Each row is a selected comparison. Open the record for other outcomes.</p>
+{''.join(records)}</section><h2>Browse the collection</h2>"""
+
+
 def install(out, book, ui):
     for slug, (title, intro, links) in HUBS.items():
         rows = ''.join(f'<li><a href="{url}">{escape(label)}</a><span>{escape(note)}</span></li>'
@@ -74,7 +105,7 @@ Then <a href="{GRAPH}?node=concept%3Aattention-head">open its graph record</a> a
 Which claim in the passage would need an experiment to establish?</p></aside>"""
         name = f'explore/{slug}/index.html'
         body = f"""<div class="u-bound u-hub"><p class="u-kicker">The ASI Stack</p>
-<h1>{title}</h1><p>{intro}</p><ul>{rows}</ul>{example}</div>"""
+<h1>{title}</h1><p>{intro}</p>{research_home(out) if slug=='research' else ''}<ul>{rows}</ul>{example}</div>"""
         target = out.parent/name
         target.parent.mkdir(exist_ok=True)
         target.write_text(front.shell(title, name, body, book, ui))
@@ -106,6 +137,9 @@ def catalogue(src, out, save, book):
     for key, title, url, kind, *_ in read(out/'directory.json')['rows']:
         if kind in ('Paper','Study','Run'):
             add(kind, title, url, key=key)
+    for i,item in enumerate(read(src/'products/evidence-registry/research-studies.json')['comparisons']):
+        add('Study',item['study']+' · '+item['question'],f'/explore/research/#result-{i}',
+            item['decision']+' '+item['limits']+' '+item['next_test'],item['study'])
     for item in read(out/'sources.json')['records']:
         add('Source', item['title'], item['path'], item['credit'], item['id'])
     for item in read(out/'downloads.json')['records']:

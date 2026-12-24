@@ -1,0 +1,21 @@
+[
+  {
+    "study": "Memory II",
+    "task_family": "Memory II",
+    "model": "synthetic network",
+    "sample_size": 2560,
+    "unit": "successful pairs",
+    "baseline": "matrix",
+    "baseline_score": 841,
+    "alternative": "learned blend",
+    "new_score": 857,
+    "direction": "higher",
+    "decision": "Below the five-point threshold.",
+    "question": "Do both branches earn their cost?",
+    "limits": "Width 96. Five fits on 512 repeated pairs. Binary control wrote at full strength.",
+    "next_test": "Retest with matched write strength.",
+    "path": "experiments/memory_transfer/results.md",
+    "commit": "5e376c227fdcdfa7ed38015566e628b3fd43022c",
+    "date": "2026-12-24"
+  }
+]

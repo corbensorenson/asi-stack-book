@@ -1,0 +1,21 @@
+[
+  {
+    "study": "Memory I",
+    "task_family": "Memory I",
+    "model": "synthetic network",
+    "sample_size": 1536,
+    "unit": "successful pairs",
+    "baseline": "delta",
+    "baseline_score": 1371,
+    "alternative": "integrated",
+    "new_score": 1220,
+    "direction": "higher",
+    "decision": "Keep the simpler rule.",
+    "question": "Does integration help delayed edits?",
+    "limits": "Three variable fits and ceiling effects.",
+    "next_test": "Extend interference length.",
+    "path": "experiments/geometric_memory/results.md",
+    "commit": "c49003bae33fc583eb56d653a8cf8acfcb573f44",
+    "date": "2026-12-24"
+  }
+]

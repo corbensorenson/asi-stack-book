@@ -1334,7 +1334,9 @@ def build_research(product_dir: Path, status: dict, inputs: ProductInputs | None
     write_json(product_dir / "research-studies.json", {
         "schema_version": manifest["schema_version"], "source_commit": status["source_commit"],
         "studies": studies, "agenda": manifest["agenda"], "independent_reports": reports,
+        "comparisons": research.comparisons(read),
     }, payload)
+    write_text(product_dir / "results.csv", read(Path("research/results.csv")).decode(), payload)
     archive = research.verifier_archive(read)
     archive_path = product_dir / "verifier-replay.zip"
     if payload is None:

@@ -1,0 +1,21 @@
+[
+  {
+    "study": "Memory III",
+    "task_family": "Memory III",
+    "model": "Qwen 4B",
+    "sample_size": 100,
+    "unit": "correct slots",
+    "baseline": "approved",
+    "baseline_score": 44,
+    "alternative": "hybrid",
+    "new_score": 47,
+    "direction": "higher",
+    "decision": "Below target. Reversed by value.",
+    "question": "Which state helps a small reader?",
+    "limits": "Forced letters on 25 logs.",
+    "next_test": "Repeat with keyed values and fresh histories.",
+    "path": "experiments/memory_fieldwork/results.md",
+    "commit": "c7250d3753a24f9221646c51b480fbf394a70b36",
+    "date": "2026-12-24"
+  }
+]

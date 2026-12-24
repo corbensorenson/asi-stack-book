@@ -46,6 +46,14 @@
  async function catalogue(text,type){
    const data=await get('collections.json');
    const phrase=text.toLowerCase().replace(/\s+/g,' ');
+   if(type==='Research'){
+     const terms=Array.from(new Set(simple(text).split(' ').filter(w=>w.length>2)));
+     const matches=data.rows.filter(r=>['Study','Source','Paper','Run'].includes(r[3])).map(row=>{
+       const words=new Set(simple([row[0],row[1],row[4]].join(' ')).split(' '));
+       return {row,hits:terms.filter(w=>words.has(w)).length};
+     }).filter(x=>x.hits).sort((a,b)=>Number(b.row[3]==='Study')-Number(a.row[3]==='Study')||b.hits-a.hits);
+     return {rows:matches.map(x=>x.row),why:'Research matches, decisions first'};
+   }
    const groups=[[],[],[],[]],seen=new Set();
    for(const row of data.rows){
      const [id,title,url,group,note]=row;

@@ -1221,7 +1221,17 @@ def publish(site, files, commit, read):
 
 Corben Sorenson’s book for people and agents building and checking AI systems. ASI means hypothetical capability far beyond human experts across many kinds of cognitive work. Edition {commit}.
 
-Check permission and the actual outcome. Keep a way to repair mistakes. Add records only if better decisions cover their cost.
+[Ask a question or quote a phrase](explore/search/). For programmatic access use [search and passage](explore/agents/#try-tools). Cite the returned revision, section heading, URL and evidence limit. For a result include its file digest. [Download the comparisons](products/evidence-registry/results.csv).
+
+Five findings to investigate
+
+1. A confidence check before erasing beat a tuned constant on three synthetic history lengths.
+2. Asking for names and values reversed Qwen’s ranking of two memory prompts on 25 logs.
+3. A simple vote beat the learned clock on repeating sequences.
+4. Twenty audits beat two hundred extra logs at one percent coverage in a simulation.
+5. Plain text led the index on 64 plan choices. Finding a page and using it correctly are separate tests.
+
+[Start with the evidence and next tests](explore/research/).
 
 - Observed. Scoped Git tied the decisions for a known repair and saved 14 receipts.
 - Proposal. Test whether a pending note helps the next owner.

@@ -100,7 +100,7 @@ HOME_STUDIES = {"scoped-git", "crossed-receiver", "verifier-rollout"}
 
 
 def input_paths(manifest: dict) -> set[Path]:
-    return {RECORDS, Path(__file__).relative_to(ROOT), Path("scripts/research_case_rows.py"),
+    return {RECORDS, Path("research/results.csv"), Path(__file__).relative_to(ROOT), Path("scripts/research_case_rows.py"),
             REPORT_TEMPLATE, *VERIFIER_PACKAGE.values(), INFERENCE_STUDY / "scores.json",
             *(ATLAS_EXAMPLE / name for name in ATLAS_EXAMPLE_FILES),
             *(DORY_STUDY / name for name in DORY_STUDY_FILES)} | {
@@ -109,6 +109,17 @@ def input_paths(manifest: dict) -> set[Path]:
         Path(item["backlog"]) for item in manifest["agenda"]} | {
         Path(item["artifact"]) for item in manifest["independent_reports"]
     }
+
+
+def comparisons(read):
+    """Preserve run history separately. These are one-row decision contrasts."""
+    rows = list(csv.DictReader(StringIO(read(Path("research/results.csv")).decode())))
+    for row in rows:
+        if not pinned_commit(row["commit"]) or not re.fullmatch("[a-f0-9]{64}", row["file_sha256"]):
+            raise ValueError("Unpinned comparison")
+        if abs(float(row["new_score"]) - float(row["baseline_score"]) - float(row["difference"])) > 1e-6:
+            raise ValueError("Incorrect score difference for " + row["study"])
+    return rows
 
 
 def freshness_work(result: dict) -> dict[str, dict]:

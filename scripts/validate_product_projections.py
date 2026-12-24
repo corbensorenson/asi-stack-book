@@ -169,7 +169,9 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
         "research-studies.json": json.dumps({
             "schema_version": manifest["schema_version"], "source_commit": source_commit,
             "studies": studies, "agenda": manifest["agenda"], "independent_reports": manifest["independent_reports"],
+            "comparisons": research.comparisons(read),
         }, indent=2, ensure_ascii=False).encode() + b"\n",
+        "results.csv": read(Path("research/results.csv")),
         "verifier-replay.zip": research.verifier_archive(read),
         "study-case-browser.js": read(Path("assets/study-case-browser.js")),
         research.AUDIT_PACKAGE: research.audit_replay_archive(manifest, read),

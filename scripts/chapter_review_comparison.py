@@ -340,6 +340,12 @@ def editorial_review() -> dict:
             if successor := TEACHING_READINGS.get(item["chapter_sha256"]):
                 item["chapter_sha256"], reason = successor
                 item["reading"] += " December 22. " + reason
+    december = json.loads((ROOT / "evidence_quality/december_24_readings.json").read_text())
+    for group in ("chapters", "owner_repairs"):
+        for item in review[group].values():
+            if successor := december.get(item["chapter_sha256"]):
+                item["chapter_sha256"], reason = successor
+                item["reading"] += " December 24. " + reason
     # Compare the complete sections, including the prerequisites moved
     # under Interfaces. The initial packet and its judgments stay fixed.
     chapters = review["chapters"]
