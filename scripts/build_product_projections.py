@@ -328,7 +328,9 @@ def page(title: str, subtitle: str, body: str, manifest_link: str, *, show_portf
 <title>{escape(title)} · The ASI Stack</title>
 <style>
 :root {{ color-scheme: light dark; --ink:#17212b; --paper:#fff; --muted:#52606d; --rule:#d8e0e8; --accent:#175b8c; }}
-@media (prefers-color-scheme:dark) {{ :root {{ --ink:#edf3f8; --paper:#10161c; --muted:#b3c0cb; --rule:#34424e; --accent:#7fc7ff; }} }}
+:root[data-theme=dark] {{ color-scheme:dark; --ink:#edf3f8; --paper:#10161c; --muted:#b3c0cb; --rule:#34424e; --accent:#7fc7ff; }}
+:root[data-theme=light] {{ color-scheme:light; }}
+@media (prefers-color-scheme:dark) {{ :root:not([data-theme]) {{ --ink:#edf3f8; --paper:#10161c; --muted:#b3c0cb; --rule:#34424e; --accent:#7fc7ff; }} }}
 * {{ box-sizing:border-box; }} body {{ margin:0; background:var(--paper); color:var(--ink); font:17px/1.58 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }}
 main {{ width:min(980px,calc(100% - 2rem)); margin:0 auto; padding:3rem 0 5rem; }}
 h1 {{ font-size:clamp(2rem,6vw,4rem); line-height:1.02; margin:.3rem 0 1rem; }} h2 {{ margin-top:2.4rem; }}

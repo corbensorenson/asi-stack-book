@@ -4,7 +4,7 @@ chapter_id: "recursive-self-improvement-boundaries"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.3 claim-proof program"
-last_updated: "2026-12-12"
+last_updated: "2026-12-24"
 primary_sources:
   - "scf"
   - "benchmaxxing"
@@ -63,6 +63,31 @@ With no delay and the cap inactive the error multiplies by $1-g$ each tick. It s
 Slow updates approach ten more closely by tick five than the delayed aggressive rule. When seven is the ceiling, fix capacity or revise the target. More feedback cannot buy those three units. This toy assumes continuous effort and an upper cap only. It models no measured path to future intelligence.
 
 [Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 27`.
+
+## When does a research gain compound? {#returns-to-research}
+
+An editor saves ten verified hours. How many *additional* hours will the next round save because those ten were freed? Count the increment separately from the stock of useful tools. A team can carry yesterday’s tool forward even as its capacity to invent new ones fades.
+
+Spend fraction $f$ of the dividend on research. Each hour buys $b$ proposed hours of future savings, of which fraction $p$ survives independent checks. With no other inputs,
+
+$$g_{t+1}=fbp\,g_t=R g_t,\qquad G_n=g_0\sum_{j=0}^{n-1}R^j.$$
+
+Multiplying the sum by $1-R$ cancels the middle terms. For $R<1$ the lifetime dividend tends to $g_0/(1-R)$. At one, equal increments accumulate linearly. Above one the increments grow geometrically. In the simulation, ten units became 2.62, 10 or 29.86 after six rounds. This is one precise meaning of accelerating takeoff. Even with $R>1$, a fixed duration per round gives no finite-time intelligence explosion. A reviewer bottleneck can lower $p$ or lengthen the round.
+
+An ordinary tool upgrade can also raise output. Freeze the tool in both arms. Let only one invest its dividend. Price the extra research and evaluate the next editor on new tasks. Compare with spending the same hours on ordinary engineering.
+
+![Increment after six rounds, starting at ten. R = 0.8 2.62, R = 1 10, R = 1.2 29.86.](../research/figures/returns-to-research.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/systems.py).
+
+**Try it.** Half the savings go back to research. Each hour buys three proposed hours and 60% survive. What is the limiting total from ten? What survival rate makes increments constant?
+
+<details>
+<summary>Worked answer</summary>
+
+The return is 0.5 × 3 × 0.6 = 0.9. The sum tends to 10 / 0.1 = 100 hours including the initial ten. A survival rate of two thirds gives a return of one. Net usable hours depend on what the team reinvests.
+
+</details>
 
 ## Chapter status
 

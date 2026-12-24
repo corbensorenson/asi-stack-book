@@ -4,7 +4,7 @@ chapter_id: "learning-theory-generalization-and-scaling-science"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-12-21"
+last_updated: "2026-12-24"
 primary_sources:
   - "simulation_scaling"
   - "ext_scaling_laws_neural_language_models_2020"
@@ -55,6 +55,33 @@ Imagine successive training scores of 70, 100, 100 and 100 percent, with test sc
 </details>
 
 [Run the example](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/worked.py) with `python3 -ISB worked.py 59`.
+
+## Two ways a training curve can fool you {#two-bends}
+
+A line through noisy observations can pass every training point and still jump when a label changes slightly. Write a design matrix as $U\Sigma V^T$. A minimum-norm fit multiplies each observed component of the label vector by $1/\sigma_i$. Small singular values amplify noise. Ridge regression replaces that multiplier by $\sigma_i/(\sigma_i^2+\lambda)$. When features and examples are nearly equal in number, compare these two fits before concluding that more features hurt.
+
+Run the following from the repository root.
+
+```bash
+python3 experiments/december_review/learning.py
+```
+
+In 21 generated regressions with 64 training examples and signal in eight coordinates, median test squared error fell from 1.02 at two features to 0.30 at eight. It reached 27.63 at 64 and fell to 0.96 at 128. Ridge with a fixed penalty of 16 scored 0.62 at the peak. This small example of [double descent](https://arxiv.org/abs/1912.02292) also tells us why celebrating the second descent alone is dangerous. Eight features still won.
+
+Now hold model size fixed. A network with one hidden layer learned addition modulo 31 from 480 of 961 ordered pairs. At step 50 it had all 480 training answers and zero held-out answers. At steps 800, 3,200 and 8,000 it got 8, 111 and 317 of the other 481. This delayed generalization resembles [grokking](https://arxiv.org/abs/2201.02177). One trajectory leaves the mechanism open. A three-line modular arithmetic function gets every item immediately. Shuffle the training targets to test whether the late rise depends on the rule.
+
+![Test error with 64 examples, unregularized. 2 features 1.02, 8 features 0.3, 56 features 2.0, 64 features 27.63, 72 features 2.49, 128 features 0.96.](../research/figures/two-bends.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/learning.py).
+
+**Try it.** For a singular value of 0.1 and penalty one, what multiplier does each fit apply to one unit of noise? Would stopping at interpolation have found the late rise in the second experiment?
+
+<details>
+<summary>Worked answer</summary>
+
+The inverse multiplies by 10. Ridge multiplies by 0.1 / 1.01, about 0.099. Stopping as soon as every training addition was correct would have missed the later generalization. Set a compute cap and reserve fresh data before comparing stopping rules.
+
+</details>
 
 ## Chapter status
 

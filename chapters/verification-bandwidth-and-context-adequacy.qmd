@@ -4,7 +4,7 @@ chapter_id: "verification-bandwidth-and-context-adequacy"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-12-19"
+last_updated: "2026-12-24"
 primary_sources:
   - "verification_bandwidth"
   - "vcm_public"
@@ -887,6 +887,31 @@ adequacy, useful error reduction, safety, or transfer. Stronger claims require
 typed obligation and evaluator semantics, executable natural attempts,
 countermodels, actual artifacts, held-out outcomes, causal ablations,
 independent implementations, reproduction, and accepted evidence transitions.
+
+## Why does one more arrival double the delay? {#queue-knee}
+
+One reviewer completes ten checks an hour on average. At nine arrivals per hour the spare slot looks reassuring. Then a hard case lands. At that load even the short jobs behind it can wait most of an hour.
+
+For a single first-come server with independent Poisson arrivals at rate $\lambda$ and exponential service at rate $\mu$, define utilization $\rho=\lambda/\mu$. In steady state the flow up from queue size $k$ equals the flow down from $k+1$. Hence $p_{k+1}=\rho p_k$. Normalizing the geometric series gives $p_0=1-\rho$ when $\rho<1$. Its mean count, including service, is $L=\rho/(1-\rho)$. Little’s law $L=\lambda W$ now gives
+
+$$W=1/(\mu-\lambda).$$
+
+From nine to 9.5 arrivals, spare capacity halves and mean time doubles. A simulation discarded the first 10,000 completions and averaged the next 100,000. With eight arrivals it gave 29.59 minutes. Budgeting only six minutes of service misses the queue. With appointments exactly 7.5 minutes apart and deterministic six-minute checks, there is no queue at that same load. Little’s law still applies. The exponential model has changed.
+
+Try measuring the age of the oldest unchecked answer alongside throughput. For bursty batches, replay the arrival times before choosing staffing.
+
+![Simulated minutes in system by arrivals per hour. 5 12.01, 8 29.59, 9 58.45, 9.5 120.71.](../research/figures/queue-knee.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/systems.py).
+
+**Try it.** At eight arrivals per hour, what service rate gives a mean total time of 15 minutes? How many jobs will be in the system on average?
+
+<details>
+<summary>Worked answer</summary>
+
+A quarter hour needs four spare checks per hour. Set the rate to twelve. Then eight arrivals per hour times one quarter hour gives two jobs including the one in service when busy. This promise is about a mean. It gives no deadline guarantee.
+
+</details>
 
 ## Chapter status
 

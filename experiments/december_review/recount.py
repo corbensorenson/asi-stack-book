@@ -173,4 +173,8 @@ def run(folder):
 
 
 if __name__ == "__main__":
+    if "--labelled" in sys.argv:
+        from labels import labelled as grade_values
+
+        sys.argv.remove("--labelled")
     run(Path(sys.argv[1]) if len(sys.argv) > 1 else HERE)

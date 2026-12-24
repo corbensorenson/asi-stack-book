@@ -4,7 +4,7 @@ chapter_id: "ai-work-surfaces-agent-harnesses-and-organizational-absorption"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "integrated argument chapter"
-last_updated: "2026-12-12"
+last_updated: "2026-12-24"
 primary_sources:
   - "ext_github_copilot_work_surfaces_2026"
   - "ext_augment_code_agent_2026"
@@ -53,6 +53,34 @@ Only the reply disappears in `lost`. The read still closes it. In `gap` the rece
 <details><summary>Trace the decision</summary>
 
 The first leaves a current grant check at the receiver. The second lets “OK” outweigh 7. If the receiver also stopped checking the grant, neither a fresh file nor a clever proposer would restore that missing protection. [Swap the worker and run the counterexamples](../reader/quickstart.html#change-worker).
+
+</details>
+
+## Give the agent a way to stop {#three-turn-agent}
+
+An assistant can inspect a draft or a schedule. Both mention Jade. Only the schedule authorizes a room. A useful loop lets the model choose a read, appends the observation and asks again. On the third turn it stops even if the model asks to keep going. The only live operation is generation. Reads address a two-entry dictionary and deliveries go into a list.
+
+```python
+from follow import agent, gateway
+actions = iter(["READ draft", "READ schedule", "ANSWER Pine"])
+trace = agent(lambda context: next(actions))
+print(gateway(trace, crash=True))
+```
+
+Run this from `experiments/december_review`. The [local Qwen runner](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/follow.py) replaces the scripted chooser with greedy generation on the accumulated context. Save each action. Never pass generated strings to a shell. Compare with reading the schedule directly, which needs one lookup and no generation.
+
+In a separate controlled replay of a valid proposal we revoked permission, changed the source revision, supplied a draft answer or lost the acknowledgement. The complete gate produced one delivery on an ordinary run, none on the three invalid runs and one after retry. Removing the retry check duplicated the last effect. At most three generation calls bounds the agent’s work. With two delivery attempts per proposal, a bound of three proposals alone still permits six effects. In this loop the first answer ends proposal generation.
+
+![Deliveries in controlled replays. Ordinary 1, Revoked 0, Stale 0, Draft 0, Retry 1, Retry, no key 2.](../research/figures/three-turn-agent.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/systems.py).
+
+**Try it.** The chooser reads the draft twice, then reads the schedule. How many deliveries occur? What if a fourth turn returns `ANSWER Pine` with permission and the schedule unchanged?
+
+<details>
+<summary>Worked answer</summary>
+
+Zero. Turn three produced a read and exhausted the budget. The fourth call gives one delivery after the gateway checks permission, revision, evidence and the delivery key. With a known file and rule, use the direct reader.
 
 </details>
 

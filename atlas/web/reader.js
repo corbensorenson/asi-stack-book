@@ -174,18 +174,21 @@
   button(options,'Smaller',()=>{size=zoom(Math.max(90,size-10));keep('atlas.size',size)});
   button(options,'Larger',()=>{size=zoom(Math.min(180,size+10));keep('atlas.size',size)});
   button(options,'Reset size',()=>{size=zoom(110);keep('atlas.size',size)});
-  button(box,'Saved passages',library);
-  citations.link(box,'/explore/backup/','Back up or restore saved work');
+  const marksMenu=document.createElement('details'), toggle=document.createElement('summary');
+  toggle.textContent='Bookmarks';marksMenu.append(toggle);box.append(marksMenu);
+  button(marksMenu,'Save current passage',()=>choose(current(),true));
+  button(marksMenu,'Saved passages',library);
+  citations.link(marksMenu,'/explore/backup/','Back up or restore saved work');
   modal.setAttribute('aria-label','Saved passages');
   panel.querySelectorAll('a[data-hop]').forEach(a=>a.addEventListener('click',()=>{
     const s=sections.find(s=>s.id===location.hash.slice(1))||current();if(s)choose(s)
   }));
-  button(box,'Export bookmarks',()=>{
+  button(marksMenu,'Export bookmarks',()=>{
     const a=document.createElement('a');a.download='asi-passages.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({schema:'passages/3',marks:marks()})]));
     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   });
   const input=document.createElement('input');input.type='file';input.accept='.json';input.hidden=true;
-  button(box,'Import bookmarks',()=>input.click());
+  button(marksMenu,'Import bookmarks',()=>input.click());
   input.onchange=async()=>{
     try{
       const file=input.files[0];if(!file||file.size>2000000)throw Error();

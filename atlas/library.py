@@ -125,6 +125,7 @@ def build(src,out,page,save,book,by,papers):
             assert paper.get('series_id') and i.startswith('governed_intelligence_')
             reason='Derived synthesis of the book. The proposed chapter targets are not bibliography assignments. This manuscript supplies no independent confirmation.'
         version=('Manuscript in edition '+book[:9] if hosted else ('arXiv '+', '.join(versions) if versions else 'Check the cited record'))
+        if not re.fullmatch(r'[0-9]{4}',year):year='Year unavailable'
         r=dict(id=i,title=title,versions=versions,aliases=sorted(set(a for a in aliases if a)),kind=kind,year=year,credit=credit,arxiv=arxiv,doi=doi,
                status=status,version=version,path=path,hosted=hosted,original=original,uses=uses,unmapped=reason,
                reuse='Attribution retained. No additional redistribution rights inferred.')
@@ -176,9 +177,18 @@ def build(src,out,page,save,book,by,papers):
 <p>{e(r['reuse'])}</p><p>{e(r['unmapped'])}</p><ol>{uses}</ol><p>{link(r['path'],'Permanent record')} · <a href="/explore/notebook/?id=source:{i}">Save source</a> · <a href="/explore/library/">Return to sources</a></p></article>'''
         page(file.removeprefix('/explore/'),'Source register',box('Source register',link('/explore/library/','Find another source')+items+'<script defer src="/explore/library.js"></script>'))
     searches=json.dumps(search,ensure_ascii=False).replace('<','\\u003c')
+    counts=collections.Counter(r['kind'] for r in records)
+    def label(k,v):
+        if k!='kind':return v
+        return {'author_architecture_composite':'Architecture overview by the author'}.get(v,v.replace('_',' ').capitalize())
     filters=''
     for k,options in [('kind',{r['kind'] for r in records}),('year',{r['year'] for r in records}),('status',{r['status'] for r in records}),('chapter',set(chapters))]:
-        filters+=f'<label>{k.title()} <select name="{k}"><option value="">All</option>'+''.join(f'<option>{e(v)}</option>' for v in sorted(options) if v)+'</select></label>'
+        def choices(values):
+            return ''.join(f'<option value="{e(v)}">{e(label(k,v))}</option>' for v in sorted(values) if v)
+        rare={v for v in options if k=='kind' and counts[v]<4}
+        opts=choices(options-rare)
+        if rare:opts+='<optgroup label="Less common sources">'+choices(rare)+'</optgroup>'
+        filters+=f'<label>{k.title()} <select name="{k}"><option value="">All</option>'+opts+'</select></label>'
     for name,title,j in [('family','Book part',9),('support','Associated chapter claim',10),('task','Task',11)]:
         options=sorted({a for row in search for a in row[j]})
         filters+=f'<label>{title} <select name="{name}"><option value="">All</option>'+''.join(f'<option>{e(v)}</option>' for v in options)+'</select></label>'

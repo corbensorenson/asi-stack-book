@@ -10,7 +10,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 HERE = Path(__file__).resolve().parent
 NOTICES = ('LICENSE.md', 'NOTICE.md', 'licenses/CC-BY-4.0.txt', 'licenses/Apache-2.0.txt')
 # Public book projections, never a recursive archive of a checkout or deployment.
-DATA = ('operations.json', 'lookup.py', 'research.cjs', 'calculator.json', 'downloads.json',
+DATA = ('words-*.json', 'operations.json', 'lookup.py', 'research.cjs', 'calculator.json', 'downloads.json',
         'claims.json', 'frontier.json', 'reviews.json', 'evidence-*.json',
         'integrity/*.json', 'addresses/*.json', 'citations/*.json', 'records/*.json',
         'sources/*.json', 'guides/*.json')

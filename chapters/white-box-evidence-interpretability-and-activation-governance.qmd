@@ -4,7 +4,7 @@ chapter_id: "white-box-evidence-interpretability-and-activation-governance"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.5 source-role and method-comparison integrated reader chapter"
-last_updated: "2026-12-19"
+last_updated: "2026-12-24"
 primary_sources:
   - "deterministic_capability_compilation"
   - "kernel_english_residual_compiler"
@@ -71,6 +71,31 @@ On eight such objects the probe misses all eight, reconstruction error rises to 
 </details>
 
 [Run `python3 -ISB lessons.py`](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/lessons.py) or [inspect the saved counts](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/decision_studies/lessons.json).
+
+## Can you read something the classifier mostly ignores? {#patch-the-probe}
+
+Give a network six independent Gaussian inputs. The sign of the first is the label. The second is irrelevant by construction. Train a twelve-unit hidden layer, freeze it, then train two logistic probes on the hidden vectors. They predict the first and second signs on 1,013 and 854 of 1,024 new examples. The second probe has discovered information about a feature the task never asked for.
+
+Make a matched twin by flipping exactly one input sign. Replace the entire hidden vector with its twin’s activation and run the original output layer. Flipping the first coordinate changed 1,004 decisions. Flipping the second changed 14. A raw-input rule reading the first sign would get every label and move on no irrelevant intervention. This comparison separates a decodable fact from a reliable behavioral dependence.
+
+Now fit a sparse autoencoder with 24 rectified features on the training activations. Its loss adds 0.02 times mean activation to reconstruction error. On held-out inputs about eight features were active per example with mean squared reconstruction error 0.00202. Choose the feature with largest absolute training covariance with each sign. Patch that coordinate alone, keeping the reconstruction residual fixed. For decoder column $d_j$ use
+
+$$h'=h+d_j(z_j^{\rm twin}-z_j).$$
+
+The two single-feature patches changed 41 and zero decisions. Even excellent reconstruction can distribute the relevant information across features. A small patch effect leaves redundancy, poor feature choice and a distribution shift in the patched states open. [Sparse feature extraction](https://arxiv.org/abs/2309.08600) and a causal test answer different questions.
+
+![Held-out decisions changed out of 1,024. First sign, all 1004, Second sign, all 14, First, one feature 41, Second, one 0.](../research/figures/patch-the-probe.svg)
+
+[Inspect the run and change an assumption](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/december_review/learning.py).
+
+**Try it.** A decoder column is (2, −1). Its activation goes from 0.3 to 0.8. What do you add to the original hidden state? Why preserve the residual?
+
+<details>
+<summary>Worked answer</summary>
+
+Add (1, −0.5). Reconstructing the whole vector would also discard whatever the autoencoder failed to reconstruct. Either change could then explain a flipped decision. A useful control patches the feature with its own value and checks that every output stays fixed.
+
+</details>
 
 ## Chapter status
 
