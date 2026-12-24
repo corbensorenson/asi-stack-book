@@ -110,5 +110,3 @@ variation only. Cells reuse random numbers. The 256 settings are neither
 independent replications nor 256 tests of real-world policies. The index
 extract `summary.json` contains fourteen example settings per workload.
 The full grid, price sweep and blind-source control are in the two archives.
-
-Reuse of listed author originals follows [LICENSE.md](../../LICENSE.md). CC BY 4.0 covers listed prose and figures. Apache 2.0 covers listed software, data and results. Exclusions apply.
