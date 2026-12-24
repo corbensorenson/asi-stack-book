@@ -46,13 +46,12 @@ async function verify(name){
      await page.waitForFunction(()=>document.querySelector('#question').value==='Shaw'&&document.querySelector('#hits h2 a'));
      const start=attempts.length;
      await search(first,literal?'reader/':'Passage');
-     const original=literal?null:await page.locator('#hits h2 a').first().getAttribute('href');
+     const original=await page.locator('#hits h2 a').first().getAttribute('href');
      await search(second,'');
      await page.goBack();
      await page.waitForFunction(([text,url,selector,literal])=>document.querySelector('#question').value===text&&
        document.querySelector(selector).value===(literal?'reader/':'Passage')&&
-       (literal?document.querySelector('#search-status').textContent.startsWith('No matching record'):
-         document.querySelector('#hits h2 a')?.getAttribute('href')===url),[first,original,selector,literal]);
+       (document.querySelector('#hits h2 a')?.getAttribute('href')===url),[first,original,selector,literal]);
      await page.goForward();
      await page.waitForFunction(t=>document.querySelector('#question').value===t,second);
      await page.goBack();await page.goBack();
@@ -62,7 +61,7 @@ async function verify(name){
      // A new result can activate another local font or refresh the tab icon.
      const dynamic=attempts.slice(start).filter(x=>x!=='/explore/stack.svg'&&!/^\/explore\/fonts\/[a-z0-9-]+\.woff2$/i.test(x));
      assert.ok(dynamic.some(x=>x.endsWith('.json')));
-     if(literal)assert.deepEqual(dynamic,['/reader/search.json']);
+     if(literal)assert(dynamic.every(x=>/^\/explore\/(integrity\/\d+|words-(reader|book))\.json$/.test(x)),dynamic.join(','));
      else assert.deepEqual(dynamic.filter(x=>!x.startsWith('/explore/')||!x.endsWith('.json')),[]);
      await page.close();
    }

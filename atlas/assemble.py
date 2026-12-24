@@ -241,13 +241,12 @@ def build(src, dest, manifest, history=None, baseline=None, preview=None, prior=
         content=path.read_text()
         control='<label><input type="radio" name="mode" value="leads"> Suggested readings</label>'
         require(content.count(control)==1,'Review search profile')
-        path.write_text(content.replace(control,'').replace(
-            'The text index loads','Suggestions for open-ended questions are unavailable. The text index loads'))
+        path.write_text(content.replace(control,''))
         path=out/'agents/index.html'
         content=path.read_text().replace('Why do two Gemma models need different caches?', 'asi-is-a-stack-not-a-model#core-claim')
-        path.write_text(content.replace('In the installed app,','Search here accepts an exact identifier or full title. For wording within a volume use <a href="/explore/search/">book text search</a>. In the installed app,').replace('lookup.py . "Shaw"', 'lookup.py . "asi-is-a-stack-not-a-model#core-claim"'))
+        path.write_text(content.replace('In the installed app,','Search here accepts questions, quoted phrases and exact IDs. You can also use <a href="/explore/search/">book text search</a>. In the installed app,').replace('lookup.py . "Shaw"', 'lookup.py . "asi-is-a-stack-not-a-model#core-claim"'))
         release=read(out/'release.json')
-        save(out/'release.json',dict(release,search='literal-and-identifiers'))
+        save(out/'release.json',dict(release,search='bm25-and-identifiers'))
     if pages_site:
         public_pages.prepare(src, dest, BOOK, originals)
     addresses.bind(out,save,BOOK,reading=reading,frontend=ui)
@@ -372,11 +371,11 @@ def pages(src,out,nodes,ui,models,volumes):
 <p>Full retention raises the common local cost to 2,560 MiB. The totals are {payload["full"][0]:,} and {payload["full"][1]:,} MiB. Neither fits. Test an early amendment and ask for an exact quotation before making any judgment about retrieval quality.</p></details>
 <h2>Make the decision reproducible</h2><p><a id="launch" href="{launch}">Open the pair with these settings</a> and export the comparison. The general calculator declines the specialized Gemma 4 estimate. The exercise above adds explicit array assumptions. Its allocation is illustrative.</p>
 <p>Save <a href="/architecture/compare.py" download>compare.py</a>, <a href="/architecture/layers.json" download>layers.json</a> and <a href="/architecture/sources.json" download>sources.json</a> alongside the export. Run <code>python3 -ISB compare.py --verify comparison.json</code> to check the profile and exchange.</p><p><a href="/{investigation['reader']}">Return to the exact Reader passage</a> · <a href="/architecture/#branches">Read the derivation</a> · <a href="/explore/notebook/?id=gemma-budget">Save a prediction</a></p></div>''')
-    text_pins=json.dumps({k:sha((src/(k+'search.json')).read_bytes()) for k in ('','reader/','papers/')})
+    import ranking
+    ranking.build(src,out,BOOK,save)
     page('search/index.html','Search','''<div class="wrap page story"><h1>Search the book</h1>
-<p>Search titles, headings, definitions, studies, papers and graph records together. For exact wording inside a chapter or paper, choose one volume. The text index loads when you submit. Searches stay in this tab.</p>
-<script type="application/json" id="text-pins">'''+text_pins+'''</script>
-<form id="ask"><label for="question">Text or exact identifier</label><input type="search" maxlength="320" id="question" autocomplete="off" disabled class="field" required placeholder="Enter a phrase or passage ID"><fieldset id="find-mode"><legend>Look in</legend>
+<p>Search titles, headings, definitions, studies, papers and graph records together. Ask a question or put exact wording in quotation marks. The best matching section represents each page. Choose a type for a catalogue lookup. The text index loads when you submit. Searches stay in this tab.</p>
+<form id="ask"><label for="question">Text or exact identifier</label><input type="search" maxlength="320" id="question" autocomplete="off" disabled class="field" required placeholder="Ask a question or enter a passage ID"><fieldset id="find-mode"><legend>Look in</legend>
 <label><input type="radio" name="mode" value="text" checked> Search by words</label>
 <label><input type="radio" name="mode" value="exact"> Find an exact ID</label>
 <label><input type="radio" name="mode" value="leads"> Suggested readings</label></fieldset>

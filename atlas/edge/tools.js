@@ -1,6 +1,6 @@
 // Shared read-only research operations. Only generator-owned IDs resolve to resources.
 const operations={
-  search:[trustedEdition.reading?'Find an exact book identifier or full title. Use the book text search for phrases.':'Find a lesson or identify missing evidence',{query:'string'}],
+  search:[trustedEdition.reading?'Ask a question, quote a phrase or look up an exact book ID.':'Find a lesson or identify missing evidence',{query:'string'}],
   passage:['Read one public passage by volume and heading ID',{id:'string'}],
   inspect_claim:['Read the qualification and next test of a claim, study or forecast',{id:'string'}],
   trace_correction:['Trace a claim or decision by id. Omit id for the baseline correction.',{}],
@@ -53,12 +53,16 @@ async function research(name,args,book,read){
     if(!q)throw Error('Invalid arguments');
     const d=trustedEdition.reading?{lessons:{}}:await local('seek.json');
     const {gap,rows,why}=trustedEdition.reading
-      ? {rows:await addresses(q,local),why:'Exact address',gap:'Exact identifiers and full titles only. Use book text search for phrases.'}
+      ? await wordIndex.ranked(q,local)
       : await resolveQuery(q,d,local);
     const start=args.offset??0;
     if(start<0||start&&start>=rows.length)throw Error('Invalid arguments');
     const matches=rows.slice(start,start+20).map(r=>({...metadata(r),signal:why,lesson:d.lessons[r[0]]}));
     return {...answer(matches[0]?.url||'/agent-index.json',matches,gap||(matches.length?'Leads only. Read the source before citing.':'No matching record.'),'Follow a result with the indicated revision.'),total:rows.length,nextOffset:rows.length>start+20?start+20:null};
+  }
+  if(name==='passage'&&args.id.startsWith('text:')){
+    const row=await wordIndex.passage(args.id,local);
+    return answer(row.url,row,'Search transcript. Check equations and tables in the original.','Read the linked section before citing.');
   }
   if(name==='passage'||name==='inspect_claim'){
     const rows=await addresses(args.id,local);

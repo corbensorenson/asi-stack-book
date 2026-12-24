@@ -16,6 +16,7 @@
    h.append(link(worked?title+' · Worked explanation':title,url));li.append(meta,h);
    if(worked)li.append(link('Try it first',url.slice(0,-8)));
    info.textContent=lesson?lesson[1]+'. Compare with '+lesson[2]+'. '+lesson[3]+' '+lesson[4]+'.':hint;
+   if(type==='Text')info.className='match-extract';
    li.append(info);
    if((type==='Passage'||type==='Essay')&&row[7]){
      const notes=document.createElement('div');
@@ -30,7 +31,7 @@
    results.append(li);
  }
  const mode=form.elements.mode,volume=form.elements.volume;
- const pins=JSON.parse(document.getElementById('text-pins').textContent);
+
  function controls(){
    document.getElementById('within-label').hidden=mode.value!=='text'||volume.value!=='all';
    kind.hidden=mode.value!=='leads';volume.hidden=mode.value!=='text';
@@ -60,31 +61,6 @@
    });
    return {rows,why:'Literal match',gap:!rows.length&&type?'No matching '+type.toLowerCase()+' records. Try every type or choose a volume for full text.':''};
  }
- // Filter the selected Quarto volume in its existing document order.
- async function literal(text,prefix){
-   if(!Object.hasOwn(pins,prefix))throw Error('Unknown volume');
-   const path='/'+prefix+'search.json';
-   if(!resources.has(path))resources.set(path,(async()=>{
-     const response=await fetch(asiMount+path);if(!response.ok)throw Error('No index');
-     const bytes=await response.arrayBuffer();
-     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
-     if(hash!==pins[prefix])throw Error('Wrong edition');
-     return JSON.parse(new TextDecoder().decode(bytes));
-   })().catch(err=>{resources.delete(path);throw err}));
-   const docs=await resources.get(path),found=[],phrase=text.toLowerCase();
-   for(const item of docs){
-     const pos=(item.text||'').toLowerCase().indexOf(phrase);
-     if(pos===-1&&!(item.title||'').toLowerCase().includes(phrase))continue;
-     // Quarto indexes also contain shared product records and links into
-     // sibling volumes. A volume filter must apply to the destination.
-     const url=new URL(item.href,location.origin+'/'+prefix);
-     if(url.origin!==location.origin||!url.pathname.startsWith('/'+prefix))continue;
-     if(!prefix&&/^\/(?:products|reader|papers)\//.test(url.pathname))continue;
-     const start=Math.max(0,pos-64);
-     found.push([item.objectID,item.section||item.title,url.pathname+url.hash,'Text',(item.text||'').slice(start,start+250)]);
-   }
-   return {rows:found,why:'Literal match'};
- }
  let run=0;
  async function search(){
    const seq=++run,query=q.value.trim(),v=key(query),lower=query.toLowerCase();
@@ -101,8 +77,8 @@
        if(exact){
          const rows=await addresses(query,get);
          reply={rows,why:'Exact address',gap:!rows.length?'Unknown identifier in this edition. Check spelling or browse the source and study indexes.':rows.length>1?'Ambiguous address. Check the identity before citing.':''};
-       }else if(volume.value==='all')reply=await catalogue(query,within.value);
-       else reply=await literal(query,volume.value);
+       }else if(volume.value==='all'&&within.value)reply=await catalogue(query,within.value);
+       else reply=await wordIndex.ranked(query,get,volume.value);
      }
      const {gap,rows:selected,why,change}=reply;
      if(seq!==run)return;

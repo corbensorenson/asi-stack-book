@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
 const [base,site]=process.argv.slice(2);
 assert.equal(new URL(base).hostname,'127.0.0.1');
 const rev=JSON.parse(fs.readFileSync(site+'/explore/release.json')).source_commit;
-const ids=['asi-is-a-stack-not-a-model#core-claim','claim:governed-usefulness.held-out-local-policy-effect','asi-is-a-stack-not-a-model#missing', 'I cannot find this nonce record 8277',
+const ids=['asi-is-a-stack-not-a-model#core-claim','claim:governed-usefulness.held-out-local-policy-effect','asi-is-a-stack-not-a-model#missing', '"unlisted nonce record 8277"',
  'governed-usefulness.held-out-local-policy-effect','replay.zip','replay.zi','train.py'];
 const expected=[1,1,0,0,1,2,0,1];
 const python=JSON.parse(execFileSync('python3',['-ISB',site+'/explore/lookup.py',site,...ids])).queries;
@@ -27,7 +27,7 @@ try{
  await p.fill('#question',ids[2]);await p.click('#ask button');await p.locator('#search-status').filter({hasText:'Unknown identifier'}).waitFor();
  await p.goto(base+'explore/search/#q=Shaw');await p.locator('#hits h2 a').first().waitFor();
  assert(!requests.some(s=>s.includes('/seek.json')||s.includes('verification')||s.includes('8277')));
- console.log('Browser literal, exact, negative and legacy fragment. No discovery fetch.');
+ console.log('Browser ranked, exact, negative and legacy fragment. No discovery fetch.');
  await p.goto(base+'chapters/asi-is-a-stack-not-a-model.html',{waitUntil:'networkidle'});
  assert(!requests.some(s=>s.includes('/mermaid.min.js')));
  await p.locator('pre.mermaid-js').first().evaluate(el=>el.parentElement.scrollIntoView());

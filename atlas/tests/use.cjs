@@ -13,7 +13,7 @@ const errors=[],results=[],interactions=[],prints=[];
  if(reading){
    assert.equal(new URL(base).hostname,'127.0.0.1');
    const release=await (await ctx.request.get(base+'explore/release.json')).json();
-   assert.equal(release.search,'literal-and-identifiers');
+   assert.equal(release.search,'bm25-and-identifiers');
    paths.push('papers/answerability_atlas_synthesis.html','papers/circle_screening.html');
  }
  await ctx.route('https://**/*',r=>r.abort());

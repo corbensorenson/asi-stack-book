@@ -29,7 +29,7 @@ def audit(root,src,auditdir,output):
     require(set(data)|{'explore/manifest.json'}=={p for p,_ in files(root)},'unlisted files')
     require(release['release']==read(root/'explore/release.json'),'wrong edition')
     projected = {}
-    if release['release'].get('search') == 'literal-and-identifiers':
+    if release['release'].get('search') == 'bm25-and-identifiers':
         import source_delivery
         projected = source_delivery.outputs(src, root, BOOK)
     def parse(doc):

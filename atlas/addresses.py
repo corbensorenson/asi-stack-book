@@ -266,7 +266,7 @@ def bind(out,save,book,reading=False,frontend=None):
     folders=['explore','explore/terms','explore/addresses','explore/landing','explore/senses',
              'explore/sources','explore/records','explore/guides','explore/citations']
     for path in ['senses/*.json','guides/*.json','terms/*.json','landing/*.json','topics.json','citations/*.json','citation-index.json','seek.json','addresses/*.json','records/*.json','frontier.json','claims.json','reviews.json','evidence-*.json',
-                 'sources.json','sources/*.json','calculator.json','downloads.json','paths.json','history.json','history-v6.json','history-preview.json','history-v9.json','history-v11.json','history-v29.json','history-v31.json','directory.json','bookmark-map.json','collections.json']:
+                 'sources.json','sources/*.json','calculator.json','downloads.json','paths.json','history.json','history-v6.json','history-preview.json','history-v9.json','history-v11.json','history-v29.json','history-v31.json','directory.json','bookmark-map.json','collections.json','words-*.json']:
         for f in out.glob(path):
             name=f.relative_to(out.parent).as_posix()
             directory,_,base=name.rpartition('/')
@@ -284,7 +284,7 @@ def bind(out,save,book,reading=False,frontend=None):
         save(f,dict(book=book,entries=row))
         pins[k]=sha256(f.read_bytes()).hexdigest()
     binding=json.dumps(dict(book=book,frontend=frontend,reading=int(reading),pins=pins,folders=folders,searchDigest="base64",buckets=search_buckets,sectionBuckets=section_buckets,library=int((out/'sources.json').exists())),sort_keys=True,separators=(',',':'))
-    js='const trustedEdition='+binding+';\n'+(here/'web/resolve.js').read_text()
+    js='const trustedEdition='+binding+';\n'+(here/'web/resolve.js').read_text()+'\n'+(here/'web/rank.js').read_text()
     (out/'resolve.js').write_text(js)
     (out/'citations.js').write_text('const citations=(()=>{\n'+js+(here/'web/citations.js').read_text()+'\nreturn citations;})();\n')
     api=(out/'calculator.js').read_text()+js+(here/'edge/tools.js').read_text()

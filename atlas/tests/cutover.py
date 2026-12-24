@@ -38,7 +38,7 @@ def rehearse(bundle, candidate, out):
     assert release['book'] == source['source_commit']
     assert release['book_pin'] == hashlib.sha256((bundle/'tested-site-bundle.json').read_bytes()).hexdigest()
     manifest = json.loads((site/'explore/manifest.json').read_bytes())
-    assert manifest['release']['search'] == 'literal-and-identifiers'
+    assert manifest['release']['search'] == 'bm25-and-identifiers'
     assert manifest['release']['canonical'] == PAGES
     assert manifest['release']['access'] == 'owner-only'
     assert b'Disallow: /' in (site/'robots.txt').read_bytes()
