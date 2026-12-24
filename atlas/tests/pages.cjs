@@ -78,6 +78,8 @@ try{
  console.log('Opening screen, cold browser, requests and uncompressed bytes',home.length,bytes);
  assert(home.length<=16&&bytes<950000,'Defer heavy book resources until requested');
  assert.equal(await p.title(),'The ASI Stack');
+ await visit('latest/preface.html');
+ assert(await p.locator('#atlas-bar').isVisible());
  for(const name of ['read','learn','reference','systems','research','build','agents','notes','library','backup','map','kits','notebook','evidence','train','move']){
    await visit('explore/'+name+'/');
    assert(await p.locator('h1').count(),name);

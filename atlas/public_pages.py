@@ -142,7 +142,9 @@ def complete_sitemap(root):
 
 # Rebase navigation attributes only. Leave examples, frozen citations and
 # original machine inputs unchanged. Static links work with scripts disabled.
-LINK = re.compile(r"""(<[a-zA-Z][^<>]*?\s(?:href|src|poster|action|formaction)=["'])(/(?!/)|(?:\.\./)+(?=explore/))""",re.I)
+# A root-level page can use a bare explore/ path. Its identical latest/
+# copy must also load the shared reader assets from the project root.
+LINK = re.compile(r"""(<[a-zA-Z][^<>]*?\s(?:href|src|poster|action|formaction)=["'])(/(?!/)|(?:\.\.?/)*(?=explore/))""",re.I)
 
 
 def mount(root):

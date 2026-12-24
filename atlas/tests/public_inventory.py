@@ -143,6 +143,10 @@ def audit(src,root):
         doc=Document(body.decode())
         ids[name]=doc.ids
         links.extend((name,*x) for x in doc.links)
+        # Identical HTML resolves relative URLs against two different bases.
+        alias = 'latest/'+name
+        if alias in files:
+            links.extend((alias,*x) for x in doc.links)
         counts['documents']+=1
         counts['references']+=doc.references
     for path in src.rglob('*'):
