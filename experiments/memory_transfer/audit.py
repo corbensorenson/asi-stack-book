@@ -177,6 +177,28 @@ def collapse(data):
                         "routing mismatch",
                     )
                     t["route"][k] = [mask.count("1")] + change(base, correct(s, g))
+    g = data["cases"]["96"]["gold"]
+    for w in (96, 384):
+        for seed in SEEDS:
+            name = f"{w}-fusion-{seed}"
+            base = pairs(raw[name]["scores"]["96"]["pred"]["3"], g)
+            for a in ("memory", "mean", "local", "oracle", "all", "llg", "damp"):
+                other = raw[f"{w}-{a}-{seed}"]["scores"]["96"]["pred"]["3"]
+                rows[name].setdefault("retrained", {})[a] = change(
+                    pairs(other, g), base
+                )
+    require(data["native"]["source"] == data["sources"]["head.cpp"], "wrong kernel")
+    expected_order = [
+        (w, a, b)
+        for w in (96, 384)
+        for a in ("fusion", "llg")
+        for b in (32, 8, 4, 4, 8, 32)
+    ]
+    require(
+        [(r["width"], r["arm"], r["bits"]) for r in data["native"]["runs"]]
+        == expected_order,
+        "sweep order",
+    )
     native = {}
     for run in data["native"]["runs"]:
         w, a, b = run["width"], run["arm"], run["bits"]
@@ -213,10 +235,15 @@ def collapse(data):
             match=2048 - mismatches,
             flips=sum(x != y for x, y in zip(reference, run["pred"])),
             correct=sum(correct(run["pred"], gold)),
+            repairs=change(correct(reference, gold), correct(run["pred"], gold))[1],
+            losses=change(correct(reference, gold), correct(run["pred"], gold))[2],
         )
         key = f"{w}-{a}-{b}"
         if key in native:
-            require(native[key]["pred"] == run["pred"], "native repeat")
+            require(
+                native[key]["pred"] == run["pred"] and native[key]["metrics"] == entry,
+                "native repeat",
+            )
             native[key]["trials"].extend(trials)
         else:
             native[key] = dict(metrics=entry, pred=run["pred"], trials=trials[:])
@@ -242,6 +269,14 @@ def collapse(data):
     )
     for bench in cost["costs"]:
         name = "{width}-{arm}-{seed}".format(**bench)
+        require(
+            bench["arm"] in ("fusion", "llg")
+            and all(
+                0 < v < math.inf
+                for v in [*bench["times"].values(), bench["stream"]["ms"]]
+            ),
+            "timing values",
+        )
         require(
             bench["stream"]["pred"] == raw[name]["scores"]["96"]["pred"]["3"],
             "streaming outputs",
@@ -270,7 +305,7 @@ def compare(rows, a, b):
     )
 
 
-def assemble():
+def collect():
     def get(file):
         return json.loads((OUT / file).read_bytes())
 
@@ -281,6 +316,11 @@ def assemble():
         cost=get("cost.json"),
         sources={f: digest((HERE / f).read_bytes()) for f in FILES},
     )
+    return data
+
+
+def assemble():
+    data = collect()
     result = collapse(data)
     packed = gzip.compress(
         json.dumps(
@@ -304,6 +344,24 @@ def read():
 
 if __name__ == "__main__":
     out = assemble() if "--pack" in sys.argv else read()
+    if "--replay" in sys.argv:
+        new = collect()
+        collapse(new)
+        ref = json.loads(gzip.decompress(PACK.read_bytes()))
+        for d in [new, ref]:
+            d["runs"].sort(
+                key=lambda z: tuple(z["meta"][k] for k in ("width", "arm", "seed"))
+            )
+            for r in d["runs"]:
+                r["meta"].pop("seconds")
+            d["cost"]["repeat"].pop("seconds")
+            for t in d["cost"]["costs"]:
+                t.pop("times")
+                t["stream"].pop("ms")
+            for r in d["native"]["runs"]:
+                r.pop("trials")
+        require(new == ref, "recomputed records differ outside timing and counters")
+        print("Recomputed records match")
     print(out["controls"], out["budgets"])
     for a, b in [
         ("fusion", "memory"),
