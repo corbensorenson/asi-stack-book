@@ -194,6 +194,61 @@ path. Check its [streaming equivalent](https://github.com/corbensorenson/asi-sta
 before budgeting a deployment. The measured batch times include the
 parallel computation.
 
+## How much memory did four bits save? {#cache-fieldwork}
+
+Suppose the weights are already four-bit. Are the keys and values also
+four-bit? Check what the runtime allocated. In our Qwen3 4B run, a
+single 1,024-token prefix occupied
+
+$$
+36 \times 8 \times 128 \times 2 \times 2 \times 1{,}024
+= 150{,}994{,}944\ \text{bytes}.
+$$
+
+That is 36 layers, eight KV heads, 128 numbers per head, keys and
+values, two bytes per number. **Predict the packed size.** Each group
+of 64 numbers needs a two-byte scale and a two-byte bias. Four-bit
+codes therefore use $32+4=36$ bytes for every 128. The prediction
+is $144 \times 36/128=40.5$ MiB.
+
+**What would you spend 72 MiB on?** We filled an ordinary cache with a
+[handoff log](../chapters/durable-semantic-memory-and-knowledge-lattices.qmd#field-memory)
+and unrelated reading material. We transformed that same cache six ways
+before asking four questions. Across 20 logs from ten families, changing
+the method could fix an answer, break one or exchange two wrong answers.
+
+| Cache after prefill | MiB | Right / 80 | Fixed | Broke |
+|:--|--:|--:|--:|--:|
+| Ordinary | 144 | 32 | 0 | 0 |
+| Eight bits | 76.5 | 19 | 4 | 17 |
+| Four bits | 40.5 | 22 | 12 | 22 |
+| Latest 512 positions | 72 | 14 | 3 | 21 |
+| Reserve positions, then fill to 512 | 72 | 40 | 22 | 14 |
+| Four-bit past, exact last 256 | 66.375 | 30 | 2 | 4 |
+
+**Try the accounting.** Four bits changed 59 letters. Of those,
+$59-12-22=25$ went from one wrong answer to another. The first changed
+letter can affect the rest. The mixed method changed only eleven. It
+unpacks older rows when reading and stores new ones at ordinary precision.
+The fully quantized paths also quantize new rows and use different
+attention kernels. These comparisons measure whole implementations.
+
+At 72 MiB, reserving the opening instructions and neighborhoods of
+queried names beat keeping only recent text. That policy knew the
+question at eviction time. Would you still pick it for an unknown next
+user? Hide the future query and test again before deciding.
+
+**Budget for the peak.** On one log padded to 16,384 tokens with
+repeated archive text, four bits shrank the prefix cache from 2,304
+to 648 MiB. Yet the common prefill alone took 164 seconds. Peak MLX
+allocation during the comparison reached 6.7 GiB with the model and
+shared buffers. Rebuilding from typed events and reading a short prompt
+took 1.42 seconds because it skipped the archive entirely. That shortcut
+requires reliable separation of events from background text. One log
+can expose a cost without establishing long-context accuracy.
+
+[Inspect all five lengths, allocation after the question and timing](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/memory_fieldwork/results.md).
+
 ## Catch a cache that lies {#cache-equivalence}
 
 Take a deterministic model in evaluation mode. Turn off random sampling.

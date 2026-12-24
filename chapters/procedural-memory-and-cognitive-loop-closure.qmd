@@ -4,7 +4,7 @@ chapter_id: "procedural-memory-and-cognitive-loop-closure"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 claim-proof program"
-last_updated: "2026-12-20"
+last_updated: "2026-12-24"
 primary_sources:
   - "cognitive_loop_closure"
   - "rmi"
@@ -313,6 +313,44 @@ comparisons. These give no common price for model work and engineering.
 format. Ignoring that warning reduced the score to 42. The program
 designer supplied the rule to hold those cases. To test a reusable skill,
 change the structure of the problem as well as the names on the tickets.
+
+### What should survive a restart? {#restart-rule}
+
+A software team marks changes *amber*, *moss* or *opal*. Twelve audited
+examples show which entries it kept. Every amber entry survived. None
+of the others did. On a research team, opal means keep. Would you give
+the next assistant the old examples, an instruction, or a lookup
+function? What must be part of the key?
+
+**Try a cold start.** In a [five-setting experiment](https://github.com/corbensorenson/asi-stack-book/tree/main/experiments/memory_fieldwork)
+a program grouped the examples by setting and code. It required
+consistent verdicts within each group. We saved the resulting rules,
+closed the process and applied them to new names. With the setting in
+the key, the program could execute the rules directly and got all 100
+decisions right. We also gave the same four questions per log to a
+fresh Qwen3 4B process.
+
+| What Qwen received with the coded log | Right / 100 | Wrong value | Unknown on a known key |
+|:--|--:|--:|--:|
+| No prior examples | 27 | 51 | 22 |
+| All twelve examples | 30 | 57 | 13 |
+| Three matched examples | 31 | 51 | 18 |
+| Recovered rule | 29 | 57 | 14 |
+| Deliberately wrong rule | 24 | 54 | 22 |
+
+**Would you keep the instruction?** Against no examples, it fixed ten
+answers and spoiled eight. It also raised wrong assertions by six.
+If a wrong value costs twice as much as an unnecessary unknown, the
+loss goes from $2(51)+22=124$ to $2(57)+14=128$. Under that price,
+even the two extra correct answers leave the reader worse off.
+
+Reversing the field layout with the recovered rule gave 31 right and
+62 wrong assertions. This exercise tests an external mapping learned
+from consistent examples with a fixed vocabulary. The model weights
+never changed. If the teams exchange codebooks tomorrow, invalidate the
+old mapping and check a new example before applying it. Compare the
+[original handoffs](durable-semantic-memory-and-knowledge-lattices.qmd#field-memory)
+with the [restart records](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/memory_fieldwork/results.md).
 
 ### Which 33 would you keep? {#which-33}
 

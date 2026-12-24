@@ -4,7 +4,7 @@ chapter_id: "durable-semantic-memory-and-knowledge-lattices"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-12-19"
+last_updated: "2026-12-24"
 primary_sources:
   - "qcsa_whitepaper"
   - "vcm_public"
@@ -393,6 +393,71 @@ took about 65 µs. Neither approach avoided reading the text into the
 model again. To investigate that cost, measure prompt cache hits and
 invalidation at the model boundary. The replay download also gives
 the bills after 1, 5, 10 and 25 questions.
+
+### Which change took effect? {#field-memory}
+
+The approved branch for Aspen profile changed from stable to canary.
+Someone then proposed legacy. The reviewer rejected it. What should a
+release assistant report? Now move that rejection to a different service.
+Then put it back and change *rejected* to *approved*.
+
+The three answers are **canary, canary, legacy**. A reader that always
+takes the last mention fails the first test. One that always keeps the
+first correction fails the third. Try the [whole log](https://github.com/corbensorenson/asi-stack-book/tree/main/experiments/memory_fieldwork)
+with `python3 -BS play.py show practice`.
+
+**Where would you spend a day debugging?** In 25 generated handoffs,
+88 questions had an approved value and 12 had none. We gave Qwen3 4B
+four questions per handoff. Each answer was a forced menu choice,
+conditioned on its earlier choices. Compare the current records supplied
+with the final answers.
+
+| What the reader saw | Current records supplied / 88 | Right / 100 |
+|:--|--:|--:|
+| Last four events | 25 | 30 |
+| Four lexical matches | 50 | 39 |
+| All twelve events | 88 | 45 |
+| Latest approvals for the requested keys | 88 | 44 |
+| Three ranked approvals plus three recent events | 75 | 47 |
+
+First bypass generation. A table that updated on approval and returned
+the requested values directly got **100**. A word-frequency rule fitted
+on development logs also classified all 300 events correctly here. When
+Qwen chose which writes to admit, it let 47 invalid writes through and
+missed one approval. Reading that table directly gave 80.
+
+Now bypass admission errors. Even with all 88 current records and no
+distractions from rejected proposals, Qwen returned only **34** of
+those values and recognized 10 of the 12 unknowns. Improving retrieval
+alone cannot restore a value already in view. Check the mapping from
+names to answers, the order of the questions and the output format.
+
+**Make one word carry the test.** Across 250 generated handoffs Qwen
+answered 451 of 1,000 questions correctly. For a sharper test, compare
+each of the 25 reference logs with its twin ending in *approved*.
+Exactly one answer must change per pair. Qwen changed that answer in
+four pairs and got it right on **both sides in zero pairs**. Reversing
+field order alone, which should change no answers, changed 38 of 100.
+A single score would hide both kinds of error.
+
+**Would you keep the hybrid?** It repaired 16 decisions and spoiled 13
+against the approved-record prompt, a three-point gain where we required
+at least five. On a smaller common panel of 80 choices, the same switch
+took Qwen from 36 to 40, but Gemma 4 E2B from 34 to 23, E4B from 48 to
+30 and 12B from 46 to 43. The panel reuses ten reference logs. The
+hybrid changes both the state budget and the recent context. These
+figures cannot assign the losses to either change alone.
+
+Finally, check a real edit. In nine chapter merges we gave the models
+a file list and patch and asked which paths existed before and after.
+Gemma 12B got both answers right on all 18 added or deleted paths,
+but only 14 of 18 unchanged paths. Qwen got 7 of the changed paths
+right on both sides. Use the repository trees when available. These
+are constrained membership questions, a small part of maintenance.
+
+[Inspect the comparisons](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/memory_fieldwork/results.md)
+or try [buying a second reading](../inference/adaptive-inference.qmd#second-reading)
+and [saving the write rule](procedural-memory-and-cognitive-loop-closure.qmd#restart-rule).
 
 ### Consolidation and compaction
 

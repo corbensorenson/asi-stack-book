@@ -9017,8 +9017,8 @@
       "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
       "chapter_title": "Durable Semantic Memory and Knowledge Lattices",
       "path": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd",
-      "sha256": "cba7c9467b4e783d689a51d3b7bdbf5b3fd713fe32422c0024496edbd1a8556f",
-      "word_count": 9186,
+      "sha256": "107e22fca0526e55e633bae87c9ba1ce9035c08f8db667cc6adabcae751a59f4",
+      "word_count": 9757,
       "word_trigger": 5000,
       "depth_state": "concept_contract_complete_semantic_reviewed",
       "short_reference_exception": false,
@@ -9410,8 +9410,8 @@
         }
       ],
       "semantic_review": {
-        "reviewed_sha256": "cba7c9467b4e783d689a51d3b7bdbf5b3fd713fe32422c0024496edbd1a8556f",
-        "reviewed_date": "2026-12-22",
+        "reviewed_sha256": "107e22fca0526e55e633bae87c9ba1ce9035c08f8db667cc6adabcae751a59f4",
+        "reviewed_date": "2026-12-24",
         "reviewer_role": "codex_editorial_semantic_review",
         "disposition": "accepted_for_editorial_substance_no_evidence_effect",
         "review_basis": [
@@ -9419,7 +9419,9 @@
           "Test retrieval separately from erasure and preserve the identity of each stale derivative.",
           "An inaccessible copy is unresolved. A successful index update cannot certify global deletion.",
           "Compared with 3fa7e116c. Only the chapter date row changed. All concept sections and the scope of the earlier review are unchanged.",
-          "The version check spends four probes to avoid one stale use. Its assumption about complete dependencies is explicit."
+          "The version check spends four probes to avoid one stale use. Its assumption about complete dependencies is explicit.",
+          "Compared with c7250d375. The added handoff exercise separates admission, record availability and correct use. The typed interpreter has access to explicit status fields.",
+          "Checked the paired approval change, the 88 available records and the hybrid reversal on the shared Gemma panels. The Git replay covers path membership. Neither panel establishes general memory quality."
         ],
         "support_state_effect": "none"
       }
@@ -13576,8 +13578,8 @@
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
       "chapter_title": "Procedural Memory and Cognitive Loop Closure",
       "path": "chapters/procedural-memory-and-cognitive-loop-closure.qmd",
-      "sha256": "a79b9109b306b23bdef1fab5397b4212c50a21971832e2474857149ab96b1285",
-      "word_count": 12885,
+      "sha256": "3f2b7a3d935bc0f2a877e44e76406e9d1c999362e9fea65ad6547557ea409812",
+      "word_count": 13211,
       "word_trigger": 5000,
       "depth_state": "word_trigger_clear_semantic_certification_not_implied",
       "short_reference_exception": false,

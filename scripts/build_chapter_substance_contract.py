@@ -1069,6 +1069,15 @@ def section_review(chapter_id: str) -> dict | None:
     if decision and (update := TEACHING_READINGS.get(decision["reviewed_sha256"])):
         decision = dict(decision, reviewed_sha256=update[0], reviewed_date="2026-12-22",
                         review_basis=[*decision["review_basis"], update[1]])
+    if decision and decision["reviewed_sha256"] == "cba7c9467b4e783d689a51d3b7bdbf5b3fd713fe32422c0024496edbd1a8556f":
+        decision = dict(
+            decision,
+            reviewed_sha256="107e22fca0526e55e633bae87c9ba1ce9035c08f8db667cc6adabcae751a59f4",
+            reviewed_date="2026-12-24",
+            review_basis=[*decision["review_basis"],
+                          "Compared with c7250d375. The added handoff exercise separates admission, record availability and correct use. The typed interpreter has access to explicit status fields.",
+                          "Checked the paired approval change, the 88 available records and the hybrid reversal on the shared Gemma panels. The Git replay covers path membership. Neither panel establishes general memory quality."],
+        )
     return decision
 
 

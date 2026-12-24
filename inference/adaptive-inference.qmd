@@ -148,6 +148,43 @@ construction. Keep three steps here. For a new workload, measure how
 often extra work *changes* the grade in each direction before choosing
 a signal. [Inspect all depths and controls](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/memory_transfer/results.md).
 
+## Is the full history worth a second call? {#second-reading}
+
+A release assistant reads four matching events. It is unsure about one
+branch. Should it read the whole log again and replace **all four**
+answers? On the [25 handoffs](../chapters/durable-semantic-memory-and-knowledge-lattices.qmd#field-memory)
+Qwen3 4B got 39 of 100 decisions right on the first pass. We fixed
+a threshold using five separate development logs. If even one answer
+had sufficiently high entropy over the menu, we ran a second call.
+
+| Second read | Calls added | Fixed | Spoiled | Right | Total seconds |
+|:--|--:|--:|--:|--:|--:|
+| Never | 0 | 0 | 0 | 39 | 37.2 |
+| High entropy | 11 | 3 | 5 | 37 | 60.6 |
+| Random eleven | 11 | 5 | 5 | 39 | 59.8 |
+| Always | 25 | 15 | 9 | 45 | 89.6 |
+
+**Which policy is missing?** Start with the full log. That gives the
+same 45 correct answers in 52.4 seconds. It beats the entropy rule on
+both counts. Random and always replay the measured calls. The entropy
+rule made its decisions during the run. These are single-machine totals,
+including the first pass even when its answers were discarded.
+
+**What if the signal worked perfectly on its five picks?** We asked
+the focal question alone on each log. Reading the full history got
+8 of 25 right. We measured how far the last token’s normalized vector
+moved across Qwen’s final transformer block, then ranked the logs
+offline. On the five largest movements, switching to a prompt with
+only the relevant current state repaired **all five**. Five random
+switches repaired two. Neither set spoiled an answer.
+
+The movement strategy got 13 right in 82 seconds, including 37 seconds
+for a separate pass to measure movement. Starting with the structured
+read got **18 right in 22 seconds**. Here the best reason to keep
+studying the signal is that it found repairs. Before using it on a live
+stream, freeze a threshold and test cases where the alternative really
+is expensive. [Check the timings and controls](https://github.com/corbensorenson/asi-stack-book/blob/main/experiments/memory_fieldwork/results.md).
+
 ## The oracle trap {#oracle-trap}
 
 On the transfer examples, imagine an evaluator inspects the answer
