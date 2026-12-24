@@ -37,3 +37,11 @@ Metal on the same M1.
   probes on reported macOS critical pressure, insufficient disk reserve
   or projected MLX use above 10 GiB. Keep branch order seeded and report
   all probes including errors. Hardware measurements are single passes.
+
+Preflight amendment, 24 December 2026, before cache inference. The
+tokenizer returned only 9,970 tokens for two copies of the archive.
+Use four consecutive copies before truncating to each prefix budget.
+Long probes therefore measure distance through repeated material.
+The earlier short inputs stay the same. The archive source at
+`a68eaa929` has SHA-256
+`b1473fb61de117608c5c81f6170a63c9657e24d69f334b89450b68486dfdbd49`.

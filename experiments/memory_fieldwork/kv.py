@@ -214,7 +214,7 @@ def main():
     runner = Runner("q4")
     raw = SOURCE.read_bytes()
     archive = "\n".join(x["summary"] + " " + x["limit"] for x in json.loads(raw))
-    noise = runner.tok.encode(archive + "\n" + archive, add_special_tokens=False)
+    noise = runner.tok.encode("\n".join([archive] * 4), add_special_tokens=False)
     target = (3, 1, "base")
     schedule = (
         [(1024, target)]
