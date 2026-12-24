@@ -403,6 +403,16 @@ Process high water is cumulative. Median seconds per log charge the
 shared prefix to each internal arm. Suffix time includes the first
 choice. Answer time covers the next three two-token steps.
 """)
+    first = data["kv"][1]
+    ordinary = next(z for z in first["arms"] if z["arm"] == "ordinary")
+    drift = max(
+        abs(x - y)
+        for a, b in zip(ordinary["logits"], first["control"]["logits"], strict=True)
+        for x, y in zip(a, b, strict=True)
+    )
+    print(
+        f"The first split and unsplit ordinary passes agreed on all four letters. The maximum absolute difference across the 20 recorded menu logits was {drift:g}. A matching decision is a weaker check than numerical equality. All interventions compare against the same split baseline.\n"
+    )
     for n in (1024, 2048, 4096, 8192, 16384):
         group = [z for z in data["kv"][1:] if z["size"] == n]
         gold = golds([z["case"] for z in group])
@@ -523,6 +533,17 @@ signed examples solves all 100 slots. The last row changes layout alone.
             ]
         ],
     )
+    code_keys = [(*k, "codes") for k in FAMILIES]
+    learned = answers(runs["cold"], code_keys, "procedure")
+    print("Switching to the recovered rule on the same logs, scored per decision.\n")
+    table(
+        "Starting prompt|Gained|Lost",
+        (
+            [a, *changes(answers(runs["cold"], code_keys, a), learned, golds(BASE))]
+            for a in COLD
+            if a != "procedure"
+        ),
+    )
     print(
         f"The stored file including demonstrations, procedure and calibration used {len(serial(data['experience']).encode())} bytes. Building and saving took {data['dev'][-1]['earned_ns'] / 1e6:.3f} ms and cold reading took {data['cold'][1]['read_ns'] / 1e6:.3f} ms. Earlier verified examples were supplied.\n"
     )
@@ -621,6 +642,9 @@ also pays for 25 alternative reads. Ties break by fixed panel order.
         "The paraphrases disagreed on",
         sum(signals["paraphrase"]),
         "of 25. The fixed five switch ranking breaks ties by panel order.\n",
+    )
+    print(
+        f"Full alone took {seconds(sum(map(elapsed, initial)))} s, structured alone {seconds(sum(map(elapsed, second)))} s. Acquiring movement separately added {seconds(costs['movement'])} s before reading any replacement.\n"
     )
     print("""## Cost boundaries
 

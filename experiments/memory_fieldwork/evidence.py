@@ -82,9 +82,8 @@ def expected(phase):
 
 
 def check_meta(meta, name):
-    pin = json.loads(
-        (HERE.parent / "compression/raw" / f"{name}-test.jsonl").open().readline()
-    )
+    with (HERE.parent / "compression/raw" / f"{name}-test.jsonl").open() as fh:
+        pin = json.loads(fh.readline())
     ensure(
         meta["model"] == name
         and meta["rev"] == pin["snapshot"]

@@ -12,7 +12,8 @@ from kv import SOURCE, prompt, pins
 
 def check(dry=False):
     name = "q4"
-    rev = json.loads((PINS / "q4-test.jsonl").open().readline())["snapshot"]
+    with (PINS / "q4-test.jsonl").open() as fh:
+        rev = json.loads(fh.readline())["snapshot"]
     folder = (
         Path.home()
         / ".cache/huggingface/hub"
